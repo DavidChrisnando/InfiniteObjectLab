@@ -1,7 +1,7 @@
 # Progress
 
 Current phase: **Phase 1: Template and slicing prototype** (started 20 Nov 2026).
-Gate: one short video passes every check and I would post it.
+Gate: one 1-minute video (62 to 65 s) passes every check and I would post it.
 
 ## Done
 
@@ -34,14 +34,25 @@ Gate: one short video passes every check and I would post it.
   9. Ending: the last 2.5 s hold on the fully settled, striped pile, with the knife lifted out of shot.
 - 20 Nov 2026: New preview of the full clip: `output/previews/test_0001_soap/test_0001_soap.mp4` (low quality, no counter or sound yet).
 
+- 20 Nov 2026 (session 3): **Camera and counter.** Camera follows the cut tightly, never rotates, and only pulls back for the reveal. Counter panel built (`finish.py`): dark rounded panel, white numbers, mint labels, drawn only from the cut log.
+- 20 Nov 2026 (session 3): **Big format change, now in CLAUDE.md and DECISIONS.md:**
+  - Every video is 62 to 65 s (TikTok Creator Rewards), replacing "short only".
+  - 1 cut = 1 knife stroke, ending at exactly 1,000. PIECES = exact pieces on screen.
+  - Milestone structure: real time at each milestone (e.g. 1, 10, 50, 200, 500, 1,000) with a stage label on the panel, visible fast-forward between, then a reveal.
+- 20 Nov 2026 (session 3): **Built for the new format:**
+  - `dicer.py`: Stage 2 dices the pile in place. 8 lengthwise pull cuts, then chops sweeping back and forth with finer chop lines joining over time, so PIECES keeps climbing. Exactly 1,000 strokes, at most one per animation frame.
+  - `timeline.py`: picks what the 63 s video shows. Test video: 6 milestones, real time 6 s each, fast-forwards at 7x to 21x, 4,594 pieces at the end.
+  - `produce.py`, `render.py`, `finish.py` updated: renders only the frames the video shows; counter rolls during fast-forward; panel shows "STAGE 3/6 · 50 CUTS" or "FAST-FORWARD x16"; writes `counter.json` for checking.
+- 20 Nov 2026: Full 1-minute render-time test started (16 and 32 samples).
+
 ## Next
 
-1. **Your feedback on the new preview.** Things to judge: does the falling and pile feel satisfying, is the speed-up right, and is the camera move OK? Near the end the cuts happen close to the left edge of the frame because the camera has pulled back to fit the pile.
-2. **Design question for 1,000 cuts:** the brief's Stage 2 (dicing into a grid of tiny cubes) doesn't follow naturally from a pile of leaning slices. Options to decide together: dice the pile's slices; or keep Stage 1 as the whole video for some objects and make 1,000-cut videos a different format.
-3. Counter panel (`finish.py`): `TEST #0001 · CUTS 0 · PIECES 1`, drawn from the cut log. Needs a colour mood from you.
-4. Sound: ElevenLabs library (soft cut, blade swish, settle), then `audio_mix.py`.
-5. `qc.py` automatic checks, then the first full-quality render.
-6. Small look issue: the knife looks darker at the very start, before the camera move.
+1. **Render-time results** for one full 1-minute video at 16 and 32 samples, and how many videos a night that allows (test running).
+2. **Visual fixes for dicing:** the camera sits too far back during dicing, and each chop pushes pieces 0.8 mm apart, which over ~150 chop lines stretches the pile by about 12 cm. Smaller dicing gap, tighter framing.
+3. `qc.py`: check CUTS against the strokes, PIECES against the pieces visible in the scene, the counter on every video frame against the cut log, plus length, size, black or frozen frames. (Requested; not built yet.)
+4. Watch a full preview with you and tune: milestone choices, real-time length, strip moment placement (the strips currently happen inside a fast-forward; a milestone around stroke 35 would show them in real time).
+5. Sound library (ElevenLabs) and `audio_mix.py`, including a sped-up texture for fast-forward parts.
+6. Update the master brief (the Claude doc) to match CLAUDE.md.
 
 ## Blocked
 
