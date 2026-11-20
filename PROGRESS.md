@@ -48,10 +48,12 @@ Gate: one 1-minute video (62 to 65 s) passes every check and I would post it.
 - 21 Nov 2026: **Frame images are deleted after each video is exported** (and after qc has checked them). Frames are now saved more tightly packed (still lossless): about 3.4 GB per video while rendering, instead of 5 GB.
 - 21 Nov 2026: **Test #0002 preview passes every qc check** (`output/previews/test_0002_soap/test_0002_soap.mp4`, half size, 5,547 pieces at the end). Dicing framing fix in recipe `test_0002_soap.json`: chops push pieces 0.2 mm apart instead of 0.8 mm (shorter pile), camera closer during strips and following the knife during chops.
 
+- 21 Nov 2026: **Disk clean-up.** Deleted: `failed/` contents (test_0001 MP4 and its note, 38 MB); `output/previews/` (test_0001, test_0002 and the check preview, 69 MB); `output/tests/` (Phase 0 speed-test frames and notes, 125 MB); in `output/benchmarks/` the scene files, cut logs, counter files and render logs (about 30 MB; the frames were already deleted automatically); the template's Blender backup (`lab_template.blend1`), Blender's leftover `quit.blend`, Python's cache folder, and my scratch stills (56 MB). **About 0.3 GB freed in total.** Kept: the two 1-minute MP4s plus their `timing.json` and `qc_report.txt`. Free space is now **21 GB** (it was 8.5 GB, so most of the gain came from your own clean-up).
+
 ## Next
 
 1. **Decide 16 or 32 samples** after you compare the two test videos (render speed vs grain). Then look at making renders faster: the dicing scene is slower than the simple scene (thousands of hidden pieces).
-2. **Free disk space**: only 8.9 GB free. Each video needs about 3.4 GB while rendering.
+2. **Visual rethink after test #0002** (your 6 points: dice the bar in place into a finer and finer grid, every stroke adds pieces, speckled pink and mint, collapse into a heap, darker knife, closer 45 degree camera). Waiting on one decision: how the counter reaches 1,000 (a bar diced in place only takes about 40 to 60 strokes). Then 6 still frames before any full render.
 3. **Make rendering faster:** the scene costs about 1.8 s per frame before any sampling, because thousands of hidden pieces are processed every frame (the half-size preview took 2.6 s per frame). Cutting that overhead is the biggest speed win.
 4. Watch a full preview with you and tune: milestone choices, real-time length, strip moment placement (the strips currently happen inside a fast-forward; a milestone around stroke 35 would show them in real time).
 5. Sound library (ElevenLabs) and `audio_mix.py`, including a sped-up texture for fast-forward parts.
