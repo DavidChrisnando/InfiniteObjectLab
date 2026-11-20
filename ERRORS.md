@@ -13,3 +13,15 @@ Problems we hit and how we fixed them. Newest at the bottom.
 ## 21 Nov 2026: qc failed both 1-minute test videos: "frozen" ending
 - **What happened:** the last 149 frames (5 s) were identical: the pile had settled and the camera finished its pull-back about 1 s into the reveal, so nothing moved. A still picture looks like a stalled video.
 - **Fix:** the camera keeps drifting slowly back (12% farther by the end) through the whole reveal (`produce.py`, recipe key `camera.reveal_drift`). The test #0002 preview passes: longest identical run 0 frames.
+
+## 21 Nov 2026: Collapse force fields seemed to do nothing
+- **What happened:** wind and turbulence fields had no effect on the falling cubes, and velocity handed from an animated cube to a physics cube was lost.
+- **Fix:** the collapse is simulated in the main scene (fields don't act in a separate scene), field strengths are multiplied by 30 (they act about 30 times weaker than set), and cubes start slightly tilted and loosened so the middle of the stack collapses too.
+
+## 21 Nov 2026: Counter zero looked like "θ"
+- **What happened:** Blender's monospaced font draws 0 with a dot inside.
+- **Fix:** the counter numbers use Inter, the same font as the labels.
+
+## 21 Nov 2026: powder.py crashed on the Random Value node
+- **What happened:** `NodeSocketInt.default_value expected an int type`. The node keeps hidden sockets for every data type, so picking sockets by number (or by name alone) can pick a hidden one.
+- **Fix:** `_sock()` picks the visible socket with that name.

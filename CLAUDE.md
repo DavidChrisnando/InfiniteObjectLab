@@ -1,6 +1,6 @@
 # Infinite Object Lab: Project Brief v2
 
-Last updated: 20 Nov 2026 (video length and counting rule changed). The master copy of this brief is the Claude doc "Infinite Object Lab: Project Brief v2". This file is a copy of it.
+Last updated: 21 Nov 2026 (six-round structure, 72 to 75 s, new counter). The master copy of this brief is the Claude doc "Infinite Object Lab: Project Brief v2". This file is a copy of it.
 
 ## 1. Your role
 
@@ -42,10 +42,10 @@ Build an international short-form brand for satisfying 3D animation on TikTok, I
 | Target | Launch (weeks 3 to 5) | Full speed (week 6+) |
 | --- | --- | --- |
 | Videos per day | 1 | 3, then 5 |
-| Length | 62 to 65 s, 9:16 | 62 to 65 s, 9:16 |
+| Length | 72 to 75 s, 9:16 | 72 to 75 s, 9:16 |
 | My hands-on time per day | Up to 2 hours | Under 30 minutes |
 
-**Every video is 62 to 65 seconds long** (decided 20 Nov 2026, replacing "short videos only"). TikTok's Creator Rewards only pays on videos of 60 seconds or more, so every video qualifies from day one. Creator Rewards also needs 10,000 followers and 100,000 views in the last 30 days. The cost: each video takes about 3 times longer to render than a 20-second one, and holding attention for a full minute is harder, so pacing (section 4) matters more.
+**Every video is 72 to 75 seconds long** (62 to 65 s decided 20 Nov 2026, replacing "short videos only"; 72 to 75 s from 21 Nov 2026 with the six-round structure). TikTok's Creator Rewards only pays on videos of 60 seconds or more, so every video qualifies from day one. Creator Rewards also needs 10,000 followers and 100,000 views in the last 30 days. The cost: each video takes about 3 times longer to render than a 20-second one, and holding attention for a full minute is harder, so pacing (section 4) matters more.
 
 **How the channel can earn, roughly in order:**
 
@@ -66,22 +66,29 @@ The channel should feel like an experimental lab that tests objects to destructi
 
 **Originality rules:**
 
-- Our own on-screen panel, for example `TEST #0042 · CUTS 128 · PIECES 2,176`, in our own font and colours.
+- Our own on-screen counter: two big numbers, CUTS at the top and CUBES at the bottom, in our own font and colours (white with mint labels, no box).
 - Series name stays **1 VS 1,000 CUTS**, with our own title style, colours and counter design.
 - Never reuse their videos, sounds, models or exact object sequences.
 
 **Main series: 1 VS 1,000 CUTS.** Examples: ice cube, soap, avocado, rainbow pancake, crystal strawberry, golden apple, chocolate sphere, impossible marble.
 
-**Video structure (milestone checkpoints, 62 to 65 s):**
+**Video structure (six escalating rounds, 72 to 75 s, decided 21 Nov 2026):**
+
+| Round | Cuts | Length | Ends as |
+| --- | --- | --- | --- |
+| 1 | 10 | ~6 s | about 70 big chunky cubes |
+| 2 | 50 | ~12 s | a few thousand small cubes |
+| 3 | 100 | ~12 s | tens of thousands of tiny cubes |
+| 4 | 250 | ~12 s | a grainy mound |
+| 5 | 500 | ~15 s | a fine mound |
+| 6 | 1,000 | ~16 s | a soft powder mound, held 2 to 3 s |
 
 1. 0 to 1 s: the object is already on screen with the counter at 0. No intro or title card. First cut lands within the first second.
-2. The video is built around milestone checkpoints, for example 1, 10, 50, 200, 500, 1,000 (varied per video).
-3. At each milestone: 5 to 8 s of calm real-time cutting, with the milestone shown as a stage label on the counter panel.
-4. Between milestones: a visible fast-forward. The footage speeds up and the counter rolls quickly through the numbers, always matching the cut log.
-5. Pieces visibly separate. The inside is a reveal (sparkles, colour layers, a hidden core).
-6. Order of the cutting: a few slow cuts, slicing, then dicing in place.
-7. Final 4 to 6 s: reveal of the finished pile at exactly 1,000 cuts.
-8. The last frame matches the first where possible, so the loop feels seamless.
+2. Every round starts with a fresh, whole bar; CUTS and CUBES reset to 0.
+3. The first two thirds of each round's cuts are lengthwise: the bar keeps its shape and shows thin cut lines, CUBES stays 0.
+4. The last third are cross cuts: cubes form, CUBES jumps, and the bar collapses into a heap. Each heap is finer than the last: chunky cubes, small cubes, grains, powder.
+5. Cutting speeds up each round, from about 2 cuts a second to about 60. Several cuts per frame are fine in the fast rounds, shown as a motion-blurred knife sweep.
+6. The ending matters most: a soft, fluffy powder mound that catches the light, held 2 to 3 s, then a seamless loop back to round 1's first frame.
 
 The counter must always match what happens on screen (section 7 explains how this is guaranteed).
 
@@ -185,23 +192,22 @@ Code rules: plain-English comments, error messages that say what to do, and a 3-
 
 The recommended method is **plan the cuts first, then animate them**. Nothing is calculated live during the render. Every cut is decided in advance, so the animation, the counter and the sounds all come from one list and can never disagree.
 
-**Stage 1: real slices (roughly the first 30 to 60 cuts).** The slicer cuts the object with flat planes, one per blade stroke, using Blender's built-in mesh cutting through Python. Each cut gets a filled face showing the inside material, so pieces look solid. When the blade passes, the new pieces ease apart by a few millimetres and settle. These counts are exact.
-
-**Stage 2: dicing in place (up to 1,000 cuts).** The settled pile of slices is diced where it lies: lengthwise strips first, then crosswise chops that speed up toward the end. Real mesh pieces become too heavy past a few thousand, so later strokes may need a lighter way to draw thousands of small pieces (for example Geometry Nodes, Blender's procedural system). Whatever draws them, the piece count always comes from the same plan that builds the pieces, so it stays exact.
+**How a round is made (21 Nov 2026).** The grid of cuts is planned first (`rounds_plan.py`). For rounds with visible cubes (1 and 2, maybe 3), every cube is cut from the bar in advance with flat planes, each cut face filled with the inside material, and all cubes sit together in one mesh so the bar looks whole until the knife reaches each plane; cut lines appear on the surface the moment each plane is cut. The collapse is a pre-planned settle: physics runs once before rendering and the result is replayed, so it never jitters and is always the same. Rounds 4 to 6 are drawn as a mound with grain texture and loose grains (`powder.py`); their CUBES count still comes from the plan.
 
 **Avoid:**
 
-- Physics simulation (rigid bodies): slow, unpredictable, and causes jitter and flicker.
+- Physics simulation (rigid bodies) during cutting or rendering: slow, unpredictable, and causes jitter and flicker. (Exception: the collapse into a heap is simulated once before rendering and replayed.)
 - Live Boolean cutting on every frame: slow and breaks easily.
 - Random fracture tools: random shards make counts impossible to match.
 
 **Counter rules:**
 
-- **1 cut = 1 knife stroke.** Every video ends at exactly 1,000 strokes.
-- The animation never has more than one stroke per frame, and real-time sections show it at that pace. Fast-forward sections show several strokes per video frame on purpose, clearly labelled.
+- **CUTS = knife cuts in the current round** (resets to 0 each round; the last round ends at exactly 1,000).
+- **CUBES = the number of cubes, from the cutting plan.** Exact while small; shown with ≈ once it's 10,000 or more.
+- Several cuts per frame are allowed in the fast rounds.
 - The counter panel is drawn from the cut log, never typed by hand.
-- CUTS goes up by one on the frame the blade reaches the board, not before.
-- PIECES shows the exact number of pieces on screen, calculated from the plan. A stroke through several pieces splits each of them; a stroke that lands in an existing gap adds a cut but no pieces. No ≈ unless we truly can't count.
+- CUTS goes up by one on the frame the blade reaches the board (or, for a horizontal cut, comes out of the far side), not before.
+- The counter is two big white numbers with mint labels and no box: CUTS at the top, CUBES at the bottom.
 - `qc.py` fails any video where the counter, the cut log, the pieces on screen and the sounds don't match.
 
 ## 8. ASMR audio
@@ -236,7 +242,7 @@ Each recipe picks a sound profile, for example "crystal" = hard cut + settle and
 
 Render with **Eevee**, Blender's fast engine, at 1080 × 1920 and 30 fps. Use Cycles, the slower realistic engine, only for occasional hero videos.
 
-A 63-second video is about 1,900 frames. Five a day is about 9,500 frames, so overnight batch rendering is the plan: Claude queues tomorrow's recipes, the computer renders while I sleep, and I review finished videos in the morning.
+A 74-second video is about 2,200 frames. Five a day is about 11,000 frames, so overnight batch rendering is the plan: Claude queues tomorrow's recipes, the computer renders while I sleep, and I review finished videos in the morning.
 
 Whether that fits overnight depends on the computer. Phase 0 measures the real seconds per frame, and we set the daily target from that number, not from hope. As a rule of thumb for 1-minute videos, an 8-hour night is 28,800 seconds, so about 3 seconds a frame or less fits 5 videos a night; at 4.5 seconds a frame it's 3. Much slower means fewer videos, simpler scenes, or more hardware.
 
@@ -248,7 +254,7 @@ Post the same video natively to each platform, with no other platform's watermar
 
 **Who posts:** me, native schedulers, or Claude in Chrome. When Claude posts, it shows me the batch (videos, captions, times) and posts only after I approve. The simplest routine is one weekly session that schedules the next 7 days natively on each platform.
 
-- **TikTok:** the 62 to 65 s video, which qualifies for Creator Rewards.
+- **TikTok:** the 72 to 75 s video, which qualifies for Creator Rewards.
 - **YouTube Shorts and Instagram Reels:** the same video. Shorts allows up to 3 minutes and Reels up to 3 minutes for most accounts, so 65 s fits; Claude confirms current limits before the first post.
 - **Titles:** one consistent pattern, for example "Golden Apple vs 1,000 Cuts".
 - **Cover:** the first frame already shows the object and the counter, so no separate thumbnail is needed.
@@ -266,8 +272,8 @@ Every video passes automatic checks first, then a 30-second look from me. A vide
 **Automatic checks (`qc.py`):**
 
 - Counter, cut log and sound placements all match
-- Correct length (62 to 65 s), 1080 × 1920, 30 fps
-- CUTS ends at exactly 1,000 and never rises more than once per frame
+- Correct length (72 to 75 s), 1080 × 1920, 30 fps
+- CUTS ends each round at its planned number (round 6 at exactly 1,000); CUBES matches the plan
 - No black or frozen frames (checked on the rendered frames before export)
 - Audio present, no clipping, loudness in range
 - First frame shows the object and a counter at 0
@@ -331,6 +337,6 @@ Three files in the project folder keep track so I never have to remember:
 | Posting and replies | Me, Claude in Chrome, or native schedulers | Claude only posts after I approve each post or batch. |
 | Monthly tool budget | Settled | None |
 | Setting | Wooden chopping board, knife held by hand | Hand added after the core cuts work (section 4). |
-| Video length | 62 to 65 s, every video (changed 20 Nov 2026, replaces "short only") | Qualifies for TikTok Creator Rewards. Watch retention data closely. |
-| Counting | 1 cut = 1 knife stroke, ends at exactly 1,000, at most one stroke per frame | PIECES = exact pieces on screen. |
+| Video length | 72 to 75 s, every video (six rounds, 21 Nov 2026) | Qualifies for TikTok Creator Rewards. Watch retention data closely. |
+| Counting | CUTS = knife cuts per round (round 6 ends at 1,000); CUBES from the plan, ≈ from 10,000 | Both reset every round. |
 | Tools | Claude Code, Blender, ElevenLabs, Git | FFmpeg only if loudness becomes a problem. |

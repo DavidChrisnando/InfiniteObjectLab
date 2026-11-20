@@ -20,6 +20,7 @@ import bpy
 import os
 import json
 import bisect
+import math
 import numpy as np
 
 MINT = (0.36, 0.92, 0.78, 1.0)
@@ -159,3 +160,75 @@ def make_video(frames_dir, first, last, fps, width, height, cut_log, test_number
     bpy.ops.render.render(animation=True, scene=sc.name)
     print(f"[finish] video with counter saved: {mp4_path}", flush=True)
     return panel_path
+
+
+# ---------------------------------------------------------------- six-round format (21 Nov 2026)
+COUNTER = {
+    "cuts_label_y": 200,     # px from the top of the 1080 x 1920 frame
+    "cuts_y": 300,
+    "cubes_label_y": 1430,
+    "cubes_y": 1530,
+    "label_size": 44,
+    "number_size": 150,
+}
+
+
+def _shadow(t, k):
+    """Soft dark shadow so white numbers read on the light wall and on the board."""
+    for attr, val in (("use_shadow", True), ("shadow_color", (0, 0, 0, 0.55)),
+                      ("shadow_offset", 0.04), ("shadow_blur", 0.6), ("shadow_angle", math.radians(65))):
+        try:
+            setattr(t, attr, val)
+        except (AttributeError, TypeError):
+            pass
+
+
+def make_video_counter(frames_dir, first, last, fps, width, height, rows, mp4_path):
+    """Joins the PNG frames and lays the counter over them: CUTS at the top, CUBES at the
+    bottom, two big white numbers with mint labels, no box. rows[i] is what frame i+1 shows
+    (from the cut log, see rounds.py)."""
+    sc = bpy.data.scenes.new("Finish")
+    sc.render.fps = fps
+    sc.render.resolution_x, sc.render.resolution_y = width, height
+    sc.render.resolution_percentage = 100
+    length = last - first + 1
+    sc.frame_start, sc.frame_end = 1, length
+    sc.view_settings.view_transform = "Standard"
+    ed = sc.sequence_editor_create()
+    strips = ed.strips if hasattr(ed, "strips") else ed.sequences
+    names = [f"f_{i:04d}.png" for i in range(first, last + 1)]
+    anim = strips.new_image("frames", os.path.join(frames_dir, names[0]), channel=1,
+                            frame_start=1, fit_method="FIT")
+    for nm in names[1:]:
+        anim.elements.append(nm)
+    k = width / 1080
+    inter, mono = _fonts()
+    L = COUNTER
+    for nm, label, y in (("cuts_label", "CUTS", L["cuts_label_y"]), ("cubes_label", "CUBES", L["cubes_label_y"])):
+        t = _text(strips, nm, label, 2 if nm == "cuts_label" else 3, 1, length + 1, 0.5, y,
+                  L["label_size"] * k, MINT, inter, bold=True)
+        _shadow(t, k)
+    shown = rows[first - 1:last]
+
+    def runs(key):
+        out, start = [], 0
+        for j in range(1, len(shown) + 1):
+            if j == len(shown) or shown[j][key] != shown[start][key]:
+                out.append((start + 1, j + 1, shown[start][key]))
+                start = j
+        return out
+    for key, y, ch in (("cuts_text", L["cuts_y"], 4), ("cubes_text", L["cubes_y"], 6)):
+        for n, (a, b, text) in enumerate(runs(key)):
+            t = _text(strips, f"{key}_{n}", text, ch + (n % 2), a, b, 0.5, y,
+                      L["number_size"] * k, WHITE, inter, bold=True)   # Inter: DejaVu's dotted 0 read as "θ"
+            _shadow(t, k)
+    sc.render.image_settings.media_type = "VIDEO"
+    sc.render.image_settings.file_format = "FFMPEG"
+    sc.render.ffmpeg.format = "MPEG4"
+    sc.render.ffmpeg.codec = "H264"
+    sc.render.ffmpeg.constant_rate_factor = "HIGH"
+    sc.render.filepath = mp4_path
+    sc.render.use_file_extension = False
+    sc.render.use_sequencer = True
+    bpy.ops.render.render(animation=True, scene=sc.name)
+    print(f"[finish] video with counter saved: {mp4_path}", flush=True)

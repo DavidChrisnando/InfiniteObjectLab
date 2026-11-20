@@ -1,7 +1,7 @@
 # Progress
 
 Current phase: **Phase 1: Template and slicing prototype** (started 20 Nov 2026).
-Gate: one 1-minute video (62 to 65 s) passes every check and I would post it.
+Gate: one full video (72 to 75 s, six rounds) passes every check and I would post it.
 
 ## Done
 
@@ -50,13 +50,31 @@ Gate: one 1-minute video (62 to 65 s) passes every check and I would post it.
 
 - 21 Nov 2026: **Disk clean-up.** Deleted: `failed/` contents (test_0001 MP4 and its note, 38 MB); `output/previews/` (test_0001, test_0002 and the check preview, 69 MB); `output/tests/` (Phase 0 speed-test frames and notes, 125 MB); in `output/benchmarks/` the scene files, cut logs, counter files and render logs (about 30 MB; the frames were already deleted automatically); the template's Blender backup (`lab_template.blend1`), Blender's leftover `quit.blend`, Python's cache folder, and my scratch stills (56 MB). **About 0.3 GB freed in total.** Kept: the two 1-minute MP4s plus their `timing.json` and `qc_report.txt`. Free space is now **21 GB** (it was 8.5 GB, so most of the gain came from your own clean-up).
 
+- 21 Nov 2026 (session 4): **New six-round format built and tested** (rounds of 10, 50, 100, 250, 500 and 1,000 cuts, each on a fresh bar, CUTS and CUBES reset each round). Details are in CLAUDE.md and DECISIONS.md. New scripts:
+  - `rounds_plan.py`: plans every round (which cuts, on which frame, and the exact CUBES count). Test plan: 73.6 s in total.
+  - `rounds.py`: builds the real cubes, animates the knife, simulates the collapse once before rendering, renders, adds the counter, runs qc.
+  - `powder.py`: the drawn mounds for rounds 4 to 6. `qc_rounds.py`: checks for the new format.
+  - Knife is now darker brushed steel (template rebuilt). Counter: two big white numbers with mint labels, no box (`finish.py`).
+- 21 Nov 2026: **Rounds 1 and 2 rendered in full** (32 samples, full size): `output/tests/rounds_1_2/test_0003_rounds.mp4` (18 s, no sound yet). **qc: PASS on every check.** 60 cuts, and the knife reaches each one on exactly the logged frame. The counter matches on all 540 frames and resets to 0 at round 2. CUBES ends at 72 (round 1) and 4,952 (round 2), and both equal the real cubes on screen.
+- 21 Nov 2026: **Heap stills for rounds 4, 5 and 6:** `output/tests/heaps/heap_round4.png`, `heap_round5.png`, `heap_round6.png`. The first version was a flat, wide disc. I made it steeper (like a real powder pile) and gave it a soft dusted edge.
+- 21 Nov 2026: Counter font changed: the old number font drew 0 with a dot inside, so it looked like "θ". Numbers now use Inter, like the labels. Frames of the test were deleted after export (856 MB).
+
+**Choices I made while you were away (say if you want any changed):**
+  1. Round 1 is 6 s and round 5 is 15 s, so the six rounds add up to 73.6 s (inside 72 to 75).
+  2. Lengthwise cuts are both horizontal (from the front) and vertical (from above), so the sticks are near-square and the cross cuts then make real cubes.
+  3. Round 1 ends with 72 cubes, not about 40. With a third of 10 cuts as cross cuts (3), a near-square grid gives 72; about 40 would need flat slabs, not cubes.
+  4. The collapse is real physics, simulated once before rendering and then replayed. It looks the same every time and never jitters. Round 2's heap is a nice speckled mound. Round 1's is a chunky pile with a small stack still standing in the middle, which I think reads well for big cubes.
+  5. Rounds change with a hard cut: the heap is held briefly, then a fresh bar appears.
+  6. Round 3 (about 36,000 cubes) is not built yet. I recommend real cubes only near the surface, over a drawn mound underneath, to keep memory safe.
+  7. Round 6's plan runs at about 84 cuts a second at its fastest (average about 60). Kept, because round 6 has to fit 1,000 cuts in 16 s.
+
 ## Next
 
-1. **Decide 16 or 32 samples** after you compare the two test videos (render speed vs grain). Then look at making renders faster: the dicing scene is slower than the simple scene (thousands of hidden pieces).
-2. **Visual rethink after test #0002** (your 6 points: dice the bar in place into a finer and finer grid, every stroke adds pieces, speckled pink and mint, collapse into a heap, darker knife, closer 45 degree camera). Waiting on one decision: how the counter reaches 1,000 (a bar diced in place only takes about 40 to 60 strokes). Then 6 still frames before any full render.
-3. **Make rendering faster:** the scene costs about 1.8 s per frame before any sampling, because thousands of hidden pieces are processed every frame (the half-size preview took 2.6 s per frame). Cutting that overhead is the biggest speed win.
-4. Watch a full preview with you and tune: milestone choices, real-time length, strip moment placement (the strips currently happen inside a fast-forward; a milestone around stroke 35 would show them in real time).
-5. Sound library (ElevenLabs) and `audio_mix.py`, including a sped-up texture for fast-forward parts.
+1. **Your judgement:** watch the rounds 1 and 2 test video, and look at the three heap stills (is round 6 the soft powder you want? colours?).
+2. **Make rendering faster.** Rounds 1 and 2 took 8.85 s per frame at 32 samples. A full 74 s video at that speed is about 5.5 h, so 1 a night. Main costs: thousands of cube pieces, and round 2's collapse simulation (7.5 min). Try 16 samples, simpler shading of the cubes, and lighter physics.
+3. **Build rounds 3 to 6 in motion:** cut lines at high speed, a motion-blurred knife for several cuts per frame, the collapse into the drawn mound, the 2 to 3 s powder hold, and the seamless loop back to round 1.
+4. Sound library (ElevenLabs) and `audio_mix.py` (rapid chop texture above 10 cuts a second).
+5. Decide 16 or 32 samples (compare the two 1-minute test videos in `output/benchmarks/`).
 6. Update the master brief (the Claude doc) to match CLAUDE.md.
 
 ## Blocked
@@ -78,6 +96,10 @@ Gate: one 1-minute video (62 to 65 s) passes every check and I would post it.
 | 21 Nov 2026 | **Full 1-minute video, 32 samples**, plugged in | 5.79 s per frame. Render 3 h 3 min + about 4 min = **about 3 h 6 min per video: 2 a night** |
 | 21 Nov 2026 | Preview (half size, 4 samples), full 1-minute dicing scene | 2.62 s per frame, 1 h 24 min: hidden pieces make every frame slow |
 | 21 Nov 2026 | Disk: frames per 1-minute video | 5.0 GB (old PNG settings), about 3.4 GB (new settings). Deleted after export. MP4: 35 to 40 MB |
+| 21 Nov 2026 | **Rounds 1 + 2 in full (540 frames), 32 samples**, plugged in | **8.85 s per frame**, 1 h 20 min render. Whole run 1 h 28 min (round 2's collapse simulation: 7.4 min) |
+| 21 Nov 2026 | Memory, rounds 1 + 2 (4,952 real cubes) | **Peak 2.6 GB** of 8 GB: safe |
+| 21 Nov 2026 | Memory, three heap stills (rounds 4 to 6) | Peak 0.7 GB, 20 s for all three |
+| 21 Nov 2026 | Disk, rounds 1 + 2 | Frames 856 MB (deleted after export). MP4 9.5 MB |
 
 ## How to run things
 
@@ -87,3 +109,4 @@ All from Terminal in the project folder (Claude normally runs these):
 - 3-second preview of a recipe: `/Applications/Blender.app/Contents/MacOS/Blender -b template/lab_template.blend --python scripts/produce.py -- recipes/queue/test_0001_soap.json --preview`
 - Preview of the whole clip: add `--frames 9999`. Start the preview later in the clip: add `--start 200`.
 - Render speed test: `/Applications/Blender.app/Contents/MacOS/Blender -b --factory-startup --python scripts/render_speed_test.py -- --frames 30 --samples 16`
+- Six-round test (Claude normally runs this): `/Applications/Blender.app/Contents/MacOS/Blender -b template/lab_template.blend --python scripts/rounds.py -- recipes/queue/test_0003_rounds.json --rounds 1,2` (add `--preview` for a quick half-size version). Heap stills: `--rounds "" --heaps 4,5,6 --out output/tests/heaps`

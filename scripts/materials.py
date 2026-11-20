@@ -155,15 +155,35 @@ def wood():
 
 
 def steel():
-    """Polished blade steel: mirror-like, so it reflects the soap, board and lights."""
-    return simple("BladeSteel", (0.92, 0.92, 0.94), 0.07, metallic=1.0)
+    """Darker brushed steel (21 Nov 2026): reads as solid metal, never as glass.
+    Fine streaks along the blade's length vary the shine, like a brushed finish."""
+    mat = simple("BladeSteel", (0.50, 0.51, 0.53), 0.30, metallic=1.0)
+    nt = mat.node_tree
+    b = _bsdf(mat)
+    coord = nt.nodes.new("ShaderNodeTexCoord")
+    mapping = nt.nodes.new("ShaderNodeMapping")
+    mapping.inputs["Scale"].default_value = (2500.0, 4.0, 2500.0)   # long streaks along the blade (its Y)
+    streaks = nt.nodes.new("ShaderNodeTexNoise")
+    streaks.inputs["Scale"].default_value = 1.0
+    streaks.inputs["Detail"].default_value = 4.0
+    rough = nt.nodes.new("ShaderNodeMapRange")
+    rough.inputs["To Min"].default_value = 0.22
+    rough.inputs["To Max"].default_value = 0.40
+    bump = nt.nodes.new("ShaderNodeBump")
+    bump.inputs["Strength"].default_value = 0.05
+    bump.inputs["Distance"].default_value = 0.00005
+    nt.links.new(coord.outputs["Object"], mapping.inputs["Vector"])
+    nt.links.new(mapping.outputs["Vector"], streaks.inputs["Vector"])
+    nt.links.new(streaks.outputs["Fac"], rough.inputs["Value"])
+    nt.links.new(rough.outputs["Result"], b.inputs["Roughness"])
+    nt.links.new(streaks.outputs["Fac"], bump.inputs["Height"])
+    nt.links.new(bump.outputs["Normal"], b.inputs["Normal"])
+    return mat
 
 
 def steel_edge():
-    """The ground cutting edge: brighter, finely brushed, catches light as a thin line."""
-    mat = simple("BladeEdge", (0.98, 0.98, 1.0), 0.22, metallic=1.0)
-    _bsdf(mat).inputs["Anisotropic"].default_value = 0.6
-    return mat
+    """The ground cutting edge: bright polished strip that catches the light."""
+    return simple("BladeEdge", (0.98, 0.98, 1.0), 0.10, metallic=1.0)
 
 
 def apply_outer_and_inside(obj, outer_spec, inside_spec):
