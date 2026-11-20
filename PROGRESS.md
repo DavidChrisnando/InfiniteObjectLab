@@ -16,7 +16,7 @@ Gate: one short video passes every check and I would post it.
 - 20 Nov 2026: **Stage 1 slicing works** (real cut pieces): first object is a pink soap bar, cut 30 times (recipe `recipes/queue/test_0001_soap.json`).
   - Every piece is prepared before the animation and checked to be a closed solid with a filled inside face (61 pieces, 0 problems).
   - First cut lands at frame 18 (0.6 s); cuts start slow and speed up (12 frames apart down to 4).
-  - The newest cut opens a 4 mm gap, older gaps relax to 1 mm, the whole row stays centred.
+  - (First version: slices slid apart in a row. Replaced in session 2 by the falling pile below.)
   - The knife reaches the board on the exact frame of each cut, then lifts out of shot at the end.
   - **Cut log** written for every video (`cutlog.json`): the frame of every cut and the piece count. The counter and sounds will be made from this.
 - 20 Nov 2026: Scripts written: `objects.py`, `materials.py`, `slicer.py`, `animate.py`, `render.py`, `produce.py`.
@@ -52,7 +52,7 @@ Gate: one short video passes every check and I would post it.
 | Date | Test | Result |
 | --- | --- | --- |
 | 20 Nov 2026 | Eevee, 64 samples, simple test scene, on battery | 4.86 s per frame |
-| 20 Nov 2026 | Eevee, 16 samples, simple test scene, on battery | **1.45 s per frame** (production setting) |
+| 20 Nov 2026 | Eevee, 16 samples, simple test scene, on battery | 1.45 s per frame (replaced by the 32-sample setting below) |
 | 20 Nov 2026 | Preview (half size, 4 samples), soap scene with 61 pieces | 0.21 s per frame: a whole 12 s clip previews in about 75 s |
 | 20 Nov 2026 | Full size, real soap scene with reflections on, 16 samples, on battery | 2.3 s per frame (slight grain) |
 | 20 Nov 2026 | Same, 32 samples | **4.5 s per frame** (production setting): about 45 min per 20 s video, about 3.75 h for 5 |
