@@ -1,0 +1,46 @@
+{
+  "test_number": 1,
+  "title": "Soap vs 30 Cuts (Phase 1 prototype, Stage 1 slices only)",
+  "object": {
+    "shape": "rounded_box",
+    "size": [
+      0.09,
+      0.058,
+      0.032
+    ],
+    "roundness": 0.28
+  },
+  "material": {
+    "outer": {
+      "color": [
+        0.95,
+        0.42,
+        0.6
+      ],
+      "roughness": 0.22,
+      "coat": 0.6,
+      "subsurface": 0.15
+    },
+    "inside": {
+      "color": [
+        0.99,
+        0.72,
+        0.82
+      ],
+      "roughness": 0.45,
+      "subsurface": 0.1,
+      "sparkle": 0.6
+    }
+  },
+  "cuts": {
+    "count": 30,
+    "first_cut_frame": 18,
+    "first_interval": 12,
+    "last_interval": 4,
+    "gap_mm": 4.0,
+    "settle_frames": 6,
+    "gap_settled_mm": 1.0
+  },
+  "end_hold_s": 2.5,
+  "sound_profile": "soft"
+}
