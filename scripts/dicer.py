@@ -28,7 +28,9 @@ Recipe settings (under "dice"):
     chop_interval     frames between chops at the natural pace (default 7)
     first_spacing_mm  spacing of the first chop pass (default 24)
     min_spacing_mm    smallest spacing between chops (default 3)
-    gap_mm            how far pieces separate after a split (default 0.8)
+    gap_mm            how far pieces separate after a lengthwise cut (default 0.8)
+    chop_gap_mm       how far pieces separate after a chop (default: same as gap_mm).
+                      Keep it small: every chop line adds it to the pile's length.
 """
 
 import bpy
@@ -231,7 +233,8 @@ def plan(scene, pile_objs, knife, collection, start_frame, pile_top, d, strokes_
         pos = ahead[0]
         flat.append(pos)
     interval = d.get("chop_interval", 7)
-    chop_frames = []
+    chop_gap = d.get("chop_gap_mm", d.get("gap_mm", 0.8)) / 1000.0
+    chop_frames, chops = [], []
     for idx, x in enumerate(flat):
         f += interval
         if idx == 0:
@@ -240,10 +243,11 @@ def plan(scene, pile_objs, knife, collection, start_frame, pile_top, d, strokes_
         right_side = [p for p in dz.live if p not in crossed and p.xmin + p.ox >= x - MARGIN]
         new_right = [dz.split(p, 0, x, f)[1] for p in crossed]
         if crossed:
-            dz.shift(right_side + new_right, gap, 0.0, f, 4)
+            dz.shift(right_side + new_right, chop_gap, 0.0, f, 4)
         keys.append((f, x, y_chop, 0.0, 0.0))
         strokes.append((f, "chop"))
         chop_frames.append(f)
+        chops.append((f, x))
     dz.write_keys()
     _knife_keys(knife, keys, chop_frames, pile_top)
     live_x = [(p.xmin + p.ox, p.xmax + p.ox) for p in dz.live]
@@ -255,6 +259,8 @@ def plan(scene, pile_objs, knife, collection, start_frame, pile_top, d, strokes_
         "pieces_final": len(dz.live),
         "objects_made": dz.made,
         "last_stroke_frame": strokes[-1][0],
+        "chops": chops,
+        "strips_end_frame": chops[0][0] if chops else strokes[-1][0],
     }
 
 

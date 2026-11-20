@@ -1,0 +1,97 @@
+{
+  "test_number": 2,
+  "title": "Soap vs 1,000 Cuts (Phase 1 prototype: 1-minute milestone format)",
+  "object": {
+    "shape": "rounded_box",
+    "size": [
+      0.09,
+      0.058,
+      0.032
+    ],
+    "roundness": 0.28
+  },
+  "material": {
+    "outer": {
+      "color": [
+        0.92,
+        0.25,
+        0.48
+      ],
+      "roughness": 0.2,
+      "coat": 0.6,
+      "subsurface": 0.12
+    },
+    "inside": {
+      "layers": [
+        {
+          "color": [
+            0.9,
+            0.24,
+            0.46
+          ],
+          "until": 0.93
+        },
+        {
+          "color": [
+            1.0,
+            0.94,
+            0.84
+          ],
+          "until": 0.74
+        },
+        {
+          "color": [
+            0.05,
+            0.62,
+            0.52
+          ]
+        }
+      ],
+      "roughness": 0.4
+    }
+  },
+  "cuts": {
+    "count": 30,
+    "first_cut_frame": 18,
+    "slow_cuts": 4,
+    "slow_interval": 20,
+    "fast_start": 11,
+    "last_interval": 4,
+    "lean_deg": 62,
+    "final_piece_delay": 8
+  },
+  "camera": {
+    "yaw_deg": 18,
+    "elevation_deg": 35,
+    "fill": 0.78,
+    "end_fill": 1.35,
+    "lookahead_mm": 6,
+    "pullback_frames": 40,
+    "strips_fill": 1.25,
+    "dice_fill": 1.0,
+    "dice_window_mm": 140,
+    "dice_follow": 0.7
+  },
+  "end_hold_s": 2.5,
+  "sound_profile": "soft",
+  "dice": {
+    "target": 1000,
+    "strip_cuts": 8,
+    "gap_mm": 0.8,
+    "chop_gap_mm": 0.2
+  },
+  "timeline": {
+    "milestones": [
+      1,
+      10,
+      50,
+      200,
+      500,
+      1000
+    ],
+    "total_s": 63,
+    "realtime_s": 6,
+    "lead_in_s": 2,
+    "reveal_s": 5
+  }
+}

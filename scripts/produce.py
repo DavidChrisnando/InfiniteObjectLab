@@ -18,11 +18,13 @@ Options after the recipe path:
     --samples N          override the render quality (Eevee samples) for a full render
     --out DIR            put the output in this folder instead of the default
     --no-render          build the scene and cut log only
+    --keep-frames        keep the PNG frames after export (normally deleted to save disk)
 
 Output: output/previews/<recipe name>/  or  output/YYYY-MM-DD/<recipe name>/
     cutlog.json   every stroke, every piece change, and which story frame each video frame shows
     scene.blend   the built scene, for inspecting in Blender
-    frames/       rendered PNG frames (one per video frame)
+    frames/       rendered PNG frames, deleted after qc.py has checked them
+    qc_report.txt the automatic quality checks
     counter.json  what the counter panel showed on every video frame (checked by qc.py)
     <name>.mp4    the video with the counter panel (no sound yet)
     timing.json   how long each step took
@@ -61,6 +63,7 @@ ap.add_argument("--frames", type=int, default=90)
 ap.add_argument("--samples", type=int, default=None)
 ap.add_argument("--out", default=None)
 ap.add_argument("--no-render", action="store_true")
+ap.add_argument("--keep-frames", action="store_true")
 args = ap.parse_args(argv)
 
 if "Knife" not in bpy.data.objects:
@@ -160,9 +163,33 @@ def cut_point(f):
     return cut_xs[-1]
 
 
+# Dicing framing (recipes that set camera.dice_fill): close on the pile during the
+# lengthwise strips, then follow the knife as it sweeps back and forth chopping.
+dice_follow = "dice_fill" in cam_spec
+chop_fs = [c[0] for c in s2["chops"]]
+chop_xs = [c[1] for c in s2["chops"]]
+d_dice = animate.frame_distance(cam, cam_spec.get("dice_window_mm", 140) / 1000.0, depth, yaw,
+                                cam_spec.get("dice_fill", 1.0))
+d_strips = animate.frame_distance(cam, fx[1] - fx[0], depth, yaw, cam_spec.get("strips_fill", 1.25))
+
+
+def chop_point(f):
+    import bisect
+    i = bisect.bisect_right(chop_fs, f)
+    if i == 0:
+        return chop_xs[0]
+    if i >= len(chop_fs):
+        return chop_xs[-1]
+    t = (f - chop_fs[i - 1]) / (chop_fs[i] - chop_fs[i - 1])
+    return chop_xs[i - 1] + (chop_xs[i] - chop_xs[i - 1]) * t
+
+
 def target_x(f):
     if f >= reveal_from:
         return pile_centre
+    if dice_follow and f >= s2["strips_end_frame"]:
+        follow = cam_spec.get("dice_follow", 0.7)        # 1 = right on the knife, 0 = pile centre
+        return pile_centre + (chop_point(f) - pile_centre) * follow
     if f >= stage2_from:
         return pile_centre
     w = 0.0 if f <= s1_frames[0] else 1.0 if f >= s1_frames[slow] else \
@@ -171,7 +198,13 @@ def target_x(f):
 
 
 def target_d(f):
-    return d_end if f >= reveal_from else d_pile if f >= stage2_from else d_tight
+    if f >= reveal_from:
+        return d_end
+    if dice_follow and f >= s2["strips_end_frame"]:
+        return d_dice
+    if dice_follow and f >= stage2_from:
+        return d_strips
+    return d_pile if f >= stage2_from else d_tight
 
 
 animate.key_camera_for_video(cam, aim, video_story, target_x, target_d, top_z, yaw, elev)
@@ -211,6 +244,24 @@ if not args.no_render:
     finish.make_video(os.path.join(out_dir, "frames"), lo, hi, fps, int(1080 * pct), int(1920 * pct),
                       cut_log, recipe.get("test_number", 0), os.path.join(out_dir, f"{name}.mp4"))
     timing["finish_s"] = round(time.perf_counter() - t, 1)
+
+    # 11. quality checks (they need the frames), then delete the frames to save disk space
+    frames_dir = os.path.join(out_dir, "frames")
+    timing["frames_mb"] = round(sum(os.path.getsize(os.path.join(frames_dir, f))
+                                    for f in os.listdir(frames_dir)) / 1e6)
+    t = time.perf_counter()
+    import subprocess
+    qc_cmd = [bpy.app.binary_path, "-b", os.path.join(out_dir, "scene.blend"),
+              "--python", os.path.join(HERE, "qc.py"), "--", out_dir] + (["--full"] if mode == "full" else [])
+    qc_run = subprocess.run(qc_cmd, capture_output=True, text=True)
+    timing["qc_s"] = round(time.perf_counter() - t, 1)
+    timing["qc_passed"] = qc_run.returncode == 0
+    print(f"[produce] qc {'PASSED' if qc_run.returncode == 0 else 'FAILED'}: see {out_dir}/qc_report.txt",
+          flush=True)
+    if not args.keep_frames:
+        import shutil
+        shutil.rmtree(frames_dir)
+        print(f"[produce] deleted the frame images ({timing['frames_mb']} MB); the MP4 is kept", flush=True)
 timing["total_s"] = round(time.perf_counter() - T0, 1)
 with open(os.path.join(out_dir, "timing.json"), "w") as fh:
     json.dump(timing, fh, indent=2)
