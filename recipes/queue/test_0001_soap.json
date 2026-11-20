@@ -23,7 +23,7 @@
     "lean_deg": 62,
     "final_piece_delay": 8
   },
-  "camera": {"yaw_deg": 18, "elevation_deg": 42, "fill": 0.9, "end_yaw_deg": -35, "end_elevation_deg": 50, "end_fill": 1.0},
+  "camera": {"yaw_deg": 18, "elevation_deg": 35, "fill": 0.78, "end_fill": 1.35, "lookahead_mm": 6, "pullback_frames": 40},
   "end_hold_s": 2.5,
   "sound_profile": "soft"
 }

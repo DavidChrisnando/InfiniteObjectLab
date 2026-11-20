@@ -17,7 +17,7 @@ Output: output/previews/<recipe name>/  or  output/YYYY-MM-DD/<recipe name>/
     cutlog.json   every cut and its frame
     scene.blend   the built scene, for inspecting in Blender
     frames/       rendered PNG frames
-    <name>.mp4    the video (no counter or sound yet)
+    <name>.mp4    the video with the counter panel (no sound yet)
 """
 
 import bpy
@@ -34,6 +34,7 @@ import materials  # noqa: E402
 import slicer     # noqa: E402
 import animate    # noqa: E402
 import render     # noqa: E402
+import finish     # noqa: E402
 
 PROJECT = os.path.dirname(HERE)
 
@@ -98,16 +99,15 @@ if cut_log["overlap_frames"]:
 else:
     print("[produce] overlap check: no pieces pass through each other", flush=True)
 
-# 5. camera: tight on the object, then one slow pull-back to fit the settled pile
-cuts = cut_log["cuts"]
-slow = recipe["cuts"].get("slow_cuts", 4)
-animate.animate_camera(scene, bpy.data.objects["Camera"], bpy.data.objects["CameraAim"],
-                       start_extent=(obj_x[0], obj_x[1] + top_z),   # include where the first slice lands
-                       end_extent=cut_log["final_extent_x"],
-                       depth=obj_y[1] - obj_y[0], top_z=top_z,
-                       move_from=cuts[min(slow, len(cuts) - 1)]["frame"],
-                       move_to=cut_log["pile_settled_frame"],
-                       cam_spec=recipe.get("camera", {}))
+# 5. camera: tight and following the knife, then one pull-back after the last cut
+frame_end = animate.animate_camera(
+    scene, bpy.data.objects["Camera"], bpy.data.objects["CameraAim"],
+    start_extent=obj_x, end_extent=cut_log["final_extent_x"], depth=obj_y[1] - obj_y[0], top_z=top_z,
+    cut_log=cut_log, cut_xs=cut_xs, cam_spec=recipe.get("camera", {}),
+    hold_frames=round(recipe.get("end_hold_s", 2.5) * fps))
+cut_log["frame_end"] = frame_end
+animate.save_cut_log(cut_log, os.path.join(out_dir, "cutlog.json"))
+print(f"[produce] video length with the final reveal: {frame_end / fps:.1f} s", flush=True)
 
 bpy.ops.wm.save_as_mainfile(filepath=os.path.join(out_dir, "scene.blend"), copy=True, compress=True)
 
@@ -118,5 +118,6 @@ if not args.no_render:
                      end=None if mode == "preview" else full_end, preview_frames=args.frames)
     spf = render.render_frames(scene)
     pct = scene.render.resolution_percentage / 100
-    render.frames_to_mp4(os.path.join(out_dir, "frames"), scene.frame_start, scene.frame_end, fps,
-                         int(1080 * pct), int(1920 * pct), os.path.join(out_dir, f"{name}.mp4"))
+    finish.make_video(os.path.join(out_dir, "frames"), scene.frame_start, scene.frame_end, fps,
+                      int(1080 * pct), int(1920 * pct), cut_log, recipe.get("test_number", 0),
+                      os.path.join(out_dir, f"{name}.mp4"))
