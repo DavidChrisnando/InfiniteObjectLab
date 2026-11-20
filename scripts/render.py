@@ -2,11 +2,14 @@
 Render settings and output.
 
 Two modes:
-  preview  3 seconds, half size, 4 samples: fast check before any full render
-  full     1080 x 1920, 32 samples (our production setting)
+  preview  half size, 4 samples: fast check before any full render
+  full     1080 x 1920, 32 samples (our production setting; see DECISIONS.md)
 
-Frames are saved as PNG first (so qc.py can check for black or frozen frames),
-then joined into an MP4 with Blender's own video editor (no FFmpeg install needed).
+The video does not play the animation straight through: timeline.py decides which
+moment of the story each video frame shows (real time at milestones, fast-forward
+between). So we render exactly those moments, one PNG per video frame
+(f_0001.png, f_0002.png ...). qc.py checks the PNGs for black or frozen frames,
+then finish.py joins them into the MP4.
 """
 
 import bpy
@@ -14,57 +17,33 @@ import os
 import time
 
 
-def configure(scene, mode, out_dir, start=None, end=None, preview_frames=90):
+def configure(scene, mode, out_dir, samples=None):
     r = scene.render
     if mode == "preview":
         r.resolution_percentage = 50
-        scene.eevee.taa_render_samples = 4
-        start = start or 1
-        end = end or start + preview_frames - 1   # default 90 frames = 3 seconds
+        scene.eevee.taa_render_samples = samples or 4
     else:
         r.resolution_percentage = 100
-        scene.eevee.taa_render_samples = 32   # production setting, see DECISIONS.md
-    if start:
-        scene.frame_start = start
-    if end:
-        scene.frame_end = min(end, scene.frame_end) if mode == "preview" else end
+        scene.eevee.taa_render_samples = samples or 32   # production setting, see DECISIONS.md
     r.image_settings.media_type = "IMAGE"
     r.image_settings.file_format = "PNG"
-    r.filepath = os.path.join(out_dir, "frames", "f_")
+    r.use_file_extension = True
     os.makedirs(os.path.join(out_dir, "frames"), exist_ok=True)
 
 
-def render_frames(scene):
+def render_video_frames(scene, story_frames, first, last, frames_dir):
+    """Renders video frames first..last (1-based); video frame i shows story frame story_frames[i-1]."""
     t0 = time.perf_counter()
-    bpy.ops.render.render(animation=True)
+    n = last - first + 1
+    for i in range(first, last + 1):
+        scene.frame_set(story_frames[i - 1])
+        scene.render.filepath = os.path.join(frames_dir, f"f_{i:04d}.png")
+        bpy.ops.render.render(write_still=True)
+        done = i - first + 1
+        if done % 50 == 0 or done == n:
+            el = time.perf_counter() - t0
+            print(f"[render] {done}/{n} frames, {el / done:.2f} s per frame, "
+                  f"about {(n - done) * el / done / 60:.0f} min left", flush=True)
     secs = time.perf_counter() - t0
-    n = scene.frame_end - scene.frame_start + 1
     print(f"[render] {n} frames in {secs:.1f} s ({secs / n:.2f} s per frame)", flush=True)
     return secs / n
-
-
-def frames_to_mp4(frames_dir, first, last, fps, width, height, mp4_path):
-    """Joins rendered PNG frames into an H.264 MP4 using Blender's video editor."""
-    tmp = bpy.data.scenes.new("Encode")
-    tmp.render.fps = fps
-    tmp.render.resolution_x, tmp.render.resolution_y = width, height
-    tmp.render.resolution_percentage = 100
-    tmp.frame_start, tmp.frame_end = 1, last - first + 1
-    seq = tmp.sequence_editor_create()
-    names = [f"f_{i:04d}.png" for i in range(first, last + 1)]
-    strips = seq.strips if hasattr(seq, "strips") else seq.sequences
-    strip = strips.new_image("frames", os.path.join(frames_dir, names[0]), channel=1, frame_start=1)
-    for nm in names[1:]:
-        strip.elements.append(nm)
-    tmp.render.image_settings.media_type = "VIDEO"
-    tmp.render.image_settings.file_format = "FFMPEG"
-    tmp.render.ffmpeg.format = "MPEG4"
-    tmp.render.ffmpeg.codec = "H264"
-    tmp.render.ffmpeg.constant_rate_factor = "HIGH"
-    tmp.render.filepath = mp4_path
-    tmp.render.use_file_extension = False
-    tmp.render.use_sequencer = True
-    win_scene = bpy.context.window.scene if bpy.context.window else None
-    with bpy.context.temp_override(scene=tmp):
-        bpy.ops.render.render(animation=True, scene=tmp.name)
-    print(f"[render] video saved: {mp4_path}", flush=True)

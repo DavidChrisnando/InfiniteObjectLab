@@ -1,29 +1,39 @@
 """
-Makes a video from one recipe: builds the object, slices it, animates it,
-writes the cut log and renders.
+Makes a 62 to 65 second video from one recipe:
+  Stage 1 (slicer.py + animate.py)  slices the object; slices tip over into a pile
+  Stage 2 (dicer.py)                dices the pile in place, up to exactly 1,000 strokes
+  timeline.py                       real time at each milestone, fast-forward between
+  render.py                         renders only the frames the video shows
+  finish.py                         counter panel + stage labels, exports the MP4
 
 How to run (Claude normally does this):
     /Applications/Blender.app/Contents/MacOS/Blender -b template/lab_template.blend \
         --python scripts/produce.py -- recipes/queue/test_0001_soap.json --preview
 
 Options after the recipe path:
-    --preview            3-second, half-size, low-quality check (the default first step)
-    --start N            first frame of the preview (default 1)
-    --frames N           preview length (default 90 = 3 s; 9999 = the whole video)
+    --preview            half-size, low-quality check (the default first step)
+    --start N            first VIDEO frame of the preview (default 1)
+    --frames N           preview length in video frames (default 90 = 3 s; 9999 = whole video)
     --full               full-quality render of the whole video
+    --samples N          override the render quality (Eevee samples) for a full render
+    --out DIR            put the output in this folder instead of the default
     --no-render          build the scene and cut log only
 
 Output: output/previews/<recipe name>/  or  output/YYYY-MM-DD/<recipe name>/
-    cutlog.json   every cut and its frame
+    cutlog.json   every stroke, every piece change, and which story frame each video frame shows
     scene.blend   the built scene, for inspecting in Blender
-    frames/       rendered PNG frames
+    frames/       rendered PNG frames (one per video frame)
+    counter.json  what the counter panel showed on every video frame (checked by qc.py)
     <name>.mp4    the video with the counter panel (no sound yet)
+    timing.json   how long each step took
 """
 
 import bpy
 import sys
 import os
 import json
+import time
+import math
 import datetime
 import argparse
 
@@ -33,10 +43,13 @@ import objects    # noqa: E402
 import materials  # noqa: E402
 import slicer     # noqa: E402
 import animate    # noqa: E402
+import dicer      # noqa: E402
+import timeline   # noqa: E402
 import render     # noqa: E402
 import finish     # noqa: E402
 
 PROJECT = os.path.dirname(HERE)
+T0 = time.perf_counter()
 
 argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 ap = argparse.ArgumentParser()
@@ -44,8 +57,10 @@ ap.add_argument("recipe")
 ap.add_argument("--preview", action="store_true")
 ap.add_argument("--full", action="store_true")
 ap.add_argument("--start", type=int, default=1)
-ap.add_argument("--frames", type=int, default=90, help="preview length in frames (90 = 3 s; 9999 = whole video)")
-ap.add_argument("--no-render", action="store_true", help="build the scene and cut log only")
+ap.add_argument("--frames", type=int, default=90)
+ap.add_argument("--samples", type=int, default=None)
+ap.add_argument("--out", default=None)
+ap.add_argument("--no-render", action="store_true")
 args = ap.parse_args(argv)
 
 if "Knife" not in bpy.data.objects:
@@ -56,11 +71,14 @@ with open(os.path.join(PROJECT, args.recipe) if not os.path.isabs(args.recipe) e
 name = os.path.splitext(os.path.basename(args.recipe))[0]
 
 mode = "full" if args.full else "preview"
-if mode == "full":
+if args.out:
+    out_dir = os.path.join(PROJECT, args.out) if not os.path.isabs(args.out) else args.out
+elif mode == "full":
     out_dir = os.path.join(PROJECT, "output", datetime.date.today().isoformat(), name)
 else:
     out_dir = os.path.join(PROJECT, "output", "previews", name)
 os.makedirs(out_dir, exist_ok=True)
+timing = {}
 
 scene = bpy.context.scene
 fps = scene.render.fps
@@ -74,50 +92,126 @@ vs = whole.data.vertices
 top_z = max(v.co.z for v in vs)
 obj_x = (min(v.co.x for v in vs), max(v.co.x for v in vs))
 obj_y = (min(v.co.y for v in vs), max(v.co.y for v in vs))
+depth = obj_y[1] - obj_y[0]
 
-# 2. slicer: plan cuts and prepare every piece
+# 2. Stage 1: plan cuts and prepare every piece
 cut_xs = slicer.plan_cuts(whole, recipe["cuts"]["count"])
 slices, remainders = slicer.build_stage1(whole, cut_xs, subject_coll)
 
-# 3. knife: slide it along its length so the straight part of the edge covers the
-#    whole object, and the curved tip sticks out as little as possible toward the camera
+# 3. knife: slide it along its length so the straight part of the edge covers the object
 knife = bpy.data.objects["Knife"]
 flat_edge_front = min(v.co.y for v in knife.data.vertices if abs(v.co.z) < 1e-5)
 knife.location.y = obj_y[0] - 0.003 - flat_edge_front
 
-# 4. animation + cut log
-cut_log = animate.animate(scene, whole, knife, slices, remainders, cut_xs, recipe["cuts"],
-                          top_z, end_hold_frames=round(recipe.get("end_hold_s", 2.5) * fps))
-cut_log["recipe"] = name
-animate.save_cut_log(cut_log, os.path.join(out_dir, "cutlog.json"))
-print(f"[produce] {len(cut_log['cuts'])} cuts, last cut at frame {cut_log['cuts'][-1]['frame']}, "
-      f"pile settled at frame {cut_log['pile_settled_frame']}, video length {cut_log['frame_end'] / fps:.1f} s",
-      flush=True)
-if cut_log["overlap_frames"]:
-    print(f"[produce] WARNING: pieces overlap on {cut_log['overlap_frames']} piece-frames. "
-          f"Try a larger lean_deg or slower last_interval in the recipe.", flush=True)
-else:
-    print("[produce] overlap check: no pieces pass through each other", flush=True)
+# 4. Stage 1 animation (story time: natural pace)
+s1 = animate.animate(scene, whole, knife, slices, remainders, cut_xs, recipe["cuts"], top_z, end_hold_frames=0)
+if s1["overlap_frames"]:
+    print(f"[produce] WARNING: Stage 1 pieces overlap on {s1['overlap_frames']} piece-frames.", flush=True)
 
-# 5. camera: tight and following the knife, then one pull-back after the last cut
-frame_end = animate.animate_camera(
-    scene, bpy.data.objects["Camera"], bpy.data.objects["CameraAim"],
-    start_extent=obj_x, end_extent=cut_log["final_extent_x"], depth=obj_y[1] - obj_y[0], top_z=top_z,
-    cut_log=cut_log, cut_xs=cut_xs, cam_spec=recipe.get("camera", {}),
-    hold_frames=round(recipe.get("end_hold_s", 2.5) * fps))
-cut_log["frame_end"] = frame_end
-animate.save_cut_log(cut_log, os.path.join(out_dir, "cutlog.json"))
-print(f"[produce] video length with the final reveal: {frame_end / fps:.1f} s", flush=True)
+# 5. Stage 2: dice the pile in place up to the target
+pile_top = top_z * 0.95
+s2 = dicer.plan(scene, slices + [remainders[-1]], knife, subject_coll,
+                start_frame=s1["pile_settled_frame"] + 4, pile_top=pile_top,
+                d=recipe.get("dice", {}), strokes_before=len(s1["cuts"]))
+timing["build_s"] = round(time.perf_counter() - T0, 1)
 
+# 6. the cut log: every stroke, every piece change
+strokes = [(c["frame"], "slice") for c in s1["cuts"]] + s2["strokes"]
+stroke_frames = [f for f, _ in strokes]
+if any(b <= a for a, b in zip(stroke_frames, stroke_frames[1:])):
+    sys.exit("Two strokes landed on the same frame. The animation must have at most one stroke per frame.")
+target = recipe.get("dice", {}).get("target", 1000)
+if len(strokes) != target:
+    sys.exit(f"Planned {len(strokes)} strokes but the target is {target}.")
+piece_events = sorted([(c["frame"], 1) for c in s1["cuts"]] + list(s2["piece_events"].items()))
+story_end = s2["last_stroke_frame"] + 30 + round(recipe.get("timeline", {}).get("reveal_s", 5) * fps) + 30
+scene.frame_start, scene.frame_end = 1, story_end
+
+# 7. the video timeline: milestones in real time, fast-forward between
+video = timeline.build(stroke_frames, story_end, fps, recipe.get("timeline", {}))
+video_story = [v[0] for v in video]
+print(f"[produce] story: {len(strokes)} strokes over {stroke_frames[-1] / fps:.0f} s of natural cutting; "
+      f"video: {len(video)} frames = {len(video) / fps:.1f} s; pieces at the end: {s2['pieces_final']} "
+      f"({s2['objects_made']} pieces made in total)", flush=True)
+
+# 8. camera, smoothed in video time
+cam_spec = recipe.get("camera", {})
+yaw, elev = math.radians(cam_spec.get("yaw_deg", 18)), math.radians(cam_spec.get("elevation_deg", 35))
+cam, aim = bpy.data.objects["Camera"], bpy.data.objects["CameraAim"]
+d_tight = animate.frame_distance(cam, obj_x[1] - obj_x[0], depth, yaw, cam_spec.get("fill", 0.78))
+fx = s2["final_extent_x"]
+d_pile = animate.frame_distance(cam, fx[1] - fx[0], depth, yaw, cam_spec.get("pile_fill", 1.0))
+d_end = animate.frame_distance(cam, fx[1] - fx[0], depth, yaw, cam_spec.get("end_fill", 1.35))
+s1_frames = [c["frame"] for c in s1["cuts"]]
+slow = min(cam_spec.get("follow_from_cut", 4), len(s1_frames)) - 1
+ahead = cam_spec.get("lookahead_mm", 6) / 1000.0
+centre0, pile_centre = (obj_x[0] + obj_x[1]) / 2, (fx[0] + fx[1]) / 2
+stage2_from = s1_frames[-1] + 6
+reveal_from = stroke_frames[-1] + 10
+
+
+def cut_point(f):
+    if f <= s1_frames[0]:
+        return cut_xs[0]
+    for k in range(1, len(s1_frames)):
+        if f <= s1_frames[k]:
+            t = (f - s1_frames[k - 1]) / (s1_frames[k] - s1_frames[k - 1])
+            return cut_xs[k - 1] + (cut_xs[k] - cut_xs[k - 1]) * t
+    return cut_xs[-1]
+
+
+def target_x(f):
+    if f >= reveal_from:
+        return pile_centre
+    if f >= stage2_from:
+        return pile_centre
+    w = 0.0 if f <= s1_frames[0] else 1.0 if f >= s1_frames[slow] else \
+        animate._ease_in_out((f - s1_frames[0]) / (s1_frames[slow] - s1_frames[0]))
+    return centre0 + (cut_point(f) + ahead - centre0) * w
+
+
+def target_d(f):
+    return d_end if f >= reveal_from else d_pile if f >= stage2_from else d_tight
+
+
+animate.key_camera_for_video(cam, aim, video_story, target_x, target_d, top_z, yaw, elev)
+
+# 9. save the cut log and the scene
+cut_log = {
+    "recipe": name, "fps": fps, "rule": "1 cut = 1 knife stroke; pieces = exact pieces on screen",
+    "strokes": [{"cut": i + 1, "frame": f, "kind": k} for i, (f, k) in enumerate(strokes)],
+    "piece_events": [{"frame": f, "added": n} for f, n in piece_events],
+    "pieces_final": s2["pieces_final"],
+    "stage1_overlap_frames": s1["overlap_frames"],
+    "video": [{"story": s, "mode": m, "label": lab} for s, m, lab, _ in video],
+    "milestones": recipe.get("timeline", {}).get("milestones", [1, 10, 50, 200, 500, 1000]),
+}
+animate.save_cut_log(cut_log, os.path.join(out_dir, "cutlog.json"))
 bpy.ops.wm.save_as_mainfile(filepath=os.path.join(out_dir, "scene.blend"), copy=True, compress=True)
+timing["build_and_save_s"] = round(time.perf_counter() - T0, 1)
 
-# 6. render
+# 10. render the frames the video shows, then finish
 if not args.no_render:
-    full_end = scene.frame_end
-    render.configure(scene, mode, out_dir, start=args.start if mode == "preview" else 1,
-                     end=None if mode == "preview" else full_end, preview_frames=args.frames)
-    spf = render.render_frames(scene)
+    if mode == "preview":
+        lo = max(1, args.start)
+        hi = min(len(video), lo + args.frames - 1)
+    else:
+        lo, hi = 1, len(video)
+    render.configure(scene, mode, out_dir, samples=args.samples)
+    t = time.perf_counter()
+    spf = render.render_video_frames(scene, video_story, lo, hi, os.path.join(out_dir, "frames"))
+    timing["render_s"] = round(time.perf_counter() - t, 1)
+    timing["render_s_per_frame"] = round(spf, 3)
+    timing["frames"] = hi - lo + 1
+    timing["samples"] = scene.eevee.taa_render_samples
+    timing["resolution"] = [int(1080 * scene.render.resolution_percentage / 100),
+                            int(1920 * scene.render.resolution_percentage / 100)]
+    t = time.perf_counter()
     pct = scene.render.resolution_percentage / 100
-    finish.make_video(os.path.join(out_dir, "frames"), scene.frame_start, scene.frame_end, fps,
-                      int(1080 * pct), int(1920 * pct), cut_log, recipe.get("test_number", 0),
-                      os.path.join(out_dir, f"{name}.mp4"))
+    finish.make_video(os.path.join(out_dir, "frames"), lo, hi, fps, int(1080 * pct), int(1920 * pct),
+                      cut_log, recipe.get("test_number", 0), os.path.join(out_dir, f"{name}.mp4"))
+    timing["finish_s"] = round(time.perf_counter() - t, 1)
+timing["total_s"] = round(time.perf_counter() - T0, 1)
+with open(os.path.join(out_dir, "timing.json"), "w") as fh:
+    json.dump(timing, fh, indent=2)
+print(f"[produce] timing: {timing}", flush=True)

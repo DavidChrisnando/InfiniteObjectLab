@@ -1,6 +1,6 @@
 # Infinite Object Lab: Project Brief v2
 
-Last updated: 20 Nov 2026. The master copy of this brief is the Claude doc "Infinite Object Lab: Project Brief v2". This file is a copy of it.
+Last updated: 20 Nov 2026 (video length and counting rule changed). The master copy of this brief is the Claude doc "Infinite Object Lab: Project Brief v2". This file is a copy of it.
 
 ## 1. Your role
 
@@ -42,16 +42,16 @@ Build an international short-form brand for satisfying 3D animation on TikTok, I
 | Target | Launch (weeks 3 to 5) | Full speed (week 6+) |
 | --- | --- | --- |
 | Videos per day | 1 | 3, then 5 |
-| Length | 15 to 25 s, 9:16 | 15 to 25 s, 9:16 |
+| Length | 62 to 65 s, 9:16 | 62 to 65 s, 9:16 |
 | My hands-on time per day | Up to 2 hours | Under 30 minutes |
 
-**Short videos only, for now.** 15 to 25 second videos are best for reach and replays, and render about 3 times faster than a 70-second version. TikTok's Creator Rewards only pays on videos of 60 seconds or more, and also needs 10,000 followers and 100,000 views in the last 30 days, so a long version gets added later, once the channel is growing.
+**Every video is 62 to 65 seconds long** (decided 20 Nov 2026, replacing "short videos only"). TikTok's Creator Rewards only pays on videos of 60 seconds or more, so every video qualifies from day one. Creator Rewards also needs 10,000 followers and 100,000 views in the last 30 days. The cost: each video takes about 3 times longer to render than a 20-second one, and holding attention for a full minute is harder, so pacing (section 4) matters more.
 
 **How the channel can earn, roughly in order:**
 
 1. Selling an ebook, guide or tutorial on how to make these videos, or selling my existing Claude Code book. Only once the videos and channel are already viral.
 2. YouTube Shorts ad revenue, once the channel qualifies for the YouTube Partner Program.
-3. TikTok Creator Rewards, once we hit the thresholds and add 60-second-plus versions. It's only offered in some countries, so we need to check ours.
+3. TikTok Creator Rewards, once we hit the follower and view thresholds (every video is already over 60 seconds). It's only offered in some countries, so we need to check ours.
 4. Brand deals, for example cutting a brand's product on the channel, once the audience is established.
 
 **Goals:** fast audience growth, a recognisable look, repeatable formats, reusable 3D and sound libraries, and low running costs. No promises of viral success or income. We judge everything by real data.
@@ -72,15 +72,16 @@ The channel should feel like an experimental lab that tests objects to destructi
 
 **Main series: 1 VS 1,000 CUTS.** Examples: ice cube, soap, avocado, rainbow pancake, crystal strawberry, golden apple, chocolate sphere, impossible marble.
 
-**Video structure:**
+**Video structure (milestone checkpoints, 62 to 65 s):**
 
-1. 0 to 1 s: the object is already on screen with the counter at 0. No intro or title card.
-2. First cut lands within the first second.
-3. Cuts start slow and readable, then speed up.
-4. Pieces visibly separate. The inside is a reveal (sparkles, colour layers, a hidden core).
-5. The pace builds toward the high count.
-6. Final 2 to 3 s: the satisfying end state at the final count.
-7. The last frame matches the first where possible, so the loop feels seamless.
+1. 0 to 1 s: the object is already on screen with the counter at 0. No intro or title card. First cut lands within the first second.
+2. The video is built around milestone checkpoints, for example 1, 10, 50, 200, 500, 1,000 (varied per video).
+3. At each milestone: 5 to 8 s of calm real-time cutting, with the milestone shown as a stage label on the counter panel.
+4. Between milestones: a visible fast-forward. The footage speeds up and the counter rolls quickly through the numbers, always matching the cut log.
+5. Pieces visibly separate. The inside is a reveal (sparkles, colour layers, a hidden core).
+6. Order of the cutting: a few slow cuts, slicing, then dicing in place.
+7. Final 4 to 6 s: reveal of the finished pile at exactly 1,000 cuts.
+8. The last frame matches the first where possible, so the loop feels seamless.
 
 The counter must always match what happens on screen (section 7 explains how this is guaranteed).
 
@@ -186,9 +187,7 @@ The recommended method is **plan the cuts first, then animate them**. Nothing is
 
 **Stage 1: real slices (roughly the first 30 to 60 cuts).** The slicer cuts the object with flat planes, one per blade stroke, using Blender's built-in mesh cutting through Python. Each cut gets a filled face showing the inside material, so pieces look solid. When the blade passes, the new pieces ease apart by a few millimetres and settle. These counts are exact.
 
-**Stage 2: dicing (high counts, up to 1,000 cuts).** Real mesh pieces become too heavy past a few thousand. Here the slicer switches to a grid of small cubes generated inside the object's shape with Geometry Nodes, Blender's procedural system. The grid gets finer as cuts are added along each direction. Pieces = (cuts across + 1) × (cuts along + 1) × (cuts down + 1), so the piece count is calculated from the same numbers that build the grid and stays exact.
-
-The handover between stages happens during a fast-cutting moment, so the switch isn't visible. Phase 1 tests where that handover point sits on our computer.
+**Stage 2: dicing in place (up to 1,000 cuts).** The settled pile of slices is diced where it lies: lengthwise strips first, then crosswise chops that speed up toward the end. Real mesh pieces become too heavy past a few thousand, so later strokes may need a lighter way to draw thousands of small pieces (for example Geometry Nodes, Blender's procedural system). Whatever draws them, the piece count always comes from the same plan that builds the pieces, so it stays exact.
 
 **Avoid:**
 
@@ -198,10 +197,12 @@ The handover between stages happens during a fast-cutting moment, so the switch 
 
 **Counter rules:**
 
+- **1 cut = 1 knife stroke.** Every video ends at exactly 1,000 strokes.
+- The animation never has more than one stroke per frame, and real-time sections show it at that pace. Fast-forward sections show several strokes per video frame on purpose, clearly labelled.
 - The counter panel is drawn from the cut log, never typed by hand.
-- CUTS goes up by one on the frame the blade passes through, not before.
-- PIECES shows the exact calculated count. No ≈ unless we truly can't count.
-- `qc.py` fails any video where the counter, the cut log and the sounds don't match.
+- CUTS goes up by one on the frame the blade reaches the board, not before.
+- PIECES shows the exact number of pieces on screen, calculated from the plan. A stroke through several pieces splits each of them; a stroke that lands in an existing gap adds a cut but no pieces. No ≈ unless we truly can't count.
+- `qc.py` fails any video where the counter, the cut log, the pieces on screen and the sounds don't match.
 
 ## 8. ASMR audio
 
@@ -235,11 +236,11 @@ Each recipe picks a sound profile, for example "crystal" = hard cut + settle and
 
 Render with **Eevee**, Blender's fast engine, at 1080 × 1920 and 30 fps. Use Cycles, the slower realistic engine, only for occasional hero videos.
 
-A 20-second video is about 600 frames. Five a day is about 3,000 frames, so overnight batch rendering is the plan: Claude queues tomorrow's recipes, the computer renders while I sleep, and I review finished videos in the morning.
+A 63-second video is about 1,900 frames. Five a day is about 9,500 frames, so overnight batch rendering is the plan: Claude queues tomorrow's recipes, the computer renders while I sleep, and I review finished videos in the morning.
 
-Whether that fits overnight depends on the computer. Phase 0 measures the real seconds per frame, and we set the daily target from that number, not from hope. As a rule of thumb, under 5 seconds a frame fits 5 a day overnight. Much slower means fewer videos, simpler scenes, or more hardware.
+Whether that fits overnight depends on the computer. Phase 0 measures the real seconds per frame, and we set the daily target from that number, not from hope. As a rule of thumb for 1-minute videos, an 8-hour night is 28,800 seconds, so about 3 seconds a frame or less fits 5 videos a night; at 4.5 seconds a frame it's 3. Much slower means fewer videos, simpler scenes, or more hardware.
 
-**Our computer: MacBook M1.** It runs Eevee, and short videos make 5 a day realistic, but it's entry-level for this workload. If Phase 0 shows it's too slow, we cut render time first (lighter render settings, simpler scenes) and only consider new hardware after the channel shows traction. During batch renders it must stay plugged in, with sleep turned off. With 8 GB of memory, heavy dicing scenes need extra care.
+**Our computer: MacBook M1.** It runs Eevee, but it's entry-level for 1-minute videos; the measured seconds per frame decides how many fit in a night. If it's too slow, we cut render time first (lighter render settings, simpler scenes) and only consider new hardware after the channel shows traction. During batch renders it must stay plugged in, with sleep turned off. With 8 GB of memory, heavy dicing scenes need extra care.
 
 ## 10. Publishing and growth
 
@@ -247,8 +248,8 @@ Post the same video natively to each platform, with no other platform's watermar
 
 **Who posts:** me, native schedulers, or Claude in Chrome. When Claude posts, it shows me the batch (videos, captions, times) and posts only after I approve. The simplest routine is one weekly session that schedules the next 7 days natively on each platform.
 
-- **TikTok:** short videos for now; a 60-second version comes later for Creator Rewards.
-- **YouTube Shorts and Instagram Reels:** the same short video.
+- **TikTok:** the 62 to 65 s video, which qualifies for Creator Rewards.
+- **YouTube Shorts and Instagram Reels:** the same video. Shorts allows up to 3 minutes and Reels up to 3 minutes for most accounts, so 65 s fits; Claude confirms current limits before the first post.
 - **Titles:** one consistent pattern, for example "Golden Apple vs 1,000 Cuts".
 - **Cover:** the first frame already shows the object and the counter, so no separate thumbnail is needed.
 
@@ -265,7 +266,8 @@ Every video passes automatic checks first, then a 30-second look from me. A vide
 **Automatic checks (`qc.py`):**
 
 - Counter, cut log and sound placements all match
-- Correct length, 1080 × 1920, 30 fps
+- Correct length (62 to 65 s), 1080 × 1920, 30 fps
+- CUTS ends at exactly 1,000 and never rises more than once per frame
 - No black or frozen frames (checked on the rendered frames before export)
 - Audio present, no clipping, loudness in range
 - First frame shows the object and a counter at 0
@@ -288,7 +290,7 @@ We move to the next phase only when the gate is passed, not when the calendar sa
 1. **Phase 0: Setup (week 1).** Install Blender and Git, set up the Claude Code project, measure render speed.
     - Gate: a test render runs from Claude Code.
 2. **Phase 1: Template and slicing prototype (weeks 1 to 3).** One object end to end: real cuts, dicing, counter panel and synced sound.
-    - Gate: one short video passes every check and I would post it.
+    - Gate: one 1-minute video passes every check and I would post it.
 3. **Phase 2: Library and launch (weeks 3 to 5).** 10 objects, 5 materials and the sound library; post 1 video a day.
     - Gate: 14 days of posting, and recipes render with no manual fixes.
 4. **Phase 3: Scale (weeks 5 to 8).** Overnight batch rendering; 3 videos a day, then 5 a day.
@@ -329,5 +331,6 @@ Three files in the project folder keep track so I never have to remember:
 | Posting and replies | Me, Claude in Chrome, or native schedulers | Claude only posts after I approve each post or batch. |
 | Monthly tool budget | Settled | None |
 | Setting | Wooden chopping board, knife held by hand | Hand added after the core cuts work (section 4). |
-| Video length | Short only (15 to 25 s) for now | Add a 60-second version once the channel is growing. |
+| Video length | 62 to 65 s, every video (changed 20 Nov 2026, replaces "short only") | Qualifies for TikTok Creator Rewards. Watch retention data closely. |
+| Counting | 1 cut = 1 knife stroke, ends at exactly 1,000, at most one stroke per frame | PIECES = exact pieces on screen. |
 | Tools | Claude Code, Blender, ElevenLabs, Git | FFmpeg only if loudness becomes a problem. |

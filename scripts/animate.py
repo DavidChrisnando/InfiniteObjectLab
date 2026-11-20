@@ -292,81 +292,34 @@ def animate(scene, whole, knife, slices, remainders, cut_xs, c, top_z, end_hold_
     return cut_log
 
 
-def animate_camera(scene, cam, aim, start_extent, end_extent, depth, top_z, cut_log, cut_xs, cam_spec, hold_frames):
-    """Camera: follow the cut, then reveal. The viewing angle never changes
-    (no orbit, the board never rotates); the camera only slides and pulls back.
+def frame_distance(cam, width, depth, yaw, fill):
+    """Camera distance at which something `width` wide (along X) fills `fill` of the frame width."""
+    w = width * math.cos(yaw) + depth * abs(math.sin(yaw))
+    return w / (fill * 36 * (1080 / 1920) / cam.data.lens)
 
-      1. Opening: object centred with space on both sides.
-      2. During the slow first cuts it eases over to follow the knife.
-      3. While cutting it slides along with the cut point, staying tight,
-         so the knife stays near the centre.
-      4. Only after the last cut: one smooth pull-back to frame the settled pile.
 
-    Recipe "camera" settings:
-        yaw_deg        turned from straight-on (+ = from the right), whole video
-        elevation_deg  how high the camera looks down from, whole video
-        fill           share of the frame width the object fills at the start
-        end_fill       share of the frame width the finished pile fills
-        lookahead_mm   how far right of the knife to aim (toward the falling slices)
-        pullback_frames  length of the final reveal move
-    Returns the last frame of the video."""
-    yaw = math.radians(cam_spec.get("yaw_deg", 18))
-    elev = math.radians(cam_spec.get("elevation_deg", 35))
-    width_per_metre = 36 * (1080 / 1920) / cam.data.lens    # frame width / camera distance
+def key_camera_for_video(cam, aim, video_frames, target_x, target_d, top_z, yaw, elev, window=20):
+    """Keys the camera for the frames the video actually shows.
 
-    def distance(extent, fill):
-        w = (extent[1] - extent[0]) * math.cos(yaw) + depth * abs(math.sin(yaw))
-        return w / (fill * width_per_metre)
-
-    cuts = cut_log["cuts"]
-    frames = [c["frame"] for c in cuts]
-    first, last = frames[0], frames[-1]
-    slow = min(cam_spec.get("follow_from_cut", 4), len(frames)) - 1
-    ahead = cam_spec.get("lookahead_mm", 6) / 1000.0
-    centre0 = (start_extent[0] + start_extent[1]) / 2
-    d_tight = distance(start_extent, cam_spec.get("fill", 0.78))
-    end_centre = (end_extent[0] + end_extent[1]) / 2
-    d_end = distance(end_extent, cam_spec.get("end_fill", 1.0))
-    pull_start = last + 6
-    pull_end = pull_start + cam_spec.get("pullback_frames", 40)
-    frame_end = max(pull_end, cut_log["pile_settled_frame"]) + hold_frames
-
-    # the cut point over time (the knife's x), then smoothed so the camera glides
-    def cut_point(f):
-        if f <= frames[0]:
-            return cut_xs[0]
-        for k in range(1, len(frames)):
-            if f <= frames[k]:
-                t = (f - frames[k - 1]) / (frames[k] - frames[k - 1])
-                return cut_xs[k - 1] + (cut_xs[k] - cut_xs[k - 1]) * t
-        return cut_xs[-1]
-    raw = {f: cut_point(f) + ahead for f in range(-30, frame_end + 31)}
-    win = 20
-
-    def smooth(f):
-        return sum(raw[min(max(g, -30), frame_end + 30)] for g in range(f - win, f + win + 1)) / (2 * win + 1)
-
-    for f in range(1, frame_end + 1):
-        # 1-2: from centred on the object to following the knife, over the slow cuts
-        w = 0.0 if f <= first else 1.0 if f >= frames[slow] else _ease_in_out((f - first) / (frames[slow] - first))
-        x = centre0 + (smooth(f) - centre0) * w
-        dist = d_tight
-        # 4: the reveal
-        if f > pull_start:
-            e = _ease_in_out(min(1.0, (f - pull_start) / (pull_end - pull_start)))
-            x_follow = centre0 + (smooth(pull_start) - centre0)
-            x = x_follow + (end_centre - x_follow) * e
-            dist = d_tight + (d_end - d_tight) * e
+    video_frames: the story frame shown on each video frame (fast-forwards skip many).
+    target_x / target_d: where to look and from how far, as a function of story frame.
+    Smoothing happens in VIDEO time (+/- `window` video frames), so the camera glides
+    the same way in real-time and fast-forward parts. The viewing angle never changes."""
+    n = len(video_frames)
+    xs = [target_x(s) for s in video_frames]
+    ds = [target_d(s) for s in video_frames]
+    for i, s in enumerate(video_frames):
+        lo, hi = max(0, i - window), min(n, i + window + 1)
+        x = sum(xs[lo:hi]) / (hi - lo)
+        dist = sum(ds[lo:hi]) / (hi - lo)
         target = (x, 0.0, top_z * 0.4)
         aim.location = target
         cam.location = (target[0] + dist * math.cos(elev) * math.sin(yaw),
                         target[1] - dist * math.cos(elev) * math.cos(yaw),
                         target[2] + dist * math.sin(elev))
-        aim.keyframe_insert("location", frame=f)
-        cam.keyframe_insert("location", frame=f)
+        aim.keyframe_insert("location", frame=s)
+        cam.keyframe_insert("location", frame=s)
     _linear_keys([cam, aim])
-    scene.frame_end = frame_end
-    return frame_end
 
 
 def _linear_keys(objs):

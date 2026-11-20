@@ -9,8 +9,8 @@ The counter is drawn ONLY from the cut log, never typed by hand:
 Panel design ("clean white on dark, mint accent"):
     a dark rounded panel near the top, clear of the action and of the
     TikTok / Reels / Shorts buttons, with
-        TEST #0001               (mint, small, spaced out)
-        CUTS 12    PIECES 13     (labels in mint, numbers in white)
+        TEST #0001 · STAGE 3/6 · 50 CUTS     (mint; white "FAST-FORWARD x12" between milestones)
+        CUTS 12    PIECES 13                 (labels in mint, numbers in white)
     Numbers use a monospaced font so the digits don't jiggle as they change.
 
 Colours and layout live in PANEL below, so the brand look is changed in one place.
@@ -18,6 +18,8 @@ Colours and layout live in PANEL below, so the brand look is changed in one plac
 
 import bpy
 import os
+import json
+import bisect
 import numpy as np
 
 MINT = (0.36, 0.92, 0.78, 1.0)
@@ -59,6 +61,13 @@ def _panel_png(path, width, height):
     im.file_format = "PNG"
     im.save()
     bpy.data.images.remove(im)
+
+
+def _count(story_frame, stroke_frames, piece_events):
+    """CUTS and PIECES at a story frame: strokes so far, and 1 + every piece added so far."""
+    cuts = bisect.bisect_right(stroke_frames, story_frame)
+    pieces = 1 + sum(n for f, n in piece_events if f <= story_frame)
+    return cuts, pieces
 
 
 def _text(strips, name, text, channel, start, end, x, y_px, size, color, font, align="CENTER", bold=False):
@@ -106,23 +115,38 @@ def make_video(frames_dir, first, last, fps, width, height, cut_log, test_number
     k = width / 1080
     inter, mono = _fonts()
     top = PANEL["top_px"]
-    _text(strips, "test", f"TEST #{test_number:04d}", 3, 1, length + 1, 0.5, top + 62, 38 * k, MINT, inter, bold=True)
     _text(strips, "cuts_label", "CUTS", 4, 1, length + 1, 0.30, top + 138, 34 * k, MINT, inter, bold=True)
     _text(strips, "pieces_label", "PIECES", 5, 1, length + 1, 0.70, top + 138, 34 * k, MINT, inter, bold=True)
 
-    # the changing numbers: one text block per stretch between cuts, straight from the cut log.
-    # (cut-log frames count from 1 in the animation; the video's frame 1 = animation frame `first`)
-    events = [(1, 0, 1)] + [(c["frame"], c["cut"], c["pieces_after"]) for c in cut_log["cuts"]]
-    ch = 6
-    for i, (f, cuts, pieces) in enumerate(events):
-        start = max(1, f - first + 1)
-        end = (events[i + 1][0] - first + 1) if i + 1 < len(events) else length + 1
-        end = min(end, length + 1)
-        if end <= 1 or start > length:
-            continue
-        _text(strips, f"cuts_{cuts}", f"{cuts:,}", ch, start, end, 0.30, top + 200, 76 * k, WHITE, mono, bold=True)
-        _text(strips, f"pieces_{cuts}", f"{pieces:,}", ch + 1, start, end, 0.70, top + 200, 76 * k, WHITE, mono, bold=True)
-        ch = 6 if ch == 8 else 8   # alternate channels so neighbouring blocks never collide
+    # What the panel shows on every video frame, straight from the cut log:
+    # the video frame -> story frame map, then CUTS / PIECES at that story frame.
+    stroke_frames = [s["frame"] for s in cut_log["strokes"]]
+    events = [(e["frame"], e["added"]) for e in cut_log["piece_events"]]
+    shown = []
+    for i in range(first, last + 1):
+        v = cut_log["video"][i - 1]
+        cuts, pieces = _count(v["story"], stroke_frames, events)
+        top_line = f"TEST #{test_number:04d}  ·  {v['label']}"
+        shown.append({"video_frame": i - first + 1, "story": v["story"], "mode": v["mode"],
+                      "cuts": cuts, "pieces": pieces, "label": top_line})
+
+    # one text block per run of identical values (rolls every frame during fast-forward)
+    def runs(key):
+        out, start = [], 0
+        for j in range(1, len(shown) + 1):
+            if j == len(shown) or shown[j][key] != shown[start][key]:
+                out.append((start + 1, j + 1, shown[start][key]))
+                start = j
+        return out
+    for n, (a, b, text) in enumerate(runs("label")):
+        color = WHITE if "FAST" in text else MINT
+        _text(strips, f"label_{n}", text, 3 + (n % 2) * 6, a, b, 0.5, top + 62, 32 * k, color, inter, bold=True)
+    for n, (a, b, val) in enumerate(runs("cuts")):
+        _text(strips, f"cuts_{n}", f"{val:,}", 6 + (n % 2), a, b, 0.30, top + 200, 76 * k, WHITE, mono, bold=True)
+    for n, (a, b, val) in enumerate(runs("pieces")):
+        _text(strips, f"pieces_{n}", f"{val:,}", 10 + (n % 2), a, b, 0.70, top + 200, 76 * k, WHITE, mono, bold=True)
+    with open(os.path.join(os.path.dirname(mp4_path), "counter.json"), "w") as fh:
+        json.dump(shown, fh)
 
     sc.render.image_settings.media_type = "VIDEO"
     sc.render.image_settings.file_format = "FFMPEG"
