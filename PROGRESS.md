@@ -43,13 +43,16 @@ Gate: one 1-minute video (62 to 65 s) passes every check and I would post it.
   - `dicer.py`: Stage 2 dices the pile in place. 8 lengthwise pull cuts, then chops sweeping back and forth with finer chop lines joining over time, so PIECES keeps climbing. Exactly 1,000 strokes, at most one per animation frame.
   - `timeline.py`: picks what the 63 s video shows. Test video: 6 milestones, real time 6 s each, fast-forwards at 7x to 21x, 4,594 pieces at the end.
   - `produce.py`, `render.py`, `finish.py` updated: renders only the frames the video shows; counter rolls during fast-forward; panel shows "STAGE 3/6 · 50 CUTS" or "FAST-FORWARD x16"; writes `counter.json` for checking.
-- 20 Nov 2026: Full 1-minute render-time test started (16 and 32 samples).
+- 20 to 21 Nov 2026: **Full 1-minute render-time test done** (16 and 32 samples, plugged in, Mac kept awake with caffeinate). Results in Measurements.
+- 21 Nov 2026: **`qc.py` built and run automatically** after every export. Both test videos pass every counter check (CUTS = knife strokes, PIECES = pieces in the scene, panel correct on all 1,890 frames, 63.0 s, 1080 x 1920, 30 fps, 35 to 40 MB). Both **failed one check: 5 s frozen at the end** (the camera stopped moving during the reveal). Fixed: the camera now drifts slowly back through the whole reveal.
+- 21 Nov 2026: **Frame images are deleted after each video is exported** (and after qc has checked them). Frames are now saved more tightly packed (still lossless): about 3.4 GB per video while rendering, instead of 5 GB.
+- 21 Nov 2026: **Test #0002 preview passes every qc check** (`output/previews/test_0002_soap/test_0002_soap.mp4`, half size, 5,547 pieces at the end). Dicing framing fix in recipe `test_0002_soap.json`: chops push pieces 0.2 mm apart instead of 0.8 mm (shorter pile), camera closer during strips and following the knife during chops.
 
 ## Next
 
-1. **Render-time results** for one full 1-minute video at 16 and 32 samples, and how many videos a night that allows (test running).
-2. **Visual fixes for dicing:** the camera sits too far back during dicing, and each chop pushes pieces 0.8 mm apart, which over ~150 chop lines stretches the pile by about 12 cm. Smaller dicing gap, tighter framing.
-3. `qc.py`: check CUTS against the strokes, PIECES against the pieces visible in the scene, the counter on every video frame against the cut log, plus length, size, black or frozen frames. (Requested; not built yet.)
+1. **Decide 16 or 32 samples** after you compare the two test videos (render speed vs grain). Then look at making renders faster: the dicing scene is slower than the simple scene (thousands of hidden pieces).
+2. **Free disk space**: only 8.9 GB free. Each video needs about 3.4 GB while rendering.
+3. **Make rendering faster:** the scene costs about 1.8 s per frame before any sampling, because thousands of hidden pieces are processed every frame (the half-size preview took 2.6 s per frame). Cutting that overhead is the biggest speed win.
 4. Watch a full preview with you and tune: milestone choices, real-time length, strip moment placement (the strips currently happen inside a fast-forward; a milestone around stroke 35 would show them in real time).
 5. Sound library (ElevenLabs) and `audio_mix.py`, including a sped-up texture for fast-forward parts.
 6. Update the master brief (the Claude doc) to match CLAUDE.md.
@@ -69,6 +72,10 @@ Gate: one 1-minute video (62 to 65 s) passes every check and I would post it.
 | 20 Nov 2026 | Same, 32 samples | **4.5 s per frame** (production setting): about 45 min per 20 s video, about 3.75 h for 5 |
 | 20 Nov 2026 | Same, 64 samples | 8.4 s per frame |
 | 20 Nov 2026 | Preview of the new scene (half size, 4 samples) | 0.32 s per frame: the whole 12 s clip previews in about 2 min |
+| 21 Nov 2026 | **Full 1-minute video (1,890 frames), 16 samples**, plugged in | 3.78 s per frame. Render 1 h 59 min + build, counter and qc about 4 min = **about 2 h 3 min per video: 3 a night** (8 h) |
+| 21 Nov 2026 | **Full 1-minute video, 32 samples**, plugged in | 5.79 s per frame. Render 3 h 3 min + about 4 min = **about 3 h 6 min per video: 2 a night** |
+| 21 Nov 2026 | Preview (half size, 4 samples), full 1-minute dicing scene | 2.62 s per frame, 1 h 24 min: hidden pieces make every frame slow |
+| 21 Nov 2026 | Disk: frames per 1-minute video | 5.0 GB (old PNG settings), about 3.4 GB (new settings). Deleted after export. MP4: 35 to 40 MB |
 
 ## How to run things
 

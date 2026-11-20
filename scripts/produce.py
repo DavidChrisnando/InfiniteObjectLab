@@ -199,7 +199,10 @@ def target_x(f):
 
 def target_d(f):
     if f >= reveal_from:
-        return d_end
+        # keep drifting slowly back through the whole reveal, so the ending never
+        # freezes (a still picture reads as a stalled video; qc fails it)
+        p = min(1.0, (f - reveal_from) / max(1, story_end - reveal_from))
+        return d_end * (1 + cam_spec.get("reveal_drift", 0.12) * p)
     if dice_follow and f >= s2["strips_end_frame"]:
         return d_dice
     if dice_follow and f >= stage2_from:
