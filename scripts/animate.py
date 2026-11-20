@@ -1,46 +1,119 @@
 """
-Animator: moves the knife and the pieces, and writes the CUT LOG.
+Animator: moves the knife, the pieces and the camera, and writes the CUT LOG.
 
 The cut log is the single source of truth. The counter panel and the sounds
 are both made from it later, so they can never disagree with the picture.
 
 A cut happens on the frame the knife edge reaches the board (knife z = 0).
-That frame is logged; the pieces swap and start to separate on that same frame,
-never before the knife arrives.
+That frame is logged; the pieces swap on that same frame and the new slice
+starts to tip over, never before the knife arrives.
+
+THE PILE (planned before animating, nothing is simulated):
+  Each slice tips away from the block, rolling on its bottom edge, and lands
+  leaning on the slice before it. The first slice lies flat; the next ones
+  lean progressively less, down to "lean_deg". When a new slice lands, the
+  pile is nudged right just enough to make room, so pieces never pass through
+  each other. After the last cut, the final end piece tips over too.
+  The planner checks every frame for pieces overlapping and reports it.
 
 Recipe settings used (under "cuts"):
-    count                 how many cuts in Stage 1
-    first_cut_frame       frame of the first cut (must be 30 or less: first second)
-    first_interval        frames between the first cuts (slow, readable)
-    last_interval         frames between the last cuts (fast)
-    gap_mm                how far apart pieces settle, in millimetres
-    settle_frames         how long a slice takes to ease into place
+    count             how many cuts in Stage 1
+    first_cut_frame   frame of the first cut (30 or less: first second)
+    slow_cuts         how many slow, readable cuts at the start
+    slow_interval     frames between the slow cuts
+    fast_start        frames between cuts right after the slow ones
+    last_interval     frames between the very last cuts (fastest)
+    lean_deg          how far settled slices lean (0 = upright, 90 = flat)
 """
 
 import json
 import math
 
 
+# ----------------------------------------------------------------------------
+# timing
+# ----------------------------------------------------------------------------
 def cut_frames(c):
-    """Frame of every cut: starts slow, speeds up smoothly."""
+    """Frame of every cut: a few slow cuts, then steadily faster to the end."""
     n = c["count"]
-    frames = [float(c["first_cut_frame"])]
-    a, b = c["first_interval"], c["last_interval"]
+    slow = c.get("slow_cuts", 4)
+    frames = [c["first_cut_frame"]]
     for k in range(1, n):
-        t = k / max(1, n - 1)
-        # ease-in curve: stays slow a little, then accelerates
-        interval = a + (b - a) * (1 - math.cos(t * math.pi / 2))
+        if k < slow:
+            interval = c.get("slow_interval", 20)
+        else:
+            t = (k - slow) / max(1, n - 1 - slow)          # 0 .. 1 over the fast section
+            a, b = c.get("fast_start", 12), c.get("last_interval", 4)
+            interval = a * (b / a) ** t                     # smooth exponential speed-up
         frames.append(frames[-1] + interval)
     return [round(f) for f in frames]
 
 
-def _key(obj, path, frame, value, index=-1, interp=None):
-    if index >= 0:
-        getattr(obj, path)[index] = value
-        obj.keyframe_insert(path, index=index, frame=frame)
-    else:
-        setattr(obj, path, value)
-        obj.keyframe_insert(path, frame=frame)
+# ----------------------------------------------------------------------------
+# 2D geometry (side view: X across, Z up). Pieces are treated as their outline
+# seen from the side, which is enough to stop them passing through each other.
+# ----------------------------------------------------------------------------
+def _hull(points):
+    pts = sorted(set((round(x, 6), round(z, 6)) for x, z in points))
+    if len(pts) < 3:
+        return pts
+
+    def cross(o, a, b):
+        return (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0])
+    lower, upper = [], []
+    for p in pts:
+        while len(lower) >= 2 and cross(lower[-2], lower[-1], p) <= 0:
+            lower.pop()
+        lower.append(p)
+    for p in reversed(pts):
+        while len(upper) >= 2 and cross(upper[-2], upper[-1], p) <= 0:
+            upper.pop()
+        upper.append(p)
+    return lower[:-1] + upper[:-1]
+
+
+def _rot(poly, beta):
+    """Tip the outline over to the right by beta radians around its origin."""
+    c, s = math.cos(beta), math.sin(beta)
+    return [(x * c + z * s, -x * s + z * c) for x, z in poly]
+
+
+def _overlap(a, b, gap=0.0):
+    """True if two convex outlines overlap (or are closer than gap)."""
+    for poly in (a, b):
+        for i in range(len(poly)):
+            x1, z1 = poly[i]
+            x2, z2 = poly[(i + 1) % len(poly)]
+            nx, nz = z2 - z1, x1 - x2
+            ln = math.hypot(nx, nz) or 1.0
+            nx, nz = nx / ln, nz / ln
+            pa = [x * nx + z * nz for x, z in a]
+            pb = [x * nx + z * nz for x, z in b]
+            if max(pa) + gap <= min(pb) or max(pb) + gap <= min(pa):
+                return False
+    return True
+
+
+class Piece:
+    def __init__(self, obj):
+        self.obj = obj
+        self.x0, self.z0 = obj.location.x, obj.location.z
+        self.local = _hull([(v.co.x, v.co.z) for v in obj.data.vertices])
+
+    def world(self, beta, x, z):
+        return [(px + x, pz + z) for px, pz in _rot(self.local, beta)]
+
+    def resting_z(self, beta):
+        """Origin height that puts the tipped piece's lowest point on the board."""
+        return -min(pz for _, pz in _rot(self.local, beta))
+
+
+# ----------------------------------------------------------------------------
+# main
+# ----------------------------------------------------------------------------
+def _key(obj, path, frame, value, index):
+    getattr(obj, path)[index] = value
+    obj.keyframe_insert(path, index=index, frame=frame)
 
 
 def _set_visibility(obj, visible_from, visible_until=None):
@@ -53,12 +126,62 @@ def _set_visibility(obj, visible_from, visible_until=None):
         obj.keyframe_insert("hide_viewport", frame=f)
 
 
+def _ease_out(t):
+    return 1 - (1 - t) ** 3
+
+
+def _ease_in_out(t):
+    return t * t * (3 - 2 * t)
+
+
+def _fall_curve(t):
+    """Tipping angle over time, 0..1: accelerates like gravity, lands, small rebound."""
+    if t < 0.8:
+        return (t / 0.8) ** 2
+    if t < 0.9:
+        return 1 - 0.06 * math.sin((t - 0.8) / 0.1 * math.pi / 2)   # bounce back a touch
+    return 1 - 0.06 * math.cos((t - 0.9) / 0.1 * math.pi / 2)       # settle
+
+
+def plan_pile(pieces, cut_xs, c):
+    """Final pose (lean angle, x) of every piece and the pile shift after each landing."""
+    lean = math.radians(c.get("lean_deg", 50))
+    angles = [math.radians(90), math.radians(72), math.radians(60)]
+    gap = 0.00015                      # 0.15 mm: touching, never overlapping
+    block_gap = 0.0012                 # keep landed slices 1.2 mm clear of the block
+    poses, polys = [], []
+    for j, p in enumerate(pieces):
+        beta = angles[j] if j < len(angles) else lean
+        beta = max(beta, lean)
+        if j == 0:
+            x = p.x0
+        else:
+            # slide the piece left/right until it just touches the previous one
+            prev = polys[-1]
+            lo, hi = poses[-1][1] - 0.2, poses[-1][1]   # hi: same spot as the previous piece = certainly overlapping
+            for _ in range(50):
+                mid = (lo + hi) / 2
+                if _overlap(p.world(beta, mid, p.resting_z(beta)), prev, gap):
+                    hi = mid
+                else:
+                    lo = mid
+            x = lo
+        poses.append((beta, x))
+        polys.append(p.world(beta, x, p.resting_z(beta)))
+    # pile shift: after landing piece j, the pile (in its own frame) sits shift[j] to the right
+    shifts, s = [], 0.0
+    for j, p in enumerate(pieces):
+        if j < len(cut_xs):
+            left_edge = min(px for px, _ in polys[j])
+            s = max(s, cut_xs[j] + block_gap - left_edge)
+        shifts.append(s)
+    return poses, shifts
+
+
 def animate(scene, whole, knife, slices, remainders, cut_xs, c, top_z, end_hold_frames):
     frames = cut_frames(c)
     if frames[0] > 30:
         raise ValueError("first_cut_frame must be 30 or less so the first cut lands in the first second.")
-    gap = c.get("gap_mm", 2.0) / 1000.0
-    settle = c.get("settle_frames", 6)
     n = len(frames)
 
     # --- which piece is visible when ---
@@ -67,65 +190,99 @@ def animate(scene, whole, knife, slices, remainders, cut_xs, c, top_z, end_hold_
         _set_visibility(slices[k], frames[k])
         _set_visibility(remainders[k], frames[k], frames[k + 1] if k + 1 < n else None)
 
-    # --- piece layout: the newest cut opens a wide gap (shows the inside),
-    #     older gaps relax to a small one, and the whole row stays centred ---
-    gap_small = c.get("gap_settled_mm", 1.0) / 1000.0
+    # --- plan the pile: every slice, then the last end piece ---
+    falling = slices + [remainders[-1]]
+    pieces = [Piece(o) for o in falling]
+    poses, shifts = plan_pile(pieces, cut_xs, c)
+    final_fall_start = frames[-1] + c.get("final_piece_delay", 8)
+    starts = frames + [final_fall_start]
+    durations = []
+    for j in range(len(pieces)):
+        if j + 1 < len(starts):
+            durations.append(max(4, min(12, starts[j + 1] - starts[j])))
+        else:
+            durations.append(14)
 
-    def layout(m):
-        """x offset of every piece after m cuts: [slice 1, ..., slice m, remainder]."""
-        gaps = [gap if i == m - 1 else gap_small for i in range(m)]
-        total = sum(gaps)
-        return [sum(gaps[:p]) - total / 2 for p in range(m + 1)]
+    # pose of every piece at any frame (used for keys AND for the overlap check)
+    def pose_at(j, f):
+        p = pieces[j]
+        beta_f, x_f = poses[j]
+        start, dur = starts[j], durations[j]
+        if f <= start:
+            return 0.0, p.x0, p.z0
+        # how far the pile has been pushed by later landings
+        extra = 0.0
+        for m in range(j + 1, len(pieces)):
+            if f <= starts[m]:
+                break
+            t = min(1.0, (f - starts[m]) / durations[m])
+            extra += (shifts[m] - shifts[m - 1]) * _ease_out(min(1.0, t / 0.6))
+        t = min(1.0, (f - start) / dur)
+        beta = beta_f * _fall_curve(t)
+        x_target = x_f + shifts[j]
+        x = p.x0 + (x_target - p.x0) * _ease_in_out(t) + extra
+        # height: rolls on its lowest point; a piece that started slightly above
+        # the board (rounded end) drops onto it smoothly
+        z = p.resting_z(beta) + p.z0 * (1 - _ease_in_out(t))
+        return beta, x, z
 
-    rem_offset = [layout(m)[-1] for m in range(n + 1)]   # where the uncut block sits after m cuts
-    for m in range(1, n + 1):
-        f0 = frames[m - 1]
-        f1 = f0 + min(settle, (frames[m] - f0) if m < n else settle)
-        before = layout(m - 1)
-        before = before[:-1] + [before[-1], before[-1]]   # new slice + new remainder start where the old block was
-        after = layout(m)
-        pieces = slices[:m] + [remainders[m - 1]]
-        for obj, a, b in zip(pieces, before, after):
-            _key(obj, "location", f0, a, index=0)
-            _key(obj, "location", f1, b, index=0)
+    last_frame = final_fall_start + durations[-1]
+    end_frame = last_frame + end_hold_frames
+    overlaps = 0
+    for j, p in enumerate(pieces):
+        o = p.obj
+        o.rotation_mode = "XYZ"
+        for f in range(starts[j], last_frame + 1):
+            beta, x, z = pose_at(j, f)
+            _key(o, "location", f, x, 0)
+            _key(o, "location", f, z, 2)
+            _key(o, "rotation_euler", f, beta, 1)
+    # overlap check: every visible piece against its neighbour, every frame
+    for f in range(starts[0], last_frame + 1):
+        for j in range(1, len(pieces)):
+            if f < starts[j]:
+                break
+            a = pieces[j].world(*pose_at(j, f))
+            b = pieces[j - 1].world(*pose_at(j - 1, f))
+            if _overlap(a, b, -0.0003):    # more than 0.3 mm of overlap counts as a problem
+                overlaps += 1
+    _linear_keys(falling)
 
     # --- knife: lift, move to the next cut position above the object, chop ---
     clearance = 0.006
-    knife_x = [cut_xs[k] + rem_offset[k] for k in range(n)]   # cut k+1 happens on the block as it sits then
-    cut_xs = knife_x
-    knife.location = (cut_xs[0], 0, top_z + 0.04)
+    knife.location = (cut_xs[0], knife.location.y, top_z + 0.03)
     knife.keyframe_insert("location", frame=1)
     for k in range(n):
         f = frames[k]
-        _key(knife, "location", f, cut_xs[k], index=0)
-        _key(knife, "location", f, 0.0, index=2)          # edge touches the board: the cut
+        _key(knife, "location", f, cut_xs[k], 0)
+        _key(knife, "location", f, 0.0, 2)          # edge touches the board: the cut
         if k + 1 < n:
             nxt = frames[k + 1]
             T = nxt - f
-            lift = top_z + clearance + min(0.03, 0.004 * T)  # shorter strokes when cutting fast
-            up = f + T * 0.45
-            _key(knife, "location", up, lift, index=2)
-            _key(knife, "location", f + T * 0.35, cut_xs[k], index=0)  # stay in the gap until clear
-            _key(knife, "location", f + T * 0.6, cut_xs[k + 1], index=0)
-    last = frames[-1]
-    _key(knife, "location", last + 18, top_z + 0.25, index=2)  # final lift, right out of the shot
+            lift = top_z + clearance + min(0.02, 0.003 * T)  # shorter strokes when cutting fast
+            _key(knife, "location", f + T * 0.45, lift, 2)
+            _key(knife, "location", f + T * 0.35, cut_xs[k], 0)   # stay in the gap until clear
+            _key(knife, "location", f + T * 0.6, cut_xs[k + 1], 0)
+    _key(knife, "location", frames[-1] + 14, top_z + 0.45, 2)     # final lift, right out of the shot
+    for fc in _fcurves(knife.animation_data.action):
+        if fc.data_path == "location" and fc.array_index == 2:
+            for kp in fc.keyframe_points:
+                if kp.co.y > 0.0001:          # top of a stroke: fall into the cut, accelerating
+                    kp.interpolation = "QUAD"
+                    kp.easing = "EASE_IN"
 
-    # knife down-strokes: accelerate into the cut instead of slowing down
-    if knife.animation_data and knife.animation_data.action:
-        for fc in _fcurves(knife.animation_data.action):
-            if fc.data_path == "location" and fc.array_index == 2:
-                for kp in fc.keyframe_points:
-                    if kp.co.y > 0.0001:          # top of a stroke: start falling with ease-in
-                        kp.interpolation = "QUAD"
-                        kp.easing = "EASE_IN"
-
-    end_frame = last + settle + end_hold_frames
     scene.frame_start, scene.frame_end = 1, end_frame
 
+    # final layout, for framing the camera
+    final_polys = [pieces[j].world(*pose_at(j, last_frame)) for j in range(len(pieces))]
+    xs = [x for poly in final_polys for x, _ in poly]
     cut_log = {
         "fps": scene.render.fps,
         "frame_end": end_frame,
         "stage": 1,
+        "overlap_frames": overlaps,
+        "final_extent_x": [min(xs), max(xs)],
+        "pile_settled_frame": last_frame,
         "cuts": [
             {"cut": k + 1, "frame": frames[k], "time_s": round((frames[k] - 1) / scene.render.fps, 4),
              "pieces_after": k + 2, "x_m": cut_xs[k]}
@@ -133,6 +290,51 @@ def animate(scene, whole, knife, slices, remainders, cut_xs, c, top_z, end_hold_
         ],
     }
     return cut_log
+
+
+def animate_camera(scene, cam, aim, start_extent, end_extent, depth, top_z, move_from, move_to, cam_spec):
+    """One slow planned move: tight on the object at the start, then a gentle
+    orbit and pull-back that ends framed on the settled pile.
+
+    Recipe "camera" settings (angles in degrees):
+        yaw_deg, elevation_deg, fill              opening shot
+        end_yaw_deg, end_elevation_deg, end_fill  closing shot
+    yaw = how far the camera is turned from straight-on (+ = from the right).
+    fill = share of the frame width the subject takes up."""
+    a = (math.radians(cam_spec.get("yaw_deg", 18)), math.radians(cam_spec.get("elevation_deg", 42)),
+         cam_spec.get("fill", 0.86))
+    b = (math.radians(cam_spec.get("end_yaw_deg", -20)), math.radians(cam_spec.get("end_elevation_deg", 50)),
+         cam_spec.get("end_fill", 0.95))
+    width_per_metre = 36 * (1080 / 1920) / cam.data.lens    # frame width / camera distance
+
+    def shot(extent, yaw, elev, fill):
+        x0, x1 = extent
+        w = (x1 - x0) * math.cos(yaw) + depth * abs(math.sin(yaw))
+        return ((x0 + x1) / 2, w / (fill * width_per_metre))
+
+    (cx0, d0), (cx1, d1) = shot(start_extent, *a), shot(end_extent, *b)
+    for f in range(1, scene.frame_end + 1):
+        t = 0.0 if f <= move_from else 1.0 if f >= move_to else (f - move_from) / (move_to - move_from)
+        e = _ease_in_out(t)
+        yaw, elev = a[0] + (b[0] - a[0]) * e, a[1] + (b[1] - a[1]) * e
+        cx, dist = cx0 + (cx1 - cx0) * e, d0 + (d1 - d0) * e
+        target = (cx, 0.0, top_z * 0.4)
+        aim.location = target
+        cam.location = (target[0] + dist * math.cos(elev) * math.sin(yaw),
+                        target[1] - dist * math.cos(elev) * math.cos(yaw),
+                        target[2] + dist * math.sin(elev))
+        aim.keyframe_insert("location", frame=f)
+        cam.keyframe_insert("location", frame=f)
+    _linear_keys([cam, aim])
+
+
+def _linear_keys(objs):
+    for o in objs:
+        if o.animation_data and o.animation_data.action:
+            for fc in _fcurves(o.animation_data.action):
+                if fc.data_path in ("location", "rotation_euler"):
+                    for kp in fc.keyframe_points:
+                        kp.interpolation = "LINEAR"
 
 
 def _fcurves(action):

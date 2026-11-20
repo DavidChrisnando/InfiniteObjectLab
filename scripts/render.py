@@ -3,7 +3,7 @@ Render settings and output.
 
 Two modes:
   preview  3 seconds, half size, 4 samples: fast check before any full render
-  full     1080 x 1920, 16 samples (our production setting)
+  full     1080 x 1920, 32 samples (our production setting)
 
 Frames are saved as PNG first (so qc.py can check for black or frozen frames),
 then joined into an MP4 with Blender's own video editor (no FFmpeg install needed).
@@ -23,7 +23,7 @@ def configure(scene, mode, out_dir, start=None, end=None, preview_frames=90):
         end = end or start + preview_frames - 1   # default 90 frames = 3 seconds
     else:
         r.resolution_percentage = 100
-        scene.eevee.taa_render_samples = 16
+        scene.eevee.taa_render_samples = 32   # production setting, see DECISIONS.md
     if start:
         scene.frame_start = start
     if end:

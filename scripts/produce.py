@@ -11,6 +11,7 @@ Options after the recipe path:
     --start N            first frame of the preview (default 1)
     --frames N           preview length (default 90 = 3 s; 9999 = the whole video)
     --full               full-quality render of the whole video
+    --no-render          build the scene and cut log only
 
 Output: output/previews/<recipe name>/  or  output/YYYY-MM-DD/<recipe name>/
     cutlog.json   every cut and its frame
@@ -68,27 +69,49 @@ subject_coll = bpy.data.collections["SUBJECT"]
 whole = objects.build(recipe["object"], "Whole")
 subject_coll.objects.link(whole)
 materials.apply_outer_and_inside(whole, recipe["material"]["outer"], recipe["material"]["inside"])
-top_z = max(v.co.z for v in whole.data.vertices)
+vs = whole.data.vertices
+top_z = max(v.co.z for v in vs)
+obj_x = (min(v.co.x for v in vs), max(v.co.x for v in vs))
+obj_y = (min(v.co.y for v in vs), max(v.co.y for v in vs))
 
 # 2. slicer: plan cuts and prepare every piece
 cut_xs = slicer.plan_cuts(whole, recipe["cuts"]["count"])
 slices, remainders = slicer.build_stage1(whole, cut_xs, subject_coll)
 
-# 3. animation + cut log
+# 3. knife: slide it along its length so the straight part of the edge covers the
+#    whole object, and the curved tip sticks out as little as possible toward the camera
 knife = bpy.data.objects["Knife"]
+flat_edge_front = min(v.co.y for v in knife.data.vertices if abs(v.co.z) < 1e-5)
+knife.location.y = obj_y[0] - 0.003 - flat_edge_front
+
+# 4. animation + cut log
 cut_log = animate.animate(scene, whole, knife, slices, remainders, cut_xs, recipe["cuts"],
                           top_z, end_hold_frames=round(recipe.get("end_hold_s", 2.5) * fps))
 cut_log["recipe"] = name
 animate.save_cut_log(cut_log, os.path.join(out_dir, "cutlog.json"))
 print(f"[produce] {len(cut_log['cuts'])} cuts, last cut at frame {cut_log['cuts'][-1]['frame']}, "
-      f"video length {cut_log['frame_end'] / fps:.1f} s", flush=True)
+      f"pile settled at frame {cut_log['pile_settled_frame']}, video length {cut_log['frame_end'] / fps:.1f} s",
+      flush=True)
+if cut_log["overlap_frames"]:
+    print(f"[produce] WARNING: pieces overlap on {cut_log['overlap_frames']} piece-frames. "
+          f"Try a larger lean_deg or slower last_interval in the recipe.", flush=True)
+else:
+    print("[produce] overlap check: no pieces pass through each other", flush=True)
 
-# 4. the pieces stay centred on x = 0, so the camera just looks at the object's middle
-bpy.data.objects["CameraAim"].location = (0, 0, top_z * 0.45)
+# 5. camera: tight on the object, then one slow pull-back to fit the settled pile
+cuts = cut_log["cuts"]
+slow = recipe["cuts"].get("slow_cuts", 4)
+animate.animate_camera(scene, bpy.data.objects["Camera"], bpy.data.objects["CameraAim"],
+                       start_extent=(obj_x[0], obj_x[1] + top_z),   # include where the first slice lands
+                       end_extent=cut_log["final_extent_x"],
+                       depth=obj_y[1] - obj_y[0], top_z=top_z,
+                       move_from=cuts[min(slow, len(cuts) - 1)]["frame"],
+                       move_to=cut_log["pile_settled_frame"],
+                       cam_spec=recipe.get("camera", {}))
 
 bpy.ops.wm.save_as_mainfile(filepath=os.path.join(out_dir, "scene.blend"), copy=True, compress=True)
 
-# 5. render
+# 6. render
 if not args.no_render:
     full_end = scene.frame_end
     render.configure(scene, mode, out_dir, start=args.start if mode == "preview" else 1,

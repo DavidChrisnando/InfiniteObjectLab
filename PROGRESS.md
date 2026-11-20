@@ -22,14 +22,26 @@ Gate: one short video passes every check and I would post it.
 - 20 Nov 2026: Scripts written: `objects.py`, `materials.py`, `slicer.py`, `animate.py`, `render.py`, `produce.py`.
 - 20 Nov 2026: 3-second previews and a low-quality preview of the full 12 s clip rendered: `output/previews/test_0001_soap/test_0001_soap.mp4` (no counter or sound yet).
 
+- 20 Nov 2026 (session 2): **Your 9 feedback points from the first preview, all addressed:**
+  1. Knife rebuilt: 13.5 cm blade (1.5 x the soap), polished mirror steel with real reflections, a bright ground cutting edge, curved tip.
+  2. Camera moved to the side the slices fall toward, and the knife positioned so its curved tip barely sticks out toward the camera.
+  3. Slices now tip over and land leaning on each other in a pile (first one lies flat, the rest lean at 62 degrees). Every frame is checked so no piece passes through another. After the last cut, the end piece tips over too.
+  4. Layered inside: pink shell, cream layer, mint core, running the full length so every slice shows all three.
+  5. Pace: 4 slow cuts (0.67 s apart), then a smooth speed-up to 7.5 cuts a second at the end.
+  6. Framing: opens tight on the soap, then one slow orbit and pull-back to frame the finished pile.
+  7. Lighting: brighter and warmer, with the "AgX Punchy" contrast setting so colours pop.
+  8. Speckle: mostly from the low-quality preview (4 samples). At full size, 16 samples still showed slight grain once reflections were on; 32 samples is close to 64. **Production now uses 32 samples.**
+  9. Ending: the last 2.5 s hold on the fully settled, striped pile, with the knife lifted out of shot.
+- 20 Nov 2026: New preview of the full clip: `output/previews/test_0001_soap/test_0001_soap.mp4` (low quality, no counter or sound yet).
+
 ## Next
 
-1. **Your feedback on the preview video** (look, cut speed, gap size, knife).
-2. Fix known look issues: at frame 1 the knife takes up too much of the top-left corner (the first frame is our cover); the steel looks flat grey; the wood grain looks smeared.
-3. Counter panel (`finish.py`): `TEST #0001 · CUTS 0 · PIECES 1`, drawn from the cut log. Needs a font and colour choice from you.
-4. Stage 2 dicing (Geometry Nodes grid) and the handover from Stage 1, to reach the 1,000 count.
-5. Sound: ElevenLabs library (start with soft cut, blade swish, settle), then `audio_mix.py`.
-6. `qc.py` automatic checks, then a full-quality render.
+1. **Your feedback on the new preview.** Things to judge: does the falling and pile feel satisfying, is the speed-up right, and is the camera move OK? Near the end the cuts happen close to the left edge of the frame because the camera has pulled back to fit the pile.
+2. **Design question for 1,000 cuts:** the brief's Stage 2 (dicing into a grid of tiny cubes) doesn't follow naturally from a pile of leaning slices. Options to decide together: dice the pile's slices; or keep Stage 1 as the whole video for some objects and make 1,000-cut videos a different format.
+3. Counter panel (`finish.py`): `TEST #0001 · CUTS 0 · PIECES 1`, drawn from the cut log. Needs a colour mood from you.
+4. Sound: ElevenLabs library (soft cut, blade swish, settle), then `audio_mix.py`.
+5. `qc.py` automatic checks, then the first full-quality render.
+6. Small look issue: the knife looks darker at the very start, before the camera move.
 
 ## Blocked
 
@@ -42,6 +54,10 @@ Gate: one short video passes every check and I would post it.
 | 20 Nov 2026 | Eevee, 64 samples, simple test scene, on battery | 4.86 s per frame |
 | 20 Nov 2026 | Eevee, 16 samples, simple test scene, on battery | **1.45 s per frame** (production setting) |
 | 20 Nov 2026 | Preview (half size, 4 samples), soap scene with 61 pieces | 0.21 s per frame: a whole 12 s clip previews in about 75 s |
+| 20 Nov 2026 | Full size, real soap scene with reflections on, 16 samples, on battery | 2.3 s per frame (slight grain) |
+| 20 Nov 2026 | Same, 32 samples | **4.5 s per frame** (production setting): about 45 min per 20 s video, about 3.75 h for 5 |
+| 20 Nov 2026 | Same, 64 samples | 8.4 s per frame |
+| 20 Nov 2026 | Preview of the new scene (half size, 4 samples) | 0.32 s per frame: the whole 12 s clip previews in about 2 min |
 
 ## How to run things
 

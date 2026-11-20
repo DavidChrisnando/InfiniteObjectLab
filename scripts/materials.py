@@ -1,11 +1,24 @@
 """
 Materials: outer and inside looks for objects, plus the fixed lab materials
-(wood board, steel blade).
+(wood board, polished steel blade, bright cutting edge).
 
-A recipe describes a material like this:
-    {"color": [0.95, 0.55, 0.70], "roughness": 0.18, "coat": 1.0,
-     "subsurface": 0.0, "sparkle": 0.0}
+A recipe describes the OUTSIDE like this:
+    {"color": [0.95, 0.42, 0.60], "roughness": 0.2, "coat": 0.6, "subsurface": 0.15}
+
+and the INSIDE (what every cut reveals) as layers, from the skin inward:
+    {"layers": [
+        {"color": [0.95, 0.42, 0.60], "until": 0.88},   # outer shell
+        {"color": [1.00, 0.95, 0.88], "until": 0.62},   # cream layer
+        {"color": [0.30, 0.85, 0.72]}                   # core (everything deeper)
+     ],
+     "roughness": 0.45}
+"until" is depth: 1.0 = the skin, 0.0 = the very centre. A plain inside with
+no layers is just {"color": [...]}.
 Colours are red, green, blue from 0 to 1.
+
+Layers are measured in the object's ORIGINAL position (stored on every cut
+piece as the "rest" attribute), so the rings line up across neighbouring
+slices even after the pieces move.
 """
 
 import bpy
@@ -27,57 +40,144 @@ def simple(name, color, roughness, metallic=0.0, coat=0.0):
     return mat
 
 
-def from_recipe(name, spec):
-    """Builds a material from a recipe entry (see the top of this file)."""
+def emitter(name, color, strength):
+    mat = simple(name, color, 1.0)
+    b = _bsdf(mat)
+    b.inputs["Emission Color"].default_value = (*color, 1)
+    b.inputs["Emission Strength"].default_value = strength
+    return mat
+
+
+def outer_from_recipe(name, spec):
     mat = simple(name, spec["color"], spec.get("roughness", 0.3),
                  spec.get("metallic", 0.0), spec.get("coat", 0.0))
-    nt = mat.node_tree
     b = _bsdf(mat)
     if spec.get("subsurface", 0) > 0:          # soft, slightly see-through look (soap, fruit)
         b.inputs["Subsurface Weight"].default_value = spec["subsurface"]
         b.inputs["Subsurface Radius"].default_value = (0.01, 0.006, 0.004)
         b.inputs["Subsurface Scale"].default_value = 0.2
-    if spec.get("sparkle", 0) > 0:             # tiny glittering flecks (for inside reveals)
-        noise = nt.nodes.new("ShaderNodeTexVoronoi")
-        noise.inputs["Scale"].default_value = 900.0
-        ramp = nt.nodes.new("ShaderNodeValToRGB")
-        ramp.color_ramp.elements[0].position = 0.0
-        ramp.color_ramp.elements[1].position = 0.08 * spec["sparkle"]
-        ramp.color_ramp.elements[0].color = (1, 1, 1, 1)
-        ramp.color_ramp.elements[1].color = (0, 0, 0, 1)
-        nt.links.new(noise.outputs["Distance"], ramp.inputs["Fac"])
-        nt.links.new(ramp.outputs["Color"], b.inputs["Metallic"])
     return mat
 
 
-def wood():
-    """Warm procedural wood grain for the chopping board."""
-    mat = simple("BoardWood", (0.5, 0.32, 0.17), 0.5)
+def inside_from_recipe(name, spec, half_size, centre):
+    """Inside material. With "layers", draws rounded rings that follow the object's shape."""
+    layers = spec.get("layers") or [{"color": spec["color"]}]
+    mat = simple(name, layers[-1]["color"], spec.get("roughness", 0.45))
+    if len(layers) == 1:
+        return mat
     nt = mat.node_tree
     b = _bsdf(mat)
-    coord = nt.nodes.new("ShaderNodeTexCoord")
-    mapping = nt.nodes.new("ShaderNodeMapping")
-    mapping.inputs["Scale"].default_value = (1.0, 14.0, 1.0)   # stretch grain along the board
-    wave = nt.nodes.new("ShaderNodeTexWave")
-    wave.inputs["Scale"].default_value = 4.0
-    wave.inputs["Distortion"].default_value = 4.0
-    wave.inputs["Detail"].default_value = 3.0
+    # depth = how far from the centre, 1.0 at the skin, using a rounded-box measure
+    attr = nt.nodes.new("ShaderNodeAttribute")
+    attr.attribute_name = "rest"
+    sub = nt.nodes.new("ShaderNodeVectorMath")
+    sub.operation = "SUBTRACT"
+    sub.inputs[1].default_value = centre
+    div = nt.nodes.new("ShaderNodeVectorMath")
+    div.operation = "DIVIDE"
+    div.inputs[1].default_value = half_size
+    sq = nt.nodes.new("ShaderNodeVectorMath")
+    sq.operation = "MULTIPLY"
+    sq4 = nt.nodes.new("ShaderNodeVectorMath")
+    sq4.operation = "MULTIPLY"
+    dot = nt.nodes.new("ShaderNodeVectorMath")
+    dot.operation = "DOT_PRODUCT"
+    dot.inputs[1].default_value = (1, 1, 1)
+    root = nt.nodes.new("ShaderNodeMath")
+    root.operation = "POWER"
+    root.inputs[1].default_value = 0.25
+    nt.links.new(attr.outputs["Vector"], sub.inputs[0])
+    nt.links.new(sub.outputs[0], div.inputs[0])
+    nt.links.new(div.outputs[0], sq.inputs[0])
+    nt.links.new(div.outputs[0], sq.inputs[1])
+    nt.links.new(sq.outputs[0], sq4.inputs[0])
+    nt.links.new(sq.outputs[0], sq4.inputs[1])
+    nt.links.new(sq4.outputs[0], dot.inputs[0])
+    nt.links.new(dot.outputs["Value"], root.inputs[0])
+    # colour bands: sharp edges between layers
     ramp = nt.nodes.new("ShaderNodeValToRGB")
-    ramp.color_ramp.elements[0].color = (0.36, 0.21, 0.10, 1)
-    ramp.color_ramp.elements[1].color = (0.58, 0.38, 0.21, 1)
-    nt.links.new(coord.outputs["Object"], mapping.inputs["Vector"])
-    nt.links.new(mapping.outputs["Vector"], wave.inputs["Vector"])
-    nt.links.new(wave.outputs["Fac"], ramp.inputs["Fac"])
+    ramp.color_ramp.interpolation = "CONSTANT"
+    els = ramp.color_ramp.elements
+    # layers are listed skin-first; a layer with "until": 0.62 starts at depth 0.62 and goes outward
+    ordered = list(reversed(layers))          # core first ... shell last
+    els[0].position = 0.0
+    els[0].color = (*ordered[0]["color"], 1)
+    els[1].position = ordered[1]["until"]
+    els[1].color = (*ordered[1]["color"], 1)
+    for layer in ordered[2:]:
+        e = els.new(layer["until"])
+        e.color = (*layer["color"], 1)
+    nt.links.new(root.outputs[0], ramp.inputs["Fac"])
     nt.links.new(ramp.outputs["Color"], b.inputs["Base Color"])
     return mat
 
 
+def wood():
+    """Warm procedural end-grain-free wood for the chopping board: grain lines + fibres + slight bump."""
+    mat = simple("BoardWood", (0.55, 0.36, 0.2), 0.45)
+    nt = mat.node_tree
+    b = _bsdf(mat)
+    coord = nt.nodes.new("ShaderNodeTexCoord")
+    mapping = nt.nodes.new("ShaderNodeMapping")
+    mapping.inputs["Scale"].default_value = (1.0, 30.0, 1.0)  # squash across the board = long grain streaks along X
+    grain = nt.nodes.new("ShaderNodeTexNoise")
+    grain.inputs["Scale"].default_value = 2.0
+    grain.inputs["Detail"].default_value = 12.0
+    grain.inputs["Roughness"].default_value = 0.62
+    grain.inputs["Distortion"].default_value = 0.3
+    fibres = nt.nodes.new("ShaderNodeTexNoise")
+    fibres.inputs["Scale"].default_value = 400.0
+    fmap = nt.nodes.new("ShaderNodeMapping")
+    fmap.inputs["Scale"].default_value = (0.05, 1.0, 1.0)     # long thin fibres along X
+    ramp = nt.nodes.new("ShaderNodeValToRGB")
+    ramp.color_ramp.elements[0].position = 0.3
+    ramp.color_ramp.elements[0].color = (0.30, 0.16, 0.07, 1)
+    ramp.color_ramp.elements[1].position = 0.7
+    ramp.color_ramp.elements[1].color = (0.58, 0.37, 0.19, 1)
+    mix = nt.nodes.new("ShaderNodeMix")
+    mix.data_type = "RGBA"
+    mix.blend_type = "MULTIPLY"
+    mix.inputs["Factor"].default_value = 0.25
+    bump = nt.nodes.new("ShaderNodeBump")
+    bump.inputs["Strength"].default_value = 0.08
+    bump.inputs["Distance"].default_value = 0.0005
+    nt.links.new(coord.outputs["Object"], mapping.inputs["Vector"])
+    nt.links.new(mapping.outputs["Vector"], grain.inputs["Vector"])
+    nt.links.new(grain.outputs["Fac"], ramp.inputs["Fac"])
+    nt.links.new(coord.outputs["Object"], fmap.inputs["Vector"])
+    nt.links.new(fmap.outputs["Vector"], fibres.inputs["Vector"])
+    nt.links.new(ramp.outputs["Color"], mix.inputs[6])
+    nt.links.new(fibres.outputs["Color"], mix.inputs[7])
+    nt.links.new(mix.outputs[2], b.inputs["Base Color"])
+    nt.links.new(fibres.outputs["Fac"], bump.inputs["Height"])
+    nt.links.new(bump.outputs["Normal"], b.inputs["Normal"])
+    return mat
+
+
 def steel():
-    return simple("BladeSteel", (0.85, 0.86, 0.88), 0.18, metallic=1.0)
+    """Polished blade steel: mirror-like, so it reflects the soap, board and lights."""
+    return simple("BladeSteel", (0.92, 0.92, 0.94), 0.07, metallic=1.0)
+
+
+def steel_edge():
+    """The ground cutting edge: brighter, finely brushed, catches light as a thin line."""
+    mat = simple("BladeEdge", (0.98, 0.98, 1.0), 0.22, metallic=1.0)
+    _bsdf(mat).inputs["Anisotropic"].default_value = 0.6
+    return mat
 
 
 def apply_outer_and_inside(obj, outer_spec, inside_spec):
-    """Slot 0 = outside of the object, slot 1 = the inside shown on cut faces."""
+    """Slot 0 = outside of the object, slot 1 = the inside shown on cut faces.
+    Also stores every point's original position as the "rest" attribute."""
+    vs = obj.data.vertices
+    xs, ys, zs = [v.co.x for v in vs], [v.co.y for v in vs], [v.co.z for v in vs]
+    centre = ((max(xs) + min(xs)) / 2, (max(ys) + min(ys)) / 2, (max(zs) + min(zs)) / 2)
+    # along_x stretches the layers lengthwise. 3.0 = the core runs the whole length
+    # (like seaside rock), so even the first slices off the end show every layer.
+    along = inside_spec.get("along_x", 3.0)
+    half = ((max(xs) - min(xs)) / 2 * along, (max(ys) - min(ys)) / 2, (max(zs) - min(zs)) / 2)
+    rest = obj.data.attributes.new("rest", "FLOAT_VECTOR", "POINT")
+    rest.data.foreach_set("vector", [c for v in vs for c in v.co])
     obj.data.materials.clear()
-    obj.data.materials.append(from_recipe(obj.name + "_Outer", outer_spec))
-    obj.data.materials.append(from_recipe(obj.name + "_Inside", inside_spec))
+    obj.data.materials.append(outer_from_recipe(obj.name + "_Outer", outer_spec))
+    obj.data.materials.append(inside_from_recipe(obj.name + "_Inside", inside_spec, half, centre))
