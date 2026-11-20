@@ -1,0 +1,15 @@
+# Finished and failed videos are big and can be re-rendered from recipes,
+# so Git doesn't back them up. Everything else (scripts, recipes, template) is backed up.
+output/*
+!output/.gitkeep
+failed/*
+!failed/.gitkeep
+
+# Blender's automatic backup copies (lab_template.blend1 etc.)
+*.blend1
+*.blend2
+
+# Mac and Python clutter
+.DS_Store
+__pycache__/
+*.pyc
