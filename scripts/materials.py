@@ -49,27 +49,63 @@ def emitter(name, color, strength):
 
 
 def add_grain(mat, g):
-    """A fine grainy surface for granular materials (kinetic sand, 22 Nov 2026), from the recipe:
-        "grain": {"scale_mm": grain size, "bump": how rough it feels, "color_var": colour
-                  variation grain to grain, "sparkle": how many grains glint (0..1),
+    """A sandy surface for granular materials (kinetic sand, 22 Nov 2026), from the recipe:
+        "grain": {"scale_mm": fine grain size, "coarse_mm": a coarser speckle that still shows
+                  at phone size (default 2.5 x the grain), "bump": how rough it feels,
+                  "color_var" / "coarse_var": light-dark variation grain to grain,
+                  "pits": share of grains missing (small shadowed holes), "pit_depth": how
+                  dark a hole is, "sparkle": how many grains glint (0..1),
                   "sparkle_strength": how bright they glint}
-    Pinned to each piece's own "rest" position, so the grains stay put as cubes tumble."""
+    Pinned to each piece's own "rest" position, so the grains stay put as cubes tumble.
+    A node called "GrainPitsExtra" (Math, Maximum) lets the caller add more missing grains,
+    e.g. along crumbly cube edges (rounds.crumbly_edges)."""
     nt = mat.node_tree
     b = _bsdf(mat)
+
+    def M(op, x, y=None):
+        n = nt.nodes.new("ShaderNodeMath")
+        n.operation = op
+        for i, v in enumerate((x, y)):
+            if v is None:
+                continue
+            if isinstance(v, (int, float)):
+                n.inputs[i].default_value = v
+            else:
+                nt.links.new(v, n.inputs[i])
+        return n.outputs[0]
+
+    def mrange(v, a0, a1, b0, b1):
+        n = nt.nodes.new("ShaderNodeMapRange")
+        n.inputs["From Min"].default_value, n.inputs["From Max"].default_value = a0, a1
+        n.inputs["To Min"].default_value, n.inputs["To Max"].default_value = b0, b1
+        nt.links.new(v, n.inputs["Value"])
+        return n.outputs["Result"]
+
     attr = nt.nodes.new("ShaderNodeAttribute")
     attr.attribute_name = "rest"
-    scale = 1.0 / (g.get("scale_mm", 0.25) / 1000)
-    vor = nt.nodes.new("ShaderNodeTexVoronoi")
-    vor.inputs["Scale"].default_value = scale
-    nt.links.new(attr.outputs["Vector"], vor.inputs["Vector"])
-    # colour: each grain a little lighter or darker
-    sep = nt.nodes.new("ShaderNodeSeparateColor")
-    nt.links.new(vor.outputs["Color"], sep.inputs[0])
-    var = g.get("color_var", 0.12)
-    shade = nt.nodes.new("ShaderNodeMapRange")
-    shade.inputs["To Min"].default_value = 1 - var
-    shade.inputs["To Max"].default_value = 1 + var
-    nt.links.new(sep.outputs[0], shade.inputs["Value"])
+    fine_mm = g.get("scale_mm", 0.25)
+    scale = 1.0 / (fine_mm / 1000)
+    vors = []
+    for mm in (fine_mm, g.get("coarse_mm", fine_mm * 2.5)):
+        v = nt.nodes.new("ShaderNodeTexVoronoi")
+        v.inputs["Scale"].default_value = 1.0 / (mm / 1000)
+        nt.links.new(attr.outputs["Vector"], v.inputs["Vector"])
+        sep = nt.nodes.new("ShaderNodeSeparateColor")
+        nt.links.new(v.outputs["Color"], sep.inputs[0])
+        vors.append((v, sep))
+    (vf, sf), (vc, sc) = vors
+    var, cvar = g.get("color_var", 0.3), g.get("coarse_var", 0.22)
+    # missing grains: a few grain cells are small dark holes
+    pit = M("MULTIPLY", M("GREATER_THAN", sf.outputs[1], 1 - g.get("pits", 0.04)),
+            mrange(vf.outputs["Distance"], 0.0, 0.45, 1.0, 0.0))
+    extra = nt.nodes.new("ShaderNodeMath")
+    extra.operation = "MAXIMUM"
+    extra.name = "GrainPitsExtra"
+    extra.inputs[1].default_value = 0.0
+    nt.links.new(pit, extra.inputs[0])
+    pits = extra.outputs[0]
+    shade = M("MULTIPLY", mrange(sf.outputs[0], 0, 1, 1 - var, 1 + var), mrange(sc.outputs[0], 0, 1, 1 - cvar, 1 + cvar))
+    shade = M("MULTIPLY", shade, M("SUBTRACT", 1.0, M("MULTIPLY", pits, g.get("pit_depth", 0.6))))
     mul = nt.nodes.new("ShaderNodeMix")
     mul.data_type = "RGBA"
     mul.blend_type = "MULTIPLY"
@@ -77,38 +113,25 @@ def add_grain(mat, g):
     mul.inputs[6].default_value = b.inputs["Base Color"].default_value[:]
     comb = nt.nodes.new("ShaderNodeCombineColor")
     for i in range(3):
-        nt.links.new(shade.outputs["Result"], comb.inputs[i])
+        nt.links.new(shade, comb.inputs[i])
     nt.links.new(comb.outputs[0], mul.inputs[7])
     nt.links.new(mul.outputs[2], b.inputs["Base Color"])
-    # feel: each grain a tiny dome
+    # feel: little domes at both sizes, holes sunk in
+    height = M("SUBTRACT", M("ADD", M("MULTIPLY", vf.outputs["Distance"], 0.6), M("MULTIPLY", vc.outputs["Distance"], 0.5)),
+               M("MULTIPLY", pits, 0.9))
     bump = nt.nodes.new("ShaderNodeBump")
-    bump.inputs["Strength"].default_value = g.get("bump", 0.4)
-    bump.inputs["Distance"].default_value = 0.6 / scale
+    bump.inputs["Strength"].default_value = g.get("bump", 0.6)
+    bump.inputs["Distance"].default_value = 0.8 / scale
     bump.invert = True
-    nt.links.new(vor.outputs["Distance"], bump.inputs["Height"])
+    nt.links.new(height, bump.inputs["Height"])
     nt.links.new(bump.outputs["Normal"], b.inputs["Normal"])
     # tiny soft sparkle: the odd grain glints (a small glow, so it reads on a phone)
     if g.get("sparkle", 0) > 0:
-        pick = nt.nodes.new("ShaderNodeMath")
-        pick.operation = "GREATER_THAN"
-        pick.inputs[1].default_value = 1 - 0.03 * g["sparkle"]
-        nt.links.new(sep.outputs[1], pick.inputs[0])
-        centre = nt.nodes.new("ShaderNodeMapRange")          # only the middle of the grain
-        centre.inputs["From Min"].default_value = 0.0
-        centre.inputs["From Max"].default_value = 0.35
-        centre.inputs["To Min"].default_value = 1.0
-        centre.inputs["To Max"].default_value = 0.0
-        nt.links.new(vor.outputs["Distance"], centre.inputs["Value"])
-        glint = nt.nodes.new("ShaderNodeMath")
-        glint.operation = "MULTIPLY"
-        nt.links.new(pick.outputs[0], glint.inputs[0])
-        nt.links.new(centre.outputs["Result"], glint.inputs[1])
-        amt = nt.nodes.new("ShaderNodeMath")
-        amt.operation = "MULTIPLY"
-        amt.inputs[1].default_value = g.get("sparkle_strength", 1.2)
-        nt.links.new(glint.outputs[0], amt.inputs[0])
+        glint = M("MULTIPLY", M("GREATER_THAN", sc.outputs[1], 1 - 0.03 * g["sparkle"]),
+                  mrange(vc.outputs["Distance"], 0.0, 0.3, 1.0, 0.0))
+        glint = M("MULTIPLY", glint, M("SUBTRACT", 1.0, pits))
         b.inputs["Emission Color"].default_value = (1.0, 0.92, 1.0, 1)
-        nt.links.new(amt.outputs[0], b.inputs["Emission Strength"])
+        nt.links.new(M("MULTIPLY", glint, g.get("sparkle_strength", 1.2)), b.inputs["Emission Strength"])
     return mat
 
 

@@ -87,9 +87,13 @@
       "coat": 0.0,
       "subsurface": 0.0,
       "grain": {
-        "scale_mm": 0.25,
-        "bump": 0.5,
-        "color_var": 0.14,
+        "scale_mm": 0.22,
+        "coarse_mm": 0.6,
+        "color_var": 0.32,
+        "coarse_var": 0.25,
+        "bump": 0.8,
+        "pits": 0.03,
+        "pit_depth": 0.55,
         "sparkle": 0.5,
         "sparkle_strength": 1.5
       }
@@ -123,14 +127,18 @@
       "roughness": 0.97,
       "grain": {
         "scale_mm": 0.18,
-        "bump": 0.6,
-        "color_var": 0.1
+        "coarse_mm": 0.5,
+        "color_var": 0.36,
+        "coarse_var": 0.26,
+        "bump": 0.95,
+        "pits": 0.09,
+        "pit_depth": 0.7
       }
     },
     "crumbs": {
-      "share": 0.08,
-      "per_cube": 2,
-      "size": 0.2
+      "share": 0.15,
+      "per_cube": 3,
+      "size": 0.16
     },
     "powder_look": {
       "sheen": 0.04,
@@ -138,7 +146,11 @@
       "loose_per_mm2": 0.6,
       "around": 2600
     },
-    "_about": "Kinetic sand, bright purple: matte fine grain, tiny soft sparkle, no shine; cut faces a little darker and denser; crumbs as rows land; loose purple sand pile."
+    "_about": "Kinetic sand, bright purple (v2, 22 Nov 2026: read as foam): grain visible at phone size (fine grain + coarser speckle, strong light/dark), sandy darker cut faces with missing grains, crumbly cut-face edges, cubes settle slightly out of true after landing, more loose grains around the pile; tiny soft sparkle, matte, no shine.",
+    "crumbly": {
+      "edge": 0.09,
+      "jitter": 0.045
+    }
   },
   "recipe_note": "Video #002. Same bar, rounds, camera, physics (cache shared with #001), sound v4 and round 6 fix as #001; only the material differs."
 }

@@ -176,9 +176,19 @@ Gate: one full video (72 to 75 s, six rounds) passes every check and I would pos
   - **.gitignore:** Git now backs up only code, recipes, notes, the template and the sound library. All rendered output, frames, the physics cache and *.mp4 / *.wav / *.png / *.jpg / *.npz files are left out. The mascot and preview images were untracked (still on disk and in past history).
   - **produce.py now cleans up after every video, passed or failed:** frames, test files, test clips and scene dumps are deleted. The final MP4, recipe and physics cache are kept, and a failed video's MP4 and reason stay in failed/.
 
+- 22 Nov 2026: **#002 material fixed (it read as foam or eraser).**
+  - **Grain:** a fine grain plus a coarser speckle that still shows at phone size, with strong light/dark variation and deeper bumps.
+  - **Cut faces:** darker and denser, with missing grains as small shadowed pits.
+  - **Edges:** the cut faces' edges crumble a little.
+  - **Landing:** cubes settle slightly out of true after landing (a smooth warp over 6 frames, no pop).
+  - **Crumbs:** about twice as many loose crumbs land on the board.
+  - **Kept:** the soft sparkle and the matte look, with no shine.
+
+  Re-rendered only `output/previews/002_kinetic_sand/preview_b.png` and `preview_clip.mp4` (qc PASS). preview_a, c and d still show the first version of the material.
+
 ## Next
 
-1. **Your judgement:** the video #002 previews in `output/previews/002_kinetic_sand/`.
+1. **Your judgement:** the new #002 preview_b and preview_clip (sand material v2).
 2. Then the full render of #002: about 2 h at 2.9 s a frame, with no physics needed. Run it with `produce.py --full`; the cleanup runs after every video.
 3. Post video #001.
 4. The full soap render with all the template fixes (test_0005), when wanted.

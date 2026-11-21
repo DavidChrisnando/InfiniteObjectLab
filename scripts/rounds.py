@@ -369,6 +369,54 @@ def lines_material(name, outer_spec, rd, size):
     return mat
 
 
+def crumbly_edges(mat, rd, size, cfg):
+    """Granular materials (kinetic sand, 22 Nov 2026): along the edges of every cut face the
+    sand breaks up, a ragged border of missing grains, so cube edges look crumbly and uneven
+    instead of machined. Feeds the grain shader's "GrainPitsExtra" node (materials.add_grain).
+    Only on the inside material, so the uncut bar's skin never shows the grid."""
+    nt = mat.node_tree
+    extra = nt.nodes.get("GrainPitsExtra")
+    if extra is None:
+        return
+    X, W, H = size
+
+    def M(op, x, y=None):
+        n = nt.nodes.new("ShaderNodeMath")
+        n.operation = op
+        for i, v in enumerate((x, y)):
+            if v is None:
+                continue
+            if isinstance(v, (int, float)):
+                n.inputs[i].default_value = v
+            else:
+                nt.links.new(v, n.inputs[i])
+        return n.outputs[0]
+    attr = nt.nodes.new("ShaderNodeAttribute")
+    attr.attribute_name = "rest"
+    sep = nt.nodes.new("ShaderNodeSeparateXYZ")
+    nt.links.new(attr.outputs["Vector"], sep.inputs[0])
+    ds = []
+    for axis, origin, sign, step in (("Z", H, -1, H / (rd["h"] + 1)), ("Y", -W / 2, 1, W / (rd["v"] + 1)),
+                                     ("X", X / 2, -1, X / (rd["cross"] + 1))):
+        t = M("DIVIDE", M("MULTIPLY", M("SUBTRACT", sep.outputs[axis], origin), sign), step)
+        ds.append(M("ABSOLUTE", M("MULTIPLY", M("SUBTRACT", t, M("ROUND", t)), step)))
+    dmin = M("MINIMUM", M("MINIMUM", ds[0], ds[1]), ds[2])
+    dmax = M("MAXIMUM", M("MAXIMUM", ds[0], ds[1]), ds[2])
+    second = M("SUBTRACT", M("SUBTRACT", M("ADD", M("ADD", ds[0], ds[1]), ds[2]), dmin), dmax)
+    cell = min(rd["cell_mm"]) / 1000
+    e = cfg.get("edge", 0.09) * cell                     # how far in from the edge it crumbles
+    zone = nt.nodes.new("ShaderNodeMapRange")
+    zone.inputs["From Min"].default_value, zone.inputs["From Max"].default_value = 0.0, e
+    zone.inputs["To Min"].default_value, zone.inputs["To Max"].default_value = 1.0, 0.0
+    nt.links.new(second, zone.inputs["Value"])
+    noise = nt.nodes.new("ShaderNodeTexNoise")
+    noise.inputs["Scale"].default_value = 1.0 / max(0.0004, 0.5 * e)
+    noise.inputs["Detail"].default_value = 3.0
+    nt.links.new(attr.outputs["Vector"], noise.inputs["Vector"])
+    ragged = M("GREATER_THAN", M("ADD", M("MULTIPLY", zone.outputs["Result"], 0.55), noise.outputs["Fac"]), 0.9)
+    nt.links.new(M("MULTIPLY", ragged, cfg.get("strength", 0.6)), extra.inputs[1])     # lighter than a hole
+
+
 FLASH_FADE = (1.0, 0.55, 0.25)       # brightness of the stroke flash 0, 1 and 2 frames after the cut
 KIND_KEY = {"H": "Kh", "V": "Kv", "X": "Kc"}
 
@@ -927,6 +975,9 @@ def main():
         outer = lines_material(f"R{rd['round']}_Skin", recipe["material"]["outer"], rd, size)
         inside = materials.inside_from_recipe(f"R{rd['round']}_Inside", recipe["material"]["inside"],
                                               inside_half, (0, 0, H / 2))
+        crumbly = recipe["material"].get("crumbly")
+        if crumbly:
+            crumbly_edges(inside, rd, size, crumbly)
         obj, rest, pid = join_pieces(f"Round{rd['round']}", pieces, size, roundness, outer, inside, coll)
         centres = np.array([p["verts"].mean(axis=0) for p in pieces])
         n_real = len(pieces)
@@ -965,6 +1016,24 @@ def main():
             cobj = powder_round._points_object(f"Crumbs{rd['round']}", grain, cmat, coll)
             built[rd["round"]]["crumbs"] = (cobj, np.array(P), np.array(F), rng.uniform(0, 6.28, (n, 3)),
                                             rng.uniform(0.6, 1.3, n), rng.random(n))
+        if crumbly:
+            # once a cube has landed, its corners settle a little out of true (over 6 frames,
+            # so nothing pops): soft sand, not machined blocks
+            rng2 = np.random.default_rng(9 + rd["round"])
+            cell = min(rd["cell_mm"]) / 1000
+            # a smooth, gentle warp per cube (a few long waves across it), never point by point:
+            # moving each point on its own made rounded faces spiky (first try)
+            rel0 = (rest - centres[pid]) / cell
+            npc = len(pieces)
+            jit = np.zeros_like(rest)
+            for _ in range(3):
+                w = rng2.normal(0, 2.2, (npc, 3, 3))           # wave directions, per cube and axis
+                ph = rng2.uniform(0, 2 * math.pi, (npc, 3))
+                amp = rng2.normal(0, crumbly.get("jitter", 0.045) * cell / 1.7, (npc, 3))
+                arg = np.einsum("nj,naj->na", rel0, w[pid]) + ph[pid]
+                jit += amp[pid] * np.sin(arg)
+            land = np.array([r[0] for r in _release_plan(rd, pieces)], dtype=float) + 4
+            built[rd["round"]]["jit"] = (jit, land)
             print(f"[rounds] round {rd['round']}: {n} crumbs", flush=True)
     bpy.data.objects.remove(bar)
 
@@ -1027,6 +1096,10 @@ def main():
             else:
                 i = f - rd["fall_start"]
                 R = b["rot"][:, i][b["pid"]]
+                if "jit" in b:
+                    jit, land = b["jit"]
+                    k = np.clip((f - land[b["pid"]]) / 6.0, 0, 1)
+                    rel = rel + jit * k[:, None]
                 co = np.einsum("nij,nj->ni", R, rel) + b["pos"][:, i][b["pid"]]
             b["obj"].data.vertices.foreach_set("co", co.ravel())
             b["obj"].data.update()
