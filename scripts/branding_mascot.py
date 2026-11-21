@@ -47,6 +47,9 @@ VARIANTS = {
     "e":  {"body": PINK_WARM, "bg": BG_MINT, "uncut": True, "props": ["goggles", "coat", "arm_sleeve", "lab_knife"]},
     "e2": {"body": PINK_WARM, "bg": BG_MINT, "uncut": True, "props": ["goggles", "coat", "arm_sleeve", "clipboard"]},
     "d":  {"body": PINK_WARM, "bg": BG_MINT, "uncut": True, "props": ["chef_hat", "arm", "chef_knife"]},
+    # the final profile picture (21 Nov 2026): mascot e with a proper coat and a brighter knife
+    "profile": {"body": PINK_WARM, "bg": BG_MINT, "uncut": True,
+                "props": ["goggles", "coat2", "arm_sleeve", "lab_knife", "bright_blade"]},
 }
 
 # the cut: a slightly tilted plane across the cube's top, passing above the eyes
@@ -249,7 +252,7 @@ def eyes_only(dark, z=0.09):
     return objs
 
 
-def band(src_mesh, z0, z1, grow, mat, name, keep=None):
+def band(src_mesh, z0, z1, grow, mat, name, keep=None, splits=()):
     """A ring of the cube's skin between heights z0 and z1, grown outward a little (strap, coat)."""
     bm = bmesh.new()
     bm.from_mesh(src_mesh)
@@ -260,6 +263,9 @@ def band(src_mesh, z0, z1, grow, mat, name, keep=None):
         r = math.hypot(v.co.x, v.co.y) or 1
         v.co.x *= 1 + grow / r * 0.5 * 2
         v.co.y *= 1 + grow / r * 0.5 * 2
+    for co, no in splits:        # cut big faces first, so keep() can remove just part of them
+        geom = list(bm.verts) + list(bm.edges) + list(bm.faces)
+        bmesh.ops.bisect_plane(bm, geom=geom, plane_co=co, plane_no=no)
     if keep:
         bmesh.ops.delete(bm, geom=[f for f in bm.faces if not keep(f.calc_center_median())], context="FACES")
     o = _mesh_obj(name, bm, mat, smooth=True)
@@ -312,6 +318,60 @@ def stub_arm(mat_sleeve, mat_hand, hand=(0.8, -0.2, 0.0)):
     objs = _capsule("Arm", (0.42, -0.08, -0.16), hand, 0.06, mat_sleeve)
     objs.append(_sphere("Hand", hand, 0.078, mat_hand))
     return objs
+
+
+def lab_coat2(src, white, trim):
+    """The final coat: it comes up higher, with a collar rising up the sides of the cube,
+    longer lapels and a small chest pocket. Open in a V at the front for the face."""
+    def front_v(c):
+        return not (c.y < -0.3 and abs(c.x) < 0.9 * (c.z + 0.43))
+    # the V's two edges, x = +-0.9 (z + 0.43), split the big front face before the V is cut out
+    v_edges = [((0.387, 0, 0), (1, 0, -0.9)), ((-0.387, 0, 0), (1, 0, 0.9)), ((0, 0, 0), (1, 0, 0))]
+    objs = [band(src, -0.505, -0.06, 0.02, white, "Coat", front_v, splits=v_edges)]
+    # collar: a raised rim on the sides and back, standing a little proud of the coat
+    objs.append(band(src, -0.10, 0.04, 0.05, white, "Collar",
+                     keep=lambda c: not (c.y < -0.25 and abs(c.x) < 0.36)))
+    for sgn in (-1, 1):
+        pts = [(sgn * 0.075, -0.39), (sgn * 0.265, -0.10), (sgn * 0.335, -0.125), (sgn * 0.235, -0.28)]
+        if sgn < 0:
+            pts = pts[::-1]
+        lap = _flat_shape("Lapel", pts, 0.014, white, -0.546, smooth=False)
+        bev = lap.modifiers.new("soft", "BEVEL")
+        bev.width, bev.segments = 0.006, 3
+        objs.append(lap)
+    # a small chest pocket on the character's right (viewer's left), with a stitched top edge
+    objs.append(surface_patch(src, -0.24, -0.13, -0.42, -0.34, 0.044, 0.008, white, "Pocket"))
+    objs.append(surface_patch(src, -0.24, -0.13, -0.352, -0.342, 0.053, 0.002, trim, "PocketEdge"))
+    return objs
+
+
+def surface_patch(src_mesh, x0, x1, z0, z1, lift, thick, mat, name):
+    """A patch of the cube's front skin (x0..x1, z0..z1), lifted off it along its normals:
+    something sewn on that follows the cube's curve instead of floating off it."""
+    bm = bmesh.new()
+    bm.from_mesh(src_mesh)
+    for co, no, inner in (((x0, 0, 0), (1, 0, 0), True), ((x1, 0, 0), (1, 0, 0), False),
+                          ((0, 0, z0), (0, 0, 1), True), ((0, 0, z1), (0, 0, 1), False)):
+        geom = list(bm.verts) + list(bm.edges) + list(bm.faces)
+        bmesh.ops.bisect_plane(bm, geom=geom, plane_co=co, plane_no=no, clear_inner=inner, clear_outer=not inner)
+    bmesh.ops.delete(bm, geom=[f for f in bm.faces if f.calc_center_median().y > -0.2], context="FACES")
+    bm.normal_update()
+    for v in bm.verts:
+        v.co += v.normal * lift
+    o = _mesh_obj(name, bm, mat, smooth=True)
+    sol = o.modifiers.new("thick", "SOLIDIFY")
+    sol.thickness = thick
+    sol.offset = 1.0
+    bev = o.modifiers.new("soft", "BEVEL")
+    bev.width, bev.segments = 0.003, 2
+    return o
+
+
+def blade_highlight(glow, hand):
+    """A thin bright streak along the blade, so the knife reads at small sizes."""
+    x0, z0, y = hand[0], hand[2], hand[1] - 0.09
+    pts = [(x0 - 0.013, z0 + 0.10), (x0 - 0.003, z0 + 0.10), (x0 - 0.003, z0 + 0.33), (x0 - 0.013, z0 + 0.31)]
+    return [_flat_shape("BladeHighlight", pts, 0.002, glow, y + 0.0)]
 
 
 def knife(silver, handle_mat, hand, chef=False):
@@ -424,6 +484,8 @@ def character(v, src):
         lb.inputs["Alpha"].default_value = 0.85
         parts += goggles(src, material("Rim", TEAL_DARK, rough=0.3, sss=0.0, coat=0.5), lens,
                          material("Strap", TEAL_DARK, rough=0.5, sss=0.0, coat=0.0))
+    if "coat2" in props:
+        parts += lab_coat2(src, white, material("Trim", (0.55, 0.6, 0.6), rough=0.6, sss=0.0, coat=0.0))
     if "coat" in props:
         parts += lab_coat(src, white)
     if "arm_sleeve" in props:
@@ -433,6 +495,19 @@ def character(v, src):
     silver = material("Silver", SILVER, rough=0.12, sss=0.0, coat=0.0)
     silver.node_tree.nodes["Principled BSDF"].inputs["Metallic"].default_value = 1.0
     handle = material("Handle", HANDLE, rough=0.4, sss=0.0, coat=0.3)
+    if "bright_blade" in props:
+        # brighter clean silver: less mirror (it reflected the mint background as grey),
+        # a soft white glow, and a highlight streak
+        sb = silver.node_tree.nodes["Principled BSDF"]
+        sb.inputs["Metallic"].default_value = 0.55
+        sb.inputs["Roughness"].default_value = 0.18
+        sb.inputs["Emission Color"].default_value = (0.92, 0.94, 0.97, 1)
+        sb.inputs["Emission Strength"].default_value = 0.35
+        glow = material("BladeGlow", (1, 1, 1), rough=0.3, sss=0.0, coat=0.0)
+        gb = glow.node_tree.nodes["Principled BSDF"]
+        gb.inputs["Emission Color"].default_value = (1, 1, 1, 1)
+        gb.inputs["Emission Strength"].default_value = 2.0
+        parts += blade_highlight(glow, hand)
     if "lab_knife" in props:
         parts += knife(silver, handle, hand)
     if "chef_knife" in props:
@@ -444,6 +519,10 @@ def character(v, src):
     if "chef_hat" in props:
         parts += chef_hat(white)
     return parts
+
+
+def file_name(key):
+    return "profile" if key == "profile" else f"mascot_{key}"
 
 
 def render_variant(key, v):
@@ -508,7 +587,7 @@ def render_variant(key, v):
     raw = os.path.join(OUT, f"_raw_{key}.png")
     sc.render.filepath = raw
     bpy.ops.render.render(write_still=True)
-    rr = composite(raw, os.path.join(OUT, f"mascot_{key}.png"), bg)
+    rr = composite(raw, os.path.join(OUT, f"{file_name(key)}.png"), bg)
     os.remove(raw)
     return rr
 
@@ -595,5 +674,5 @@ if __name__ == "__main__":
             v["dist"] = v.get("dist", 6.0) * rr / 0.62
             render_variant(key, v)
     for key in wanted:
-        preview(os.path.join(OUT, f"mascot_{key}.png"), os.path.join(OUT, f"mascot_{key}_preview110.png"))
+        preview(os.path.join(OUT, f"{file_name(key)}.png"), os.path.join(OUT, f"{file_name(key)}_preview110.png"))
     print(f"[mascot] saved in {OUT}", flush=True)

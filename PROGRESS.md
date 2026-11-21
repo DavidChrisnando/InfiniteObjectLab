@@ -134,10 +134,11 @@ Gate: one full video (72 to 75 s, six rounds) passes every check and I would pos
 
 - 21 Nov 2026: **Mascot set 2** in `output/branding/`: `mascot_e.png` (scientist: goggles, lab coat, small knife), `mascot_e2.png` (scientist with a clipboard), `mascot_d.png` (chef: hat and chef knife). All are uncut, bright warm pink, with a big open grin on soft mint, and have 110 px circle previews. They reach 61 to 66% of the way from the centre (limit 70%). The goggle lenses are drawn as a white glint, because a see-through lens greyed the eyes.
 
+- 21 Nov 2026: **Final mascot: e, the scientist. Profile picture: `output/branding/profile.png`** (1080 x 1080) and `profile_preview110.png`. Two tweaks from mascot e: the coat comes up higher (collar up the sides, longer lapels, a small pocket with a stitched edge), and the knife blade is a brighter clean silver with a white highlight streak. Everything else is the same. Made by `scripts/branding_mascot.py -- profile`.
+
 ## Next
 
 1. **Your judgement:** round 6 clip v2 (the horizontal pass); everything else in the clip is approved.
-1b. **Your pick:** a mascot for the profile picture (a, b, c, e, e2 or d).
 2. Post video #1 (`output/2026-11-21/001_soap_vs_1000_cuts.mp4`).
 3. If the clip is approved: the full render of test_0005 (the template fixes; about 2 h 10 min), then a second object.
 4. `produce.py` for the round format (whole queue overnight, finished videos into `output/YYYY-MM-DD/`).
