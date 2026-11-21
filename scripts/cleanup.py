@@ -46,8 +46,9 @@ def targets(video_dir, recipe_name):
     """Everything cleanup would delete, as a list of paths."""
     video_dir = os.path.abspath(video_dir)
     out = [os.path.join(video_dir, d) for d in ("frames", "qc_frames") if os.path.isdir(os.path.join(video_dir, d))]
-    if os.path.isfile(os.path.join(video_dir, "scene.blend")):
-        out.append(os.path.join(video_dir, "scene.blend"))
+    for nm in ("scene.blend", "scene.blend1"):     # .blend1 = Blender's backup when a run is resumed
+        if os.path.isfile(os.path.join(video_dir, nm)):
+            out.append(os.path.join(video_dir, nm))
     tests = os.path.join(PROJECT, "output", "tests")
     if os.path.isdir(tests):
         for d in sorted(os.listdir(tests)):
@@ -67,7 +68,7 @@ def targets(video_dir, recipe_name):
                         dirs.remove(sub)
                 # preview folders are kept for review (your rule, 22 Nov 2026): only their frames and
                 # scene dumps go; preview videos and stills stay
-                out += [os.path.join(root, f) for f in files if f == "scene.blend"]
+                out += [os.path.join(root, f) for f in files if f in ("scene.blend", "scene.blend1")]
     return out
 
 

@@ -172,6 +172,52 @@ COUNTER = {
     "number_size": 150,
 }
 
+# Username tag (22 Nov 2026): on every video, the whole video, just under the CUTS number.
+# Poppins Medium is kept in library/fonts so the pipeline doesn't depend on installed fonts.
+TAG = {
+    "text": "@infiniteobjectlab",
+    "font": os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                         "library", "fonts", "Poppins-Medium.otf"),
+    "size_px": 34,
+    "alpha": 0.65,           # white at 65% opacity
+    "top_px": 378,           # top of the text, px from the top of the 1080 x 1920 frame
+    "shadow_alpha": 0.35,    # soft black shadow, 35%
+    "shadow_down_px": 2,     # 2 px straight down
+    "channel": 9,            # above the counter (channels 2 to 7)
+}
+
+
+def _tag(strips, length, k):
+    """Adds the @infiniteobjectlab tag for the whole video. k = frame width / 1080."""
+    if not os.path.isfile(TAG["font"]):
+        raise SystemExit(f"finish: the tag font is missing: {TAG['font']}. "
+                         "Copy Poppins-Medium.otf into library/fonts/ (it's free from Google Fonts).")
+    font = bpy.data.fonts.load(TAG["font"], check_existing=True)
+    t = strips.new_effect(name="username_tag", type="TEXT", channel=TAG["channel"],
+                          frame_start=1, length=length)
+    t.text = TAG["text"]
+    t.font = font
+    t.font_size = TAG["size_px"] * k
+    t.color = (1.0, 1.0, 1.0, TAG["alpha"])
+    # Blender's TOP anchor leaves a gap above the letters (measured 13 px at 34 px, 22 Nov 2026),
+    # so the box is moved up by that much and the top of the "@", "b", "f", "l" and "j" lands on top_px
+    gap = 13 / 34 * TAG["size_px"]
+    t.location = (0.5, 1 - (TAG["top_px"] - gap) / 1920)
+    t.alignment_x = "CENTER"
+    t.anchor_x = "CENTER"
+    t.anchor_y = "TOP"
+    t.blend_type = "ALPHA_OVER"
+    t.use_shadow = True
+    t.shadow_color = (0, 0, 0, TAG["shadow_alpha"])
+    # shadow_offset is a fraction of the font size; angle 90 degrees = straight down
+    for attr, val in (("shadow_offset", TAG["shadow_down_px"] / TAG["size_px"]),
+                      ("shadow_angle", math.radians(90)), ("shadow_blur", 0.35)):
+        try:
+            setattr(t, attr, val)
+        except (AttributeError, TypeError):
+            pass
+    return t
+
 
 def _shadow(t, k):
     """Soft dark shadow so white numbers read on the light wall and on the board."""
@@ -222,6 +268,7 @@ def make_video_counter(frames_dir, first, last, fps, width, height, rows, mp4_pa
             t = _text(strips, f"{key}_{n}", text, ch + (n % 2), a, b, 0.5, y,
                       L["number_size"] * k, WHITE, inter, bold=True)   # Inter: DejaVu's dotted 0 read as "θ"
             _shadow(t, k)
+    _tag(strips, length, k)
     # sounds from the cut log (audio_mix.py); audio = (rounds, sound profile)
     audio_log = None
     if audio:

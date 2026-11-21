@@ -69,6 +69,7 @@ ap.add_argument("--samples", type=int, default=None)
 ap.add_argument("--out", default=None)
 ap.add_argument("--no-render", action="store_true")
 ap.add_argument("--keep-frames", action="store_true")
+ap.add_argument("--resume", action="store_true")   # round format: keep saved frames, render the rest
 args = ap.parse_args(argv)
 
 # ---- round-format recipes (six rounds, 21 Nov 2026 on) are made by rounds.py. After every
@@ -83,7 +84,8 @@ if "rounds" in _peek:
     _out = args.out or os.path.join(PROJECT, "output",
                                     datetime.date.today().isoformat() if args.full else "previews", _name)
     _argv = [args.recipe, "--rounds", ",".join(str(i + 1) for i in range(len(_peek["rounds"]))),
-             "--out", _out] + (["--keep-frames"] if args.keep_frames else [])
+             "--out", _out] + (["--keep-frames"] if args.keep_frames else []) \
+        + (["--resume"] if args.resume else [])
     if not args.full:
         _argv.append("--preview")
     if args.samples:

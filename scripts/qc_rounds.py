@@ -25,6 +25,88 @@ import datetime
 PROJECT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
+def _tag_checks(movie, frames_dir, first, last, full):
+    """TAG: the @infiniteobjectlab tag (22 Nov 2026).
+    1. settings: the finish scene's tag has the right text, font, size, opacity, place and
+       lasts the whole video;
+    2. pixels: on the first, middle and last frame of the MP4, the tag area is visibly
+       different from the rendered frame underneath (the tag is really there), while an
+       empty area just below it is not (so it isn't just compression noise)."""
+    import math
+    import numpy as np
+    import finish
+    T, out = finish.TAG, []
+    fin = bpy.data.scenes.get("Finish")
+    strips = fin and fin.sequence_editor and (fin.sequence_editor.strips if hasattr(fin.sequence_editor, "strips")
+                                              else fin.sequence_editor.sequences)
+    t = strips.get("username_tag") if strips else None
+    if t is None:
+        out.append(("TAG settings", fin is None,
+                    "not checked: the picture was reused (remix)" if fin is None else "no tag in the video"))
+    else:
+        k = fin.render.resolution_x / 1080
+        gap = 13 / 34 * T["size_px"]
+        problems = [p for p, ok in (
+            ("text", t.text == T["text"]),
+            ("font", os.path.basename(t.font.filepath) == os.path.basename(T["font"])),
+            ("size", abs(t.font_size - T["size_px"] * k) < 0.01),
+            ("opacity", abs(t.color[3] - T["alpha"]) < 0.01 and tuple(t.color[:3]) == (1, 1, 1)),
+            ("position", abs(t.location[0] - 0.5) < 1e-6 and abs(t.location[1] - (1 - (T["top_px"] - gap) / 1920)) < 1e-6),
+            ("shadow", t.use_shadow and abs(t.shadow_color[3] - T["shadow_alpha"]) < 0.01
+             and abs(getattr(t, "shadow_angle", math.radians(90)) - math.radians(90)) < 0.01),
+            ("whole video", t.frame_final_start == 1 and t.frame_final_end >= last - first + 2),
+        ) if not ok]
+        out.append(("TAG settings", not problems,
+                    f"{T['text']}, Poppins Medium {T['size_px']} px, white {int(T['alpha'] * 100)}%, top at y={T['top_px']}, "
+                    "whole video" if not problems else "wrong: " + ", ".join(problems)))
+    if not full:
+        out.append(("TAG on screen", True, "not checked: preview size"))
+        return out
+
+    def pixels(path):
+        im = bpy.data.images.load(path)
+        w, h = im.size
+        px = np.array(im.pixels[:]).reshape(h, w, 4)[::-1, :, :3] * 255
+        bpy.data.images.remove(im)
+        return px
+    # read frames back from the MP4 in a scene of its own, rendered as a one-frame "animation"
+    # (the same way remix.py reads back; reusing the qc scene gave black frames)
+    rb = bpy.data.scenes.new("TagReadBack")
+    rb.render.fps = 30
+    rb.render.resolution_x, rb.render.resolution_y, rb.render.resolution_percentage = 1080, 1920, 100
+    rb.view_settings.view_transform = "Standard"          # same colours as the finish scene
+    rb.render.use_sequencer = True
+    rb.render.image_settings.file_format = "PNG"
+    rb.render.image_settings.color_mode = "RGB"
+    red = rb.sequence_editor_create()
+    (red.strips if hasattr(red, "strips") else red.sequences).new_movie("m", movie.filepath, channel=1, frame_start=1)
+    tmp_dir = os.path.join(os.path.dirname(frames_dir), "_tag_check")
+    os.makedirs(tmp_dir, exist_ok=True)
+    rb.render.filepath = os.path.join(tmp_dir, "m_####")
+    rb.render.use_file_extension = True
+    n = last - first + 1
+    bad = []
+    for j in (1, n // 2, n):
+        raw = os.path.join(frames_dir, f"f_{first + j - 1:04d}.png")
+        if not os.path.isfile(raw):
+            bad.append(f"frame {j}: rendered frame missing")
+            continue
+        rb.frame_start = rb.frame_end = j
+        bpy.ops.render.render(animation=True, scene=rb.name)
+        d = np.abs(pixels(os.path.join(tmp_dir, f"m_{j:04d}.png")) - pixels(raw)).mean(2)
+        top = T["top_px"]
+        tag_px = int((d[top - 2:top + 42, 360:720] > 12).sum())          # where the tag is
+        empty_px = int((d[top + 62:top + 106, 360:720] > 12).sum())      # same size area below it
+        if tag_px < 1000 or empty_px > 150:
+            bad.append(f"frame {j}: {tag_px} changed pixels in the tag area, {empty_px} below it")
+    bpy.data.scenes.remove(rb)
+    if not bad:
+        shutil.rmtree(tmp_dir)   # kept when the check fails, so the frames read back can be looked at
+    out.append(("TAG on screen", not bad, "tag visible on the first, middle and last frame of the MP4"
+                if not bad else "; ".join(bad)))
+    return out
+
+
 def check(out_dir, rounds, rows, hits, frames_dir, first, last, mp4, full, audio_log=None, whole_video=None):
     import rounds_plan
     res = []
@@ -76,6 +158,8 @@ def check(out_dir, rounds, rows, hits, frames_dir, first, last, mp4, full, audio
         add("VIDEO length", 62 < secs <= 75, f"{secs:.1f} s (needs over 62 s, at most 75)")
     else:
         res.append(("VIDEO length", True, f"not checked: test of rounds {[r['round'] for r in rounds]} only"))
+
+    res += _tag_checks(st, frames_dir, first, last, full)
 
     pngs = sorted(f for f in os.listdir(frames_dir) if f.endswith(".png"))
     black, runs, run, prev = [], [], 0, None

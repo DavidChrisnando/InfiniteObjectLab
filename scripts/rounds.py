@@ -893,6 +893,24 @@ def simulate_fall(pieces, centres, rd, size, cache_dir, seed=7):
     return pos, rot
 
 
+def _png_complete(path):
+    """True if a saved frame is whole: a PNG ends with an IEND block, so a file cut off by a
+    crash or restart doesn't have one. Half-written frames are deleted so they get rendered again."""
+    if not os.path.isfile(path):
+        return False
+    try:
+        with open(path, "rb") as fh:
+            head = fh.read(8)
+            fh.seek(-12, 2)
+            ok = head == b"\x89PNG\r\n\x1a\n" and b"IEND" in fh.read()
+    except OSError:
+        ok = False
+    if not ok:
+        os.remove(path)
+        print(f"[render] resume: deleted half-written frame {os.path.basename(path)}", flush=True)
+    return ok
+
+
 # ---------------------------------------------------------------- main
 def main():
     argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
@@ -907,6 +925,8 @@ def main():
     ap.add_argument("--out")
     ap.add_argument("--no-render", action="store_true")
     ap.add_argument("--keep-frames", action="store_true")
+    # --resume: after a crash or restart, keep the frames already saved and render only the rest
+    ap.add_argument("--resume", action="store_true")
     args = ap.parse_args(argv)
 
     recipe = json.load(open(args.recipe))
@@ -1161,13 +1181,22 @@ def main():
     if args.frames:
         a, b = (int(x) for x in args.frames.split("-"))
     t = time.perf_counter()
+    done = 0
+    if args.resume:
+        kept = [f for f in range(a, b + 1) if _png_complete(os.path.join(frames_dir, f"f_{f:04d}.png"))]
+        print(f"[render] resume: {len(kept)} complete frames kept, {b - a + 1 - len(kept)} to render", flush=True)
+        kept = set(kept)
     for f in range(a, b + 1):
+        path = os.path.join(frames_dir, f"f_{f:04d}.png")
+        if args.resume and f in kept:
+            continue
         set_frame(f)
-        r.filepath = os.path.join(frames_dir, f"f_{f:04d}.png")
+        r.filepath = path
         bpy.ops.render.render(write_still=True)
-        if (f - a + 1) % 30 == 0:
+        done += 1
+        if done % 30 == 0:
             el = time.perf_counter() - t
-            print(f"[render] {f - a + 1}/{b - a + 1} frames, {el / (f - a + 1):.2f} s per frame", flush=True)
+            print(f"[render] {f - a + 1}/{b - a + 1} frames ({done} this run), {el / done:.2f} s per frame", flush=True)
     render_s = time.perf_counter() - t
     mp4 = os.path.join(out_dir, f"{name}.mp4")
     w_px = round(1080 * r.resolution_percentage / 100)
@@ -1180,8 +1209,8 @@ def main():
     import qc_rounds
     report = qc_rounds.check(out_dir, rounds, rows, hits, frames_dir, a, b, mp4, full=not args.preview,
                              audio_log=audio_log, whole_video=len(rounds) == len(plan))
-    timing = {"render_s": round(render_s, 1), "s_per_frame": round(render_s / (b - a + 1), 2),
-              "frames": b - a + 1, "samples": scene.eevee.taa_render_samples,
+    timing = {"render_s": round(render_s, 1), "s_per_frame": round(render_s / max(done, 1), 2),
+              "frames": b - a + 1, "frames_rendered_this_run": done, "samples": scene.eevee.taa_render_samples,
               "total_s": round(time.perf_counter() - T0, 1), "qc_passed": report["passed"]}
     json.dump(timing, open(os.path.join(out_dir, "timing.json"), "w"), indent=2)
     print(f"[rounds] timing: {timing}", flush=True)
