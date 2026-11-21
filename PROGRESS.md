@@ -130,9 +130,12 @@ Gate: one full video (72 to 75 s, six rounds) passes every check and I would pos
 
 - 21 Nov 2026: **Round 6 clip v2: `output/tests/clip_r6/round6_test_clip_v2.mp4`** (qc PASS). Your note on v1 was that the knife looked like an upright blade beside the bar. Horizontal cuts now use a flat blade along the bar's length that slides in from behind, right through the soap, with the tip and heel showing at the two ends; it never covers the front. The camera did not need to move. Clip v1 is kept in `output/tests/clip_r6_v1/`.
 
+- 21 Nov 2026: **Channel mascot: 3 profile picture options** in `output/branding/`: `mascot_a.png` (pink cube on soft mint), `mascot_b.png` (mint cube on soft pink), `mascot_c.png` (as a, split open along the cut). Each is 1080 x 1080, with a 110 x 110 circle-cropped preview (`*_preview110.png`). The cube reaches 57% of the way from the centre, inside the 70% safe circle. Made by `scripts/branding_mascot.py` in an empty scene; the template and video #1 were not touched.
+
 ## Next
 
 1. **Your judgement:** round 6 clip v2 (the horizontal pass); everything else in the clip is approved.
+1b. **Your pick:** mascot a, b or c for the profile picture.
 2. Post video #1 (`output/2026-11-21/001_soap_vs_1000_cuts.mp4`).
 3. If the clip is approved: the full render of test_0005 (the template fixes; about 2 h 10 min), then a second object.
 4. `produce.py` for the round format (whole queue overnight, finished videos into `output/YYYY-MM-DD/`).
