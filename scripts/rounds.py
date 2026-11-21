@@ -1182,10 +1182,12 @@ def main():
                 done = [c for rd in rounds for c in rd["cut_list"] if c["kind"] == "X" and c["frame"] <= f
                         and rd["start"] <= f <= rd["end"]]
                 fx = done[-1]["pos"] if done else X / 2
-                aim.location = (fx, 0, H * 0.45)
-                d, cy, ce = 0.085, math.radians(35), math.radians(38)
-                cam.location = (fx + d * math.cos(ce) * math.sin(cy), -d * math.cos(ce) * math.cos(cy),
-                                H * 0.45 + d * math.sin(ce))
+                # aim just past the cut face, at the freed cubes' side, from the front right
+                ax, az = fx + 0.006, H * 0.35
+                aim.location = (ax, 0, az)
+                d, cy, ce = 0.14, math.radians(40), math.radians(30)
+                cam.location = (ax + d * math.cos(ce) * math.sin(cy), -d * math.cos(ce) * math.cos(cy),
+                                az + d * math.sin(ce))
             bpy.context.view_layer.update()
             set_frame(f)
             r.filepath = os.path.join(out_dir, f"still_{f:04d}{'c' if close else ''}.png")

@@ -77,16 +77,16 @@
     },
     "sound_profile": "soft",
     "material": {
-        "_about": "Milk chocolate v1 (22 Nov 2026): warm brown with a soft satin sheen (not mirror shiny); cut faces slightly lighter, matte, fine dense texture; crisp cube edges with a tiny chip on some corners; no settle warp (solid); a few small shavings; finale a fine dark cocoa powder pile, matte, no sparkle.",
+        "_about": "Milk chocolate v2 (v1 read as caramel/clay: too orange and light) (22 Nov 2026): warm brown with a soft satin sheen (not mirror shiny); cut faces slightly lighter, matte, fine dense texture; crisp cube edges with a tiny chip on some corners; no settle warp (solid); a few small shavings; finale a fine dark cocoa powder pile, matte, no sparkle.",
         "outer": {
             "color": [
-                0.16,
-                0.052,
-                0.016
+                0.068,
+                0.03,
+                0.013
             ],
-            "roughness": 0.36,
-            "coat": 0.18,
-            "coat_roughness": 0.32,
+            "roughness": 0.3,
+            "coat": 0.35,
+            "coat_roughness": 0.25,
             "subsurface": 0.0,
             "grain": {
                 "scale_mm": 0.12,
@@ -104,25 +104,25 @@
             "layers": [
                 {
                     "color": [
-                        0.075,
-                        0.026,
-                        0.009
+                        0.04,
+                        0.018,
+                        0.008
                     ],
                     "until": 0.995
                 },
                 {
                     "color": [
-                        0.25,
-                        0.092,
-                        0.034
+                        0.105,
+                        0.048,
+                        0.023
                     ],
                     "until": 0.7
                 },
                 {
                     "color": [
-                        0.25,
-                        0.092,
-                        0.034
+                        0.105,
+                        0.048,
+                        0.023
                     ]
                 }
             ],
