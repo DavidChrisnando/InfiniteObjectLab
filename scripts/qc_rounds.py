@@ -101,6 +101,7 @@ def check(out_dir, rounds, rows, hits, frames_dir, first, last, mp4, full, audio
     import audio_mix
     res += audio_mix.check(audio_log, [rd for rd in rounds if first <= rd["start"] <= last], mp4)
 
+    res = [(n, bool(ok), str(d)) for n, ok, d in res]   # numpy True/False -> plain, so JSON can save them
     passed = all(ok for _, ok, _ in res)
     lines = [f"QC report for {os.path.basename(out_dir)}: {'PASS' if passed else 'FAIL'}", ""]
     lines += [f"{'PASS' if ok else 'FAIL'}  {n}: {d}" for n, ok, d in res]

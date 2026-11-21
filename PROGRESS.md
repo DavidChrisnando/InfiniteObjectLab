@@ -84,14 +84,27 @@ Gate: one full video (72 to 75 s, six rounds) passes every check and I would pos
   3. Powder colour is 55% pink, 20% cream, 25% mint. The real soap is mostly mint inside, but pink and mint grains blend into grey at powder size.
   4. The side light is only used for the powder rounds (4 to 6). Rounds change with a hard cut, so it shouldn't read as a lighting jump, but watch for it when we see the full video.
 
+- 21 Nov 2026 (session 6): **First full six-round video, with sound: `output/tests/full/test_0003_rounds.mp4`** (73.5 s, 49 MB). **qc: PASS on all 24 checks.** It covers all 1,910 cuts, the counter on every frame, the CUBES of rounds 1 to 3 against the real cubes, the length, size and fps, no black or frozen frames, one sound per knife stroke, the loudness and the silence between passes. The frames were deleted afterwards.
+  - Your fixes: round 2's heap is taller and tighter, so it stays clear of the frame edges. After its last cut the knife leaves to the left, so it no longer passes behind the CUTS number. The pink shell is thicker, so round 1's cubes show more pink.
+  - Round 3: 30,024 real cubes falling row by row. Round 6 powder is 70% pink, keeping the soft cone and loose grains.
+  - Rounds 4 to 6 in motion: the bar loses a slab at each cross cut, grains pour off, and the mound grows behind the knife. The fast rounds use a motion-blurred knife with at most one stroke every 2 frames. That stroke can pass through several cut lines at once, so the count still ends at exactly 1,000.
+  - Ending: a 2.5 s hold on the powder. The side light fades out in the last second, so the jump back to round 1's first frame is seamless.
+  - **Sound v4** (see DECISIONS.md): one dry wooden chop per knife stroke. `wood_tick` is used at 8 or more cuts a second and `wood_chop` below that. There is nothing underneath and true silence between passes. Mastered to -15 LUFS with a peak of -1.3 dBTP. Made by `audio_mix.py` from the cut log.
+  - **Physics is reused between videos:** the falling cubes are cached by the exact cube shapes, the cut timing and the physics settings. Videos that change only colour, material, camera or lighting skip the simulation.
+  - Bug fixed: saving the JSON copy of the qc report crashed after all the checks had passed. The frame deletion was finished by hand.
+
+**Choices I made while you were away (say if you want any changed):**
+  1. Round 2's taller heap: more physics steps, more friction and a gentle tip as each row falls. Round 3 uses the same settings.
+  2. Round 3 is 30,024 real cubes, not 30,148. A few hairline slivers at the rounded corners aren't real cubes, so the counter shows the real number.
+  3. Loudness: getting -15 LUFS with a -1 dBTP limit needs about 12 dB shaved off the loudest chop peaks. Your demo_mix_v4 is quieter, at -20.9 LUFS. If the chops sound squashed or crunchy on your phone, it's a one-number change to -18.
+  4. Grains that fall while the knife cuts use the same colour mix as the mound, so they don't flash a different colour.
+
 ## Next
 
-1. **Your judgement:** watch the new rounds 1 and 2 video and the three heap stills.
-2. **Build rounds 3 to 6 in motion:** round 3 (about 30,000 cubes: real cubes near the surface, drawn underneath), and the fast rounds (several cuts per frame, a motion-blurred knife, the heap growing as grains pour off), the 2 to 3 s powder hold and the loop back to round 1.
-3. Then the first full 73.6 s video. At 3.2 s per frame that's about 2 hours of rendering per video, so 3 or 4 a night.
-4. Sound library (ElevenLabs) and `audio_mix.py` (rapid chop texture above 10 cuts a second).
-5. Small: in round 2, the knife handle briefly passes behind the CUTS number at the end of the round.
-6. Update the master brief (the Claude doc) to match CLAUDE.md.
+1. **Your judgement:** watch `output/tests/full/test_0003_rounds.mp4` on your phone with sound: the cuts, the heaps, the powder ending and the loop.
+2. Fix whatever you spot, then a second object (a new recipe) to prove the pipeline works without manual fixes.
+3. `produce.py` for the six-round format: run a whole queue overnight and move finished videos to `output/YYYY-MM-DD/`.
+4. Update the master brief (the Claude doc) to match CLAUDE.md. Section 8's sound families are replaced by sound v4.
 
 ## Blocked
 
@@ -119,6 +132,11 @@ Gate: one full video (72 to 75 s, six rounds) passes every check and I would pos
 | 21 Nov 2026 | **Rounds 1 + 2 again, 24 samples, light PNG compression** | **3.2 s per frame** (was 8.85). 540 frames in 29 min, whole run 30 min (round 2's falling came from the cache; simulating it takes 5.8 min) |
 | 21 Nov 2026 | Memory, rounds 1 + 2 render | Peak 2.3 GB of 8 GB |
 | 21 Nov 2026 | Where the old 8.85 s went | Render 4.1 s + saving the PNG at compression 90: 4.4 s |
+| 21 Nov 2026 | **First full six-round video (2,204 frames), 24 samples**, physics from the cache | **3.49 s per frame**. Whole run 2 h 14 min (build, render, counter, sound, qc) |
+| 21 Nov 2026 | Physics, first time for a new bar shape | Round 2: about 6 min. Round 3: about 85 min (30,000 cubes). Rounds 1 and 4 to 6: seconds |
+| 21 Nov 2026 | **Time per video** | About 2 h 15 min when the physics is cached (**3 a night**). About 3 h 45 min for a new bar shape (once, then cached) |
+| 21 Nov 2026 | Memory, full video | Peak 2.1 GB of 8 GB |
+| 21 Nov 2026 | Disk, full video | Physics cache 258 MB (kept). MP4 49 MB |
 
 ## How to run things
 
@@ -129,3 +147,4 @@ All from Terminal in the project folder (Claude normally runs these):
 - Preview of the whole clip: add `--frames 9999`. Start the preview later in the clip: add `--start 200`.
 - Render speed test: `/Applications/Blender.app/Contents/MacOS/Blender -b --factory-startup --python scripts/render_speed_test.py -- --frames 30 --samples 16`
 - Six-round test (Claude normally runs this): `/Applications/Blender.app/Contents/MacOS/Blender -b template/lab_template.blend --python scripts/rounds.py -- recipes/queue/test_0003_rounds.json --rounds 1,2` (add `--preview` for a quick half-size version). Heap stills: `--rounds "" --heaps 4,5,6 --out output/tests/heaps`
+- Full video: `--rounds 1,2,3,4,5,6 --out output/tests/full`
