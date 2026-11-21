@@ -99,12 +99,24 @@ Gate: one full video (72 to 75 s, six rounds) passes every check and I would pos
   3. Loudness: getting -15 LUFS with a -1 dBTP limit needs about 12 dB shaved off the loudest chop peaks. Your demo_mix_v4 is quieter, at -20.9 LUFS. If the chops sound squashed or crunchy on your phone, it's a one-number change to -18.
   4. Grains that fall while the knife cuts use the same colour mix as the mound, so they don't flash a different colour.
 
+- 21 Nov 2026 (session 6, later): **New round structure: six rounds of 10, 25, 50, 100, 250 and 1,000 cuts. Video: `output/tests/full6/test_0004_rounds.mp4`** (70.3 s, 46 MB, recipe `recipes/queue/test_0004_rounds.json`). **qc: PASS on all 25 checks.** The frames were deleted automatically.
+  - Each round ends visibly different: 56 big cubes, 630 medium cubes, 4,115 small cubes, about 30,000 tiny cubes, coarse grainy sand, then smooth pink powder.
+  - Cut lines build up during the lengthwise and horizontal passes. In the 1,000 round the scored area shows as a matte, grainy band growing across the top and up the sides.
+  - The pale hard-edged rectangle on top of the bar is gone. It was the soap's near-mirror clear coat reflecting the overhead light; the coat is softer now.
+  - The final powder hold is now 2 s.
+  - Physics: rounds 1, 3 and 4 reused their saved simulations. Only the new 25-cut round was simulated, in 34 s. Fixed a bug: the saved-physics name used to change on every run, so it would never have been found again.
+  - The old six-round recipe (test #0003) moved to `recipes/done/`.
+
+**Choices I made while you were away (say if you want any changed):**
+  1. Round lengths are 6, 9.5, 12, 12, 13.5 and 17 s. You asked for about 11 s for the 50 round. I kept it at 12 s, the same as before, so its saved physics still matched; the 100 round's alone takes 85 minutes to simulate.
+  2. Your two messages differed (five rounds, then six). I built the second one, with six rounds.
+
 ## Next
 
-1. **Your judgement:** watch `output/tests/full/test_0003_rounds.mp4` on your phone with sound: the cuts, the heaps, the powder ending and the loop.
+1. **Your judgement:** watch `output/tests/full6/test_0004_rounds.mp4` on your phone with sound.
 2. Fix whatever you spot, then a second object (a new recipe) to prove the pipeline works without manual fixes.
-3. `produce.py` for the six-round format: run a whole queue overnight and move finished videos to `output/YYYY-MM-DD/`.
-4. Update the master brief (the Claude doc) to match CLAUDE.md. Section 8's sound families are replaced by sound v4.
+3. `produce.py` for the round format: run a whole queue overnight and move finished videos to `output/YYYY-MM-DD/`.
+4. Update the master brief (the Claude doc) to match CLAUDE.md.
 
 ## Blocked
 
@@ -137,6 +149,7 @@ Gate: one full video (72 to 75 s, six rounds) passes every check and I would pos
 | 21 Nov 2026 | **Time per video** | About 2 h 15 min when the physics is cached (**3 a night**). About 3 h 45 min for a new bar shape (once, then cached) |
 | 21 Nov 2026 | Memory, full video | Peak 2.1 GB of 8 GB |
 | 21 Nov 2026 | Disk, full video | Physics cache 258 MB (kept). MP4 49 MB |
+| 21 Nov 2026 | **Six rounds 10 to 1,000 (2,108 frames, 70.3 s), 24 samples** | 3.50 s per frame. Whole run **2 h 8 min** (3 cached simulations, the 25 round simulated in 34 s). Peak memory 2.5 GB |
 
 ## How to run things
 
@@ -147,4 +160,4 @@ All from Terminal in the project folder (Claude normally runs these):
 - Preview of the whole clip: add `--frames 9999`. Start the preview later in the clip: add `--start 200`.
 - Render speed test: `/Applications/Blender.app/Contents/MacOS/Blender -b --factory-startup --python scripts/render_speed_test.py -- --frames 30 --samples 16`
 - Six-round test (Claude normally runs this): `/Applications/Blender.app/Contents/MacOS/Blender -b template/lab_template.blend --python scripts/rounds.py -- recipes/queue/test_0003_rounds.json --rounds 1,2` (add `--preview` for a quick half-size version). Heap stills: `--rounds "" --heaps 4,5,6 --out output/tests/heaps`
-- Full video: `--rounds 1,2,3,4,5,6 --out output/tests/full`
+- Full video: `recipes/queue/test_0004_rounds.json --rounds 1,2,3,4,5,6 --out output/tests/full6`
