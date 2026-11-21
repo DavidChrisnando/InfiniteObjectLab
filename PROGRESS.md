@@ -190,18 +190,20 @@ Gate: one full video (72 to 75 s, six rounds) passes every check and I would pos
   1. **Video #002 is done: `output/2026-11-22/002_kinetic_sand_vs_1000_cuts.mp4`** (70.3 s, 52 MB). **qc: PASS on all 29 checks**, including the 2 new tag checks. The Mac restarted at frame 1,407 of 2,108; all saved frames were complete, so the render resumed from frame 1,408 (`--resume`, 701 frames, 3.68 s a frame, 48 min) instead of starting over. Covers: `002_kinetic_sand_vs_1000_cuts_cover.jpg` (frame 1) and `_cover_end.jpg` (the powder pile), made by the new `scripts/covers.py`.
   2. **Username tag on every video:** "@infiniteobjectlab" just under the CUTS number, whole video (finish.py `TAG`; font in `library/fonts/`). qc checks its settings and that it's visible in the MP4.
   3. **`--resume`** for interrupted renders; long renders run under `caffeinate`.
+  4. **Video #003 is done: `output/2026-11-22/003_chocolate_vs_1000_cuts.mp4`** (70.3 s, 45 MB, 3.41 s a frame, 2 h 5 min). **qc: PASS, 29/29.** Material: chocolate v2 (v1 read as caramel). Covers saved alongside it.
+  5. **#004 chalk: previews done** (`output/previews/004_chalk/`, material v3 after 2 fixes; the cut faces still read a little smooth). **Full render skipped:** it needs about 7.5 GB (4.4 GB of frames plus 3 GB spare), and only 5.8 GB was free (macOS update files outside the project).
+  6. `POSTING.md` (captions) and `MORNING.md` (night report) written.
 
 ## Next
 
-1. **Your judgement:** the new #002 preview_b and preview_clip (sand material v2).
-2. Then the full render of #002: about 2 h at 2.9 s a frame, with no physics needed. Run it with `produce.py --full`; the cleanup runs after every video.
-3. Post video #001.
-4. The full soap render with all the template fixes (test_0005), when wanted.
-5. Update the master brief (the Claude doc) to match CLAUDE.md.
+1. **Your decisions in MORNING.md:** free about 2 GB, the chalk cut-face look, the caption format.
+2. Render #004 chalk: `produce.py -- recipes/queue/004_chalk.json --full --out output/2026-11-22/004_chalk_vs_1000_cuts_files` (add `--resume` after any interruption), then `covers.py`.
+3. Post videos #001, #002 and #003 (captions in POSTING.md).
+4. Update the master brief (the Claude doc) to match CLAUDE.md (tag, resume).
 
 ## Blocked
 
-- Nothing
+- #004 full render: needs about 7.5 GB free; 5.9 GB now (22 Nov 2026)
 
 ## Measurements
 

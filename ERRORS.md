@@ -89,3 +89,7 @@ Problems we hit and how we fixed them. Newest at the bottom.
 ## 22 Nov 2026: tag qc check read back black frames
 - **What happened:** the new "TAG on screen" check rendered single frames from the qc scene after the finish render, and got all-black images (same Blender quirk as the remix frame_set problem above).
 - **Fix:** the check reads frames back in a scene of its own with one-frame animation renders, like remix.py.
+
+## 22 Nov 2026: not enough disk for #004 chalk
+- **What happened:** free space fell from 9 GB to 5.8 GB during the #003 render, while the project stayed at about 0.6 GB (macOS update snapshot `MSUPrepareUpdate`, outside the project). A full video needs about 4.4 GB of frames plus 3 GB spare.
+- **Fix:** none tonight. The #004 render was skipped per the disk rule. Freeing about 2 GB (installing the macOS update, or clearing Spotify's cache) unblocks it.

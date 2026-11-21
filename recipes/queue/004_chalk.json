@@ -77,21 +77,21 @@
     },
     "sound_profile": "soft",
     "material": {
-        "_about": "Sky-blue sidewalk chalk v1 (22 Nov 2026): very matte and dusty, slightly porous with tiny pits; cut faces powdery and a bit lighter; slightly crumbly edges and a small settle on landing; chalk dust crumbs around landed cubes; finale a soft blue chalk dust pile, matte, no sparkle.",
+        "_about": "Sky-blue sidewalk chalk v2 (v1 read as pale foam/ice: washed out; v2 cut faces too smooth -> v3 coarser grain) (22 Nov 2026): very matte and dusty, slightly porous with tiny pits; cut faces powdery and a bit lighter; slightly crumbly edges and a small settle on landing; chalk dust crumbs around landed cubes; finale a soft blue chalk dust pile, matte, no sparkle.",
         "outer": {
             "color": [
-                0.2,
-                0.52,
-                0.92
+                0.04,
+                0.32,
+                0.9
             ],
             "roughness": 1.0,
             "coat": 0.0,
             "subsurface": 0.0,
             "grain": {
                 "scale_mm": 0.15,
-                "coarse_mm": 0.45,
-                "color_var": 0.14,
-                "coarse_var": 0.1,
+                "coarse_mm": 0.6,
+                "color_var": 0.18,
+                "coarse_var": 0.16,
                 "bump": 0.55,
                 "pits": 0.05,
                 "pit_depth": 0.45,
@@ -103,37 +103,37 @@
             "layers": [
                 {
                     "color": [
-                        0.3,
-                        0.62,
-                        0.96
+                        0.035,
+                        0.27,
+                        0.82
                     ],
                     "until": 0.995
                 },
                 {
                     "color": [
-                        0.36,
-                        0.67,
-                        0.97
+                        0.085,
+                        0.42,
+                        0.93
                     ],
                     "until": 0.7
                 },
                 {
                     "color": [
-                        0.36,
-                        0.67,
-                        0.97
+                        0.085,
+                        0.42,
+                        0.93
                     ]
                 }
             ],
             "roughness": 1.0,
             "grain": {
-                "scale_mm": 0.12,
-                "coarse_mm": 0.4,
-                "color_var": 0.12,
-                "coarse_var": 0.08,
-                "bump": 0.45,
-                "pits": 0.06,
-                "pit_depth": 0.4
+                "scale_mm": 0.18,
+                "coarse_mm": 0.6,
+                "color_var": 0.3,
+                "coarse_var": 0.24,
+                "bump": 0.95,
+                "pits": 0.09,
+                "pit_depth": 0.6
             }
         },
         "crumbly": {
