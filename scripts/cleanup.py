@@ -7,7 +7,8 @@ checked it (passed or failed); can also be run by hand:
 Deletes, for that video only:
   * its rendered frame images (frames/ and qc_frames/ folders in the video folder)
   * its test files: folders in output/tests/ made from the same recipe (their cutlog.json
-    names it), and clip MP4s, frames and scene.blend dumps in output/previews/<recipe name>*/
+    names it), and frames and scene.blend dumps in output/previews/<recipe name>*/ (preview
+    videos and stills there are kept)
   * the scene.blend dump in the video folder (the recipe rebuilds it)
 Keeps: the final MP4 and its reports, the recipe, output/cache (physics), preview stills,
 and everything belonging to other videos. Prints the space freed.
@@ -64,7 +65,9 @@ def targets(video_dir, recipe_name):
                     if sub in ("frames", "qc_frames"):
                         out.append(os.path.join(root, sub))
                         dirs.remove(sub)
-                out += [os.path.join(root, f) for f in files if f.endswith(".mp4") or f == "scene.blend"]
+                # preview folders are kept for review (your rule, 22 Nov 2026): only their frames and
+                # scene dumps go; preview videos and stills stay
+                out += [os.path.join(root, f) for f in files if f == "scene.blend"]
     return out
 
 

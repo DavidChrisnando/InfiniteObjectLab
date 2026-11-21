@@ -31,8 +31,9 @@ PER_STROKE = 1800      # grains drawn for each knife stroke that frees bar
 TRICKLE_PER_FRAME = 3  # grains rolling down the heap after the last cut
 
 
-def _points_object(name, grain, material, coll):
-    """A cloud of points drawn as little cubes. Per point: rot (tumble), sc (size), gcol (colour)."""
+def _points_object(name, grain, material, coll, shape="cube"):
+    """A cloud of points drawn as little cubes (or, shape="grain", small lumpy irregular grains,
+    used for crumbs on the board). Per point: rot (tumble), sc (size), gcol (colour)."""
     mesh = bpy.data.meshes.new(name)
     obj = bpy.data.objects.new(name, mesh)
     coll.objects.link(obj)
@@ -43,6 +44,32 @@ def _points_object(name, grain, material, coll):
     gin, gout = N.new("NodeGroupInput"), N.new("NodeGroupOutput")
     cube = N.new("GeometryNodeMeshCube")
     cube.inputs["Size"].default_value = (grain, grain, grain)
+    if shape == "grain":
+        # a lumpy, slightly flattened pebble: an icosphere pushed in and out by noise and
+        # squashed a little; random rotations per point make each crumb look different
+        ico = N.new("GeometryNodeMeshIcoSphere")
+        ico.inputs["Radius"].default_value = grain * 0.55
+        ico.inputs["Subdivisions"].default_value = 1
+        pos = N.new("GeometryNodeInputPosition")
+        noise = N.new("ShaderNodeTexNoise")
+        noise.inputs["Scale"].default_value = 2.2 / grain
+        noise.inputs["Detail"].default_value = 1.0
+        L.new(pos.outputs[0], noise.inputs["Vector"])
+        shift = N.new("ShaderNodeVectorMath")
+        shift.operation = "SUBTRACT"
+        shift.inputs[1].default_value = (0.5, 0.5, 0.5)
+        L.new(noise.outputs["Color"], shift.inputs[0])
+        amt = N.new("ShaderNodeVectorMath")
+        amt.operation = "SCALE"
+        amt.inputs["Scale"].default_value = grain * 0.55
+        L.new(shift.outputs[0], amt.inputs[0])
+        setp = N.new("GeometryNodeSetPosition")
+        L.new(ico.outputs["Mesh"], setp.inputs["Geometry"])
+        L.new(amt.outputs[0], setp.inputs["Offset"])
+        squash = N.new("GeometryNodeTransform")
+        squash.inputs["Scale"].default_value = (1.15, 0.9, 0.7)
+        L.new(setp.outputs["Geometry"], squash.inputs["Geometry"])
+        cube = squash                                   # (used as the instance below)
     inst = N.new("GeometryNodeInstanceOnPoints")
     rot = N.new("GeometryNodeInputNamedAttribute")
     rot.data_type = "FLOAT_VECTOR"
@@ -53,7 +80,7 @@ def _points_object(name, grain, material, coll):
     setm = N.new("GeometryNodeSetMaterial")
     setm.inputs["Material"].default_value = material
     L.new(gin.outputs[0], inst.inputs["Points"])
-    L.new(cube.outputs["Mesh"], inst.inputs["Instance"])
+    L.new(cube.outputs["Geometry"] if shape == "grain" else cube.outputs["Mesh"], inst.inputs["Instance"])
     L.new(powder._sock(rot.outputs, "Attribute"), inst.inputs["Rotation"])
     L.new(powder._sock(sc.outputs, "Attribute"), inst.inputs["Scale"])
     L.new(inst.outputs["Instances"], setm.inputs["Geometry"])

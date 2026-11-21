@@ -1013,7 +1013,7 @@ def main():
             n = len(P)
             cmat = powder.powder_material(f"CrumbMat{rd['round']}", recipe, grain, powder.look_for(rd, recipe),
                                           use_instancer=True)
-            cobj = powder_round._points_object(f"Crumbs{rd['round']}", grain, cmat, coll)
+            cobj = powder_round._points_object(f"Crumbs{rd['round']}", grain, cmat, coll, shape="grain")
             built[rd["round"]]["crumbs"] = (cobj, np.array(P), np.array(F), rng.uniform(0, 6.28, (n, 3)),
                                             rng.uniform(0.6, 1.3, n), rng.random(n))
         if crumbly:
