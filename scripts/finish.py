@@ -1,6 +1,6 @@
 """
 Finish: adds the counter panel on top of the rendered frames and exports the MP4.
-(Sound will be added here too, by audio_mix.py, once the sound library exists.)
+Sound is added here too, by audio_mix.py, from the same cut log (silent until library/sounds has sounds).
 
 The counter is drawn ONLY from the cut log, never typed by hand:
     CUTS goes up by one on the exact frame of each cut.
@@ -183,7 +183,7 @@ def _shadow(t, k):
             pass
 
 
-def make_video_counter(frames_dir, first, last, fps, width, height, rows, mp4_path):
+def make_video_counter(frames_dir, first, last, fps, width, height, rows, mp4_path, audio=None):
     """Joins the PNG frames and lays the counter over them: CUTS at the top, CUBES at the
     bottom, two big white numbers with mint labels, no box. rows[i] is what frame i+1 shows
     (from the cut log, see rounds.py)."""
@@ -222,13 +222,24 @@ def make_video_counter(frames_dir, first, last, fps, width, height, rows, mp4_pa
             t = _text(strips, f"{key}_{n}", text, ch + (n % 2), a, b, 0.5, y,
                       L["number_size"] * k, WHITE, inter, bold=True)   # Inter: DejaVu's dotted 0 read as "θ"
             _shadow(t, k)
+    # sounds from the cut log (audio_mix.py); audio = (rounds, sound profile)
+    audio_log = None
+    if audio:
+        import audio_mix
+        audio_log = audio_mix.place(sc, strips, audio[0], fps, audio[1], first_frame=first)
     sc.render.image_settings.media_type = "VIDEO"
     sc.render.image_settings.file_format = "FFMPEG"
     sc.render.ffmpeg.format = "MPEG4"
     sc.render.ffmpeg.codec = "H264"
     sc.render.ffmpeg.constant_rate_factor = "HIGH"
+    if audio_log:
+        sc.render.ffmpeg.audio_codec = "AAC"
+        sc.render.ffmpeg.audio_bitrate = 256
+        sc.render.ffmpeg.audio_channels = "STEREO"
+        sc.render.ffmpeg.audio_mixrate = 48000
     sc.render.filepath = mp4_path
     sc.render.use_file_extension = False
     sc.render.use_sequencer = True
     bpy.ops.render.render(animation=True, scene=sc.name)
     print(f"[finish] video with counter saved: {mp4_path}", flush=True)
+    return audio_log

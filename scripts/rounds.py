@@ -767,11 +767,14 @@ def main():
     mp4 = os.path.join(out_dir, f"{name}.mp4")
     w_px = round(1080 * r.resolution_percentage / 100)
     h_px = round(1920 * r.resolution_percentage / 100)
-    finish.make_video_counter(frames_dir, a, b, FPS, w_px, h_px, rows, mp4)
+    audio_log = finish.make_video_counter(frames_dir, a, b, FPS, w_px, h_px, rows, mp4,
+                                          audio=(rounds, recipe.get("sound_profile", "soft")))
+    json.dump(audio_log, open(os.path.join(out_dir, "audio_log.json"), "w"), indent=1)
 
     # ---- qc for this test (frames must be checked before they are deleted)
     import qc_rounds
-    report = qc_rounds.check(out_dir, rounds, rows, hits, frames_dir, a, b, mp4, full=not args.preview)
+    report = qc_rounds.check(out_dir, rounds, rows, hits, frames_dir, a, b, mp4, full=not args.preview,
+                             audio_log=audio_log)
     timing = {"render_s": round(render_s, 1), "s_per_frame": round(render_s / (b - a + 1), 2),
               "frames": b - a + 1, "samples": scene.eevee.taa_render_samples,
               "total_s": round(time.perf_counter() - T0, 1), "qc_passed": report["passed"]}

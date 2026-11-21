@@ -185,7 +185,8 @@ class PowderRound:
     def _colour(self, P, rng):
         """Grain colours in the same pink-heavy mix as the heap (coloured by where each grain
         sat in the bar, the mostly-mint core showed as a green blotch against the pink heap)."""
-        return rng.choice([0.1, powder.SHARES[0] + 0.05, 0.9], len(P), p=powder.SHARES)
+        sh = powder.shares(self.look)
+        return rng.choice([0.05, sh[0] + 0.02, 0.95], len(P), p=sh)
 
     def _event(self, fc, k0, k1):
         """Grains of the slabs freed by the stroke at frame fc (cross cuts k0 -> k1)."""
@@ -268,7 +269,7 @@ class PowderRound:
             out_P.append(np.stack([x, y, zz], 1))
             out_r.append(rng.uniform(0, 2 * math.pi, (n, 3)) + (r - r0)[:, None] * 12)
             out_s.append(rng.uniform(0.7, 1.15, n))
-            out_c.append(rng.choice([0.1, powder.SHARES[0] + 0.05, 0.9], n, p=powder.SHARES))
+            out_c.append(rng.choice([0.05, powder.shares(self.look)[0] + 0.02, 0.95], n, p=powder.shares(self.look)))
         return [(np.concatenate(out_P), np.concatenate(out_r), np.concatenate(out_s), np.concatenate(out_c))]
 
     # ------------------------------------------------------------ per frame

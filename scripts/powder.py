@@ -30,8 +30,16 @@ SHARES = (0.55, 0.20, 0.25)
 LOOKS = {   # grain size on screen, how many loose grains, mound bulk, texture softness
     4: {"loose_per_mm2": 1.6, "bulk": 1.25, "bump": 0.65, "sheen": 0.25, "lumps": 0.06, "around": 1400},
     5: {"loose_per_mm2": 1.2, "bulk": 1.30, "bump": 0.50, "sheen": 0.35, "lumps": 0.05, "around": 2200},
-    6: {"loose_per_mm2": 0.0, "bulk": 1.35, "bump": 0.35, "sheen": 0.40, "lumps": 0.04, "around": 1800},
+    6: {"loose_per_mm2": 0.0, "bulk": 1.35, "bump": 0.35, "sheen": 0.40, "lumps": 0.04, "around": 1800,
+        # round 6's grains are far below a pixel, so the mix blends to one tone: with 55%
+        # pink it read as plain flour on a phone. 70% pink keeps it clearly pink soap powder.
+        "shares": (0.70, 0.13, 0.17)},
 }
+
+
+def shares(look):
+    """Pink, cream and mint shares for this round's grains."""
+    return look.get("shares", SHARES)
 
 
 def _noise2(x, y, seed, octaves=4, base=1.0):
@@ -123,8 +131,9 @@ def powder_material(name, recipe, grain, look, use_instancer=False, world=False)
     ramp.color_ramp.interpolation = "CONSTANT"
     e = ramp.color_ramp.elements
     e[0].position, e[0].color = 0.0, (*shell, 1)
-    e[1].position, e[1].color = SHARES[0], (*cream, 1)
-    e.new(SHARES[0] + SHARES[1]).color = (*mint, 1)
+    sh = shares(look)
+    e[1].position, e[1].color = sh[0], (*cream, 1)
+    e.new(sh[0] + sh[1]).color = (*mint, 1)
     if use_instancer:
         attr = nt.nodes.new("ShaderNodeAttribute")
         attr.attribute_type = "INSTANCER"

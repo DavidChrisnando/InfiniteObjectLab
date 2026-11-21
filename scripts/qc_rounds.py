@@ -12,6 +12,8 @@ while the frame images still exist). Writes qc_report.txt and qc_report.json.
            72 to 75 s only when all six rounds are in the video.
   FRAMES   no black frames; no frozen run longer than 1 s, except the final hold
            of round 6 (up to 3 s).
+  AUDIO    once there are sounds: a cut sound starts on every knife stroke, no clipping,
+           average level in range (audio_mix.check).
 """
 
 import bpy
@@ -23,7 +25,7 @@ import datetime
 PROJECT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
-def check(out_dir, rounds, rows, hits, frames_dir, first, last, mp4, full):
+def check(out_dir, rounds, rows, hits, frames_dir, first, last, mp4, full, audio_log=None):
     import rounds_plan
     res = []
 
@@ -96,7 +98,8 @@ def check(out_dir, rounds, rows, hits, frames_dir, first, last, mp4, full):
     add("FRAMES not black", pngs and not black, f"{len(pngs)} frames checked")
     add("FRAMES not frozen", longest < 30 and last_run < end_hold,
         f"longest still run {longest} frames; still at the end {last_run} frames")
-    res.append(("AUDIO", True, "not checked yet: no sound until audio_mix.py exists"))
+    import audio_mix
+    res += audio_mix.check(audio_log, [rd for rd in rounds if first <= rd["start"] <= last], mp4)
 
     passed = all(ok for _, ok, _ in res)
     lines = [f"QC report for {os.path.basename(out_dir)}: {'PASS' if passed else 'FAIL'}", ""]
