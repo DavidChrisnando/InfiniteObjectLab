@@ -226,11 +226,22 @@ def lines_material(name, outer_spec, rd, size):
         return node.outputs[0]
 
     flashes = []
+    lights = []                                      # horizontal cuts: subtle lighter-pink lines (round 6 clip v3)
     wf = max(w, 0.00012)                             # the bright flash line: at least about 1 pixel wide
+    drawn = rd.get("look") in ("grains", "fine", "powder")     # the bar never tumbles: normals can be trusted
+    geo = nt.nodes.new("ShaderNodeNewGeometry")
+    nsep = nt.nodes.new("ShaderNodeSeparateXYZ")
+    nt.links.new(geo.outputs["Normal"], nsep.inputs[0])
+    # side faces only (not the top, not its rounded edge): where horizontal planes may show.
+    # On the rounded top edge they drew concentric rings (round 6 clip v2).
+    side_mr = nt.nodes.new("ShaderNodeMapRange")
+    side_mr.inputs["From Min"].default_value = 0.25
+    side_mr.inputs["From Max"].default_value = 0.45
+    side_mr.inputs["To Min"].default_value = 1.0
+    side_mr.inputs["To Max"].default_value = 0.0
+    nt.links.new(M("ABSOLUTE", nsep.outputs["Z"]), side_mr.inputs["Value"])
+    side = side_mr.outputs[0]
     if fine:
-        geo = nt.nodes.new("ShaderNodeNewGeometry")
-        nsep = nt.nodes.new("ShaderNodeSeparateXYZ")
-        nt.links.new(geo.outputs["Normal"], nsep.inputs[0])
         # fine scoring texture (grooves too small to see one by one)
         tex = nt.nodes.new("ShaderNodeTexNoise")
         tex.inputs["Scale"].default_value = 2500.0
@@ -238,7 +249,8 @@ def lines_material(name, outer_spec, rd, size):
         nt.links.new(attr.outputs["Vector"], tex.inputs["Vector"])
         grain = M("ADD", M("MULTIPLY", tex.outputs["Fac"], 0.8), 0.6)   # about 0.6 to 1.4
     masks = []
-    for axis, origin, sign, step, key in (("Z", 0.0, 1, H / (rd["h"] + 1), "Kh"),
+    # horizontal planes are counted from the top down: the knife cuts the top layer first
+    for axis, origin, sign, step, key in (("Z", H, -1, H / (rd["h"] + 1), "Kh"),
                                           ("Y", -W / 2, 1, W / (rd["v"] + 1), "Kv"),
                                           ("X", X / 2, -1, X / (rd["cross"] + 1), "Kc")):
         k = nt.nodes.new("ShaderNodeValue")
@@ -258,7 +270,16 @@ def lines_material(name, outer_spec, rd, size):
         nt.links.new(dist, mr.inputs["Value"])
         cut_yet = M("LESS_THAN", idx, M("ADD", k.outputs[0], 0.5))
         inside = M("GREATER_THAN", idx, 0.5)
-        if fine:
+        light_axis = None
+        if axis == "Z" and fine:
+            # horizontal seams in the finest round: thin, slightly lighter pink lines on the
+            # sides every 6 planes, no dark band (round 6 clip v3)
+            t6 = M("DIVIDE", t, 6.0)
+            seam = lineshape(M("ABSOLUTE", M("MULTIPLY", M("SUBTRACT", t6, M("ROUND", t6)), 6.0 * step)), 0.00008)
+            light_axis = M("MULTIPLY", M("MULTIPLY", M("MULTIPLY", seam, side), cut_yet), inside)
+            line = M("MULTIPLY", inside, 0.0)
+            groove_m = None
+        elif fine:
             # only on faces the planes cross: a plane parallel to a face leaves no mark on it
             mr2 = nt.nodes.new("ShaderNodeMapRange")
             mr2.inputs["From Min"].default_value = 0.55
@@ -279,6 +300,8 @@ def lines_material(name, outer_spec, rd, size):
             line = M("MAXIMUM", band, M("MULTIPLY", seam, perp))
         else:
             line = mr.outputs[0]
+            if axis == "Z" and drawn:
+                line = M("MULTIPLY", line, side)
             groove_m = None
         m_axis = M("MULTIPLY", M("MULTIPLY", line, cut_yet), inside)
         if groove_m is not None:
@@ -292,7 +315,15 @@ def lines_material(name, outer_spec, rd, size):
             nd.outputs[0].default_value = 0
         in_range = M("MULTIPLY", M("GREATER_THAN", idx, M("SUBTRACT", lo.outputs[0], 0.5)),
                      M("LESS_THAN", idx, M("ADD", hi.outputs[0], 0.5)))
-        flashes.append(M("MULTIPLY", M("MULTIPLY", lineshape(dist, wf), in_range), fs.outputs[0]))
+        fl = M("MULTIPLY", M("MULTIPLY", lineshape(dist, wf), in_range), fs.outputs[0])
+        if axis == "Z":
+            # a horizontal stroke's hit is a soft lighter-pink line on the sides, not a white one
+            lights.append(M("MULTIPLY", fl, side))
+            if light_axis is not None:
+                lights.append(light_axis)
+            flashes.append(M("MULTIPLY", fl, 0.0))
+        else:
+            flashes.append(fl)
     mask = M("MINIMUM", M("MULTIPLY", M("MAXIMUM", M("MAXIMUM", masks[0], masks[1]), masks[2]), strength), 1.0)
     col = nt.nodes.new("ShaderNodeMix")
     col.data_type = "RGBA"
@@ -300,7 +331,14 @@ def lines_material(name, outer_spec, rd, size):
     col.inputs[7].default_value = (outer_spec["color"][0] * 0.35, outer_spec["color"][1] * 0.3,
                                    outer_spec["color"][2] * 0.32, 1)
     nt.links.new(mask, col.inputs["Factor"])
-    nt.links.new(col.outputs[2], b.inputs["Base Color"])
+    light = lights[0] if len(lights) == 1 else M("MAXIMUM", lights[0], lights[1])
+    col2 = nt.nodes.new("ShaderNodeMix")
+    col2.data_type = "RGBA"
+    nt.links.new(col.outputs[2], col2.inputs[6])
+    c0 = outer_spec["color"]
+    col2.inputs[7].default_value = (c0[0] * 0.55 + 0.45, c0[1] * 0.55 + 0.45, c0[2] * 0.55 + 0.45, 1)
+    nt.links.new(M("MULTIPLY", M("MINIMUM", light, 1.0), 0.6), col2.inputs["Factor"])
+    nt.links.new(col2.outputs[2], b.inputs["Base Color"])
     # scored soap is matte: the grooves break up the gloss, so the cut area reads even
     # where the light reflects off the top
     base_rough = b.inputs["Roughness"].default_value
@@ -341,10 +379,27 @@ def set_cut_lines(nodes, rd, f):
 
 
 # ---------------------------------------------------------------- knife
-def knife_keys(knife, rounds, size):
+def bar_half_width(z, size, roundness):
+    """How far the soap reaches toward the front at height z (the rounded box's profile)."""
+    X, W, H = size
+    n = 2.0 / roundness
+    u = min(1.0, abs(z - H / 2) / (H / 2))
+    return W / 2 * max(0.0, 1 - u ** n) ** (1 / n)
+
+
+BLADE_BODY = 0.036       # the flat blade's width behind its edge (34 mm) plus a little
+
+
+def knife_keys(knife, rounds, size, roundness=0.3):
     """Keys the knife for every cut of every round. Returns the contact test for each cut."""
     X, W, H = size
-    y_in, y_out = W / 2 + 0.004, -W / 2 - 0.001      # flat cut: ready just behind the bar, done just past its front
+    # flat cut: the first stroke comes in from just behind the bar; each stroke ends with the
+    # edge just out of the soap's front at that height; between strokes the blade stays
+    # inside the soap at its cut height (only the tip and heel show at the two ends), so it
+    # never passes visibly over the bar (round 6 clip v3)
+    y_in = W / 2 + 0.004
+    y_out = lambda z: -bar_half_width(z, size, roundness) - 0.001
+    y_back = lambda z: min(bar_half_width(z, size, roundness) - BLADE_BODY, y_out(z) + 0.004)
     keys = []                         # (frame, loc, quat, interpolation, easing)
 
     def add(f, loc, q, interp="QUAD", ease="EASE_IN", must=False):
@@ -371,14 +426,15 @@ def knife_keys(knife, rounds, size):
 
         def ready(c):
             if c["kind"] == "H":
-                return (KNIFE_X_ALONG, y_in, c["pos"]), Q_HORIZ
+                first = c is next(x for x in cuts if x["kind"] == "H")
+                return (KNIFE_X_ALONG, y_in if first else y_back(c["pos"]), c["pos"]), Q_HORIZ
             if c["kind"] == "V":
                 return (KNIFE_X_ALONG, c["pos"], z_up), Q_VERT
             return (c["pos"], 0.0, z_up), Q_CROSS
 
         def contact(c):
             if c["kind"] == "H":
-                return (KNIFE_X_ALONG, y_out, c["pos"]), Q_HORIZ
+                return (KNIFE_X_ALONG, y_out(c["pos"]), c["pos"]), Q_HORIZ
             if c["kind"] == "V":
                 return (KNIFE_X_ALONG, c["pos"], 0.0), Q_VERT
             return (c["pos"], 0.0, 0.0), Q_CROSS
@@ -387,7 +443,7 @@ def knife_keys(knife, rounds, size):
             """Knife pulled straight back out of the cut it just made."""
             loc, q = contact(c)
             if c["kind"] == "H":
-                return (loc[0], y_in, loc[2]), q
+                return (loc[0], y_back(loc[2]), loc[2]), q
             return (loc[0], loc[1], z_up), q
 
         loc, q = ready(cuts[0])
@@ -405,6 +461,8 @@ def knife_keys(knife, rounds, size):
             if nxt["kind"] != c["kind"]:                         # turn the knife round, clear of the bar
                 add(c["frame"] + 2, oloc, oq, "SINE", "EASE_IN_OUT")
                 if c["kind"] == "H":                             # back out behind the bar, up, then stand upright
+                    keys.pop()                                   # (replaces the pull-back just added)
+                    add(c["frame"] + 2, (oloc[0], y_in + 0.004, oloc[2]), oq, "SINE", "EASE_IN_OUT")
                     add(c["frame"] + 4, (oloc[0], y_in + 0.006, H + 0.02), oq, "SINE", "EASE_IN_OUT")
                     mid = (c["frame"] + 4 + nxt["frame"] - lead) // 2
                     add(mid, (max(nloc[0], X / 2) + 0.01, y_in + 0.01, H + 0.03), nq, "SINE", "EASE_IN_OUT")
@@ -446,7 +504,7 @@ def knife_keys(knife, rounds, size):
     return keys
 
 
-def knife_contacts(knife, rounds, size):
+def knife_contacts(knife, rounds, size, roundness=0.3):
     """Independent check: on which frames does the knife complete a cut? (edge reaches the
     board, or, for horizontal cuts, comes out of the far side)."""
     import animate
@@ -464,8 +522,10 @@ def knife_contacts(knife, rounds, size):
             along_x = abs(qz.evaluate(f)) > 0.3        # blade turned to run along the bar
             kind = None
             if horiz:
-                if y.evaluate(f) <= -W / 2 < y.evaluate(f - 1) and abs(qx.evaluate(f - 1)) > 0.3:
-                    kind, plane = "H", z.evaluate(f) / (H / (rd["h"] + 1))
+                zf = z.evaluate(f)
+                edge_out = -bar_half_width(zf, size, roundness)
+                if y.evaluate(f) <= edge_out < y.evaluate(f - 1) and abs(qx.evaluate(f - 1)) > 0.3:
+                    kind, plane = "H", (H - zf) / (H / (rd["h"] + 1))      # counted from the top
             elif z.evaluate(f) <= 1e-6 < z.evaluate(f - 1):
                 if along_x:
                     kind, plane = "V", (y.evaluate(f) + W / 2) / (W / (rd["v"] + 1))
@@ -774,8 +834,8 @@ def main():
     bpy.data.objects.remove(bar)
 
     knife = bpy.data.objects["Knife"]
-    knife_keys(knife, rounds, size)
-    hits = knife_contacts(knife, rounds, size)
+    knife_keys(knife, rounds, size, roundness)
+    hits = knife_contacts(knife, rounds, size, roundness)
 
     # cut log + what the counter shows on every frame
     rows = []

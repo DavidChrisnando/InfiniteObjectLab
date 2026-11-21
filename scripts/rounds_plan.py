@@ -5,7 +5,7 @@ can be checked on its own:  python3 scripts/rounds_plan.py recipes/queue/test_00
 Every round starts with a fresh, whole bar. CUTS and CUBES start at 0.
 Cut order (DECISIONS.md, 21 Nov 2026, after test #0003):
   1. Vertical lengthwise cuts from above: lines appear on the top surface.
-  2. Horizontal cuts through the bar from the front.
+  2. Horizontal cuts through the bar, from the top layer down to the board.
      After passes 1 and 2 the bar is long sticks, which are not cubes, so CUBES stays 0.
   3. Vertical cross cuts, from the right end leftward. Each frees one row of cubes,
      which tumbles onto the pile straight away, so CUBES jumps and the heap grows
@@ -124,7 +124,8 @@ def plan(recipe, fps=30):
                 cuts.append({"frame": f, "kind": "V", "i": k + 1, "pos": round(-W / 2 + dy * (k + 1), 6)})
             elif k < v + h:
                 i = k - v + 1
-                cuts.append({"frame": f, "kind": "H", "i": i, "pos": round(dz * i, 6)})
+                # from the top layer down to the board (round 6 clip v3); i counts from the top
+                cuts.append({"frame": f, "kind": "H", "i": i, "pos": round(H - dz * i, 6)})
             else:
                 i = k - h - v + 1
                 cuts.append({"frame": f, "kind": "X", "i": i, "pos": round(X / 2 - dx * i, 6)})

@@ -136,9 +136,11 @@ Gate: one full video (72 to 75 s, six rounds) passes every check and I would pos
 
 - 21 Nov 2026: **Final mascot: e, the scientist. Profile picture: `output/branding/profile.png`** (1080 x 1080) and `profile_preview110.png`. Two tweaks from mascot e: the coat comes up higher (collar up the sides, longer lapels, a small pocket with a stitched edge), and the knife blade is a brighter clean silver with a white highlight streak. Everything else is the same. Made by `scripts/branding_mascot.py -- profile`.
 
+- 21 Nov 2026: **Round 6 clip v3: `output/tests/clip_r6_v3/round6_test_clip_v3.mp4`** (qc PASS). Horizontal cuts now go from the top down, the blade stays in the soap between strokes, and the horizontal seams are subtle light pink, only on the sides; the white rings on top are gone. The first pass, the flat blade and the final pass are unchanged.
+
 ## Next
 
-1. **Your judgement:** round 6 clip v2 (the horizontal pass); everything else in the clip is approved.
+1. **Your judgement:** round 6 clip v3 (the horizontal pass).
 2. Post video #1 (`output/2026-11-21/001_soap_vs_1000_cuts.mp4`).
 3. If the clip is approved: the full render of test_0005 (the template fixes; about 2 h 10 min), then a second object.
 4. `produce.py` for the round format (whole queue overnight, finished videos into `output/YYYY-MM-DD/`).
