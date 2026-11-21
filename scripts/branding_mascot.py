@@ -33,10 +33,20 @@ FACE = (0.025, 0.02, 0.025)
 BG_MINT = (0.81, 0.95, 0.90)       # soft backgrounds (sRGB, composited after the render)
 BG_PINK = (0.98, 0.85, 0.89)
 
+PINK_WARM = (1.0, 0.13, 0.26)      # bright warm pink (second set: the first pink read as dusty mauve)
+WHITE = (1.0, 1.0, 1.0)
+TEAL_DARK = (0.02, 0.30, 0.26)
+SILVER = (0.97, 0.97, 0.98)
+HANDLE = (0.05, 0.035, 0.03)
+
 VARIANTS = {
     "a": {"body": PINK, "shell": PINK, "bg": BG_MINT, "open": False},
     "b": {"body": MINT, "shell": MINT, "bg": BG_PINK, "open": False},
     "c": {"body": PINK, "shell": PINK, "bg": BG_MINT, "open": True},
+    # second set (uncut, bright warm pink, bigger grin)
+    "e":  {"body": PINK_WARM, "bg": BG_MINT, "uncut": True, "props": ["goggles", "coat", "arm_sleeve", "lab_knife"]},
+    "e2": {"body": PINK_WARM, "bg": BG_MINT, "uncut": True, "props": ["goggles", "coat", "arm_sleeve", "clipboard"]},
+    "d":  {"body": PINK_WARM, "bg": BG_MINT, "uncut": True, "props": ["chef_hat", "arm", "chef_knife"]},
 }
 
 # the cut: a slightly tilted plane across the cube's top, passing above the eyes
@@ -167,6 +177,208 @@ def face(parent_mats):
     return objs
 
 
+# ---------------------------------------------------------------- second set: characters
+def _link(ob):
+    bpy.context.scene.collection.objects.link(ob)
+    return ob
+
+
+def _mesh_obj(name, bm, mat, smooth=False):
+    me = bpy.data.meshes.new(name)
+    for f in bm.faces:
+        f.smooth = smooth
+    bm.to_mesh(me)
+    bm.free()
+    me.materials.append(mat)
+    return _link(bpy.data.objects.new(name, me))
+
+
+def _flat_shape(name, outline, thick, mat, y, smooth=False):
+    """A flat shape on the front (outline in x, z), extruded toward the camera by thick."""
+    bm = bmesh.new()
+    vs = [bm.verts.new((x, y, z)) for x, z in outline]
+    f = bm.faces.new(vs)
+    ext = bmesh.ops.extrude_face_region(bm, geom=[f])
+    moved = [e for e in ext["geom"] if isinstance(e, bmesh.types.BMVert)]
+    bmesh.ops.translate(bm, verts=moved, vec=(0, -thick, 0))
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    return _mesh_obj(name, bm, mat, smooth)
+
+
+def _sphere(name, loc, r, mat, scale=(1, 1, 1)):
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=r, location=loc, segments=40, ring_count=20)
+    o = bpy.context.object
+    o.name = name
+    o.scale = scale
+    o.data.materials.append(mat)
+    bpy.ops.object.shade_smooth()
+    return o
+
+
+def _capsule(name, a, b, r, mat):
+    """A rounded stick from a to b."""
+    a, b = Vector(a), Vector(b)
+    d = b - a
+    bpy.ops.mesh.primitive_cylinder_add(radius=r, depth=d.length, location=(a + b) / 2, vertices=40)
+    c = bpy.context.object
+    c.name = name
+    c.rotation_euler = d.to_track_quat("Z", "Y").to_euler()
+    c.data.materials.append(mat)
+    bpy.ops.object.shade_smooth()
+    return [c, _sphere(name + "_a", a, r, mat), _sphere(name + "_b", b, r, mat)]
+
+
+def grin(dark, tongue_mat):
+    """A big open happy grin: a dark half-moon with a little tongue."""
+    out = []
+    pts = [(0.135 * math.cos(math.radians(a)), -0.045 + 0.12 * math.sin(math.radians(a)))
+           for a in range(180, 361, 6)]
+    out.append(_flat_shape("Grin", pts, 0.008, dark, -0.500, smooth=False))
+    tp = [(0.07 * math.cos(math.radians(a)), -0.140 + 0.045 * math.sin(math.radians(a)))
+          for a in range(0, 361, 10)][:-1]
+    tp = [(x, max(z, -0.163 + 0.0)) for x, z in tp]
+    out.append(_flat_shape("Tongue", tp, 0.004, tongue_mat, -0.5085, smooth=True))
+    return out
+
+
+def eyes_only(dark, z=0.09):
+    objs = []
+    for x in (-0.15, 0.15):
+        e = _sphere("Eye", (x, -0.5, z), 0.062, dark, scale=(1.0, 0.45, 1.15))
+        objs.append(e)
+    return objs
+
+
+def band(src_mesh, z0, z1, grow, mat, name, keep=None):
+    """A ring of the cube's skin between heights z0 and z1, grown outward a little (strap, coat)."""
+    bm = bmesh.new()
+    bm.from_mesh(src_mesh)
+    for co, no, inner in (((0, 0, z0), (0, 0, 1), True), ((0, 0, z1), (0, 0, 1), False)):
+        geom = list(bm.verts) + list(bm.edges) + list(bm.faces)
+        bmesh.ops.bisect_plane(bm, geom=geom, plane_co=co, plane_no=no, clear_inner=inner, clear_outer=not inner)
+    for v in bm.verts:
+        r = math.hypot(v.co.x, v.co.y) or 1
+        v.co.x *= 1 + grow / r * 0.5 * 2
+        v.co.y *= 1 + grow / r * 0.5 * 2
+    if keep:
+        bmesh.ops.delete(bm, geom=[f for f in bm.faces if not keep(f.calc_center_median())], context="FACES")
+    o = _mesh_obj(name, bm, mat, smooth=True)
+    sol = o.modifiers.new("thick", "SOLIDIFY")
+    sol.thickness = 0.022
+    sol.offset = 1.0
+    return o
+
+
+def goggles(src, rim_mat, lens_mat, strap_mat, z=0.09):
+    objs = []
+    for x in (-0.15, 0.15):
+        bpy.ops.mesh.primitive_torus_add(major_radius=0.098, minor_radius=0.021, location=(x, -0.545, z),
+                                         rotation=(math.radians(90), 0, 0), major_segments=48, minor_segments=16)
+        rim = bpy.context.object
+        rim.data.materials.append(rim_mat)
+        bpy.ops.object.shade_smooth()
+        objs.append(rim)
+        # clear glass, drawn as a cartoon glint: a short white streak and a dot on the lens.
+        # (A real see-through lens greyed the eyes behind it, even almost invisible.)
+        glint = _sphere("Glint", (x - 0.042, -0.552, z + 0.045), 0.03, lens_mat, scale=(0.75, 0.15, 0.32))
+        glint.rotation_euler = (0, math.radians(40), 0)
+        objs.append(glint)
+        objs.append(_sphere("Glint2", (x - 0.062, -0.552, z + 0.004), 0.009, lens_mat, scale=(1, 0.3, 1)))
+    objs += _capsule("Bridge", (-0.06, -0.548, z + 0.012), (0.06, -0.548, z + 0.012), 0.017, rim_mat)
+    # the strap runs round the sides and back only, from one goggle rim to the other
+    objs.append(band(src, z - 0.035, z + 0.035, 0.012, strap_mat, "Strap",
+                     keep=lambda c: not (c.y < -0.3 and abs(c.x) < 0.255)))
+    return objs
+
+
+def lab_coat(src, white):
+    """A white coat wrapped round the bottom of the cube, open in a V at the front, with lapels."""
+    def keep(c):          # cut a V opening in the front
+        return not (c.y < -0.3 and abs(c.x) < 0.9 * (c.z + 0.43))
+    objs = [band(src, -0.505, -0.2, 0.02, white, "Coat", keep)]
+    for sgn in (-1, 1):
+        # a lapel: a flat fold lying along the edge of the V, turned outward
+        pts = [(sgn * 0.07, -0.39), (sgn * 0.20, -0.215), (sgn * 0.31, -0.235), (sgn * 0.25, -0.30)]
+        if sgn < 0:
+            pts = pts[::-1]
+        lap = _flat_shape("Lapel", pts, 0.014, white, -0.546, smooth=False)
+        bev = lap.modifiers.new("soft", "BEVEL")
+        bev.width, bev.segments = 0.006, 3
+        objs.append(lap)
+    return objs
+
+
+def stub_arm(mat_sleeve, mat_hand, hand=(0.8, -0.2, 0.0)):
+    objs = _capsule("Arm", (0.42, -0.08, -0.16), hand, 0.06, mat_sleeve)
+    objs.append(_sphere("Hand", hand, 0.078, mat_hand))
+    return objs
+
+
+def knife(silver, handle_mat, hand, chef=False):
+    """A small knife held upright in the hand, blade facing the camera."""
+    x0, z0 = hand[0], hand[2]
+    y = hand[1] - 0.09
+    objs = []
+    hb = bmesh.new()
+    bmesh.ops.create_cube(hb, size=1.0)
+    bmesh.ops.scale(hb, vec=(0.06, 0.05, 0.2), verts=hb.verts)
+    bmesh.ops.translate(hb, vec=(x0, y + 0.02, z0 - 0.02), verts=hb.verts)
+    h = _mesh_obj("KnifeHandle", hb, handle_mat)
+    bv = h.modifiers.new("soft", "BEVEL")
+    bv.width, bv.segments = 0.02, 4
+    objs.append(h)
+    if chef:      # a wide chef's blade, edge on the right, curving to the tip
+        pts = [(-0.04, 0.08), (0.12, 0.08), (0.12, 0.20), (0.10, 0.31), (0.05, 0.40), (-0.04, 0.44)]
+    else:         # a slim lab knife with a pointed tip
+        pts = [(-0.03, 0.08), (0.035, 0.08), (0.035, 0.30), (0.0, 0.40), (-0.03, 0.32)]
+    objs.append(_flat_shape("Blade", [(x0 + px, z0 + pz) for px, pz in pts], 0.012, silver, y + 0.006))
+    return objs
+
+
+def clipboard(board_mat, paper, clip, line_mat, hand):
+    x0, z0 = hand[0] + 0.07, hand[2] + 0.14
+    y = hand[1] - 0.10
+    w, hgt = 0.30, 0.40
+    objs = []
+    rect = lambda cx, cz, ww, hh: [(cx - ww / 2, cz - hh / 2), (cx + ww / 2, cz - hh / 2), (cx + ww / 2, cz + hh / 2), (cx - ww / 2, cz + hh / 2)]
+    b = _flat_shape("Board", rect(x0, z0, w, hgt), 0.018, board_mat, y + 0.018)
+    bv = b.modifiers.new("soft", "BEVEL")
+    bv.width, bv.segments = 0.012, 3
+    objs.append(b)
+    objs.append(_flat_shape("Paper", rect(x0, z0 - 0.02, w - 0.05, hgt - 0.09), 0.004, paper, y - 0.0))
+    for i in range(4):
+        objs.append(_flat_shape("Line", rect(x0 - 0.01, z0 + 0.08 - i * 0.065, w - 0.11, 0.012), 0.002, line_mat, y - 0.004))
+    c = _flat_shape("Clip", rect(x0, z0 + hgt / 2 - 0.02, 0.12, 0.06), 0.02, clip, y - 0.0)
+    bv = c.modifiers.new("soft", "BEVEL")
+    bv.width, bv.segments = 0.008, 3
+    objs.append(c)
+    for o in objs:          # tilted a little, like it is being shown off
+        o.rotation_euler = (0, math.radians(-8), 0)
+        o.location = Vector((0, 0, 0))
+    pivot = Vector(hand)
+    for o in objs:
+        o.matrix_world = Matrix.Translation(pivot) @ Matrix.Rotation(math.radians(-8), 4, "Y") @ Matrix.Translation(-pivot)
+    return objs
+
+
+def chef_hat(white):
+    objs = []
+    bpy.ops.mesh.primitive_cylinder_add(radius=0.27, depth=0.2, location=(0, 0.02, 0.56), vertices=64)
+    c = bpy.context.object
+    c.data.materials.append(white)
+    bv = c.modifiers.new("soft", "BEVEL")
+    bv.width, bv.segments = 0.03, 4
+    bpy.ops.object.shade_smooth()
+    objs.append(c)
+    # the puffy top: soft overlapping balls
+    for x, y, z, r in ((0, 0.02, 0.80, 0.26), (-0.19, -0.02, 0.74, 0.19), (0.19, -0.02, 0.74, 0.19),
+                       (0, -0.16, 0.73, 0.19), (0, 0.19, 0.74, 0.19), (-0.1, -0.1, 0.86, 0.17), (0.12, 0.05, 0.87, 0.17)):
+        objs.append(_sphere("Puff", (x, y, z), r, white))
+    for o in objs:          # worn at a jaunty tilt
+        o.matrix_world = Matrix.Rotation(math.radians(-7), 4, "Y") @ o.matrix_world
+    return objs
+
+
 def lights(bg_lin):
     sc = bpy.context.scene
     w = bpy.data.worlds.new("W")
@@ -189,6 +401,51 @@ def srgb_to_lin(c):
     return tuple(((x + 0.055) / 1.055) ** 2.4 if x > 0.04045 else x / 12.92 for x in c)
 
 
+def character(v, src):
+    """The second set: an uncut cube with a big grin, plus its props."""
+    body = material("Body", v["body"], rough=0.38, sss=0.08, coat=0.3)
+    me = src.copy()
+    me.materials.append(body)
+    cube = _link(bpy.data.objects.new("Cube", me))
+    dark = material("Face", FACE, rough=0.25, sss=0.0, coat=0.6)
+    tongue = material("Tongue", (0.85, 0.08, 0.12), rough=0.4, sss=0.1, coat=0.3)
+    parts = [cube] + eyes_only(dark) + grin(dark, tongue)
+    white = material("White", WHITE, rough=0.65, sss=0.12, coat=0.0)
+    wb = white.node_tree.nodes["Principled BSDF"]
+    wb.inputs["Emission Color"].default_value = (1, 1, 1, 1)
+    wb.inputs["Emission Strength"].default_value = 0.45      # lifts the white so it reads white, not grey
+    props = v.get("props", [])
+    hand = (0.8, -0.2, -0.02)
+    if "goggles" in props:
+        lens = material("Glint", (1, 1, 1), rough=0.3, sss=0.0, coat=0.0)
+        lb = lens.node_tree.nodes["Principled BSDF"]
+        lb.inputs["Emission Color"].default_value = (1, 1, 1, 1)
+        lb.inputs["Emission Strength"].default_value = 1.5
+        lb.inputs["Alpha"].default_value = 0.85
+        parts += goggles(src, material("Rim", TEAL_DARK, rough=0.3, sss=0.0, coat=0.5), lens,
+                         material("Strap", TEAL_DARK, rough=0.5, sss=0.0, coat=0.0))
+    if "coat" in props:
+        parts += lab_coat(src, white)
+    if "arm_sleeve" in props:
+        parts += stub_arm(white, body, hand)
+    if "arm" in props:
+        parts += stub_arm(body, body, hand)
+    silver = material("Silver", SILVER, rough=0.12, sss=0.0, coat=0.0)
+    silver.node_tree.nodes["Principled BSDF"].inputs["Metallic"].default_value = 1.0
+    handle = material("Handle", HANDLE, rough=0.4, sss=0.0, coat=0.3)
+    if "lab_knife" in props:
+        parts += knife(silver, handle, hand)
+    if "chef_knife" in props:
+        parts += knife(silver, handle, hand, chef=True)
+    if "clipboard" in props:
+        parts += clipboard(material("Clipboard", (0.05, 0.45, 0.38), rough=0.4, sss=0.0, coat=0.4),
+                           material("Paper", (0.95, 0.95, 0.93), rough=0.8, sss=0.0, coat=0.0), silver,
+                           material("Ink", (0.3, 0.32, 0.35), rough=0.8, sss=0.0, coat=0.0), hand)
+    if "chef_hat" in props:
+        parts += chef_hat(white)
+    return parts
+
+
 def render_variant(key, v):
     bpy.ops.wm.read_factory_settings(use_empty=True)
     sc = bpy.context.scene
@@ -206,27 +463,32 @@ def render_variant(key, v):
     sc.render.image_settings.file_format = "PNG"
     sc.render.image_settings.color_mode = "RGBA"
 
-    mats = [material("Body", v["body"]), inside_material(v["shell"])]
     src = rounded_cube()
-    low = half(src, False, "Low", mats)
-    top = half(src, True, "Top", mats)
-    eyes = face(mats)
-    n = CUT_NORMAL
-    side = n.cross(Vector((0, -1, 0))).normalized()        # along the cut, across the front
-    if v["open"]:
-        # split open: the top piece lifts off the cut and tilts back, showing the inside
-        hinge = Matrix.Rotation(math.radians(-14), 4, side)
-        top.matrix_world = Matrix.Translation(n * 0.10 + side * 0.03 + Vector((0, 0.04, 0))) @ hinge
+    if v.get("uncut"):
+        parts = character(v, src)
     else:
-        # a thin clean cut line: the top piece sits a hair off and slid a touch, so a sliver
-        # of the inside shows along the cut
-        top.location = n * 0.032
+        mats = [material("Body", v["body"]), inside_material(v["shell"])]
+        low = half(src, False, "Low", mats)
+        top = half(src, True, "Top", mats)
+        eyes = face(mats)
+        n = CUT_NORMAL
+        side = n.cross(Vector((0, -1, 0))).normalized()        # along the cut, across the front
+        if v["open"]:
+            # split open: the top piece lifts off the cut and tilts back, showing the inside
+            hinge = Matrix.Rotation(math.radians(-14), 4, side)
+            top.matrix_world = Matrix.Translation(n * 0.10 + side * 0.03 + Vector((0, 0.04, 0))) @ hinge
+        else:
+            # a thin clean cut line: the top piece sits a hair off and slid a touch, so a sliver
+            # of the inside shows along the cut
+            top.location = n * 0.032
+        parts = [low, top] + eyes
 
     # the whole character: turned a little to show one side, sitting slightly back
     rig = bpy.data.objects.new("Mascot", None)
     sc.collection.objects.link(rig)
-    for o in [low, top] + eyes:
-        o.parent = rig
+    for o in parts:
+        if o.parent is None:
+            o.parent = rig
     rig.rotation_euler = (0, 0, math.radians(-22))
 
     cam_d = bpy.data.cameras.new("Cam")
@@ -235,7 +497,7 @@ def render_variant(key, v):
     sc.collection.objects.link(cam)
     sc.camera = cam
     elev = math.radians(17)
-    dist = 6.0
+    dist = v.get("dist", 6.0)
     aim = Vector((0, 0, 0.04))
     cam.location = aim + Vector((0, -dist * math.cos(elev), dist * math.sin(elev)))
     cam.rotation_euler = (aim - cam.location).to_track_quat("-Z", "Y").to_euler()
@@ -246,8 +508,9 @@ def render_variant(key, v):
     raw = os.path.join(OUT, f"_raw_{key}.png")
     sc.render.filepath = raw
     bpy.ops.render.render(write_still=True)
-    composite(raw, os.path.join(OUT, f"mascot_{key}.png"), bg)
+    rr = composite(raw, os.path.join(OUT, f"mascot_{key}.png"), bg)
     os.remove(raw)
+    return rr
 
 
 def _load(path):
@@ -280,11 +543,18 @@ def _blur(x, r):
 def composite(raw, out, bg):
     """Character over a soft flat background, with a soft shadow on the ground below it."""
     fg = _load(raw)                                  # rows from the bottom
+    h, w = fg.shape[:2]
+    ys, xs = np.nonzero(fg[..., 3] > 0.5)
+    # centre the character in the frame (hats and props make it lopsided)
+    dx = int(round(w / 2 - (xs.min() + xs.max()) / 2))
+    dy = int(round(h / 2 - (ys.min() + ys.max()) / 2))
+    fg = np.roll(fg, (dy, dx), axis=(0, 1))
     a = fg[..., 3:4]
-    h, w = a.shape[:2]
     ys, xs = np.nonzero(a[..., 0] > 0.5)
-    cx, bottom = xs.mean(), ys.min()                # lowest row of the character
-    width = xs.max() - xs.min()
+    bottom = ys.min()                               # lowest row of the character
+    base_rows = ys < bottom + 0.12 * (ys.max() - bottom)
+    cx = xs[base_rows].mean()                       # the shadow sits under the cube's base
+    width = xs[base_rows].max() - xs[base_rows].min()
     yy, xx = np.mgrid[0:h, 0:w]
     # the shadow sits under the cube's base (just above its lowest, front corner), so it rests on the ground
     shadow = np.exp(-(((xx - cx) / (0.5 * width)) ** 2 + ((yy - bottom - 0.05 * width) / (0.075 * width)) ** 2) * 1.6)
@@ -300,6 +570,7 @@ def composite(raw, out, bg):
     rr = np.hypot(xs - w / 2, ys - h / 2).max() / (w / 2)
     print(f"[mascot] {os.path.basename(out)}: character reaches {rr * 100:.0f}% of the half-width "
           f"from the centre (limit 70%)", flush=True)
+    return rr
 
 
 def preview(src, out, px=110):
@@ -315,8 +586,14 @@ def preview(src, out, px=110):
 
 
 if __name__ == "__main__":
-    for key, v in VARIANTS.items():
-        render_variant(key, v)
-    for key in VARIANTS:
+    import sys
+    wanted = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else list(VARIANTS)
+    for key in wanted:
+        v = VARIANTS[key]
+        rr = render_variant(key, v)
+        if rr > 0.66:                       # too big for the circle: step the camera back and render again
+            v["dist"] = v.get("dist", 6.0) * rr / 0.62
+            render_variant(key, v)
+    for key in wanted:
         preview(os.path.join(OUT, f"mascot_{key}.png"), os.path.join(OUT, f"mascot_{key}_preview110.png"))
     print(f"[mascot] saved in {OUT}", flush=True)
