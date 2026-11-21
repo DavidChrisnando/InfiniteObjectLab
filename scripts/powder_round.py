@@ -92,7 +92,7 @@ class PowderRound:
         self.xs = [X / 2 - X * k / (C + 1) + EPS for k in range(C + 2)]
         self.cross = [c["frame"] for c in rd["cut_list"] if c["kind"] == "X"]
         self.last = rd["cut_list"][-1]["frame"]
-        self.look = powder.LOOKS.get(rd.get("look"), powder.LOOKS["powder"])
+        self.look = powder.look_for(rd, recipe)
         self.seed = seed + self.r
 
         # ---- the bar, re-cut at the knife's plane after every cross stroke

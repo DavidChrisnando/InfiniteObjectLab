@@ -140,12 +140,30 @@ Gate: one full video (72 to 75 s, six rounds) passes every check and I would pos
 
 - 21 Nov 2026: **Round 6 clip v4: `output/tests/clip_r6_v4/round6_test_clip_v4.mp4`** (qc PASS). The blade no longer floats above the bar anywhere in cuts 266 to 330 (frames 133 to 170): the lengthwise returns touch the real top, the turn into the flat pass happens out of frame, and the flat blade stays under the top skin. A new check measured every frame from the clip's start (130) to the last horizontal cut (239) against the soap's real surface: no frame shows a gap.
 
+- 22 Nov 2026 (night session):
+  1. **Round 6 fix locked** (clip v4 approved): it lives in `scripts/rounds.py`. Every new video starts from `recipes/templates/six_rounds_base.json` and changes only the material. Git tag `round6-fix-locked`. Video #001 not re-rendered.
+  2. **Space:**
+     - Deleted the superseded outputs you listed: old test clips, the old full render, rounds 1 and 2 tests, heap stills, benchmarks and old previews.
+     - Deleted the unused sound files; only the v4 set is left.
+     - Deleted my own scratch renders.
+     - No rendered frames are left anywhere, and nothing in the project is over 500 MB (it's 520 MB in total).
+     - Free space went from 7.3 to 8.0 GB, about 0.75 GB freed. macOS now reports 6.6 GB, because space outside the project (most likely swap during the renders) changes with use.
+  3. **Auto cleanup:** `produce.py` now runs round-format recipes (through rounds.py). After a video passes qc, `scripts/cleanup.py` deletes its frames and test clips, keeps the final MP4, the recipe, the physics cache and any preview stills, and prints the space freed. If qc fails, the frames are kept so the failure can be inspected.
+  4. **Video #002 previews, Kinetic Sand Block vs 1,000 Cuts** (recipe `recipes/queue/002_kinetic_sand.json`, material only), in `output/previews/002_kinetic_sand/`:
+     - `preview_a.png`: the uncut bar, seen from the video camera
+     - `preview_b.png`: a close-up of the surface and a fresh cut face
+     - `preview_c.png`: the round 3 pile of cubes
+     - `preview_d.png`: the final sand pile
+     - `preview_clip.mp4`: round 1 with sound (qc PASS)
+     New: a grainy material (fine grain, tiny soft sparkle, no shine), darker and denser cut faces, crumbs as rows land, and a matte sand pile. It uses the same physics as #001, so all saved simulations are reused and #002 needs no physics run.
+  - Fixed on the way: the first horizontal stroke of the slow rounds finished a frame early (the knife-and-plan check caught it in round 1). The new knife-height check also had false alarms where the bar's edges curve; it now flags only a knife that floats over the top area or a flat blade above the top face. The full soap and sand videos and the clip v4 range all pass.
+
 ## Next
 
-1. **Your judgement:** round 6 clip v4.
-2. Post video #1 (`output/2026-11-21/001_soap_vs_1000_cuts.mp4`).
-3. If the clip is approved: the full render of test_0005 (the template fixes; about 2 h 10 min), then a second object.
-4. `produce.py` for the round format (whole queue overnight, finished videos into `output/YYYY-MM-DD/`).
+1. **Your judgement:** the video #002 previews in `output/previews/002_kinetic_sand/`.
+2. Then the full render of #002: about 2 h at 2.9 s a frame, with no physics needed. Run it with `produce.py --full` so the cleanup runs afterwards.
+3. Post video #001.
+4. The full soap render with all the template fixes (test_0005), when wanted.
 5. Update the master brief (the Claude doc) to match CLAUDE.md.
 
 ## Blocked

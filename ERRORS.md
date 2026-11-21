@@ -73,3 +73,11 @@ Problems we hit and how we fixed them. Newest at the bottom.
 ## 21 Nov 2026: remix read the same frame back 2,108 times
 - **What happened:** frames read back from the new MP4 for the frozen-frame check were rendered with frame_set on a scene that was not active, so every image was frame 1 and the check failed.
 - **Fix:** they are read back with one animation render of that scene.
+
+## 22 Nov 2026: First flat stroke of slow rounds finished a frame early
+- **What happened:** in round 1, the knife-and-plan check failed ("first difference near frame 57"). The slide-in eased out into the first flat stroke, so the edge left the soap one frame before the cut's frame.
+- **Fix:** the first flat stroke now speeds up into the cut (ease-in), like every other stroke.
+
+## 22 Nov 2026: Knife-height check false alarms at the bar's curved edges
+- **What happened:** the new check flagged the blade's tip arriving beside the rounded end, and a blade cutting right at the back edge, where the top curves down.
+- **Fix:** it flags floating only when the knife's lowest point is above the soap over the top area (within 3 mm of full height), and a flat blade only above the top face (within 1.5 mm).

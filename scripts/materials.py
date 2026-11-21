@@ -48,6 +48,70 @@ def emitter(name, color, strength):
     return mat
 
 
+def add_grain(mat, g):
+    """A fine grainy surface for granular materials (kinetic sand, 22 Nov 2026), from the recipe:
+        "grain": {"scale_mm": grain size, "bump": how rough it feels, "color_var": colour
+                  variation grain to grain, "sparkle": how many grains glint (0..1),
+                  "sparkle_strength": how bright they glint}
+    Pinned to each piece's own "rest" position, so the grains stay put as cubes tumble."""
+    nt = mat.node_tree
+    b = _bsdf(mat)
+    attr = nt.nodes.new("ShaderNodeAttribute")
+    attr.attribute_name = "rest"
+    scale = 1.0 / (g.get("scale_mm", 0.25) / 1000)
+    vor = nt.nodes.new("ShaderNodeTexVoronoi")
+    vor.inputs["Scale"].default_value = scale
+    nt.links.new(attr.outputs["Vector"], vor.inputs["Vector"])
+    # colour: each grain a little lighter or darker
+    sep = nt.nodes.new("ShaderNodeSeparateColor")
+    nt.links.new(vor.outputs["Color"], sep.inputs[0])
+    var = g.get("color_var", 0.12)
+    shade = nt.nodes.new("ShaderNodeMapRange")
+    shade.inputs["To Min"].default_value = 1 - var
+    shade.inputs["To Max"].default_value = 1 + var
+    nt.links.new(sep.outputs[0], shade.inputs["Value"])
+    mul = nt.nodes.new("ShaderNodeMix")
+    mul.data_type = "RGBA"
+    mul.blend_type = "MULTIPLY"
+    mul.inputs["Factor"].default_value = 1.0
+    mul.inputs[6].default_value = b.inputs["Base Color"].default_value[:]
+    comb = nt.nodes.new("ShaderNodeCombineColor")
+    for i in range(3):
+        nt.links.new(shade.outputs["Result"], comb.inputs[i])
+    nt.links.new(comb.outputs[0], mul.inputs[7])
+    nt.links.new(mul.outputs[2], b.inputs["Base Color"])
+    # feel: each grain a tiny dome
+    bump = nt.nodes.new("ShaderNodeBump")
+    bump.inputs["Strength"].default_value = g.get("bump", 0.4)
+    bump.inputs["Distance"].default_value = 0.6 / scale
+    bump.invert = True
+    nt.links.new(vor.outputs["Distance"], bump.inputs["Height"])
+    nt.links.new(bump.outputs["Normal"], b.inputs["Normal"])
+    # tiny soft sparkle: the odd grain glints (a small glow, so it reads on a phone)
+    if g.get("sparkle", 0) > 0:
+        pick = nt.nodes.new("ShaderNodeMath")
+        pick.operation = "GREATER_THAN"
+        pick.inputs[1].default_value = 1 - 0.03 * g["sparkle"]
+        nt.links.new(sep.outputs[1], pick.inputs[0])
+        centre = nt.nodes.new("ShaderNodeMapRange")          # only the middle of the grain
+        centre.inputs["From Min"].default_value = 0.0
+        centre.inputs["From Max"].default_value = 0.35
+        centre.inputs["To Min"].default_value = 1.0
+        centre.inputs["To Max"].default_value = 0.0
+        nt.links.new(vor.outputs["Distance"], centre.inputs["Value"])
+        glint = nt.nodes.new("ShaderNodeMath")
+        glint.operation = "MULTIPLY"
+        nt.links.new(pick.outputs[0], glint.inputs[0])
+        nt.links.new(centre.outputs["Result"], glint.inputs[1])
+        amt = nt.nodes.new("ShaderNodeMath")
+        amt.operation = "MULTIPLY"
+        amt.inputs[1].default_value = g.get("sparkle_strength", 1.2)
+        nt.links.new(glint.outputs[0], amt.inputs[0])
+        b.inputs["Emission Color"].default_value = (1.0, 0.92, 1.0, 1)
+        nt.links.new(amt.outputs[0], b.inputs["Emission Strength"])
+    return mat
+
+
 def outer_from_recipe(name, spec):
     mat = simple(name, spec["color"], spec.get("roughness", 0.3),
                  spec.get("metallic", 0.0), spec.get("coat", 0.0))
@@ -59,6 +123,8 @@ def outer_from_recipe(name, spec):
         b.inputs["Subsurface Weight"].default_value = spec["subsurface"]
         b.inputs["Subsurface Radius"].default_value = (0.01, 0.006, 0.004)
         b.inputs["Subsurface Scale"].default_value = 0.2
+    if spec.get("grain"):
+        add_grain(mat, spec["grain"])
     return mat
 
 
@@ -66,7 +132,9 @@ def inside_from_recipe(name, spec, half_size, centre):
     """Inside material. With "layers", draws rounded rings that follow the object's shape."""
     layers = spec.get("layers") or [{"color": spec["color"]}]
     mat = simple(name, layers[-1]["color"], spec.get("roughness", 0.45))
-    if len(layers) == 1:
+    if len(layers) == 1 or all(tuple(l["color"]) == tuple(layers[-1]["color"]) for l in layers):
+        if spec.get("grain"):                # one even colour all through (kinetic sand)
+            add_grain(mat, spec["grain"])
         return mat
     nt = mat.node_tree
     b = _bsdf(mat)

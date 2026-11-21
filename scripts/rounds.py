@@ -186,6 +186,11 @@ def lines_material(name, outer_spec, rd, size):
     mat = materials.outer_from_recipe(name, outer_spec)
     nt = mat.node_tree
     b = nt.nodes["Principled BSDF"]
+    # a grainy material (kinetic sand) already drives colour, bumps and sparkle: keep them
+    def _src(sock):
+        return sock.links[0].from_socket if sock.is_linked else None
+    base_src, normal_src, glow_src = _src(b.inputs["Base Color"]), _src(b.inputs["Normal"]), \
+        _src(b.inputs["Emission Strength"])
     attr = nt.nodes.new("ShaderNodeAttribute")
     attr.attribute_name = "rest"
     sep = nt.nodes.new("ShaderNodeSeparateXYZ")
@@ -328,6 +333,8 @@ def lines_material(name, outer_spec, rd, size):
     col = nt.nodes.new("ShaderNodeMix")
     col.data_type = "RGBA"
     col.inputs[6].default_value = (*outer_spec["color"], 1)
+    if base_src is not None:
+        nt.links.new(base_src, col.inputs[6])
     col.inputs[7].default_value = (outer_spec["color"][0] * 0.35, outer_spec["color"][1] * 0.3,
                                    outer_spec["color"][2] * 0.32, 1)
     nt.links.new(mask, col.inputs["Factor"])
@@ -347,12 +354,17 @@ def lines_material(name, outer_spec, rd, size):
     nt.links.new(M("MULTIPLY", M("SUBTRACT", 1.0, mask), base_coat), b.inputs["Coat Weight"])
     flash = M("MAXIMUM", M("MAXIMUM", flashes[0], flashes[1]), flashes[2])
     b.inputs["Emission Color"].default_value = (1.0, 0.97, 0.92, 1)
-    nt.links.new(M("MULTIPLY", flash, 4.0), b.inputs["Emission Strength"])
+    glow = M("MULTIPLY", flash, 4.0)
+    if glow_src is not None:
+        glow = M("ADD", glow, glow_src)
+    nt.links.new(glow, b.inputs["Emission Strength"])
     bump = nt.nodes.new("ShaderNodeBump")
     bump.invert = True
     bump.inputs["Strength"].default_value = 0.6
     bump.inputs["Distance"].default_value = 0.0002
     nt.links.new(mask, bump.inputs["Height"])
+    if normal_src is not None:
+        nt.links.new(normal_src, bump.inputs["Normal"])
     nt.links.new(bump.outputs["Normal"], b.inputs["Normal"])
     return mat
 
@@ -510,8 +522,10 @@ def knife_keys(knife, rounds, size, roundness=0.3):
                 # the top layer's height, already inside the soap for the first stroke
                 OUT_X = 0.30                                     # the whole knife is out of frame here
                 add(c["frame"] + 3, (OUT_X, c["pos"], 0.0), Q_VERT, "SINE", "EASE_IN")
-                add(c["frame"] + 4, (OUT_X, nloc[1], nloc[2]), nq, "LINEAR")
-                add(nxt["frame"] - lead, nloc, nq, "SINE", "EASE_OUT")
+                add(c["frame"] + 4, (OUT_X, nloc[1], nloc[2]), nq, "SINE", "EASE_OUT")
+                # the first flat stroke speeds up into the cut, so the edge leaves the soap on
+                # the cut's own frame (easing out, slow rounds finished it a frame early)
+                add(nxt["frame"] - lead, nloc, nq, "QUAD", "EASE_IN")
                 continue
             if nxt["kind"] != c["kind"]:                         # turn the knife round, clear of the bar
                 add(c["frame"] + 2, oloc, oq, "SINE", "EASE_IN_OUT")
@@ -558,7 +572,9 @@ def flat_pass_gaps(knife, rounds, size, frames=None, roundness=0.3):
     """For qc (round 6 clip v4). On every frame of each horizontal pass (from the frame after
     the last lengthwise cut to the last horizontal cut), and on any extra frames asked for,
     compares the knife with the soap's real, rounded top surface:
-      * a gap: every part of the knife over the bar is above the soap (it floats);
+      * a gap: even the knife's lowest point (relative to the soap below it) is above the
+        soap, and that point is over the bar's top area (within 3 mm of full height): it
+        floats. (A blade arriving beside the bar's rounded end at cut height is not.)
       * with the flat blade, any part of it above the soap's top face (where the top is
         within 1.5 mm of full height). Where the soap curves down at its ends and edges, the
         blade coming out through the side is how a flat cut looks, so that is allowed.
@@ -578,7 +594,7 @@ def flat_pass_gaps(knife, rounds, size, frames=None, roundness=0.3):
     for f in sorted(check):
         sc.frame_set(f)
         flat = abs(knife.rotation_quaternion[1]) > 0.3
-        rel, on_top = [], []
+        rel, tops, on_top = [], [], []
         for o, V in local:
             M = np.array(o.matrix_world)
             P = V @ M[:3, :3].T + M[:3, 3]
@@ -586,13 +602,16 @@ def flat_pass_gaps(knife, rounds, size, frames=None, roundness=0.3):
             over = inner > 0
             if over.any():
                 top = H / 2 + H / 2 * inner[over] ** (1 / n)
-                rel.append(P[over, 2] - top)            # height above the soap's top there
-                on_top.append((P[over, 2] - top)[top > H - 0.0015])
+                above = P[over, 2] - top                 # height above the soap's top there
+                rel.append(above)
+                tops.append(top)
+                on_top.append(above[top > H - 0.0015])
         if not rel:
             continue
-        rel, on_top = np.concatenate(rel), np.concatenate(on_top)
-        if rel.min() > 0.0003:
-            out.append((f, round(float(rel.min()) * 1000, 1)))
+        rel, tops, on_top = np.concatenate(rel), np.concatenate(tops), np.concatenate(on_top)
+        i = int(np.argmin(rel))
+        if rel[i] > 0.0003 and tops[i] > H - 0.003:
+            out.append((f, round(float(rel[i]) * 1000, 1)))
         elif flat and on_top.size and on_top.max() > 0.0003:
             out.append((f, round(float(on_top.max()) * 1000, 1)))
     return out
@@ -926,6 +945,27 @@ def main():
         pos, rot = simulate_fall(pieces, centres, rd, size, os.path.join(PROJECT, "output", "cache"))
         built[rd["round"]] = {"obj": obj, "rest": rest, "pid": pid, "pieces": pieces,
                               "centres": centres, "pos": pos, "rot": rot}
+        cr = recipe["material"].get("crumbs")
+        if cr:
+            # granular materials (kinetic sand): as each row lands, a few tiny crumbs break
+            # off and lie on the board around its cubes (22 Nov 2026)
+            rng = np.random.default_rng(5 + rd["round"])
+            rel = _release_plan(rd, pieces)
+            cell = min(rd["cell_mm"]) / 1000
+            grain = cell * cr.get("size", 0.2)
+            P, F = [], []
+            for i in np.nonzero(rng.random(len(pieces)) < cr.get("share", 0.08))[0]:
+                for _ in range(cr.get("per_cube", 2)):
+                    a, d = rng.uniform(0, 2 * math.pi), cell * rng.uniform(0.55, 1.15)
+                    P.append((pos[i, -1, 0] + d * math.cos(a), pos[i, -1, 1] + d * math.sin(a), grain * 0.45))
+                    F.append(rel[i][0] + 8)                       # about when its row has landed
+            n = len(P)
+            cmat = powder.powder_material(f"CrumbMat{rd['round']}", recipe, grain, powder.look_for(rd, recipe),
+                                          use_instancer=True)
+            cobj = powder_round._points_object(f"Crumbs{rd['round']}", grain, cmat, coll)
+            built[rd["round"]]["crumbs"] = (cobj, np.array(P), np.array(F), rng.uniform(0, 6.28, (n, 3)),
+                                            rng.uniform(0.6, 1.3, n), rng.random(n))
+            print(f"[rounds] round {rd['round']}: {n} crumbs", flush=True)
     bpy.data.objects.remove(bar)
 
     knife = bpy.data.objects["Knife"]
@@ -974,6 +1014,10 @@ def main():
             rd = next(r for r in rounds if r["round"] == rn)
             on = rd["start"] <= f <= rd["end"]
             b["obj"].hide_render = b["obj"].hide_viewport = not on
+            if "crumbs" in b:
+                cobj, P, F, crot, csc, ccol = b["crumbs"]
+                vis = (F <= f) if on else np.zeros(len(F), bool)
+                powder_round._set_points(cobj, P[vis], crot[vis], csc[vis], ccol[vis])
             if not on:
                 continue
             set_cut_lines(b["obj"].data.materials[0].node_tree.nodes, rd, f)
@@ -1071,6 +1115,7 @@ def main():
     if not args.keep_frames:
         shutil.rmtree(frames_dir)
         print("[rounds] frame images deleted; the MP4 is kept", flush=True)
+    return {"passed": report["passed"], "out_dir": out_dir, "mp4": mp4, "name": name}
 
 
 if __name__ == "__main__":

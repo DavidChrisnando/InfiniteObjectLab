@@ -1,5 +1,9 @@
 """
-Makes a 62 to 65 second video from one recipe:
+Makes a video from one recipe. Round-format recipes (a "rounds" list: the six-round videos)
+are handed to rounds.py, and after the video passes qc, cleanup.py deletes its frame images
+and test clips and prints the space freed (the final MP4, recipe and physics cache are kept).
+
+Older one-minute recipes (below) are made here:
   Stage 1 (slicer.py + animate.py)  slices the object; slices tip over into a pile
   Stage 2 (dicer.py)                dices the pile in place, up to exactly 1,000 strokes
   timeline.py                       real time at each milestone, fast-forward between
@@ -65,6 +69,31 @@ ap.add_argument("--out", default=None)
 ap.add_argument("--no-render", action="store_true")
 ap.add_argument("--keep-frames", action="store_true")
 args = ap.parse_args(argv)
+
+# ---- round-format recipes (six rounds, 21 Nov 2026 on) are made by rounds.py; after the
+# video passes qc, cleanup.py deletes its frames and test clips (22 Nov 2026)
+with open(os.path.join(PROJECT, args.recipe) if not os.path.isabs(args.recipe) else args.recipe) as _fh:
+    _peek = json.load(_fh)
+if "rounds" in _peek:
+    import rounds
+    import cleanup
+    _name = os.path.splitext(os.path.basename(args.recipe))[0]
+    _out = args.out or os.path.join(PROJECT, "output",
+                                    datetime.date.today().isoformat() if args.full else "previews", _name)
+    _argv = [args.recipe, "--rounds", ",".join(str(i + 1) for i in range(len(_peek["rounds"]))),
+             "--out", _out, "--keep-frames"]
+    if not args.full:
+        _argv.append("--preview")
+    if args.samples:
+        _argv += ["--samples", str(args.samples)]
+    sys.argv = [sys.argv[0], "--"] + _argv
+    result = rounds.main()
+    if result and result["passed"] and not args.keep_frames:
+        cleanup.run(result["out_dir"], result["name"])
+    elif result:
+        print(f"[produce] qc FAILED: frames kept in {result['out_dir']}/frames to inspect; "
+              f"delete them when done (python3 scripts/cleanup.py {result['out_dir']} {result['name']})", flush=True)
+    sys.exit(0 if result and result["passed"] else 1)
 
 if "Knife" not in bpy.data.objects:
     sys.exit("This must be run on template/lab_template.blend. Rebuild it with scripts/build_template.py.")

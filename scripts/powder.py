@@ -37,6 +37,12 @@ LOOKS = {   # grain size on screen, how many loose grains, mound bulk, texture s
 }
 
 
+def look_for(rd, recipe):
+    """The round's heap look, with the recipe's own changes on top (material "powder_look")."""
+    base = LOOKS.get(rd.get("look"), LOOKS["powder"])
+    return {**base, **recipe.get("material", {}).get("powder_look", {})}
+
+
 def shares(look):
     """Pink, cream and mint shares for this round's grains."""
     return look.get("shares", SHARES)
@@ -359,7 +365,7 @@ def light_mix(scene, target, t):
 
 def render_heap(scene, recipe, rd, size, out_dir, preview=False, samples=None, seed=11):
     """Builds round rd's final heap and renders one still: heap_round<N>.png."""
-    look = LOOKS.get(rd.get("look"), LOOKS["powder"])
+    look = look_for(rd, recipe)
     X, W, H = size
     bar_volume = 0.000142                                        # measured from the bar mesh
     try:
