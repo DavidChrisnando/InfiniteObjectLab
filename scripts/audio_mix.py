@@ -6,10 +6,15 @@ so sound and picture come from the same cut log.
 Sound v4 = dry wooden chops only (library/sounds/README.md):
   * wood_chop_01..04 (120 ms) for cutting slower than 8 cuts a second,
     wood_tick_01..15 (70 ms) for 8 cuts a second or faster
-  * one hit per knife stroke, starting on the stroke's exact frame; a random file per
-    hit (never the same file twice in a row), pitch +-4%, volume 88 to 100%
-  * a machine-steady rhythm within each pass: hits sit exactly on the stroke frames,
-    no extra timing jitter
+  * the sound follows the CUTS, not the knife sweeps (21 Nov 2026, after video #1): one
+    chop per cut while cutting is 25 cuts a second or slower. A sweep that makes several
+    cuts has its chops spread evenly until the next sweep. Faster than that the chops
+    are thinned to a steady 25 a second (the 250 round lands at about 20 to 25). In the
+    last round the limit rises from 25 at its first cut to 40 at its last, so the
+    finale clearly climaxes. Above 25 chops a second each wood_tick is cut to 40 ms so
+    the chops stay separate and crisp. The first chop of each sweep is on its exact frame.
+  * a random file per chop (never the same file twice in a row), pitch +-4%, volume
+    88 to 100%; a machine-steady rhythm, no extra timing jitter
   * nothing underneath: no hiss bed, no room tone, no swishes; true digital silence
     in the pauses between passes and rounds
   * master: light compression, a limiter at -1 dBTP (true peak), about -15 LUFS
@@ -44,6 +49,10 @@ TARGET_LUFS = -15.0
 CEILING_DBTP = -1.0
 COMP = {"threshold_db": -14.0, "ratio": 2.0, "attack_ms": 3.0, "release_ms": 80.0}   # light
 LIMIT_RELEASE_MS = 6.0          # fast: the limiter only shaves the first instant of each chop
+MAX_CPS = 25.0                  # chops a second: one per cut up to here, thinned above
+FINALE_CPS = (25.0, 40.0)       # the last round's limit rises from 25 to 40 chops a second
+SHORT_ABOVE_CPS = 25.5          # faster than this, each tick is shortened ...
+SHORT_MS, SHORT_FADE_MS = 40.0, 6.0   # ... to 40 ms, with a short fade so it doesn't click
 
 
 # ---------------------------------------------------------------- library
@@ -98,6 +107,45 @@ def cut_rate(st, i, fps):
         return 0.0
     span = (st[b][0] - st[a][0]) / fps
     return sum(s[1] for s in st[a:b]) / span          # cuts in the strokes that start the gaps
+
+
+def chop_times(rd, fps, finale=False):
+    """Where the chops go in one round: [(frame (float), kind, chops a second there,
+    cuts a second there, stroke frame)]. See the module notes: cuts are spread evenly
+    over each sweep, one chop per cut up to the limit, a steady thinning above it."""
+    st = strokes(rd)
+    if not st:
+        return []
+    f_first, f_last = st[0][0], st[-1][0]
+    out = []
+    i = 0
+    while i < len(st):                                    # one pass (V, H or X) at a time
+        j = i
+        while j + 1 < len(st) and st[j + 1][2] == st[i][2]:
+            j += 1
+        p = st[i:j + 1]
+        phase = 0.0
+        for k, (f, n, kind) in enumerate(p):
+            if k + 1 < len(p):
+                d = p[k + 1][0] - f
+            else:                                         # last sweep of the pass: same length as the one before
+                d = (f - p[k - 1][0]) if k else 2
+            slot = d / n                                  # frames per cut within this sweep
+            for c in range(n):
+                t = f + c * slot
+                cps = fps / slot
+                lim = MAX_CPS
+                if finale:
+                    u = (t - f_first) / max(1, f_last - f_first)
+                    lim = FINALE_CPS[0] + (FINALE_CPS[1] - FINALE_CPS[0]) * min(1.0, max(0.0, u))
+                q = min(1.0, lim / cps)                   # chops per cut here
+                m = math.ceil(phase - 1e-9)
+                while m < phase + q - 1e-9:
+                    out.append((t + (m - phase) / q * slot, kind, min(cps, lim), cps, f))
+                    m += 1
+                phase += q
+        i = j + 1
+    return out
 
 
 # ---------------------------------------------------------------- mastering
@@ -265,10 +313,14 @@ def build(rounds, fps, first_frame, n_frames, seed=4):
     x = np.zeros(int(math.ceil(n_frames / fps * SR)) + SR)
     log = {"sound": "v4 dry wooden chops", "hits": []}
     last = {}
-    for rd in rounds:
+    short = int(SHORT_MS / 1000 * SR)
+    fade = np.linspace(1.0, 0.0, int(SHORT_FADE_MS / 1000 * SR))
+    for r, rd in enumerate(rounds):
         st = strokes(rd)
-        for i, (f, n, kind) in enumerate(st):
-            fam = FAST if cut_rate(st, i, fps) >= FAST_CPS else SLOW
+        fam_at = {f: (FAST if cut_rate(st, i, fps) >= FAST_CPS else SLOW) for i, (f, _, _) in enumerate(st)}
+        finale = rd is rounds[-1] and rd.get("look") == "powder"
+        for t, kind, cps, cut_cps, sf in chop_times(rd, fps, finale):
+            fam = fam_at[sf]
             choices = [p for p in lib[fam] if p != last.get(fam)] or lib[fam]
             path = rnd.choice(choices)
             last[fam] = path
@@ -278,13 +330,18 @@ def build(rounds, fps, first_frame, n_frames, seed=4):
             # pitch: play the file faster or slower (resampled), like a tape
             m = max(1, int(len(src) / pitch))
             hit = np.interp(np.arange(m) * pitch, np.arange(len(src)), src) * vol
-            s0 = round((f - first_frame) / fps * SR)              # exactly on the stroke's frame
+            if cps > SHORT_ABOVE_CPS and m > short:       # fast: a short, crisp tick
+                hit = hit[:short].copy()
+                hit[-len(fade):] *= fade
+                m = short
+            s0 = round((t - first_frame) / fps * SR)       # the first chop of a sweep: exactly on its frame
             if s0 < 0:
                 continue
             x[s0:s0 + m] += hit[:len(x) - s0]
-            log["hits"].append({"frame": f, "video_frame": f - first_frame + 1, "family": fam,
-                                "file": os.path.basename(path), "pitch": round(pitch, 4),
-                                "volume": round(vol, 3), "kind": kind, "cuts": n})
+            log["hits"].append({"frame": round(t, 4), "stroke_frame": sf, "time_s": round(s0 / SR, 5),
+                                "family": fam, "file": os.path.basename(path), "pitch": round(pitch, 4),
+                                "volume": round(vol, 3), "kind": kind, "chops_per_s": round(cps, 1),
+                                "cuts_per_s": round(cut_cps, 1), "short": m == short, "round": rd["round"]})
     return x[:int(round(n_frames / fps * SR))], log
 
 
@@ -311,16 +368,51 @@ def place(scene, strips, rounds, fps, profile_name, first_frame=1, out_dir=None,
 
 # ---------------------------------------------------------------- qc
 def check(log, rounds, mp4=None, fps=30):
-    """For qc: one hit on every knife stroke, on its frame; silence between passes and
-    rounds; loudness and true peak in range. Returns [(name, ok, detail)]."""
+    """For qc: the chops follow the cuts (one per cut up to 25 a second, thinned above,
+    the finale building to 40); silence between passes and rounds; loudness and true
+    peak in range. Returns [(name, ok, detail)]."""
     if not log:
         return [("AUDIO", True, "not checked: no sounds in library/sounds yet (video is silent)")]
     res = []
-    hit_frames = [h["frame"] for h in log["hits"]]
-    want = [f for rd in rounds for f, _, _ in strokes(rd)]
-    res.append(("AUDIO one hit per stroke", hit_frames == want,
-                f"{len(hit_frames)} hits for {len(want)} knife strokes, each on its stroke's frame"
-                if hit_frames == want else f"{len(hit_frames)} hits for {len(want)} strokes"))
+    # chops follow the cuts: recompute where every chop belongs and compare
+    want = []
+    for rd in rounds:
+        finale = rd is rounds[-1] and rd.get("look") == "powder"
+        want += [round(t, 4) for t, *_ in chop_times(rd, fps, finale)]
+    got = [h["frame"] for h in log["hits"]]
+    same = len(got) == len(want) and all(abs(a - b) < 1e-3 for a, b in zip(got, want))
+    n_cuts = sum(len(rd["cut_list"]) for rd in rounds)
+    res.append(("AUDIO chops follow the cuts", same,
+                f"{len(got)} chops for {n_cuts} cuts, each where the plan puts it" if same
+                else f"{len(got)} chops, the plan wants {len(want)}"))
+    # one chop per cut wherever cutting is at or under the limit
+    slow_missing = 0
+    for rd in rounds:
+        for f, n, kind in strokes(rd):
+            hs = [h for h in log["hits"] if h["stroke_frame"] == f and h.get("round", rd["round"]) == rd["round"]]
+            if hs and all(h["cuts_per_s"] <= MAX_CPS + 1e-6 for h in hs) and len(hs) != n:
+                slow_missing += 1
+    res.append(("AUDIO one chop per cut (up to 25 a second)", slow_missing == 0,
+                "every cut has its chop" if not slow_missing else f"{slow_missing} sweeps with the wrong number of chops"))
+    # speeds: no round over 25 a second except the finale, which builds to about 40
+    detail, ok = [], True
+    for rd in rounds:
+        hs = [h for h in log["hits"] if h.get("round") == rd["round"]]
+        if len(hs) < 2:
+            continue
+        span = (hs[-1]["time_s"] - hs[0]["time_s"]) or 1
+        top = max(h["chops_per_s"] for h in hs)
+        finale = rd is rounds[-1] and rd.get("look") == "powder"
+        if finale:
+            first_s = [h for h in hs if h["time_s"] - hs[0]["time_s"] < 1.0]
+            last_s = [h for h in hs if hs[-1]["time_s"] - h["time_s"] < 1.0]
+            start, end = min(h["chops_per_s"] for h in first_s), max(h["chops_per_s"] for h in last_s)
+            ok &= start <= 27 and end >= 36
+            detail.append(f"round {rd['round']}: {len(hs)} chops, {start:.0f} to {end:.0f} a second")
+        else:
+            ok &= top <= MAX_CPS + 0.01
+            detail.append(f"round {rd['round']}: {len(hs)} chops, up to {top:.0f} a second")
+    res.append(("AUDIO chop speed", ok, "; ".join(detail)))
     y = None
     if log.get("soundtrack") and os.path.exists(log["soundtrack"]):
         with wave.open(log["soundtrack"]) as w:
