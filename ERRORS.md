@@ -65,3 +65,11 @@ Problems we hit and how we fixed them. Newest at the bottom.
 ## 21 Nov 2026: qc crashed saving its JSON report
 - **What happened:** after every check passed, saving `qc_report.json` failed with "Object of type bool is not JSON serializable" (numpy true/false), so the frames were not deleted automatically.
 - **Fix:** check results are turned into plain true/false before saving.
+
+## 21 Nov 2026: Test clip crashed while mixing the sound
+- **What happened:** chops spread over the last sweep fell just after the clip's last frame, past the end of the sound buffer ("operands could not be broadcast").
+- **Fix:** chops outside the video are skipped. The sound check also takes the clip's frame range, so it works on a clip from the middle of a round.
+
+## 21 Nov 2026: remix read the same frame back 2,108 times
+- **What happened:** frames read back from the new MP4 for the frozen-frame check were rendered with frame_set on a scene that was not active, so every image was frame 1 and the check failed.
+- **Fix:** they are read back with one animation render of that scene.

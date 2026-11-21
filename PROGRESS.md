@@ -111,12 +111,30 @@ Gate: one full video (72 to 75 s, six rounds) passes every check and I would pos
   1. Round lengths are 6, 9.5, 12, 12, 13.5 and 17 s. You asked for about 11 s for the 50 round. I kept it at 12 s, the same as before, so its saved physics still matched; the 100 round's alone takes 85 minutes to simulate.
   2. Your two messages differed (five rounds, then six). I built the second one, with six rounds.
 
+- 21 Nov 2026 (session 6, evening): **Video #1 is ready to post: `output/2026-11-21/001_soap_vs_1000_cuts.mp4`** (test_0004, 70.3 s, 54 MB). **qc: PASS on all 27 checks.** It has the new sound, re-mixed from its cut log; the picture was not re-rendered (`scripts/remix.py`).
+  - **The sound follows the cuts now:** one chop per cut up to 25 a second. The 250 round runs at 19 to 25 chops a second and the 1,000 round rises from 26 to 40, with short 40 ms ticks above 25 a second. qc counts chops against cuts.
+  - **Template fixes (for the next videos, not in video #1):**
+    1. Round 2 forms a real mound.
+    2. Round 6's cut band shows darker seams and a groove where the knife goes in.
+    3. The powder cone has a solid foot.
+    4. The knife is crisp in the 250 and 1,000 rounds (shutter 0.1).
+    5. Horizontal cuts come in flat from the bar's right end.
+    6. Every stroke leaves a bright line that fades over 3 frames.
+  - **5-second test clip of round 6** with fixes 4 to 6 and the new sound: `output/tests/clip_r6/round6_test_clip.mp4`. qc: PASS.
+  - Bugs fixed: chops just past the end of a test clip crashed the mix. The sound check now works on a clip from the middle of a round.
+
+**Choices I made (say if you want any changed):**
+  1. Above 25 cuts a second the chops are thinned to a steady 25 a second. Only the finale rises to 40. That gives the 250 round about 20 to 25, as you asked.
+  2. Round 2's mound comes from tipping rows normally instead of gently. I measured 7 physics variants; the normal tip was the only change that broke up the standing stacks.
+  3. The stroke flash is on in every round, not only 5 and 6.
+
 ## Next
 
-1. **Your judgement:** watch `output/tests/full6/test_0004_rounds.mp4` on your phone with sound.
-2. Fix whatever you spot, then a second object (a new recipe) to prove the pipeline works without manual fixes.
-3. `produce.py` for the round format: run a whole queue overnight and move finished videos to `output/YYYY-MM-DD/`.
-4. Update the master brief (the Claude doc) to match CLAUDE.md.
+1. **Your judgement:** the 5-second round 6 clip (crisp knife, side cuts, stroke flash, new sound).
+2. Post video #1 (`output/2026-11-21/001_soap_vs_1000_cuts.mp4`).
+3. If the clip is approved: the full render of test_0005 (the template fixes; about 2 h 10 min), then a second object.
+4. `produce.py` for the round format (whole queue overnight, finished videos into `output/YYYY-MM-DD/`).
+5. Update the master brief (the Claude doc) to match CLAUDE.md.
 
 ## Blocked
 

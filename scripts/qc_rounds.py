@@ -102,7 +102,8 @@ def check(out_dir, rounds, rows, hits, frames_dir, first, last, mp4, full, audio
     add("FRAMES not frozen", longest < 30 and last_run < end_hold,
         f"longest still run {longest} frames; still at the end {last_run} frames")
     import audio_mix
-    res += audio_mix.check(audio_log, [rd for rd in rounds if first <= rd["start"] <= last], mp4)
+    res += audio_mix.check(audio_log, [rd for rd in rounds if rd["start"] <= last and rd["end"] >= first], mp4,
+                           window=(first, last))
 
     res = [(n, bool(ok), str(d)) for n, ok, d in res]   # numpy True/False -> plain, so JSON can save them
     passed = all(ok for _, ok, _ in res)

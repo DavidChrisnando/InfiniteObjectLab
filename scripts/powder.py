@@ -78,10 +78,11 @@ def mound_mesh(name, volume, seed, lumps):
     h = H0 * np.clip(1 - np.sqrt(r2) ** q, 0, None) ** p
     bumps = lumps * H0 * _noise2(X * 90, Y * 90, seed + 1, 4) + 0.012 * H0 * _noise2(X * 600, Y * 600, seed + 2, 3)
     h = np.where(h > 0, np.clip(h + bumps * np.clip(h / (0.25 * H0), 0, 1), 0.00005, None), 0)
-    # a thin dusting around the foot, so the heap fades into the board instead of a hard rim
+    # a solid, rounded foot: at least 1.5 mm thick right up to the outline, then a quick
+    # rounded drop to the board. (The old thin dusted skirt read as translucent: video #1.)
     rr = np.sqrt(r2)
-    foot = 0.0007 * np.clip((1.16 - rr) / 0.16, 0, 1) ** 2 * (0.6 + 0.4 * _noise2(X * 400, Y * 400, seed + 4, 2))
-    h = np.maximum(h, np.where(rr < 1.16, foot, 0))
+    rim = 0.0015 * np.clip((1.0 - rr) / 0.035, 0, 1) ** 0.5
+    h = np.where(rr < 1.0, np.maximum(h, rim), 0)
     ny, nx = h.shape
     verts = np.stack([X, Y, h], axis=-1).reshape(-1, 3)
     idx = np.arange(nx * ny).reshape(ny, nx)
@@ -124,7 +125,7 @@ def powder_material(name, recipe, grain, look, use_instancer=False, world=False)
     b.inputs["Roughness"].default_value = 0.78
     b.inputs["Sheen Weight"].default_value = look["sheen"]
     b.inputs["Sheen Roughness"].default_value = 0.4
-    b.inputs["Subsurface Weight"].default_value = 0.08
+    b.inputs["Subsurface Weight"].default_value = 0.03     # a touch only: more made thin edges see-through
     b.inputs["Subsurface Radius"].default_value = (0.004, 0.003, 0.002)
     b.inputs["Subsurface Scale"].default_value = 0.1
     ramp = nt.nodes.new("ShaderNodeValToRGB")

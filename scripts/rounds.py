@@ -59,8 +59,12 @@ FPS = 30
 # knife orientations (the knife's own blade runs along its Y, edge at its z = 0)
 Q_CROSS = Quaternion()                                            # blade along Y: cuts x = const
 Q_VERT = Quaternion((0, 0, 1), math.radians(-90))                 # blade along X: cuts y = const
-Q_HORIZ = Quaternion((1, 0, 0), math.radians(90)) @ Q_VERT        # blade flat, edge facing +Y: cuts z = const
+# Horizontal cuts: the blade lies flat, edge facing -X, and slides in from the bar's right
+# end, out of the far (left) end; the handle points away from the camera, so the blade
+# never covers the bar from the front (feedback on video #1).
+Q_SIDE = Quaternion((0, 1, 0), math.radians(90))                  # blade flat along Y, edge facing -X: cuts z = const
 KNIFE_X_ALONG = -0.017   # knife centre when the blade runs along X: keeps the curved tip off the bar
+KNIFE_Y_SIDE = 0.0365    # knife centre for the side cut: only the tip (4 mm) shows in front of the bar
 
 
 # ---------------------------------------------------------------- pieces
@@ -194,7 +198,7 @@ def lines_material(name, outer_spec, rd, size):
     # matte band instead. It grows across the top and up the sides with every cut, so the
     # bar never looks untouched (feedback on test #0003).
     fine = cell < 0.0005
-    COVER = 0.8                                      # how strongly the scored band shows
+    COVER = 0.45                                     # how strongly the scored band shows (seams and groove: full)
 
     def M(op, a, bval=None):
         node = nt.nodes.new("ShaderNodeMath")
@@ -208,6 +212,19 @@ def lines_material(name, outer_spec, rd, size):
                 nt.links.new(val, node.inputs[idx])
         return node.outputs[0]
 
+    def lineshape(d, width):
+        """1 on a line (d = distance from it), fading to 0 at the given half-width."""
+        node = nt.nodes.new("ShaderNodeMapRange")
+        node.interpolation_type = "SMOOTHSTEP"
+        node.inputs["From Min"].default_value = width * 0.35
+        node.inputs["From Max"].default_value = width
+        node.inputs["To Min"].default_value = 1.0
+        node.inputs["To Max"].default_value = 0.0
+        nt.links.new(d, node.inputs["Value"])
+        return node.outputs[0]
+
+    flashes = []
+    wf = max(w, 0.00012)                             # the bright flash line: at least about 1 pixel wide
     if fine:
         geo = nt.nodes.new("ShaderNodeNewGeometry")
         nsep = nt.nodes.new("ShaderNodeSeparateXYZ")
@@ -247,10 +264,33 @@ def lines_material(name, outer_spec, rd, size):
             mr2.inputs["To Min"].default_value = 1.0
             mr2.inputs["To Max"].default_value = 0.0
             nt.links.new(M("ABSOLUTE", nsep.outputs[axis]), mr2.inputs["Value"])
-            line = M("MULTIPLY", M("MULTIPLY", mr2.outputs[0], grain), COVER)
+            perp = mr2.outputs[0]
+            band = M("MULTIPLY", M("MULTIPLY", perp, grain), COVER)
+            # darker seams every 6 planes (about 1 mm apart, a few pixels): the band reads as
+            # scored lines, not a stain (feedback on video #1)
+            t6 = M("DIVIDE", t, 6.0)
+            seam = lineshape(M("ABSOLUTE", M("MULTIPLY", M("SUBTRACT", t6, M("ROUND", t6)), 6.0 * step)), 0.0001)
+            # a dark groove on the newest plane, where the knife is going in
+            groove = M("MULTIPLY", lineshape(M("ABSOLUTE", M("MULTIPLY", M("SUBTRACT", t, k.outputs[0]), step)), 0.00011),
+                       M("GREATER_THAN", k.outputs[0], 0.5))
+            groove_m = M("MULTIPLY", M("MULTIPLY", groove, perp), inside)
+            line = M("MAXIMUM", band, M("MULTIPLY", seam, perp))
         else:
             line = mr.outputs[0]
-        masks.append(M("MULTIPLY", M("MULTIPLY", line, cut_yet), inside))
+            groove_m = None
+        m_axis = M("MULTIPLY", M("MULTIPLY", line, cut_yet), inside)
+        if groove_m is not None:
+            m_axis = M("MAXIMUM", m_axis, groove_m)
+        masks.append(m_axis)
+        # flash: a thin bright line on the plane(s) the knife has just cut, fading over
+        # 3 frames (1, 0.55, 0.25). Set per frame: <key>_lo, <key>_hi (planes), <key>_flash.
+        lo, hi, fs = (nt.nodes.new("ShaderNodeValue") for _ in range(3))
+        lo.name, hi.name, fs.name = f"{key}_lo", f"{key}_hi", f"{key}_flash"
+        for nd in (lo, hi, fs):
+            nd.outputs[0].default_value = 0
+        in_range = M("MULTIPLY", M("GREATER_THAN", idx, M("SUBTRACT", lo.outputs[0], 0.5)),
+                     M("LESS_THAN", idx, M("ADD", hi.outputs[0], 0.5)))
+        flashes.append(M("MULTIPLY", M("MULTIPLY", lineshape(dist, wf), in_range), fs.outputs[0]))
     mask = M("MINIMUM", M("MULTIPLY", M("MAXIMUM", M("MAXIMUM", masks[0], masks[1]), masks[2]), strength), 1.0)
     col = nt.nodes.new("ShaderNodeMix")
     col.data_type = "RGBA"
@@ -265,6 +305,9 @@ def lines_material(name, outer_spec, rd, size):
     nt.links.new(M("ADD", M("MULTIPLY", mask, 0.9 - base_rough), base_rough), b.inputs["Roughness"])
     base_coat = b.inputs["Coat Weight"].default_value
     nt.links.new(M("MULTIPLY", M("SUBTRACT", 1.0, mask), base_coat), b.inputs["Coat Weight"])
+    flash = M("MAXIMUM", M("MAXIMUM", flashes[0], flashes[1]), flashes[2])
+    b.inputs["Emission Color"].default_value = (1.0, 0.97, 0.92, 1)
+    nt.links.new(M("MULTIPLY", flash, 4.0), b.inputs["Emission Strength"])
     bump = nt.nodes.new("ShaderNodeBump")
     bump.invert = True
     bump.inputs["Strength"].default_value = 0.6
@@ -274,11 +317,32 @@ def lines_material(name, outer_spec, rd, size):
     return mat
 
 
+FLASH_FADE = (1.0, 0.55, 0.25)       # brightness of the stroke flash 0, 1 and 2 frames after the cut
+KIND_KEY = {"H": "Kh", "V": "Kv", "X": "Kc"}
+
+
+def set_cut_lines(nodes, rd, f):
+    """Per frame: how many planes of each kind are cut (the lines), and the fading flash
+    on the plane(s) of the latest knife stroke."""
+    past = [c for c in rd["cut_list"] if c["frame"] <= f]
+    for kind, key in KIND_KEY.items():
+        nodes[key].outputs[0].default_value = sum(1 for c in past if c["kind"] == kind)
+        nodes[f"{key}_flash"].outputs[0].default_value = 0.0
+    if past:
+        fs = past[-1]["frame"]
+        if f - fs < len(FLASH_FADE):
+            same = [c for c in past if c["frame"] == fs]
+            key = KIND_KEY[same[0]["kind"]]
+            nodes[f"{key}_lo"].outputs[0].default_value = min(c["i"] for c in same)
+            nodes[f"{key}_hi"].outputs[0].default_value = max(c["i"] for c in same)
+            nodes[f"{key}_flash"].outputs[0].default_value = FLASH_FADE[f - fs]
+
+
 # ---------------------------------------------------------------- knife
 def knife_keys(knife, rounds, size):
     """Keys the knife for every cut of every round. Returns the contact test for each cut."""
     X, W, H = size
-    y_start, y_end = -W / 2 - 0.006, W / 2 + 0.001
+    x_in, x_out = X / 2 + 0.006, -X / 2 - 0.001      # side cut: ready at the right end, done past the left end
     keys = []                         # (frame, loc, quat, interpolation, easing)
 
     def add(f, loc, q, interp="QUAD", ease="EASE_IN", must=False):
@@ -305,14 +369,14 @@ def knife_keys(knife, rounds, size):
 
         def ready(c):
             if c["kind"] == "H":
-                return (KNIFE_X_ALONG, y_start, c["pos"]), Q_HORIZ
+                return (x_in, KNIFE_Y_SIDE, c["pos"]), Q_SIDE
             if c["kind"] == "V":
                 return (KNIFE_X_ALONG, c["pos"], z_up), Q_VERT
             return (c["pos"], 0.0, z_up), Q_CROSS
 
         def contact(c):
             if c["kind"] == "H":
-                return (KNIFE_X_ALONG, y_end, c["pos"]), Q_HORIZ
+                return (x_out, KNIFE_Y_SIDE, c["pos"]), Q_SIDE
             if c["kind"] == "V":
                 return (KNIFE_X_ALONG, c["pos"], 0.0), Q_VERT
             return (c["pos"], 0.0, 0.0), Q_CROSS
@@ -321,7 +385,7 @@ def knife_keys(knife, rounds, size):
             """Knife pulled straight back out of the cut it just made."""
             loc, q = contact(c)
             if c["kind"] == "H":
-                return (loc[0], y_start, loc[2]), q
+                return (x_in, loc[1], loc[2]), q
             return (loc[0], loc[1], z_up), q
 
         loc, q = ready(cuts[0])
@@ -338,14 +402,16 @@ def knife_keys(knife, rounds, size):
             nloc, nq = ready(nxt)
             if nxt["kind"] != c["kind"]:                         # turn the knife round, clear of the bar
                 add(c["frame"] + 2, oloc, oq, "SINE", "EASE_IN_OUT")
-                if c["kind"] == "H":                             # out of the front, then up
-                    add(c["frame"] + 4, (oloc[0], oloc[1] - 0.01, H + 0.02), oq, "SINE", "EASE_IN_OUT")
-                    # turn upright well in front of the bar (the blade is ~13 cm long), so
-                    # the blade never sweeps across the bar while it turns
+                if c["kind"] == "H":                             # out of the right end, up, then stand upright
+                    add(c["frame"] + 4, (x_in + 0.006, oloc[1], H + 0.02), oq, "SINE", "EASE_IN_OUT")
+                    # turning about its edge, beyond the bar's right end: the blade swings
+                    # up and away from the bar, never across it
                     mid = (c["frame"] + 4 + nxt["frame"] - lead) // 2
-                    add(mid, (nloc[0], -W / 2 - 0.08, H + 0.03), nq, "SINE", "EASE_IN_OUT")
-                if nxt["kind"] == "H":                           # up and over to the front, then turn flat
-                    add(c["frame"] + 4, (oloc[0], y_start - 0.01, H + 0.02), oq, "SINE", "EASE_IN_OUT")
+                    add(mid, (max(nloc[0], X / 2) + 0.01, 0.0, H + 0.03), nq, "SINE", "EASE_IN_OUT")
+                if nxt["kind"] == "H":                           # up, over to the right end, turn flat, go down
+                    add(c["frame"] + 4, (X / 2 + 0.09, oloc[1], H + 0.03), oq, "SINE", "EASE_IN_OUT")
+                    mid = (c["frame"] + 4 + nxt["frame"] - lead) // 2
+                    add(mid, (x_in + 0.004, KNIFE_Y_SIDE, H + 0.012), nq, "SINE", "EASE_IN_OUT")
                 add(nxt["frame"] - lead, nloc, nq)
             elif gap >= 4:
                 add(c["frame"] + max(1, round(0.35 * gap)), oloc, oq, "SINE", "EASE_IN_OUT")
@@ -386,18 +452,18 @@ def knife_contacts(knife, rounds, size):
     X, W, H = size
     fcs = {(fc.data_path, fc.array_index): fc for fc in animate._fcurves(knife.animation_data.action)}
     x, z, y = fcs[("location", 0)], fcs[("location", 2)], fcs[("location", 1)]
-    qw, qx, qz = (fcs[("rotation_quaternion", i)] for i in (0, 1, 3))
+    qw, qx, qy, qz = (fcs[("rotation_quaternion", i)] for i in (0, 1, 2, 3))
     hits = []
     for rd in rounds:
         # In the fast rounds one stroke can pass through several planes. How many is read
         # from where the knife is (which plane its edge is at), never from the cut log.
         done = {"V": 0, "H": 0, "X": 0}
         for f in range(rd["start"], rd["end"] + 1):
-            horiz = abs(qx.evaluate(f)) > 0.3          # flat blade
+            horiz = abs(qy.evaluate(f)) > 0.6          # flat blade (side cut)
             along_x = abs(qz.evaluate(f)) > 0.3        # blade turned to run along the bar
             kind = None
             if horiz:
-                if y.evaluate(f) >= W / 2 > y.evaluate(f - 1) and abs(qx.evaluate(f - 1)) > 0.3:
+                if x.evaluate(f) <= -X / 2 < x.evaluate(f - 1) and abs(qy.evaluate(f - 1)) > 0.6:
                     kind, plane = "H", z.evaluate(f) / (H / (rd["h"] + 1))
             elif z.evaluate(f) <= 1e-6 < z.evaluate(f - 1):
                 if along_x:
@@ -677,7 +743,8 @@ def main():
         t = time.perf_counter()
         if rd["look"] in powder.LOOKS:         # grain and powder rounds: drawn, not real cubes
             powder_rounds[rd["round"]] = powder_round.PowderRound(scene, recipe, rd, size, coll,
-                                                                  lines_material, skin_normals)
+                                                                  lines_material, skin_normals,
+                                                                  set_cut_lines=set_cut_lines)
             print(f"[rounds] round {rd['round']}: bar, heap and grains set up in "
                   f"{time.perf_counter() - t:.0f} s", flush=True)
             continue
@@ -727,7 +794,9 @@ def main():
         cur = next(r for r in rounds if r["start"] <= f <= r["end"])
         # fast rounds: the knife is motion-blurred (several cuts a second)
         scene.render.use_motion_blur = cur["mean_interval"] < 4
-        scene.render.motion_blur_shutter = 0.5
+        # very fast rounds (250 and 1,000): a short shutter, so every frame shows a crisp
+        # knife in a new place instead of a pale smear (feedback on video #1)
+        scene.render.motion_blur_shutter = 0.5 if cur["mean_interval"] >= 2 else 0.1
         for rn, pr in powder_rounds.items():
             rd = next(r for r in rounds if r["round"] == rn)
             if rd["start"] <= f <= rd["end"]:
@@ -751,11 +820,7 @@ def main():
             b["obj"].hide_render = b["obj"].hide_viewport = not on
             if not on:
                 continue
-            cuts = [c for c in rd["cut_list"] if c["frame"] <= f]
-            nodes = b["obj"].data.materials[0].node_tree.nodes
-            nodes["Kh"].outputs[0].default_value = sum(1 for c in cuts if c["kind"] == "H")
-            nodes["Kv"].outputs[0].default_value = sum(1 for c in cuts if c["kind"] == "V")
-            nodes["Kc"].outputs[0].default_value = sum(1 for c in cuts if c["kind"] == "X")
+            set_cut_lines(b["obj"].data.materials[0].node_tree.nodes, rd, f)
             rel = b["rest"] - b["centres"][b["pid"]]
             if f < rd["fall_start"]:
                 co = b["rest"]

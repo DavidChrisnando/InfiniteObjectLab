@@ -335,9 +335,10 @@ def build(rounds, fps, first_frame, n_frames, seed=4):
                 hit[-len(fade):] *= fade
                 m = short
             s0 = round((t - first_frame) / fps * SR)       # the first chop of a sweep: exactly on its frame
-            if s0 < 0:
+            if s0 < 0 or t >= first_frame + n_frames:      # outside this video (a test clip)
                 continue
-            x[s0:s0 + m] += hit[:len(x) - s0]
+            seg = hit[:len(x) - s0]
+            x[s0:s0 + len(seg)] += seg
             log["hits"].append({"frame": round(t, 4), "stroke_frame": sf, "time_s": round(s0 / SR, 5),
                                 "family": fam, "file": os.path.basename(path), "pitch": round(pitch, 4),
                                 "volume": round(vol, 3), "kind": kind, "chops_per_s": round(cps, 1),
@@ -367,7 +368,7 @@ def place(scene, strips, rounds, fps, profile_name, first_frame=1, out_dir=None,
 
 
 # ---------------------------------------------------------------- qc
-def check(log, rounds, mp4=None, fps=30):
+def check(log, rounds, mp4=None, fps=30, window=None):
     """For qc: the chops follow the cuts (one per cut up to 25 a second, thinned above,
     the finale building to 40); silence between passes and rounds; loudness and true
     peak in range. Returns [(name, ok, detail)]."""
@@ -378,7 +379,8 @@ def check(log, rounds, mp4=None, fps=30):
     want = []
     for rd in rounds:
         finale = rd is rounds[-1] and rd.get("look") == "powder"
-        want += [round(t, 4) for t, *_ in chop_times(rd, fps, finale)]
+        want += [round(t, 4) for t, *_ in chop_times(rd, fps, finale)
+                 if window is None or window[0] <= t < window[1] + 1]
     got = [h["frame"] for h in log["hits"]]
     same = len(got) == len(want) and all(abs(a - b) < 1e-3 for a, b in zip(got, want))
     n_cuts = sum(len(rd["cut_list"]) for rd in rounds)
@@ -389,6 +391,8 @@ def check(log, rounds, mp4=None, fps=30):
     slow_missing = 0
     for rd in rounds:
         for f, n, kind in strokes(rd):
+            if window and not (window[0] <= f and f + 3 <= window[1]):
+                continue                                  # sweep cut off by the edge of a test clip
             hs = [h for h in log["hits"] if h["stroke_frame"] == f and h.get("round", rd["round"]) == rd["round"]]
             if hs and all(h["cuts_per_s"] <= MAX_CPS + 1e-6 for h in hs) and len(hs) != n:
                 slow_missing += 1
@@ -403,7 +407,12 @@ def check(log, rounds, mp4=None, fps=30):
         span = (hs[-1]["time_s"] - hs[0]["time_s"]) or 1
         top = max(h["chops_per_s"] for h in hs)
         finale = rd is rounds[-1] and rd.get("look") == "powder"
-        if finale:
+        whole = window is None or (window[0] <= rd["cut_list"][0]["frame"] and rd["cut_list"][-1]["frame"] <= window[1])
+        if finale and not whole:
+            ok &= top <= FINALE_CPS[1] + 0.01
+            detail.append(f"round {rd['round']} (part): {len(hs)} chops, {min(h['chops_per_s'] for h in hs):.0f} "
+                          f"to {top:.0f} a second")
+        elif finale:
             first_s = [h for h in hs if h["time_s"] - hs[0]["time_s"] < 1.0]
             last_s = [h for h in hs if hs[-1]["time_s"] - h["time_s"] < 1.0]
             start, end = min(h["chops_per_s"] for h in first_s), max(h["chops_per_s"] for h in last_s)
@@ -421,14 +430,14 @@ def check(log, rounds, mp4=None, fps=30):
         L, tp = lufs(y), true_peak_db(y)
         res.append(("AUDIO loudness", abs(L - TARGET_LUFS) <= 1.0, f"{L:.1f} LUFS (target {TARGET_LUFS:.0f})"))
         res.append(("AUDIO true peak", tp <= CEILING_DBTP + 0.05, f"{tp:.2f} dBTP (limit {CEILING_DBTP:.0f})"))
-        first = min(rd["start"] for rd in rounds)
+        first = window[0] if window else min(rd["start"] for rd in rounds)
         loud_gaps = []
         for rd in rounds:                    # pauses: from 0.3 s after a pass's last hit to the next hit
             st = strokes(rd)
             for i in range(len(st) - 1):
                 if st[i][2] != st[i + 1][2]:
-                    a = round((st[i][0] + 9 - first) / fps * SR)
-                    b = round((st[i + 1][0] - first) / fps * SR) - 1
+                    a = max(0, round((st[i][0] + 9 - first) / fps * SR))
+                    b = min(len(y), round((st[i + 1][0] - first) / fps * SR)) - 1
                     if b > a and np.abs(y[a:b]).max() > 0:
                         loud_gaps.append(st[i][0])
         res.append(("AUDIO silence between passes", not loud_gaps,

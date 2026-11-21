@@ -79,12 +79,13 @@ def _set_points(obj, P, rot, sc, gcol):
 
 
 class PowderRound:
-    def __init__(self, scene, recipe, rd, size, coll, lines_material, skin_normals, seed=11):
+    def __init__(self, scene, recipe, rd, size, coll, lines_material, skin_normals, seed=11, set_cut_lines=None):
         self.rd, self.size = rd, size
         self.r = rd["round"]
         X, W, H = size
         self.roundness = recipe["object"].get("roundness", 0.3)
         self.skin_normals = skin_normals
+        self.set_cut_lines = set_cut_lines
         C = rd["cross"]
         self.C = C
         EPS = 2e-6
@@ -309,11 +310,7 @@ class PowderRound:
     def set(self, f):
         rd = self.rd
         self.hide(False)
-        cuts = [c for c in rd["cut_list"] if c["frame"] <= f]
-        nodes = self.bar.data.materials[0].node_tree.nodes
-        nodes["Kh"].outputs[0].default_value = sum(1 for c in cuts if c["kind"] == "H")
-        nodes["Kv"].outputs[0].default_value = sum(1 for c in cuts if c["kind"] == "V")
-        nodes["Kc"].outputs[0].default_value = sum(1 for c in cuts if c["kind"] == "X")
+        self.set_cut_lines(self.bar.data.materials[0].node_tree.nodes, rd, f)   # lines and stroke flash
         k = self.k_at(f)
         if k != self.bar_k:
             self._rebuild_bar(k)
