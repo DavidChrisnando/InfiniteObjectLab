@@ -3,15 +3,18 @@ Plans the six-round video (DECISIONS.md, 21 Nov 2026). Pure maths, no Blender, s
 can be checked on its own:  python3 scripts/rounds_plan.py recipes/queue/test_0003_rounds.json
 
 Every round starts with a fresh, whole bar. CUTS and CUBES start at 0.
-  1. Lengthwise cuts (the first two thirds): horizontal cuts from the front, then
-     vertical cuts from above. The bar keeps its shape and shows thin cut lines.
-     They make long sticks, which are not cubes, so CUBES stays 0.
-  2. Cross cuts (the last third), from the right end leftward. Each cross cut frees
-     one slab of cubes, so CUBES jumps. The last cross cut frees the last two slabs.
-  3. The cut bar collapses into a heap (a pre-planned settle), then a short hold.
+Cut order (DECISIONS.md, 21 Nov 2026, after test #0003):
+  1. Vertical lengthwise cuts from above: lines appear on the top surface.
+  2. Horizontal cuts through the bar from the front.
+     After passes 1 and 2 the bar is long sticks, which are not cubes, so CUBES stays 0.
+  3. Vertical cross cuts, from the right end leftward. Each frees one row of cubes,
+     which tumbles onto the pile straight away, so CUBES jumps and the heap grows
+     behind the knife. The last cross cut frees the last two rows.
+Then a short hold on the finished heap.
 
-The grid: h horizontal planes, v vertical lengthwise planes, c cross planes.
-h and v are chosen so the sticks' cross-sections are as square as possible.
+The grid: v vertical lengthwise planes, h horizontal planes, c cross planes, with
+v + h + c = the round's cuts. The split is chosen so every piece is as close to a
+real cube as possible (round 1: 3 + 1 + 6 gives chunky cubes, not flat slabs).
 
 CUBES counts the grid cells that contain soap. The soap is a rounded box,
 |x/a|^n + |y/b|^n + |(z - c)/c|^n <= 1 with n = 2 / roundness. For a box-shaped
@@ -25,10 +28,20 @@ import math
 import sys
 
 
-def choose_hv(L, W, H):
-    """Split L lengthwise cuts into h horizontal + v vertical so cells are near-square."""
-    return min(((h, L - h) for h in range(L + 1)),
-               key=lambda hv: abs(H / (hv[0] + 1) - W / (hv[1] + 1)))
+def choose_split(N, X, W, H):
+    """Split N cuts into (v, h, c) so the cells are as close to cubes as possible.
+    Every pass gets at least one cut."""
+    best = None
+    for v in range(1, N - 1):
+        for h in range(1, N - v):
+            c = N - v - h
+            if c < 1:
+                continue
+            d = (math.log(X / (c + 1)), math.log(W / (v + 1)), math.log(H / (h + 1)))
+            score = max(d) - min(d)                    # 0 = perfect cubes
+            if best is None or score < best[0]:
+                best = (score, v, h, c)
+    return best[1:]
 
 
 def _axis_min(a, b, n):
@@ -73,27 +86,26 @@ def plan(recipe, fps=30):
     out, frame = [], 1
     for r, rs in enumerate(rounds_spec, start=1):
         N, D = rs["cuts"], rs["seconds"]
-        L = round(2 * N / 3)
-        C = N - L
-        h, v = choose_hv(L, W, H)
+        v, h, C = choose_split(N, X, W, H)
+        L = v + h
         total = round(D * fps)
         collapse = round(rs.get("collapse_s", 1.4) * fps)
         hold = round(rs.get("hold_s", 0.6) * fps)
-        # knife turn-around pauses: horizontal -> vertical -> cross
+        # knife turn-around pauses: vertical -> horizontal -> cross
         mean_guess = (total - collapse - hold) / (N + 1.35)
         pause = max(4, min(14, round(1.6 * mean_guess)))
         window = total - collapse - hold - 2 * pause
         mean = window / (N - 1 + 1.35 + 0.35)        # lead-in before the first cut ~1.35 x mean
         lead = max(6, round(1.35 * mean))
-        frames = cut_frames(N, mean, frame + lead, {h: pause, h + v: pause} if h else {h + v: pause})
+        frames = cut_frames(N, mean, frame + lead, {v: pause, v + h: pause})
         dx, dy, dz = X / (C + 1), W / (v + 1), H / (h + 1)
         cuts = []
         for k, f in enumerate(frames):
-            if k < h:
-                cuts.append({"frame": f, "kind": "H", "i": k + 1, "pos": round(dz * (k + 1), 6)})
-            elif k < h + v:
-                i = k - h + 1
-                cuts.append({"frame": f, "kind": "V", "i": i, "pos": round(-W / 2 + dy * i, 6)})
+            if k < v:
+                cuts.append({"frame": f, "kind": "V", "i": k + 1, "pos": round(-W / 2 + dy * (k + 1), 6)})
+            elif k < v + h:
+                i = k - v + 1
+                cuts.append({"frame": f, "kind": "H", "i": i, "pos": round(dz * i, 6)})
             else:
                 i = k - h - v + 1
                 cuts.append({"frame": f, "kind": "X", "i": i, "pos": round(X / 2 - dx * i, 6)})
@@ -109,6 +121,7 @@ def plan(recipe, fps=30):
                     "cell_mm": [round(dx * 1000, 3), round(dy * 1000, 3), round(dz * 1000, 3)],
                     "start": frame, "end": end, "cut_list": cuts,
                     "collapse_start": last + 2, "collapse_frames": collapse,
+                    "fall_start": frames[L],                 # first cross cut: rows start falling
                     "slab_cubes": slabs, "cubes_after_cross": cubes_after,
                     "cubes_final": cubes_after[-1], "mean_interval": round(mean, 2), "pause": pause,
                     # collapse settings, if the recipe sets any (see rounds.py)
@@ -141,7 +154,7 @@ if __name__ == "__main__":
         f = [c["frame"] for c in rd["cut_list"]]
         span = (rd["end"] - rd["start"] + 1) / 30
         total += span
-        print(f"round {rd['round']}: {rd['cuts']} cuts = {rd['h']} horizontal + {rd['v']} vertical + "
+        print(f"round {rd['round']}: {rd['cuts']} cuts = {rd['v']} vertical + {rd['h']} horizontal + "
               f"{rd['cross']} cross; cells {rd['cell_mm']} mm; CUBES {cubes_text(rd['cubes_final'])} "
               f"({rd['cubes_final']}); {span:.1f} s; cuts from {(f[0] - rd['start']) / 30:.2f} s, "
               f"{rd['cuts'] / ((f[-1] - f[0]) / 30):.1f} cuts/s, max per frame "

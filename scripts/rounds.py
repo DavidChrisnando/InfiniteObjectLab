@@ -23,11 +23,14 @@ How a round is drawn:
     (custom normals taken from the bar's exact shape), so the bar looks whole.
   * Cut lines are drawn by the soap's surface material: a thin groove appears on
     each plane the moment the knife cuts it (values set per frame from the plan).
-  * After each cross cut, the freed slab slides 1 gap to the right and its cubes
-    loosen slightly sideways, so the cubes visibly form.
-  * The collapse is a pre-planned settle: Blender's rigid-body physics is run ONCE,
-    before rendering, from the cut-up bar with a short outward push. The result is
-    stored and replayed, so every render of the same recipe is identical.
+  * Cut order: vertical lengthwise cuts (lines on the top), horizontal cuts, then
+    cross cuts from the right end leftward.
+  * Rows fall as they are freed: the moment a cross cut frees a row of cubes, the
+    knife tips it over to the right and it tumbles onto the pile, so the heap grows
+    behind the knife. The last cut frees the last two rows; both fall onto the pile.
+    No push or explosion: just gravity. Blender's rigid-body physics runs ONCE before
+    rendering; the result is stored (output/cache) and replayed, so every render of
+    the same recipe is identical and re-renders skip the simulation.
 """
 
 import bpy
@@ -76,9 +79,13 @@ def build_pieces(bar_mesh, rd, size):
     """Every cube of the round as arrays. Returns a list of dicts: verts (n,3), faces, mats, slab, iy, iz."""
     X, W, H = size
     h, v, c = rd["h"], rd["v"], rd["cross"]
-    ys = [-W / 2 + W * i / (v + 1) for i in range(v + 2)]
-    zs = [H * j / (h + 1) for j in range(h + 2)]
-    xs = [X / 2 - X * k / (c + 1) for k in range(c + 2)]       # right to left
+    # Planes are nudged 2 micrometres off their exact place: a plane that runs exactly
+    # through a row of the bar mesh's own vertices makes broken caps that show as a
+    # zigzag seam on the skin (seen in test #0003, round 2, half-way up the front).
+    EPS = 2e-6
+    ys = [-W / 2 + W * i / (v + 1) + EPS for i in range(v + 2)]
+    zs = [H * j / (h + 1) + EPS for j in range(h + 2)]
+    xs = [X / 2 - X * k / (c + 1) + EPS for k in range(c + 2)]       # right to left
     base = bmesh.new()
     base.from_mesh(bar_mesh)
     pieces = []
@@ -283,8 +290,14 @@ def knife_keys(knife, rounds, size):
             nloc, nq = ready(nxt)
             if nxt["kind"] != c["kind"]:                         # turn the knife round, clear of the bar
                 add(c["frame"] + 2, oloc, oq, "SINE", "EASE_IN_OUT")
-                if c["kind"] == "H":
+                if c["kind"] == "H":                             # out of the front, then up
                     add(c["frame"] + 4, (oloc[0], oloc[1] - 0.01, H + 0.02), oq, "SINE", "EASE_IN_OUT")
+                    # turn upright well in front of the bar (the blade is ~13 cm long), so
+                    # the blade never sweeps across the bar while it turns
+                    mid = (c["frame"] + 4 + nxt["frame"] - lead) // 2
+                    add(mid, (nloc[0], -W / 2 - 0.08, H + 0.03), nq, "SINE", "EASE_IN_OUT")
+                if nxt["kind"] == "H":                           # up and over to the front, then turn flat
+                    add(c["frame"] + 4, (oloc[0], y_start - 0.01, H + 0.02), oq, "SINE", "EASE_IN_OUT")
                 add(nxt["frame"] - lead, nloc, nq)
             elif gap >= 4:
                 add(c["frame"] + max(1, round(0.35 * gap)), oloc, oq, "SINE", "EASE_IN_OUT")
@@ -335,38 +348,45 @@ def knife_contacts(knife, rounds, size):
     return hits
 
 
-# ---------------------------------------------------------------- motion before the collapse
-def piece_offsets(pieces, rd, f):
-    """Translation of every piece at frame f, before the collapse: slabs slide right as they
-    are freed, and their cubes loosen sideways."""
+# ---------------------------------------------------------------- rows fall as they are freed
+SIM_VERSION = 5        # bump when the simulation code changes, so old cached results are not reused
+
+
+def _release_plan(rd, pieces):
+    """For every piece: the frame its row is freed, and which way the row tips (+1 right, -1 left)."""
     cross = [c for c in rd["cut_list"] if c["kind"] == "X"]
-    g = min(0.0008, 0.12 * rd["cell_mm"][0] / 1000)              # gap opened by each cross cut
-    s = 0.07 * rd["cell_mm"][1] / 1000                           # sideways loosening per cell
-    slab = np.array([p["slab"] for p in pieces])
-    iy = np.array([p["iy"] for p in pieces])
-    off = np.zeros((len(pieces), 3))
     C = rd["cross"]
-    for i, c in enumerate(cross, start=1):
-        if c["frame"] > f:
-            break
-        e = min(1.0, (f - c["frame"] + 1) / 3.0)
-        e = e * e * (3 - 2 * e)
-        off[slab < i, 0] += g * e                                 # everything right of cut i moves right
-        freed = (slab == i - 1) | ((slab == C) & (i == C))
-        e2 = min(1.0, (f - c["frame"] + 1) / 6.0)
-        e2 = e2 * e2 * (3 - 2 * e2)
-        off[freed, 1] += s * (iy[freed] - rd["v"] / 2) * e2
-    return off
+    out = []
+    for p in pieces:
+        k = p["slab"]
+        if k < C:
+            out.append((cross[k]["frame"], 1))
+        else:                                   # the last cut frees the last two rows: both fall onto the pile
+            out.append((cross[C - 1]["frame"], 1))
+    return out
 
 
-# ---------------------------------------------------------------- the collapse (pre-planned settle)
-def simulate_collapse(pieces, centres, start_off, rd, size, seed=7):
-    """Runs rigid-body physics once. Returns (pos (P, F, 3), rot (P, F, 3, 3)) per frame
-    from the collapse start to the end of the round, in real-world units."""
+def simulate_fall(pieces, centres, rd, size, cache_dir, seed=7):
+    """Runs rigid-body physics once, from the first cross cut to the end of the round.
+    Every cube waits in place (held by the animation) until its row is freed. The knife
+    then tips the row over in a few frames and lets go, and gravity does the rest.
+    Returns (pos (P, F, 3), rot (P, F, 3, 3)) per frame from rd["fall_start"]."""
+    import hashlib
     X, W, H = size
+    F0 = rd["fall_start"]
+    frames = rd["end"] - F0 + 1
+    rel_plan = {"v": SIM_VERSION, "size": size, "vhc": (rd["v"], rd["h"], rd["cross"]),
+                "cuts": [c["frame"] - rd["start"] for c in rd["cut_list"]], "end": rd["end"] - rd["start"],
+                "friction": rd.get("friction", 1.0), "seed": seed, "n": len(pieces)}
+    key = hashlib.sha1(json.dumps(rel_plan, sort_keys=True).encode()).hexdigest()[:16]
+    os.makedirs(cache_dir, exist_ok=True)
+    cache = os.path.join(cache_dir, f"fall_r{rd['round']}_{key}.npz")
+    if os.path.exists(cache):
+        d = np.load(cache)
+        print(f"[rounds] round {rd['round']}: falling cubes loaded from the cache", flush=True)
+        return d["pos"], d["rot"]
+
     S = 0.05 / min(rd["cell_mm"]) * 1000           # simulate scaled up: smallest cube ~5 cm
-    frames = rd["end"] - rd["collapse_start"] + 1
-    # run in the main scene (force fields only act there), then tidy everything away
     sim = bpy.context.scene
     saved = (sim.frame_start, sim.frame_end, tuple(sim.gravity))
     tmp = bpy.data.collections.new("SimTemp")
@@ -377,8 +397,8 @@ def simulate_collapse(pieces, centres, start_off, rd, size, seed=7):
         bpy.ops.rigidbody.world_add()
     w = sim.rigidbody_world
     w.point_cache.frame_start, w.point_cache.frame_end = 1, frames
-    w.substeps_per_frame = 20
-    w.solver_iterations = 20
+    w.substeps_per_frame = 10
+    w.solver_iterations = 15
     w.collection = bpy.data.collections.new("SimBodies")
     gm = bpy.data.meshes.new("SimGround")
     bm = bmesh.new()
@@ -389,73 +409,76 @@ def simulate_collapse(pieces, centres, start_off, rd, size, seed=7):
     ground.scale = (2.0 * S, 2.0 * S, 0.1 * S)
     ground.location = (0, 0, -0.05 * S)
     tmp.objects.link(ground)
-    objs = []
+
+    dx = X / (rd["cross"] + 1)
+    xs = [X / 2 - dx * k for k in range(rd["cross"] + 2)]
+    tip_base = math.atan2(dx, H)                   # a whole row would balance up to this lean
+    T = max(2, min(4, round(0.6 * rd["mean_interval"])))   # frames the knife spends tipping a row
+    release = _release_plan(rd, pieces)
     rng = np.random.default_rng(seed)
+    objs = []
+    t = time.perf_counter()
     for i, p in enumerate(pieces):
         m = bpy.data.meshes.new(f"sim{i}")
         # collision shape 3% smaller than the cube: cubes that touch exactly would
         # otherwise start "overlapping" and the physics would fling them apart
         m.from_pydata(((p["verts"] - centres[i]) * S * 0.97).tolist(), [], p["faces"])
         o = bpy.data.objects.new(f"sim{i}", m)
-        # loosened start: each layer lifted a little, each cube tilted a few degrees at
-        # random. Tilted cubes stacked on tilted cubes can't balance, so the stack slumps.
-        lift = np.array([0, 0, p["iz"] * rd.get("loosen", 0.12) * rd["cell_mm"][2] / 1000])
-        o.location = (centres[i] + start_off[i] + lift) * S
         o.rotation_mode = "QUATERNION"
-        axis = Vector((rng.normal(), rng.normal(), 0.3 * rng.normal())).normalized()
-        o.rotation_quaternion = Quaternion(axis, math.radians(rd.get("tilt_deg", 7)) * rng.uniform(0.5, 1))
         tmp.objects.link(o)
         objs.append(o)
     with bpy.context.temp_override(scene=sim, selected_objects=[ground], active_object=ground, object=ground):
         bpy.ops.rigidbody.objects_add(type="PASSIVE")
     with bpy.context.temp_override(scene=sim, selected_objects=objs, active_object=objs[0], object=objs[0]):
         bpy.ops.rigidbody.objects_add(type="ACTIVE")
-    ground.rigid_body.friction = 0.9
-    rng = np.random.default_rng(seed)
-    for o in objs:
+    ground.rigid_body.friction = 1.0
+    for i, (o, p) in enumerate(zip(objs, pieces)):
         rb = o.rigid_body
         rb.collision_shape = "CONVEX_HULL"
-        rb.friction = rd.get("friction", 0.9)
-        rb.restitution = 0.02
-        rb.linear_damping = 0.35
-        rb.angular_damping = 0.6
+        rb.friction = rd.get("friction", 1.0)     # grippy: cubes pile up instead of skating away
+        rb.restitution = 0.0
+        rb.linear_damping = 0.5
+        rb.angular_damping = 0.8                  # rounded end pieces would otherwise roll away
         rb.use_margin = True
         rb.collision_margin = 0.0008 * S / 20
         rb.mass = 1.0
-    # The collapse: a short burst from under the middle of the bar loosens every cube,
-    # then gravity and a gentle pull toward the middle drop them into a heap.
-    # Blender's force fields act on rigid bodies roughly 30x more weakly than their
-    # "strength" suggests (measured 21 Nov 2026), hence FIELD_GAIN.
-    FIELD_GAIN = 30
-    fields = []
-
-    def field(name, ftype, loc, keys, shape="POINT"):
-        e = bpy.data.objects.new(name, None)
-        tmp.objects.link(e)
-        e.location = loc
-        with bpy.context.temp_override(scene=sim, object=e, active_object=e):
-            bpy.ops.object.forcefield_toggle()
-        e.field.type = ftype
-        if ftype == "FORCE":
-            e.field.shape = shape
-        for fr, v in keys:
-            e.field.strength = v * S / (2 / FPS) * FIELD_GAIN
-            e.field.keyframe_insert("strength", frame=fr)
-        fields.append(e)
-        return e
-
-    burst = rd.get("burst", 0.0)       # m/s, outward and up
-    field("Burst", "FORCE", (0, 0, -0.8 * H * S), ((1, 0), (2, burst), (3, burst), (4, 0)))
-    gather = -rd.get("gather", 0.10)    # m/s, toward the middle
-    field("Gather", "FORCE", (0, 0, 0), ((1, 0), (5, 0), (8, gather), (30, gather), (40, 0)), shape="LINE")
-    shake = field("Jostle", "TURBULENCE", (0, 0, H * S), ((1, 0), (2, rd.get("jostle", 0.15)), (4, 0)))
-    shake.field.size = 0.8 * min(rd["cell_mm"]) / 1000 * S
-    shake.field.seed = seed
+        rb.use_deactivation = True             # settled cubes go to sleep: faster, and no creeping
+        # held in place (animated) until the row is freed, then tipped over by the knife
+        fr, side = release[i]
+        sf = fr - F0 + 1                       # simulation frame of the release
+        c = centres[i]
+        pivot = np.array([xs[p["slab"]], c[1], 0.0])
+        top = p["iz"] / max(1, rd["h"])        # 0 bottom layer .. 1 top layer
+        lean = tip_base + math.radians(5 + 4 * rng.random() + 5 * top)   # just past the balance point
+        wob = (math.radians(rng.normal(0, 3)), math.radians(rng.normal(0, 3)))
+        fan = (p["iy"] - rd["v"] / 2) * 0.05 * (W / (rd["v"] + 1))
+        rb.kinematic = True
+        o.location = c * S
+        o.rotation_quaternion = Quaternion()
+        o.keyframe_insert("location", frame=1)
+        o.keyframe_insert("rotation_quaternion", frame=1)
+        o.keyframe_insert("rigid_body.kinematic", frame=1)
+        if sf > 1:
+            o.keyframe_insert("location", frame=sf)
+            o.keyframe_insert("rotation_quaternion", frame=sf)
+        for j in range(1, T + 1):
+            u = (j / T) ** 2                   # the row starts slowly and speeds up as it tips
+            q = (Quaternion((0, 1, 0), side * lean * u) @ Quaternion((1, 0, 0), wob[0] * u)
+                 @ Quaternion((0, 0, 1), wob[1] * u))
+            R = np.array(q.to_matrix())
+            loc = pivot + R @ (c - pivot) + np.array([0, fan * u, 0])
+            o.location = loc * S
+            o.rotation_quaternion = q
+            o.keyframe_insert("location", frame=sf + j)
+            o.keyframe_insert("rotation_quaternion", frame=sf + j)
+        rb.kinematic = False                   # let go: gravity takes over
+        o.keyframe_insert("rigid_body.kinematic", frame=sf + T + 1)
+    print(f"[rounds] round {rd['round']}: {len(objs)} cubes set up for falling in "
+          f"{time.perf_counter() - t:.0f} s (each row tipped over {T} frames)", flush=True)
     P = len(objs)
-    pos = np.zeros((P, frames, 3))
-    rot = np.zeros((P, frames, 3, 3))
+    pos = np.zeros((P, frames, 3), dtype=np.float32)
+    rot = np.zeros((P, frames, 3, 3), dtype=np.float32)
     t = time.perf_counter()
-    main_scene = bpy.context.window.scene if bpy.context.window else None
     vl = sim.view_layers[0]
     for fr in range(1, frames + 1):
         with bpy.context.temp_override(scene=sim, view_layer=vl):
@@ -464,18 +487,18 @@ def simulate_collapse(pieces, centres, start_off, rd, size, seed=7):
             mw = o.matrix_world
             pos[i, fr - 1] = np.array(mw.translation) / S
             rot[i, fr - 1] = np.array(mw.to_3x3())
-    print(f"[rounds] round {rd['round']}: collapse of {P} pieces simulated in "
-          f"{time.perf_counter() - t:.0f} s", flush=True)
-    for o in objs + [ground] + fields:
+    print(f"[rounds] round {rd['round']}: falling of {P} cubes simulated in "
+          f"{time.perf_counter() - t:.0f} s ({frames} frames)", flush=True)
+    for o in objs + [ground]:
         m = o.data
         bpy.data.objects.remove(o)
-        if m:
-            bpy.data.meshes.remove(m)
+        bpy.data.meshes.remove(m)
     with bpy.context.temp_override(scene=sim):
         bpy.ops.rigidbody.world_remove()
     bpy.data.collections.remove(tmp)
     sim.frame_start, sim.frame_end = saved[0], saved[1]
     sim.gravity = saved[2]
+    np.savez(cache, pos=pos, rot=rot)
     return pos, rot
 
 
@@ -512,7 +535,7 @@ def main():
     cam, aim = bpy.data.objects["Camera"], bpy.data.objects["CameraAim"]
     yaw, elev = math.radians(cs.get("yaw_deg", 12)), math.radians(cs.get("elevation_deg", 45))
     dist = cs.get("width_cm", 17) / 100 / (36 * (1080 / 1920) / cam.data.lens)
-    aim.location = (0, 0, cs.get("aim_z_cm", 1.2) / 100)
+    aim.location = (cs.get("aim_x_cm", 0) / 100, 0, cs.get("aim_z_cm", 1.2) / 100)
     cam.location = (aim.location.x + dist * math.cos(elev) * math.sin(yaw),
                     aim.location.y - dist * math.cos(elev) * math.cos(yaw),
                     aim.location.z + dist * math.sin(elev))
@@ -535,6 +558,7 @@ def main():
         rd["start"] -= d
         rd["end"] -= d
         rd["collapse_start"] -= d
+        rd["fall_start"] -= d
         prev_end = rd["end"]
     total_frames = rounds[-1]["end"]
     scene.frame_start, scene.frame_end = 1, total_frames
@@ -565,8 +589,7 @@ def main():
                                        for i in range(1, rd["cross"] + 1)]
             rd["cubes_final"] = n_real
         rd["real_pieces"] = n_real
-        start_off = piece_offsets(pieces, rd, rd["collapse_start"])
-        pos, rot = simulate_collapse(pieces, centres, start_off, rd, size)
+        pos, rot = simulate_fall(pieces, centres, rd, size, os.path.join(PROJECT, "output", "cache"))
         built[rd["round"]] = {"obj": obj, "rest": rest, "pid": pid, "pieces": pieces,
                               "centres": centres, "pos": pos, "rot": rot}
     bpy.data.objects.remove(bar)
@@ -600,17 +623,12 @@ def main():
             nodes["Kv"].outputs[0].default_value = sum(1 for c in cuts if c["kind"] == "V")
             nodes["Kc"].outputs[0].default_value = sum(1 for c in cuts if c["kind"] == "X")
             rel = b["rest"] - b["centres"][b["pid"]]
-            if f < rd["collapse_start"]:
-                off = piece_offsets(b["pieces"], rd, f)
-                co = b["rest"] + off[b["pid"]]
+            if f < rd["fall_start"]:
+                co = b["rest"]
             else:
-                i = f - rd["collapse_start"]
+                i = f - rd["fall_start"]
                 R = b["rot"][:, i][b["pid"]]
                 co = np.einsum("nij,nj->ni", R, rel) + b["pos"][:, i][b["pid"]]
-                if i < 4:      # ease from the cut bar into the loosened start of the collapse
-                    t = (i + 1) / 5
-                    still = b["rest"] + piece_offsets(b["pieces"], rd, f)[b["pid"]]
-                    co = still * (1 - t) + co * t
             b["obj"].data.vertices.foreach_set("co", co.ravel())
             b["obj"].data.update()
 
@@ -638,10 +656,13 @@ def main():
         return
     r = scene.render
     r.resolution_percentage = 50 if args.preview else 100
-    scene.eevee.taa_render_samples = args.samples or (8 if args.preview else 32)
+    # 24 samples: no visible difference from 32 (checked 21 Nov 2026), about 25% faster
+    scene.eevee.taa_render_samples = args.samples or (8 if args.preview else 24)
     r.image_settings.file_format = "PNG"
     r.image_settings.color_mode = "RGB"
-    r.image_settings.compression = 90
+    # light compression: level 90 took 4.4 s per frame to save, level 15 almost nothing.
+    # The frames are deleted after the MP4 is made, so their size matters little.
+    r.image_settings.compression = 15
     frames_dir = os.path.join(out_dir, "frames")
     os.makedirs(frames_dir, exist_ok=True)
     if args.stills:

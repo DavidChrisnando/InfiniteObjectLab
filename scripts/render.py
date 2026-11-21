@@ -24,11 +24,11 @@ def configure(scene, mode, out_dir, samples=None):
         scene.eevee.taa_render_samples = samples or 4
     else:
         r.resolution_percentage = 100
-        scene.eevee.taa_render_samples = samples or 32   # production setting, see DECISIONS.md
+        scene.eevee.taa_render_samples = samples or 24   # production setting, see DECISIONS.md
     r.image_settings.media_type = "IMAGE"
     r.image_settings.file_format = "PNG"
     r.image_settings.color_mode = "RGB"     # no transparency needed: smaller files on disk
-    r.image_settings.compression = 90       # still lossless, just packed tighter
+    r.image_settings.compression = 15       # level 90 cost 4.4 s per frame to save (21 Nov 2026)
     r.use_file_extension = True
     os.makedirs(os.path.join(out_dir, "frames"), exist_ok=True)
 

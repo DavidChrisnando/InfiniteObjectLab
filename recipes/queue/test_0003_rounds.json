@@ -56,11 +56,7 @@
       "seconds": 6,
       "collapse_s": 1.4,
       "hold_s": 0.6,
-      "look": "cubes",
-      "friction": 0.35,
-      "tilt_deg": 14,
-      "gather": 0.25,
-      "jostle": 0.3
+      "look": "cubes"
     },
     {
       "cuts": 50,
@@ -101,8 +97,9 @@
   "camera": {
     "yaw_deg": 12,
     "elevation_deg": 45,
-    "width_cm": 17,
-    "aim_z_cm": 1.2
+    "width_cm": 20,
+    "aim_z_cm": 1.2,
+    "aim_x_cm": 1.5
   },
   "sound_profile": "soft"
 }

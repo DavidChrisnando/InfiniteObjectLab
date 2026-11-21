@@ -68,13 +68,29 @@ Gate: one full video (72 to 75 s, six rounds) passes every check and I would pos
   6. Round 3 (about 36,000 cubes) is not built yet. I recommend real cubes only near the surface, over a drawn mound underneath, to keep memory safe.
   7. Round 6's plan runs at about 84 cuts a second at its fastest (average about 60). Kept, because round 6 has to fit 1,000 cuts in 16 s.
 
+- 21 Nov 2026 (session 5): **Your feedback on test #0003, all done:**
+  1. **Cut order:** vertical cuts from above first (lines on the top), then horizontal cuts, then cross cuts. Each round's cuts are split across the three passes so every piece is a near-perfect cube, and CUTS still ends exactly on the round's number. Round 1 is 3 + 1 + 6 cuts and ends at 56 chunky cubes (13 x 14.5 x 16 mm). Round 2 is 16 + 8 + 26 and ends at 4,115 cubes.
+  2. **Cubes fall as they're freed:** each cross cut tips its row over, and it tumbles onto the pile straight away, so the heap grows behind the knife. The last cut drops the last two rows. No explosion, only gravity. The physics result is cached, so re-renders skip it.
+  3. **Round 1:** nothing whole is left in the middle; it's all chunky cubes.
+  4. **Counter labels are twice as big** (88 px).
+  5. **Powder heaps:** a softly pointed mound, a low side light from the right (the left side falls into soft shadow), loose grains around the base, and 55% pink so it reads as pink soap powder.
+  6. **Speed: 3.2 s per frame, down from 8.85** (measured on the full rounds 1 + 2 render). Two changes. Frames are saved with light PNG compression; level 90 had cost 4.4 s per frame just to save. And 24 samples instead of 32, with no visible difference (16 showed slight blotches on the dark knife).
+  - Also fixed: a zigzag seam on the side of the bar in round 2, and the knife swinging over the bar while turning between passes.
+- 21 Nov 2026: **Rounds 1 and 2 rendered again in full:** `output/tests/rounds_1_2/test_0003_rounds.mp4` (18 s, no sound yet). **qc: PASS on every check.** **New heap stills:** `output/tests/heaps/heap_round4.png`, `heap_round5.png`, `heap_round6.png`.
+
+**Choices I made while you were away (say if you want any changed):**
+  1. Both last rows fall onto the pile (rather than one each way), so the heap stays together.
+  2. Because rows fall to the right, the pile ends up right of where the bar stood. The camera is now 20 cm across (was 17) and aimed 1.5 cm right, so the bar starts slightly left of centre and the finished pile is centred.
+  3. Powder colour is 55% pink, 20% cream, 25% mint. The real soap is mostly mint inside, but pink and mint grains blend into grey at powder size.
+  4. The side light is only used for the powder rounds (4 to 6). Rounds change with a hard cut, so it shouldn't read as a lighting jump, but watch for it when we see the full video.
+
 ## Next
 
-1. **Your judgement:** watch the rounds 1 and 2 test video, and look at the three heap stills (is round 6 the soft powder you want? colours?).
-2. **Make rendering faster.** Rounds 1 and 2 took 8.85 s per frame at 32 samples. A full 74 s video at that speed is about 5.5 h, so 1 a night. Main costs: thousands of cube pieces, and round 2's collapse simulation (7.5 min). Try 16 samples, simpler shading of the cubes, and lighter physics.
-3. **Build rounds 3 to 6 in motion:** cut lines at high speed, a motion-blurred knife for several cuts per frame, the collapse into the drawn mound, the 2 to 3 s powder hold, and the seamless loop back to round 1.
+1. **Your judgement:** watch the new rounds 1 and 2 video and the three heap stills.
+2. **Build rounds 3 to 6 in motion:** round 3 (about 30,000 cubes: real cubes near the surface, drawn underneath), and the fast rounds (several cuts per frame, a motion-blurred knife, the heap growing as grains pour off), the 2 to 3 s powder hold and the loop back to round 1.
+3. Then the first full 73.6 s video. At 3.2 s per frame that's about 2 hours of rendering per video, so 3 or 4 a night.
 4. Sound library (ElevenLabs) and `audio_mix.py` (rapid chop texture above 10 cuts a second).
-5. Decide 16 or 32 samples (compare the two 1-minute test videos in `output/benchmarks/`).
+5. Small: in round 2, the knife handle briefly passes behind the CUTS number at the end of the round.
 6. Update the master brief (the Claude doc) to match CLAUDE.md.
 
 ## Blocked
@@ -100,6 +116,9 @@ Gate: one full video (72 to 75 s, six rounds) passes every check and I would pos
 | 21 Nov 2026 | Memory, rounds 1 + 2 (4,952 real cubes) | **Peak 2.6 GB** of 8 GB: safe |
 | 21 Nov 2026 | Memory, three heap stills (rounds 4 to 6) | Peak 0.7 GB, 20 s for all three |
 | 21 Nov 2026 | Disk, rounds 1 + 2 | Frames 856 MB (deleted after export). MP4 9.5 MB |
+| 21 Nov 2026 | **Rounds 1 + 2 again, 24 samples, light PNG compression** | **3.2 s per frame** (was 8.85). 540 frames in 29 min, whole run 30 min (round 2's falling came from the cache; simulating it takes 5.8 min) |
+| 21 Nov 2026 | Memory, rounds 1 + 2 render | Peak 2.3 GB of 8 GB |
+| 21 Nov 2026 | Where the old 8.85 s went | Render 4.1 s + saving the PNG at compression 90: 4.4 s |
 
 ## How to run things
 

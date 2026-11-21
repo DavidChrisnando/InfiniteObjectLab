@@ -76,7 +76,7 @@ The channel should feel like an experimental lab that tests objects to destructi
 
 | Round | Cuts | Length | Ends as |
 | --- | --- | --- | --- |
-| 1 | 10 | ~6 s | about 70 big chunky cubes |
+| 1 | 10 | ~6 s | about 56 big chunky cubes |
 | 2 | 50 | ~12 s | a few thousand small cubes |
 | 3 | 100 | ~12 s | tens of thousands of tiny cubes |
 | 4 | 250 | ~12 s | a grainy mound |
@@ -85,8 +85,8 @@ The channel should feel like an experimental lab that tests objects to destructi
 
 1. 0 to 1 s: the object is already on screen with the counter at 0. No intro or title card. First cut lands within the first second.
 2. Every round starts with a fresh, whole bar; CUTS and CUBES reset to 0.
-3. The first two thirds of each round's cuts are lengthwise: the bar keeps its shape and shows thin cut lines, CUBES stays 0.
-4. The last third are cross cuts: cubes form, CUBES jumps, and the bar collapses into a heap. Each heap is finer than the last: chunky cubes, small cubes, grains, powder.
+3. Cut order: vertical lengthwise cuts from above (lines on the top), then horizontal cuts through the bar, then vertical cross cuts. The cuts are split across the three passes so every piece is a near-perfect cube. Until the cross cuts start, the bar keeps its shape and CUBES stays 0.
+4. Cross cuts free the cubes row by row: each row tumbles onto the pile the moment it is freed, so CUBES jumps and the heap grows behind the knife. The last cut drops the last row. No explosion. Each heap is finer than the last: chunky cubes, small cubes, grains, powder.
 5. Cutting speeds up each round, from about 2 cuts a second to about 60. Several cuts per frame are fine in the fast rounds, shown as a motion-blurred knife sweep.
 6. The ending matters most: a soft, fluffy powder mound that catches the light, held 2 to 3 s, then a seamless loop back to round 1's first frame.
 
@@ -192,11 +192,11 @@ Code rules: plain-English comments, error messages that say what to do, and a 3-
 
 The recommended method is **plan the cuts first, then animate them**. Nothing is calculated live during the render. Every cut is decided in advance, so the animation, the counter and the sounds all come from one list and can never disagree.
 
-**How a round is made (21 Nov 2026).** The grid of cuts is planned first (`rounds_plan.py`). For rounds with visible cubes (1 and 2, maybe 3), every cube is cut from the bar in advance with flat planes, each cut face filled with the inside material, and all cubes sit together in one mesh so the bar looks whole until the knife reaches each plane; cut lines appear on the surface the moment each plane is cut. The collapse is a pre-planned settle: physics runs once before rendering and the result is replayed, so it never jitters and is always the same. Rounds 4 to 6 are drawn as a mound with grain texture and loose grains (`powder.py`); their CUBES count still comes from the plan.
+**How a round is made (21 Nov 2026).** The grid of cuts is planned first (`rounds_plan.py`). For rounds with visible cubes (1 and 2, maybe 3), every cube is cut from the bar in advance with flat planes, each cut face filled with the inside material, and all cubes sit together in one mesh so the bar looks whole until the knife reaches each plane; cut lines appear on the surface the moment each plane is cut. Rows fall as they are freed: physics runs once before rendering (cached in `output/cache/`) and the result is replayed, so it never jitters and is always the same. Rounds 4 to 6 are drawn as a mound with grain texture and loose grains (`powder.py`); their CUBES count still comes from the plan.
 
 **Avoid:**
 
-- Physics simulation (rigid bodies) during cutting or rendering: slow, unpredictable, and causes jitter and flicker. (Exception: the collapse into a heap is simulated once before rendering and replayed.)
+- Physics simulation (rigid bodies) during cutting or rendering: slow, unpredictable, and causes jitter and flicker. (Exception: the falling of freed cubes onto the heap is simulated once before rendering and replayed.)
 - Live Boolean cutting on every frame: slow and breaks easily.
 - Random fracture tools: random shards make counts impossible to match.
 

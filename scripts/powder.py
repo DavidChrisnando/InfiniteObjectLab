@@ -3,14 +3,14 @@ Heaps for the fine rounds (4 = grainy mound, 5 = fine mound, 6 = soft powder).
 
 Past round 3 the cubes are smaller than a pixel or two, so they are not built as real
 pieces (round 6 would be 32 million). Instead (DECISIONS.md, 21 Nov 2026):
-  * the heap is one soft, slightly lumpy mound mesh with the bar's volume (plus a little
-    for the air between grains), its footprint a bit longer than wide, like a bar that
-    slumped where it stood;
-  * its surface is a grain texture at the round's real cube size, coloured in the soap's
-    own proportions (about 54% mint core, 31% cream, 15% pink shell by volume), with
-    larger patches where one colour clusters, the way layers stay together in a collapse;
-  * rounds 4 and 5 also get loose grains scattered over it (instanced little cubes at the
-    round's cube size), and round 6 a fine dust that catches the light.
+  * the heap is one soft, slightly lumpy, gently pointed mound mesh with the bar's volume
+    (plus a little for the air between grains);
+  * its surface is a grain texture at the round's real cube size, coloured pink, cream
+    and mint, with much more pink than the soap really has (55%), so it reads as pink
+    soap powder (feedback on test #0003), in soft patches where one colour clusters;
+  * loose grains lie scattered around the base (and, in rounds 4 and 5, on the slopes);
+  * a low side light rakes across the heap so the grain shows and one side falls into
+    soft shadow (heap_lighting()).
 The CUBES count still comes from the cutting plan (rounds_plan.py), never from this drawing.
 
 render_heap() is called by rounds.py with --heaps.
@@ -23,11 +23,14 @@ import os
 import numpy as np
 
 # colour shares by volume (shell, cream, mint), measured from the recipe's layers
-SHARES = (0.15, 0.31, 0.54)
+# Share of pink, cream and mint grains. By volume the soap is 15 / 31 / 54, but pink and
+# mint are opposite colours: grains too small to see blend into grey. Pink has to be the
+# clear majority for the powder to read as pink soap (feedback on test #0003).
+SHARES = (0.55, 0.20, 0.25)
 LOOKS = {   # grain size on screen, how many loose grains, mound bulk, texture softness
-    4: {"loose_per_mm2": 1.6, "bulk": 1.25, "bump": 0.55, "sheen": 0.25, "lumps": 0.07},
-    5: {"loose_per_mm2": 1.2, "bulk": 1.30, "bump": 0.40, "sheen": 0.45, "lumps": 0.06},
-    6: {"loose_per_mm2": 0.0, "bulk": 1.35, "bump": 0.22, "sheen": 0.70, "lumps": 0.05},
+    4: {"loose_per_mm2": 1.6, "bulk": 1.25, "bump": 0.65, "sheen": 0.25, "lumps": 0.06, "around": 1400},
+    5: {"loose_per_mm2": 1.2, "bulk": 1.30, "bump": 0.50, "sheen": 0.35, "lumps": 0.05, "around": 2200},
+    6: {"loose_per_mm2": 0.0, "bulk": 1.35, "bump": 0.35, "sheen": 0.40, "lumps": 0.04, "around": 1800},
 }
 
 
@@ -47,12 +50,14 @@ def _noise2(x, y, seed, octaves=4, base=1.0):
 
 
 def mound_mesh(name, volume, seed, lumps):
-    """A soft heap: rounded top, flaring skirt, slightly uneven outline and surface."""
-    p = 1.4                                    # profile h = H0 (1 - r^2)^p
-    ratio = 1.12                               # footprint length / width
-    slope = 0.75                               # height / length radius (powder piles steeply, ~37 deg)
-    # V = pi a b H0 / (p + 1) with b = a / ratio, H0 = slope a
-    a = (volume * (p + 1) * ratio / (math.pi * slope)) ** (1 / 3)
+    """A soft heap: gently pointed top, flaring skirt, slightly uneven outline and surface."""
+    q, p = 1.35, 1.25                          # profile h = H0 (1 - r^q)^p: q < 2 gives a softly pointed top
+    ratio = 1.08                               # footprint length / width
+    slope = 0.85                               # height / length radius
+    # volume = a b H0 * integral of 2 pi r (1 - r^q)^p dr over 0..1, with b = a / ratio, H0 = slope a
+    rr_ = np.linspace(0, 1, 4001)
+    shape_int = np.trapezoid(2 * math.pi * rr_ * (1 - rr_ ** q) ** p, rr_)
+    a = (volume * ratio / (shape_int * slope)) ** (1 / 3)
     b, H0 = a / ratio, slope * a
     step = 0.0003
     xs = np.arange(-a * 1.15, a * 1.15 + step, step)
@@ -62,7 +67,7 @@ def mound_mesh(name, volume, seed, lumps):
     edge = (1 + 0.07 * _noise2(np.cos(ang) * 3, np.sin(ang) * 3, seed, 3)       # uneven outline
             + 0.025 * _noise2(np.cos(ang) * 14, np.sin(ang) * 14, seed + 3, 2))  # ragged at small scale
     r2 = ((X / a) ** 2 + (Y / b) ** 2) / edge ** 2
-    h = H0 * np.clip(1 - r2, 0, None) ** p
+    h = H0 * np.clip(1 - np.sqrt(r2) ** q, 0, None) ** p
     bumps = lumps * H0 * _noise2(X * 90, Y * 90, seed + 1, 4) + 0.012 * H0 * _noise2(X * 600, Y * 600, seed + 2, 3)
     h = np.where(h > 0, np.clip(h + bumps * np.clip(h / (0.25 * H0), 0, 1), 0.00005, None), 0)
     # a thin dusting around the foot, so the heap fades into the board instead of a hard rim
@@ -102,6 +107,7 @@ def powder_material(name, recipe, grain, look, use_instancer=False):
     """Grain-by-grain colour in the soap's proportions, clustered in soft patches,
     with a soft sheen and the odd sparkling grain."""
     shell, cream, mint = _layer_colors(recipe)
+    cream = tuple(c * 0.85 for c in cream)             # near-white cream would glare in the side light
     mat = bpy.data.materials.new(name)
     mat.use_nodes = True
     nt = mat.node_tree
@@ -230,6 +236,90 @@ def scatter_grains(obj, grain_dims, density_per_m2, material, seed):
     mod.node_group = ng
 
 
+def scatter_around(name, a, b, H0, count, grain_dims, material, centre, seed):
+    """Loose grains on the board around the foot of the heap, thinning out with distance."""
+    rng = np.random.default_rng(seed)
+    ang = rng.uniform(0, 2 * math.pi, count * 3)
+    d = 1.0 + rng.exponential(0.12, count * 3)           # most within ~15% of the foot
+    keep = d < 1.6
+    ang, d = ang[keep][:count], d[keep][:count]
+    pts = np.stack([np.cos(ang) * a * d, np.sin(ang) * b * d, np.full(len(d), grain_dims[2] * 0.45)], 1)
+    mesh = bpy.data.meshes.new(name)
+    mesh.vertices.add(len(pts))
+    mesh.vertices.foreach_set("co", pts.ravel())
+    mesh.update()
+    obj = bpy.data.objects.new(name, mesh)
+    obj.location = centre
+    bpy.data.collections["SUBJECT"].objects.link(obj)
+    ng = bpy.data.node_groups.new(name + "Nodes", "GeometryNodeTree")
+    ng.interface.new_socket(name="Geometry", in_out="INPUT", socket_type="NodeSocketGeometry")
+    ng.interface.new_socket(name="Geometry", in_out="OUTPUT", socket_type="NodeSocketGeometry")
+    N, L = ng.nodes, ng.links
+    gin, gout = N.new("NodeGroupInput"), N.new("NodeGroupOutput")
+    cube = N.new("GeometryNodeMeshCube")
+    cube.inputs["Size"].default_value = grain_dims
+    inst = N.new("GeometryNodeInstanceOnPoints")
+    rrot = N.new("FunctionNodeRandomValue")
+    rrot.data_type = "FLOAT_VECTOR"
+    _sock(rrot.inputs, "Max").default_value = (6.283, 6.283, 6.283)
+    rsc = N.new("FunctionNodeRandomValue")
+    rsc.data_type = "FLOAT"
+    _sock(rsc.inputs, "Min").default_value = 0.6
+    _sock(rsc.inputs, "Max").default_value = 1.2
+    rcol = N.new("FunctionNodeRandomValue")
+    rcol.data_type = "FLOAT"
+    _sock(rcol.inputs, "Seed").default_value = seed + 5
+    store = N.new("GeometryNodeStoreNamedAttribute")
+    store.data_type = "FLOAT"
+    store.domain = "INSTANCE"
+    store.inputs["Name"].default_value = "gcol"
+    setm = N.new("GeometryNodeSetMaterial")
+    setm.inputs["Material"].default_value = material
+    L.new(gin.outputs[0], inst.inputs["Points"])
+    L.new(cube.outputs["Mesh"], inst.inputs["Instance"])
+    L.new(_sock(rrot.outputs, "Value"), inst.inputs["Rotation"])
+    L.new(_sock(rsc.outputs, "Value"), inst.inputs["Scale"])
+    L.new(inst.outputs["Instances"], store.inputs["Geometry"])
+    L.new(_sock(rcol.outputs, "Value"), _sock(store.inputs, "Value"))
+    L.new(store.outputs["Geometry"], setm.inputs["Geometry"])
+    L.new(setm.outputs["Geometry"], gout.inputs[0])
+    obj.modifiers.new("Grains", "NODES").node_group = ng
+    return obj
+
+
+def heap_lighting(scene, target, on=True):
+    """Powder rounds: a low warm light from the right rakes across the heap so every grain
+    throws a tiny shadow, and the top and fill lights are turned down so the left side of
+    the heap falls into soft shadow. on=False puts the normal lighting back."""
+    from mathutils import Vector
+    lights = bpy.data.objects
+    if on:
+        if "HeapSide" not in lights:
+            ld = bpy.data.lights.new("HeapSide", "AREA")
+            ld.shape = "DISK"
+            ld.size = 0.12
+            ld.energy = 5.0
+            ld.color = (1.0, 0.88, 0.76)
+            o = bpy.data.objects.new("HeapSide", ld)
+            scene.collection.objects.link(o)
+        o = lights["HeapSide"]
+        o.location = Vector(target) + Vector((0.34, -0.06, 0.11))     # right, slightly in front, low (~18 deg)
+        o.rotation_mode = "QUATERNION"
+        o.rotation_quaternion = (Vector(target) + Vector((0, 0, 0.015)) - o.location).to_track_quat("-Z", "Y")
+        o.hide_render = False
+        for nm, k in (("TopSoftbox", 0.45), ("FillLight", 0.5)):
+            if nm in lights:
+                lt = lights[nm].data
+                lt["normal_energy"] = lt.get("normal_energy", lt.energy)
+                lt.energy = lt["normal_energy"] * k
+    else:
+        if "HeapSide" in lights:
+            lights["HeapSide"].hide_render = True
+        for nm in ("TopSoftbox", "FillLight"):
+            if nm in lights and "normal_energy" in lights[nm].data:
+                lights[nm].data.energy = lights[nm].data["normal_energy"]
+
+
 def render_heap(scene, recipe, rd, size, out_dir, preview=False, samples=None, seed=11):
     """Builds round rd's final heap and renders one still: heap_round<N>.png."""
     look = LOOKS.get(rd["round"], LOOKS[6])
@@ -249,6 +339,8 @@ def render_heap(scene, recipe, rd, size, out_dir, preview=False, samples=None, s
     grain = max(0.00012, cell[0] / 1000)
     mesh, (a, b, H0) = mound_mesh(f"Heap{rd['round']}", bar_volume * look["bulk"], seed + rd["round"], look["lumps"])
     heap = bpy.data.objects.new(f"Heap{rd['round']}", mesh)
+    centre = (recipe.get("camera", {}).get("aim_x_cm", 0) / 100, 0, 0)   # where the pile ends up
+    heap.location = centre
     bpy.data.collections["SUBJECT"].objects.link(heap)
     mesh.materials.append(powder_material(f"Powder{rd['round']}", recipe, grain, look))
     if look["loose_per_mm2"] > 0:
@@ -256,6 +348,13 @@ def render_heap(scene, recipe, rd, size, out_dir, preview=False, samples=None, s
         dims = (cell[2] / 1000, cell[1] / 1000, cell[0] / 1000)
         per_m2 = look["loose_per_mm2"] / (dims[0] * dims[1] * 1e6) * 1e6 / 4
         scatter_grains(heap, dims, per_m2, gm, seed)
+    # loose grains around the foot. Round 6's single grains are smaller than a pixel,
+    # so its loose bits are little clumps of powder (at least 0.35 mm)
+    lg = max(grain, 0.00035)
+    loose = scatter_around(f"Loose{rd['round']}", a, b, H0, look["around"], (lg, lg, lg),
+                           powder_material(f"LooseMat{rd['round']}", recipe, grain, look, use_instancer=True),
+                           centre, seed + 3)
+    heap_lighting(scene, centre, True)
     hidden = []
     for o in scene.objects:                                       # only the heap, board and lights
         if o.name.startswith("Round") or o.name in ("Knife", "KnifeHandle"):
@@ -264,7 +363,7 @@ def render_heap(scene, recipe, rd, size, out_dir, preview=False, samples=None, s
                 o.hide_render = True
     r = scene.render
     r.resolution_percentage = 50 if preview else 100
-    scene.eevee.taa_render_samples = samples or (8 if preview else 32)
+    scene.eevee.taa_render_samples = samples or (8 if preview else 24)
     r.image_settings.file_format = "PNG"
     r.image_settings.color_mode = "RGB"
     r.filepath = os.path.join(out_dir, f"heap_round{rd['round']}.png")
@@ -273,4 +372,6 @@ def render_heap(scene, recipe, rd, size, out_dir, preview=False, samples=None, s
           f"grain {grain * 1000:.2f} mm -> {r.filepath}", flush=True)
     for o in hidden:
         o.hide_render = False
+    heap_lighting(scene, centre, False)
     bpy.data.objects.remove(heap)
+    bpy.data.objects.remove(loose)

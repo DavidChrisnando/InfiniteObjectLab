@@ -25,3 +25,19 @@ Problems we hit and how we fixed them. Newest at the bottom.
 ## 21 Nov 2026: powder.py crashed on the Random Value node
 - **What happened:** `NodeSocketInt.default_value expected an int type`. The node keeps hidden sockets for every data type, so picking sockets by number (or by name alone) can pick a hidden one.
 - **Fix:** `_sock()` picks the visible socket with that name.
+
+## 21 Nov 2026: Renders took 8.85 s per frame, twice the expected time
+- **What happened:** the render itself took about 4.1 s; saving each PNG frame at compression level 90 took another 4.4 s.
+- **Fix:** compression 15 (`rounds.py`, `render.py`). Frames are deleted after export, so their size barely matters. Also 24 samples instead of 32 (no visible difference).
+
+## 21 Nov 2026: Zigzag seam on the side of the bar (round 2)
+- **What happened:** a cut plane ran exactly through a row of the bar mesh's own vertices (half-way up), which made broken cap faces that showed as a white zigzag on the skin.
+- **Fix:** every cut plane is nudged 2 micrometres off its exact position (`build_pieces`).
+
+## 21 Nov 2026: Knife swept across the bar while turning between passes
+- **What happened:** going from the horizontal pass to the cross pass, the 13 cm blade rotated next to the bar and passed over it.
+- **Fix:** the knife first moves 8 cm in front of the bar, turns upright there, then moves over.
+
+## 21 Nov 2026: Falling cubes spread out of frame
+- **What happened:** rounded end pieces rolled away and the pile spread about 20 cm.
+- **Fix:** friction 1.0, no bounce, more damping; all rows tip toward the pile; the camera is 20 cm wide and aimed 1.5 cm right.

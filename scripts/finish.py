@@ -164,11 +164,11 @@ def make_video(frames_dir, first, last, fps, width, height, cut_log, test_number
 
 # ---------------------------------------------------------------- six-round format (21 Nov 2026)
 COUNTER = {
-    "cuts_label_y": 200,     # px from the top of the 1080 x 1920 frame
+    "cuts_label_y": 178,     # px from the top of the 1080 x 1920 frame
     "cuts_y": 300,
-    "cubes_label_y": 1430,
+    "cubes_label_y": 1408,
     "cubes_y": 1530,
-    "label_size": 44,
+    "label_size": 88,        # twice the first size: readable on a phone (feedback on test #0003)
     "number_size": 150,
 }
 
