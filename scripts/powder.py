@@ -187,7 +187,8 @@ def powder_material(name, recipe, grain, look, use_instancer=False, world=False)
         nt.links.new(sep.outputs[1], glint.inputs[0])
         rough = nt.nodes.new("ShaderNodeMapRange")
         rough.inputs["To Min"].default_value = 0.78
-        rough.inputs["To Max"].default_value = 0.18
+        # matte materials (cocoa, chalk) set "glint_rough" near the base roughness: no sparkle
+        rough.inputs["To Max"].default_value = look.get("glint_rough", 0.18)
         nt.links.new(glint.outputs[0], rough.inputs["Value"])
         nt.links.new(rough.outputs["Result"], b.inputs["Roughness"])
     nt.links.new(pick, ramp.inputs["Fac"])

@@ -81,3 +81,11 @@ Problems we hit and how we fixed them. Newest at the bottom.
 ## 22 Nov 2026: Knife-height check false alarms at the bar's curved edges
 - **What happened:** the new check flagged the blade's tip arriving beside the rounded end, and a blade cutting right at the back edge, where the top curves down.
 - **Fix:** it flags floating only when the knife's lowest point is above the soap over the top area (within 3 mm of full height), and a flat blade only above the top face (within 1.5 mm).
+
+## 22 Nov 2026: Mac restarted during the #002 full render
+- **What happened:** the render stopped after frame 1,407 of 2,108 ("command terminated abnormally" in run.log). All 1,407 saved frames were complete; frame 1,408 had not been written.
+- **Fix:** new `--resume` option (rounds.py and produce.py) keeps complete frames and renders the rest; the render now runs under `caffeinate`.
+
+## 22 Nov 2026: tag qc check read back black frames
+- **What happened:** the new "TAG on screen" check rendered single frames from the qc scene after the finish render, and got all-black images (same Blender quirk as the remix frame_set problem above).
+- **Fix:** the check reads frames back in a scene of its own with one-frame animation renders, like remix.py.

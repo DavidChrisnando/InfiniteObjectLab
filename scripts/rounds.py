@@ -1171,10 +1171,26 @@ def main():
     frames_dir = os.path.join(out_dir, "frames")
     os.makedirs(frames_dir, exist_ok=True)
     if args.stills:
-        for f in [int(x) for x in args.stills.split(",")]:
+        # a frame number ending in "c" (e.g. 150c) is a close-up: the camera moves in on the
+        # bar's freshest cross-cut face at that frame (material previews, 22 Nov 2026)
+        home = (cam.location.copy(), aim.location.copy(), cam.data.lens)
+        for item in args.stills.split(","):
+            close = item.endswith("c")
+            f = int(item.rstrip("c"))
+            cam.location, aim.location, cam.data.lens = home[0].copy(), home[1].copy(), home[2]
+            if close:
+                done = [c for rd in rounds for c in rd["cut_list"] if c["kind"] == "X" and c["frame"] <= f
+                        and rd["start"] <= f <= rd["end"]]
+                fx = done[-1]["pos"] if done else X / 2
+                aim.location = (fx, 0, H * 0.45)
+                d, cy, ce = 0.085, math.radians(35), math.radians(38)
+                cam.location = (fx + d * math.cos(ce) * math.sin(cy), -d * math.cos(ce) * math.cos(cy),
+                                H * 0.45 + d * math.sin(ce))
+            bpy.context.view_layer.update()
             set_frame(f)
-            r.filepath = os.path.join(out_dir, f"still_{f:04d}.png")
+            r.filepath = os.path.join(out_dir, f"still_{f:04d}{'c' if close else ''}.png")
             bpy.ops.render.render(write_still=True)
+        cam.location, aim.location, cam.data.lens = home
         print(f"[rounds] stills saved in {out_dir}", flush=True)
         return
     a, b = (1, total_frames)

@@ -186,6 +186,11 @@ Gate: one full video (72 to 75 s, six rounds) passes every check and I would pos
 
   Re-rendered only `output/previews/002_kinetic_sand/preview_b.png` and `preview_clip.mp4` (qc PASS). preview_a, c and d still show the first version of the material.
 
+- 22 Nov 2026 (overnight session, from 03:20):
+  1. **Video #002 is done: `output/2026-11-22/002_kinetic_sand_vs_1000_cuts.mp4`** (70.3 s, 52 MB). **qc: PASS on all 29 checks**, including the 2 new tag checks. The Mac restarted at frame 1,407 of 2,108; all saved frames were complete, so the render resumed from frame 1,408 (`--resume`, 701 frames, 3.68 s a frame, 48 min) instead of starting over. Covers: `002_kinetic_sand_vs_1000_cuts_cover.jpg` (frame 1) and `_cover_end.jpg` (the powder pile), made by the new `scripts/covers.py`.
+  2. **Username tag on every video:** "@infiniteobjectlab" just under the CUTS number, whole video (finish.py `TAG`; font in `library/fonts/`). qc checks its settings and that it's visible in the MP4.
+  3. **`--resume`** for interrupted renders; long renders run under `caffeinate`.
+
 ## Next
 
 1. **Your judgement:** the new #002 preview_b and preview_clip (sand material v2).
