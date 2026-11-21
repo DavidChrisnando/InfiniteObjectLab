@@ -158,6 +158,14 @@ Gate: one full video (72 to 75 s, six rounds) passes every check and I would pos
      New: a grainy material (fine grain, tiny soft sparkle, no shine), darker and denser cut faces, crumbs as rows land, and a matte sand pile. It uses the same physics as #001, so all saved simulations are reused and #002 needs no physics run.
   - Fixed on the way: the first horizontal stroke of the slow rounds finished a frame early (the knife-and-plan check caught it in round 1). The new knife-height check also had false alarms where the bar's edges curve; it now flags only a knife that floats over the top area or a flat blade above the top face. The full soap and sand videos and the clip v4 range all pass.
 
+- 22 Nov 2026: **Disk cleanup, job 1.** Deleted:
+  - `output/tests/` (full6 and clip_r6_v4)
+  - the template's backup copy (`lab_template.blend1`)
+  - the unused physics file `fall_3ff7c7ceb2cb0029.npz` (video #001's old round 2; no current recipe uses it)
+  - video #001's spare `soundtrack.wav` (the MP4 and its qc report are kept)
+
+  The 4 physics files the base, #002 and test_0005 recipes use are kept. The project is now 429 MB (was 529 MB). Free space: 6.5 GB before, 7.6 GB after (macOS's number moves with system use). The big space is in other apps' caches, which were left alone: Spotify 3.5 GB, Adobe 1.7 GB, Google 1.3 GB, CoinPoker updater 0.6 GB.
+
 ## Next
 
 1. **Your judgement:** the video #002 previews in `output/previews/002_kinetic_sand/`.
