@@ -59,12 +59,14 @@ FPS = 30
 # knife orientations (the knife's own blade runs along its Y, edge at its z = 0)
 Q_CROSS = Quaternion()                                            # blade along Y: cuts x = const
 Q_VERT = Quaternion((0, 0, 1), math.radians(-90))                 # blade along X: cuts y = const
-# Horizontal cuts: the blade lies flat, edge facing -X, and slides in from the bar's right
-# end, out of the far (left) end; the handle points away from the camera, so the blade
-# never covers the bar from the front (feedback on video #1).
-Q_SIDE = Quaternion((0, 1, 0), math.radians(90))                  # blade flat along Y, edge facing -X: cuts z = const
+# Horizontal cuts: the blade lies flat, parallel to the board, along the bar's length, and
+# slides in sideways from behind the bar, edge first, until the edge just comes out of the
+# front face. Its tip and heel stick out of the bar's two ends, so the camera sees the
+# blade's length going through the soap, and it never covers the front of the bar.
+# (Second version, after the round 6 test clip: from the right end, handle away, the
+# blade was seen end-on and looked like an upright blade standing beside the bar.)
+Q_HORIZ = Quaternion((1, 0, 0), math.radians(-90)) @ Q_VERT       # blade flat along X, edge facing -Y: cuts z = const
 KNIFE_X_ALONG = -0.017   # knife centre when the blade runs along X: keeps the curved tip off the bar
-KNIFE_Y_SIDE = 0.0365    # knife centre for the side cut: only the tip (4 mm) shows in front of the bar
 
 
 # ---------------------------------------------------------------- pieces
@@ -342,7 +344,7 @@ def set_cut_lines(nodes, rd, f):
 def knife_keys(knife, rounds, size):
     """Keys the knife for every cut of every round. Returns the contact test for each cut."""
     X, W, H = size
-    x_in, x_out = X / 2 + 0.006, -X / 2 - 0.001      # side cut: ready at the right end, done past the left end
+    y_in, y_out = W / 2 + 0.004, -W / 2 - 0.001      # flat cut: ready just behind the bar, done just past its front
     keys = []                         # (frame, loc, quat, interpolation, easing)
 
     def add(f, loc, q, interp="QUAD", ease="EASE_IN", must=False):
@@ -369,14 +371,14 @@ def knife_keys(knife, rounds, size):
 
         def ready(c):
             if c["kind"] == "H":
-                return (x_in, KNIFE_Y_SIDE, c["pos"]), Q_SIDE
+                return (KNIFE_X_ALONG, y_in, c["pos"]), Q_HORIZ
             if c["kind"] == "V":
                 return (KNIFE_X_ALONG, c["pos"], z_up), Q_VERT
             return (c["pos"], 0.0, z_up), Q_CROSS
 
         def contact(c):
             if c["kind"] == "H":
-                return (x_out, KNIFE_Y_SIDE, c["pos"]), Q_SIDE
+                return (KNIFE_X_ALONG, y_out, c["pos"]), Q_HORIZ
             if c["kind"] == "V":
                 return (KNIFE_X_ALONG, c["pos"], 0.0), Q_VERT
             return (c["pos"], 0.0, 0.0), Q_CROSS
@@ -385,7 +387,7 @@ def knife_keys(knife, rounds, size):
             """Knife pulled straight back out of the cut it just made."""
             loc, q = contact(c)
             if c["kind"] == "H":
-                return (x_in, loc[1], loc[2]), q
+                return (loc[0], y_in, loc[2]), q
             return (loc[0], loc[1], z_up), q
 
         loc, q = ready(cuts[0])
@@ -402,16 +404,15 @@ def knife_keys(knife, rounds, size):
             nloc, nq = ready(nxt)
             if nxt["kind"] != c["kind"]:                         # turn the knife round, clear of the bar
                 add(c["frame"] + 2, oloc, oq, "SINE", "EASE_IN_OUT")
-                if c["kind"] == "H":                             # out of the right end, up, then stand upright
-                    add(c["frame"] + 4, (x_in + 0.006, oloc[1], H + 0.02), oq, "SINE", "EASE_IN_OUT")
-                    # turning about its edge, beyond the bar's right end: the blade swings
-                    # up and away from the bar, never across it
+                if c["kind"] == "H":                             # back out behind the bar, up, then stand upright
+                    add(c["frame"] + 4, (oloc[0], y_in + 0.006, H + 0.02), oq, "SINE", "EASE_IN_OUT")
                     mid = (c["frame"] + 4 + nxt["frame"] - lead) // 2
-                    add(mid, (max(nloc[0], X / 2) + 0.01, 0.0, H + 0.03), nq, "SINE", "EASE_IN_OUT")
-                if nxt["kind"] == "H":                           # up, over to the right end, turn flat, go down
-                    add(c["frame"] + 4, (X / 2 + 0.09, oloc[1], H + 0.03), oq, "SINE", "EASE_IN_OUT")
+                    add(mid, (max(nloc[0], X / 2) + 0.01, y_in + 0.01, H + 0.03), nq, "SINE", "EASE_IN_OUT")
+                if nxt["kind"] == "H":                           # up, over the back edge, tip flat (the blade
+                    # swings back, away from the bar), then down just behind the bar
+                    add(c["frame"] + 4, (oloc[0], y_in + 0.002, H + 0.02), oq, "SINE", "EASE_IN_OUT")
                     mid = (c["frame"] + 4 + nxt["frame"] - lead) // 2
-                    add(mid, (x_in + 0.004, KNIFE_Y_SIDE, H + 0.012), nq, "SINE", "EASE_IN_OUT")
+                    add(mid, (KNIFE_X_ALONG, y_in + 0.002, H + 0.012), nq, "SINE", "EASE_IN_OUT")
                 add(nxt["frame"] - lead, nloc, nq)
             elif gap >= 4:
                 add(c["frame"] + max(1, round(0.35 * gap)), oloc, oq, "SINE", "EASE_IN_OUT")
@@ -459,11 +460,11 @@ def knife_contacts(knife, rounds, size):
         # from where the knife is (which plane its edge is at), never from the cut log.
         done = {"V": 0, "H": 0, "X": 0}
         for f in range(rd["start"], rd["end"] + 1):
-            horiz = abs(qy.evaluate(f)) > 0.6          # flat blade (side cut)
+            horiz = abs(qx.evaluate(f)) > 0.3          # flat blade
             along_x = abs(qz.evaluate(f)) > 0.3        # blade turned to run along the bar
             kind = None
             if horiz:
-                if x.evaluate(f) <= -X / 2 < x.evaluate(f - 1) and abs(qy.evaluate(f - 1)) > 0.6:
+                if y.evaluate(f) <= -W / 2 < y.evaluate(f - 1) and abs(qx.evaluate(f - 1)) > 0.3:
                     kind, plane = "H", z.evaluate(f) / (H / (rd["h"] + 1))
             elif z.evaluate(f) <= 1e-6 < z.evaluate(f - 1):
                 if along_x:

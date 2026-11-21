@@ -128,9 +128,11 @@ Gate: one full video (72 to 75 s, six rounds) passes every check and I would pos
   2. Round 2's mound comes from tipping rows normally instead of gently. I measured 7 physics variants; the normal tip was the only change that broke up the standing stacks.
   3. The stroke flash is on in every round, not only 5 and 6.
 
+- 21 Nov 2026: **Round 6 clip v2: `output/tests/clip_r6/round6_test_clip_v2.mp4`** (qc PASS). Your note on v1 was that the knife looked like an upright blade beside the bar. Horizontal cuts now use a flat blade along the bar's length that slides in from behind, right through the soap, with the tip and heel showing at the two ends; it never covers the front. The camera did not need to move. Clip v1 is kept in `output/tests/clip_r6_v1/`.
+
 ## Next
 
-1. **Your judgement:** the 5-second round 6 clip (crisp knife, side cuts, stroke flash, new sound).
+1. **Your judgement:** round 6 clip v2 (the horizontal pass); everything else in the clip is approved.
 2. Post video #1 (`output/2026-11-21/001_soap_vs_1000_cuts.mp4`).
 3. If the clip is approved: the full render of test_0005 (the template fixes; about 2 h 10 min), then a second object.
 4. `produce.py` for the round format (whole queue overnight, finished videos into `output/YYYY-MM-DD/`).
