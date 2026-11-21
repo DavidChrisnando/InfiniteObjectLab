@@ -1,12 +1,14 @@
 """
-Cleanup after a video passes qc (22 Nov 2026). Called by produce.py; can also be run by hand:
+Cleanup after every video (22 Nov 2026). Called by produce.py once the video is made and qc has
+checked it (passed or failed); can also be run by hand:
 
     python3 scripts/cleanup.py <video folder> <recipe name> [--dry-run]
 
 Deletes, for that video only:
   * its rendered frame images (frames/ and qc_frames/ folders in the video folder)
-  * its test clips: folders in output/tests/ made from the same recipe (their cutlog.json
-    names it), and clip MP4s and frames in output/previews/<recipe name>*/
+  * its test files: folders in output/tests/ made from the same recipe (their cutlog.json
+    names it), and clip MP4s, frames and scene.blend dumps in output/previews/<recipe name>*/
+  * the scene.blend dump in the video folder (the recipe rebuilds it)
 Keeps: the final MP4 and its reports, the recipe, output/cache (physics), preview stills,
 and everything belonging to other videos. Prints the space freed.
 """
@@ -43,6 +45,8 @@ def targets(video_dir, recipe_name):
     """Everything cleanup would delete, as a list of paths."""
     video_dir = os.path.abspath(video_dir)
     out = [os.path.join(video_dir, d) for d in ("frames", "qc_frames") if os.path.isdir(os.path.join(video_dir, d))]
+    if os.path.isfile(os.path.join(video_dir, "scene.blend")):
+        out.append(os.path.join(video_dir, "scene.blend"))
     tests = os.path.join(PROJECT, "output", "tests")
     if os.path.isdir(tests):
         for d in sorted(os.listdir(tests)):
@@ -60,7 +64,7 @@ def targets(video_dir, recipe_name):
                     if sub in ("frames", "qc_frames"):
                         out.append(os.path.join(root, sub))
                         dirs.remove(sub)
-                out += [os.path.join(root, f) for f in files if f.endswith(".mp4")]
+                out += [os.path.join(root, f) for f in files if f.endswith(".mp4") or f == "scene.blend"]
     return out
 
 

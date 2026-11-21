@@ -1,7 +1,8 @@
 """
 Makes a video from one recipe. Round-format recipes (a "rounds" list: the six-round videos)
-are handed to rounds.py, and after the video passes qc, cleanup.py deletes its frame images
-and test clips and prints the space freed (the final MP4, recipe and physics cache are kept).
+are handed to rounds.py. After every video (passed or failed), cleanup.py deletes its frame
+images and test files and prints the space freed (the final MP4, recipe and physics cache are
+kept; a failed video's MP4 and reason are in failed/). --keep-frames skips the cleanup.
 
 Older one-minute recipes (below) are made here:
   Stage 1 (slicer.py + animate.py)  slices the object; slices tip over into a pile
@@ -70,8 +71,9 @@ ap.add_argument("--no-render", action="store_true")
 ap.add_argument("--keep-frames", action="store_true")
 args = ap.parse_args(argv)
 
-# ---- round-format recipes (six rounds, 21 Nov 2026 on) are made by rounds.py; after the
-# video passes qc, cleanup.py deletes its frames and test clips (22 Nov 2026)
+# ---- round-format recipes (six rounds, 21 Nov 2026 on) are made by rounds.py. After every
+# video, passed or failed, its frames and test files are deleted (cleanup.py, 22 Nov 2026):
+# qc has already checked the frames, and a failed video's MP4 and the reason are kept in failed/.
 with open(os.path.join(PROJECT, args.recipe) if not os.path.isabs(args.recipe) else args.recipe) as _fh:
     _peek = json.load(_fh)
 if "rounds" in _peek:
@@ -81,18 +83,18 @@ if "rounds" in _peek:
     _out = args.out or os.path.join(PROJECT, "output",
                                     datetime.date.today().isoformat() if args.full else "previews", _name)
     _argv = [args.recipe, "--rounds", ",".join(str(i + 1) for i in range(len(_peek["rounds"]))),
-             "--out", _out, "--keep-frames"]
+             "--out", _out] + (["--keep-frames"] if args.keep_frames else [])
     if not args.full:
         _argv.append("--preview")
     if args.samples:
         _argv += ["--samples", str(args.samples)]
     sys.argv = [sys.argv[0], "--"] + _argv
     result = rounds.main()
-    if result and result["passed"] and not args.keep_frames:
+    if result and not args.keep_frames:
         cleanup.run(result["out_dir"], result["name"])
-    elif result:
-        print(f"[produce] qc FAILED: frames kept in {result['out_dir']}/frames to inspect; "
-              f"delete them when done (python3 scripts/cleanup.py {result['out_dir']} {result['name']})", flush=True)
+    if result and not result["passed"]:
+        print(f"[produce] qc FAILED: the video and the reason are in failed/ (see {result['out_dir']}/qc_report.txt)",
+              flush=True)
     sys.exit(0 if result and result["passed"] else 1)
 
 if "Knife" not in bpy.data.objects:

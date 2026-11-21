@@ -166,10 +166,20 @@ Gate: one full video (72 to 75 s, six rounds) passes every check and I would pos
 
   The 4 physics files the base, #002 and test_0005 recipes use are kept. The project is now 429 MB (was 529 MB). Free space: 6.5 GB before, 7.6 GB after (macOS's number moves with system use). The big space is in other apps' caches, which were left alone: Spotify 3.5 GB, Adobe 1.7 GB, Google 1.3 GB, CoinPoker updater 0.6 GB.
 
+- 22 Nov 2026: **Disk cleanup, rest of job 1.** Free space went from **7.5 GB to about 11.9 GB**:
+  - Cleared the Google/Chrome cache (1.3 GB), the Adobe cache (1.6 GB) and the CoinPoker updater cache (0.6 GB).
+  - Ran `brew cleanup` (46 MB).
+  - Already done before: unused sound files (only the v4 set is left) and video #001's spare soundtrack.wav (its qc report is kept).
+  - No Blender temp or cache files were found: Blender's folder only holds its settings.
+  - Spotify's cache (3.5 GB) is left for you to clear in Spotify's settings.
+  - `.git` is 24 MB, well under 1 GB, so nothing to shrink.
+  - **.gitignore:** Git now backs up only code, recipes, notes, the template and the sound library. All rendered output, frames, the physics cache and *.mp4 / *.wav / *.png / *.jpg / *.npz files are left out. The mascot and preview images were untracked (still on disk and in past history).
+  - **produce.py now cleans up after every video, passed or failed:** frames, test files, test clips and scene dumps are deleted. The final MP4, recipe and physics cache are kept, and a failed video's MP4 and reason stay in failed/.
+
 ## Next
 
 1. **Your judgement:** the video #002 previews in `output/previews/002_kinetic_sand/`.
-2. Then the full render of #002: about 2 h at 2.9 s a frame, with no physics needed. Run it with `produce.py --full` so the cleanup runs afterwards.
+2. Then the full render of #002: about 2 h at 2.9 s a frame, with no physics needed. Run it with `produce.py --full`; the cleanup runs after every video.
 3. Post video #001.
 4. The full soap render with all the template fixes (test_0005), when wanted.
 5. Update the master brief (the Claude doc) to match CLAUDE.md.

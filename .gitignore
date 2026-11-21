@@ -1,11 +1,26 @@
-# Finished and failed videos are big and can be re-rendered from recipes,
-# so Git doesn't back them up. Everything else (scripts, recipes, template) is backed up.
+# Git backs up only code, recipes, notes, the template and the sound library (22 Nov 2026).
+# Everything rendered or cached is left out: it is big and can be made again from the recipes.
+
+# all rendered output: finished and failed videos, previews, tests, branding renders,
+# and the physics cache (output/cache)
 output/*
 !output/.gitkeep
 failed/*
 !failed/.gitkeep
 
-# Blender's automatic backup copies (lab_template.blend1 etc.)
+# rendered frames and qc read-backs, wherever they end up
+frames/
+qc_frames/
+f_[0-9]*.png
+
+# rendered media and caches anywhere in the project
+*.mp4
+*.wav
+*.png
+*.jpg
+*.npz
+
+# Blender's automatic backup copies (lab_template.blend1 etc.) and scene dumps in output folders
 *.blend1
 *.blend2
 
