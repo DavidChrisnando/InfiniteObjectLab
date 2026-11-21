@@ -93,11 +93,21 @@ def plan(recipe, fps=30):
         hold = round(rs.get("hold_s", 0.6) * fps)
         # knife turn-around pauses: vertical -> horizontal -> cross
         mean_guess = (total - collapse - hold) / (N + 1.35)
-        pause = max(4, min(14, round(1.6 * mean_guess)))
+        # at least 10 frames: the knife needs that long to turn round safely, clear of the bar
+        pause = max(10, min(14, round(1.6 * mean_guess)))
         window = total - collapse - hold - 2 * pause
         mean = window / (N - 1 + 1.35 + 0.35)        # lead-in before the first cut ~1.35 x mean
         lead = max(6, round(1.35 * mean))
         frames = cut_frames(N, mean, frame + lead, {v: pause, v + h: pause})
+        # The knife needs 2 frames per stroke (down, then up and over to the next plane).
+        # Cuts closer than that are done in the same stroke as the one before: the fast
+        # rounds then show a motion-blurred knife cutting several planes per frame.
+        contact = None
+        for k in range(N):
+            if contact is not None and frames[k] < contact + 2 and k not in (v, v + h):
+                frames[k] = contact
+            else:
+                contact = frames[k]
         dx, dy, dz = X / (C + 1), W / (v + 1), H / (h + 1)
         cuts = []
         for k, f in enumerate(frames):
@@ -124,8 +134,8 @@ def plan(recipe, fps=30):
                     "fall_start": frames[L],                 # first cross cut: rows start falling
                     "slab_cubes": slabs, "cubes_after_cross": cubes_after,
                     "cubes_final": cubes_after[-1], "mean_interval": round(mean, 2), "pause": pause,
-                    # collapse settings, if the recipe sets any (see rounds.py)
-                    **{k: rs[k] for k in ("burst", "gather", "jostle", "tilt_deg", "loosen", "friction") if k in rs}})
+                    # falling settings, if the recipe sets any (see rounds.simulate_fall)
+                    **{k: rs[k] for k in ("friction", "tip", "sim_cube_m", "substeps", "angular_damping") if k in rs}})
         frame = end + 1
     return out
 

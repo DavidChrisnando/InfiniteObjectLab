@@ -141,7 +141,15 @@ def join_pieces(name, pieces, size, roundness, outer_mat, inside_mat, collection
     mesh.polygons.foreach_set("use_smooth", [m == 0 for m in mats])
     rest = mesh.attributes.new("rest", "FLOAT_VECTOR", "POINT")
     rest.data.foreach_set("vector", V.ravel())
-    # custom normals: the skin uses the true shape's normal, so seams between uncut pieces vanish
+    skin_normals(mesh, V, mats, size, roundness)
+    obj = bpy.data.objects.new(name, mesh)
+    collection.objects.link(obj)
+    return obj, V, np.concatenate(pid)
+
+
+def skin_normals(mesh, V, mats, size, roundness):
+    """Custom normals: the skin (material 0) uses the true shape's normal, so seams between
+    uncut pieces vanish and the rounded bar shades perfectly smoothly. Cut faces stay flat."""
     X, W, H = size
     half = np.array([X / 2, W / 2, H / 2])
     n = 2.0 / roundness
@@ -163,9 +171,6 @@ def join_pieces(name, pieces, size, roundness, outer_mat, inside_mat, collection
     g /= np.linalg.norm(g, axis=1, keepdims=True) + 1e-12
     normals = np.where((lmat == 0)[:, None], g, lpn)
     mesh.normals_split_custom_set(normals.tolist())
-    obj = bpy.data.objects.new(name, mesh)
-    collection.objects.link(obj)
-    return obj, V, np.concatenate(pid)
 
 
 # ---------------------------------------------------------------- surface cut lines
@@ -180,7 +185,10 @@ def lines_material(name, outer_spec, rd, size):
     sep = nt.nodes.new("ShaderNodeSeparateXYZ")
     nt.links.new(attr.outputs["Vector"], sep.inputs[0])
     cell = min(rd["cell_mm"]) / 1000
-    w = max(0.00008, min(0.00016, 0.08 * cell))      # half-width of a cut line
+    w = max(0.00003, min(0.00016, 0.08 * cell))      # half-width of a cut line
+    # rounds 5 and 6 have planes under 2 pixels apart: softer lines, so the scored top
+    # reads as a fine texture instead of turning dark
+    strength = min(1.0, (cell / 0.0012) ** 0.5)
 
     def M(op, a, bval=None):
         node = nt.nodes.new("ShaderNodeMath")
@@ -216,7 +224,7 @@ def lines_material(name, outer_spec, rd, size):
         cut_yet = M("LESS_THAN", idx, M("ADD", k.outputs[0], 0.5))
         inside = M("GREATER_THAN", idx, 0.5)
         masks.append(M("MULTIPLY", M("MULTIPLY", mr.outputs[0], cut_yet), inside))
-    mask = M("MAXIMUM", M("MAXIMUM", masks[0], masks[1]), masks[2])
+    mask = M("MULTIPLY", M("MAXIMUM", M("MAXIMUM", masks[0], masks[1]), masks[2]), strength)
     col = nt.nodes.new("ShaderNodeMix")
     col.data_type = "RGBA"
     col.inputs[6].default_value = (*outer_spec["color"], 1)
@@ -250,7 +258,14 @@ def knife_keys(knife, rounds, size):
         keys.append((f, Vector(loc), q.copy(), interp, ease))
 
     for rd in rounds:
-        cuts = rd["cut_list"]
+        # one knife stroke per frame that has cuts: in the fast rounds a stroke passes
+        # through several planes at once, so the stroke goes to the last of them
+        cuts = []
+        for c in rd["cut_list"]:
+            if cuts and cuts[-1]["frame"] == c["frame"]:
+                cuts[-1] = c
+            else:
+                cuts.append(c)
         clear = max(0.006, min(0.03, rd["mean_interval"] * 0.0016))
         z_up = H + clear
         lead = max(2, round(0.5 * rd["mean_interval"]))
@@ -304,10 +319,13 @@ def knife_keys(knife, rounds, size):
                 add(c["frame"] + max(2, round(0.6 * gap)), nloc, nq)
             elif gap >= 2:
                 add(c["frame"] + 1, nloc, nq)
+        # after the last cut the knife lifts just clear and slides away to the left, out of
+        # shot. (Lifting straight up took the handle behind the CUTS number: test #0003.)
         last = cuts[-1]
         loc, q = contact(last)
-        add(last["frame"] + 6, (loc[0], loc[1], H + 0.05), q, "SINE", "EASE_IN")
-        add(last["frame"] + 18, (loc[0], loc[1], 0.35), q, "CONSTANT")   # out of shot until the next round
+        add(last["frame"] + 5, (loc[0] - 0.02, loc[1], H + 0.015), q, "SINE", "EASE_IN_OUT")
+        add(last["frame"] + 20, (loc[0] - 0.32, loc[1], H + 0.03), q, "SINE", "EASE_IN")
+        add(last["frame"] + 21, (loc[0] - 0.32, loc[1], 0.35), q, "CONSTANT")   # out of shot until the next round
 
     knife.rotation_mode = "QUATERNION"
     knife.animation_data_clear()
@@ -334,22 +352,46 @@ def knife_contacts(knife, rounds, size):
     import animate
     X, W, H = size
     fcs = {(fc.data_path, fc.array_index): fc for fc in animate._fcurves(knife.animation_data.action)}
-    z, y = fcs[("location", 2)], fcs[("location", 1)]
-    qw, qx = fcs[("rotation_quaternion", 0)], fcs[("rotation_quaternion", 1)]
+    x, z, y = fcs[("location", 0)], fcs[("location", 2)], fcs[("location", 1)]
+    qw, qx, qz = (fcs[("rotation_quaternion", i)] for i in (0, 1, 3))
     hits = []
     for rd in rounds:
+        # In the fast rounds one stroke can pass through several planes. How many is read
+        # from where the knife is (which plane its edge is at), never from the cut log.
+        done = {"V": 0, "H": 0, "X": 0}
         for f in range(rd["start"], rd["end"] + 1):
             horiz = abs(qx.evaluate(f)) > 0.3          # flat blade
+            along_x = abs(qz.evaluate(f)) > 0.3        # blade turned to run along the bar
+            kind = None
             if horiz:
                 if y.evaluate(f) >= W / 2 > y.evaluate(f - 1) and abs(qx.evaluate(f - 1)) > 0.3:
-                    hits.append(f)
+                    kind, plane = "H", z.evaluate(f) / (H / (rd["h"] + 1))
             elif z.evaluate(f) <= 1e-6 < z.evaluate(f - 1):
-                hits.append(f)
+                if along_x:
+                    kind, plane = "V", (y.evaluate(f) + W / 2) / (W / (rd["v"] + 1))
+                else:
+                    kind, plane = "X", (X / 2 - x.evaluate(f)) / (X / (rd["cross"] + 1))
+            if kind:
+                n = int(round(plane)) - done[kind]
+                done[kind] += n
+                hits += [f] * n
     return hits
 
 
 # ---------------------------------------------------------------- rows fall as they are freed
 SIM_VERSION = 5        # bump when the simulation code changes, so old cached results are not reused
+# Recipe round settings for the falling (all optional):
+#   friction         grip of cubes and board (default 1.0; higher = cubes stop where they land)
+#   tip              "gentle": rows are tipped just past their balance point and gravity does
+#                    the rest, so a row leans onto the pile instead of shoving it outward
+#                    (taller, tighter heap). Default: tipped further (round 1's chunky fall).
+#   sim_cube_m       size the smallest cube is scaled to for the physics (default 0.05 m)
+#   substeps         physics steps per frame (default 10)
+#   angular_damping  how quickly tumbling stops (default 0.8)
+# Round 2's heap: friction 3 + 20 substeps made it twice as tall and 20% tighter (measured
+# 21 Nov 2026); the substeps matter most, because small fast cubes need finer physics steps
+# to stack instead of sliding apart.
+SIM_KEYS = ("friction", "tip", "sim_cube_m", "substeps", "angular_damping")
 
 
 def _release_plan(rd, pieces):
@@ -378,6 +420,9 @@ def simulate_fall(pieces, centres, rd, size, cache_dir, seed=7):
     rel_plan = {"v": SIM_VERSION, "size": size, "vhc": (rd["v"], rd["h"], rd["cross"]),
                 "cuts": [c["frame"] - rd["start"] for c in rd["cut_list"]], "end": rd["end"] - rd["start"],
                 "friction": rd.get("friction", 1.0), "seed": seed, "n": len(pieces)}
+    extra = {k: rd[k] for k in SIM_KEYS if k in rd and k != "friction"}
+    if extra:                                  # only added when set, so older cached rounds stay valid
+        rel_plan["extra"] = extra
     key = hashlib.sha1(json.dumps(rel_plan, sort_keys=True).encode()).hexdigest()[:16]
     os.makedirs(cache_dir, exist_ok=True)
     cache = os.path.join(cache_dir, f"fall_r{rd['round']}_{key}.npz")
@@ -386,7 +431,7 @@ def simulate_fall(pieces, centres, rd, size, cache_dir, seed=7):
         print(f"[rounds] round {rd['round']}: falling cubes loaded from the cache", flush=True)
         return d["pos"], d["rot"]
 
-    S = 0.05 / min(rd["cell_mm"]) * 1000           # simulate scaled up: smallest cube ~5 cm
+    S = rd.get("sim_cube_m", 0.05) / min(rd["cell_mm"]) * 1000   # simulate scaled up: smallest cube ~5 cm
     sim = bpy.context.scene
     saved = (sim.frame_start, sim.frame_end, tuple(sim.gravity))
     tmp = bpy.data.collections.new("SimTemp")
@@ -397,7 +442,7 @@ def simulate_fall(pieces, centres, rd, size, cache_dir, seed=7):
         bpy.ops.rigidbody.world_add()
     w = sim.rigidbody_world
     w.point_cache.frame_start, w.point_cache.frame_end = 1, frames
-    w.substeps_per_frame = 10
+    w.substeps_per_frame = rd.get("substeps", 10)
     w.solver_iterations = 15
     w.collection = bpy.data.collections.new("SimBodies")
     gm = bpy.data.meshes.new("SimGround")
@@ -431,14 +476,14 @@ def simulate_fall(pieces, centres, rd, size, cache_dir, seed=7):
         bpy.ops.rigidbody.objects_add(type="PASSIVE")
     with bpy.context.temp_override(scene=sim, selected_objects=objs, active_object=objs[0], object=objs[0]):
         bpy.ops.rigidbody.objects_add(type="ACTIVE")
-    ground.rigid_body.friction = 1.0
+    ground.rigid_body.friction = rd.get("friction", 1.0)
     for i, (o, p) in enumerate(zip(objs, pieces)):
         rb = o.rigid_body
         rb.collision_shape = "CONVEX_HULL"
         rb.friction = rd.get("friction", 1.0)     # grippy: cubes pile up instead of skating away
         rb.restitution = 0.0
         rb.linear_damping = 0.5
-        rb.angular_damping = 0.8                  # rounded end pieces would otherwise roll away
+        rb.angular_damping = rd.get("angular_damping", 0.8)   # rounded end pieces would otherwise roll away
         rb.use_margin = True
         rb.collision_margin = 0.0008 * S / 20
         rb.mass = 1.0
@@ -449,7 +494,10 @@ def simulate_fall(pieces, centres, rd, size, cache_dir, seed=7):
         c = centres[i]
         pivot = np.array([xs[p["slab"]], c[1], 0.0])
         top = p["iz"] / max(1, rd["h"])        # 0 bottom layer .. 1 top layer
-        lean = tip_base + math.radians(5 + 4 * rng.random() + 5 * top)   # just past the balance point
+        if rd.get("tip") == "gentle":          # just past the balance point: the row leans onto the pile
+            lean = tip_base + math.radians(2.5 + 2 * rng.random() + 1.5 * top)
+        else:
+            lean = tip_base + math.radians(5 + 4 * rng.random() + 5 * top)
         wob = (math.radians(rng.normal(0, 3)), math.radians(rng.normal(0, 3)))
         fan = (p["iy"] - rd["v"] / 2) * 0.05 * (W / (rd["v"] + 1))
         rb.kinematic = True
@@ -568,8 +616,17 @@ def main():
     coll = bpy.data.collections["SUBJECT"]
     inside_half = (X / 2 * recipe["material"]["inside"].get("along_x", 3.0), W / 2, H / 2)
     built = {}
+    powder_rounds = {}
+    import powder
+    import powder_round
     for rd in rounds:
         t = time.perf_counter()
+        if rd["round"] >= 4:                   # grainy, fine and powder rounds: drawn, not real cubes
+            powder_rounds[rd["round"]] = powder_round.PowderRound(scene, recipe, rd, size, coll,
+                                                                  lines_material, skin_normals)
+            print(f"[rounds] round {rd['round']}: bar, heap and grains set up in "
+                  f"{time.perf_counter() - t:.0f} s", flush=True)
+            continue
         pieces = build_pieces(bar.data, rd, size)
         outer = lines_material(f"R{rd['round']}_Skin", recipe["material"]["outer"], rd, size)
         inside = materials.inside_from_recipe(f"R{rd['round']}_Inside", recipe["material"]["inside"],
@@ -609,8 +666,31 @@ def main():
     json.dump(log, open(os.path.join(out_dir, "cutlog.json"), "w"))
     json.dump(rows, open(os.path.join(out_dir, "counter.json"), "w"))
 
+    last_round = plan[-1]["round"]
+
     def set_frame(f):
         scene.frame_set(f)
+        cur = next(r for r in rounds if r["start"] <= f <= r["end"])
+        # fast rounds: the knife is motion-blurred (several cuts a second)
+        scene.render.use_motion_blur = cur["mean_interval"] < 4
+        scene.render.motion_blur_shutter = 0.5
+        for rn, pr in powder_rounds.items():
+            rd = next(r for r in rounds if r["round"] == rn)
+            if rd["start"] <= f <= rd["end"]:
+                pr.set(f)
+            else:
+                pr.hide(True)
+        # lighting: the low side light only in the powder rounds. At the very end of the
+        # video it eases back to round 1's lighting, so the loop to the start is seamless.
+        if cur["round"] in powder_rounds:
+            t = 1.0
+            if cur["round"] == last_round:
+                u = min(1.0, (cur["end"] - f) / 30)
+                t = u * u * (3 - 2 * u)
+            target = (powder_rounds[cur["round"]].heap_at(cur["end"])[0], 0, 0)
+            powder.light_mix(scene, target, t)
+        else:
+            powder.heap_lighting(scene, (0, 0, 0), False)
         for rn, b in built.items():
             rd = next(r for r in rounds if r["round"] == rn)
             on = rd["start"] <= f <= rd["end"]
@@ -702,4 +782,5 @@ def main():
         print("[rounds] frame images deleted; the MP4 is kept", flush=True)
 
 
-main()
+if __name__ == "__main__":
+    main()

@@ -41,3 +41,19 @@ Problems we hit and how we fixed them. Newest at the bottom.
 ## 21 Nov 2026: Falling cubes spread out of frame
 - **What happened:** rounded end pieces rolled away and the pile spread about 20 cm.
 - **Fix:** friction 1.0, no bounce, more damping; all rows tip toward the pile; the camera is 20 cm wide and aimed 1.5 cm right.
+
+## 21 Nov 2026: Round 2's heap was a flat carpet of cubes
+- **What happened:** the heap was one or two cubes deep and spread to the frame edges (median height 3.6 mm).
+- **Fix:** more physics steps per frame (40 for round 2, 20 for round 3), friction 3, and rows tipped only just past their balance point. Seven variants were measured; the finer steps made the biggest difference.
+
+## 21 Nov 2026: A pull-to-the-middle force threw cubes metres away
+- **What happened:** a continuous force field set with the old "30x weaker" correction (which was measured for short bursts) was far too strong; at gentle strengths without it, it did nothing measurable.
+- **Fix:** removed; the heap is kept tight by the physics settings above instead.
+
+## 21 Nov 2026: Setting a geometry-nodes modifier input from Python failed in Blender 5.3
+- **What happened:** `modifier["Socket_N"] = value` gave "id properties not supported for this type".
+- **Fix:** a Value node inside the node group, set per frame (`GrainSize` in `powder.scatter_grains`).
+
+## 21 Nov 2026: Falling powder grains showed as a green blotch
+- **What happened:** grains coloured by where they sat in the bar were mostly mint (the core), against a pink heap.
+- **Fix:** falling grains use the same pink-heavy mix as the heap.

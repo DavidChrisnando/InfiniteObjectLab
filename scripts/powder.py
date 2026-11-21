@@ -103,9 +103,10 @@ def _layer_colors(recipe):
     return [tuple(l["color"]) for l in layers]
 
 
-def powder_material(name, recipe, grain, look, use_instancer=False):
+def powder_material(name, recipe, grain, look, use_instancer=False, world=False):
     """Grain-by-grain colour in the soap's proportions, clustered in soft patches,
-    with a soft sheen and the odd sparkling grain."""
+    with a soft sheen and the odd sparkling grain. world=True pins the grain pattern to
+    the board instead of the heap, so grains keep their size while the heap grows."""
     shell, cream, mint = _layer_colors(recipe)
     cream = tuple(c * 0.85 for c in cream)             # near-white cream would glare in the side light
     mat = bpy.data.materials.new(name)
@@ -131,17 +132,20 @@ def powder_material(name, recipe, grain, look, use_instancer=False):
         pick = attr.outputs["Fac"]
         bump_src = None
     else:
-        coord = nt.nodes.new("ShaderNodeTexCoord")
+        if world:
+            coord_out = nt.nodes.new("ShaderNodeNewGeometry").outputs["Position"]
+        else:
+            coord_out = nt.nodes.new("ShaderNodeTexCoord").outputs["Object"]
         vor = nt.nodes.new("ShaderNodeTexVoronoi")
         vor.feature = "F1"
         vor.inputs["Scale"].default_value = 1.0 / grain
         vor.inputs["Randomness"].default_value = 1.0
-        nt.links.new(coord.outputs["Object"], vor.inputs["Vector"])
+        nt.links.new(coord_out, vor.inputs["Vector"])
         # patches: low-frequency noise shifts which colour a grain is likely to be
         patch = nt.nodes.new("ShaderNodeTexNoise")
         patch.inputs["Scale"].default_value = 60.0
         patch.inputs["Detail"].default_value = 3.0
-        nt.links.new(coord.outputs["Object"], patch.inputs["Vector"])
+        nt.links.new(coord_out, patch.inputs["Vector"])
         mix = nt.nodes.new("ShaderNodeMath")
         mix.operation = "MULTIPLY_ADD"
         sub = nt.nodes.new("ShaderNodeMath")
@@ -225,7 +229,14 @@ def scatter_grains(obj, grain_dims, density_per_m2, material, seed):
     L.new(dist.outputs["Points"], inst.inputs["Points"])
     L.new(cube.outputs["Mesh"], inst.inputs["Instance"])
     L.new(_sock(rrot.outputs, "Value"), inst.inputs["Rotation"])
-    L.new(_sock(rsc.outputs, "Value"), inst.inputs["Scale"])
+    mul = N.new("ShaderNodeMath")
+    mul.operation = "MULTIPLY"
+    L.new(_sock(rsc.outputs, "Value"), mul.inputs[0])
+    size = N.new("ShaderNodeValue")          # grain size factor, set per frame while a heap grows
+    size.name = "GrainSize"
+    size.outputs[0].default_value = 1.0
+    L.new(size.outputs[0], mul.inputs[1])
+    L.new(mul.outputs[0], inst.inputs["Scale"])
     L.new(inst.outputs["Instances"], store.inputs["Geometry"])
     L.new(_sock(rcol.outputs, "Value"), _sock(store.inputs, "Value"))
     L.new(store.outputs["Geometry"], setm.inputs["Geometry"])
@@ -234,6 +245,7 @@ def scatter_grains(obj, grain_dims, density_per_m2, material, seed):
     L.new(join.outputs[0], gout.inputs[0])
     mod = obj.modifiers.new("LooseGrains", "NODES")
     mod.node_group = ng
+    return size
 
 
 def scatter_around(name, a, b, H0, count, grain_dims, material, centre, seed):
@@ -318,6 +330,21 @@ def heap_lighting(scene, target, on=True):
         for nm in ("TopSoftbox", "FillLight"):
             if nm in lights and "normal_energy" in lights[nm].data:
                 lights[nm].data.energy = lights[nm].data["normal_energy"]
+
+
+def light_mix(scene, target, t):
+    """Blend between the normal lighting (t = 0) and the powder lighting (t = 1), so the
+    end of round 6 can ease back to round 1's lighting for a seamless loop."""
+    if t <= 0:
+        heap_lighting(scene, target, False)
+        return
+    heap_lighting(scene, target, True)
+    lights = bpy.data.objects
+    lights["HeapSide"].data.energy = 5.0 * t
+    for nm, k in (("TopSoftbox", 0.45), ("FillLight", 0.5)):
+        if nm in lights:
+            lt = lights[nm].data
+            lt.energy = lt["normal_energy"] * (1 - (1 - k) * t)
 
 
 def render_heap(scene, recipe, rd, size, out_dir, preview=False, samples=None, seed=11):

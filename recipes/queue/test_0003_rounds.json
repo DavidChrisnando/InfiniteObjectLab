@@ -29,7 +29,7 @@
             0.24,
             0.46
           ],
-          "until": 0.93
+          "until": 0.87
         },
         {
           "color": [
@@ -37,7 +37,7 @@
             0.94,
             0.84
           ],
-          "until": 0.74
+          "until": 0.7
         },
         {
           "color": [
@@ -63,14 +63,24 @@
       "seconds": 12,
       "collapse_s": 1.5,
       "hold_s": 0.8,
-      "look": "cubes"
+      "look": "cubes",
+      "tip": "gentle",
+      "friction": 3.0,
+      "sim_cube_m": 0.25,
+      "angular_damping": 0.95,
+      "substeps": 40
     },
     {
       "cuts": 100,
       "seconds": 12,
       "collapse_s": 1.5,
       "hold_s": 0.8,
-      "look": "small_cubes"
+      "look": "small_cubes",
+      "tip": "gentle",
+      "friction": 3.0,
+      "sim_cube_m": 0.25,
+      "angular_damping": 0.95,
+      "substeps": 20
     },
     {
       "cuts": 250,
