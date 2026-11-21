@@ -1,5 +1,5 @@
 """
-Plans the six-round video (DECISIONS.md, 21 Nov 2026). Pure maths, no Blender, so it
+Plans the rounds of a video (six rounds of 10, 25, 50, 100, 250, 1,000 cuts since 21 Nov 2026, see DECISIONS.md). Pure maths, no Blender, so it
 can be checked on its own:  python3 scripts/rounds_plan.py recipes/queue/test_0003_rounds.json
 
 Every round starts with a fresh, whole bar. CUTS and CUBES start at 0.
@@ -108,6 +108,15 @@ def plan(recipe, fps=30):
                 frames[k] = contact
             else:
                 contact = frames[k]
+        # Optional: slower lengthwise passes. "lengthwise_extra_s" spreads extra time over the
+        # vertical and horizontal passes only (and the turn before the cross pass), so their
+        # cut lines build up where you can see them. The cross pass, where cubes fall, keeps
+        # its exact timing, so its cached physics is still valid.
+        extra = round(rs.get("lengthwise_extra_s", 0) * fps)
+        if extra:
+            f0, fL = frames[0], frames[L]          # shift by time, so cuts sharing a stroke stay together
+            frames = [f + (round(extra * (f - f0) / (fL - f0)) if k <= L else extra)
+                      for k, f in enumerate(frames)]
         dx, dy, dz = X / (C + 1), W / (v + 1), H / (h + 1)
         cuts = []
         for k, f in enumerate(frames):
@@ -124,7 +133,7 @@ def plan(recipe, fps=30):
         for i in range(1, C + 1):
             cubes_after.append(sum(slabs[:i]) + (slabs[C] if i == C else 0))
         last = frames[-1]
-        end = frame + total - 1
+        end = frame + total - 1 + extra
         if last + collapse + hold > end:               # rounding: never cut into the collapse
             end = last + collapse + hold
         out.append({"round": r, "cuts": N, "lengthwise": L, "cross": C, "h": h, "v": v,
@@ -134,6 +143,7 @@ def plan(recipe, fps=30):
                     "fall_start": frames[L],                 # first cross cut: rows start falling
                     "slab_cubes": slabs, "cubes_after_cross": cubes_after,
                     "cubes_final": cubes_after[-1], "mean_interval": round(mean, 2), "pause": pause,
+                    "look": rs.get("look", "cubes"),
                     # falling settings, if the recipe sets any (see rounds.simulate_fall)
                     **{k: rs[k] for k in ("friction", "tip", "sim_cube_m", "substeps", "angular_damping") if k in rs}})
         frame = end + 1

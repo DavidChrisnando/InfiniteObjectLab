@@ -1,14 +1,14 @@
 """
-Heaps for the fine rounds (4 = grainy mound, 5 = fine mound, 6 = soft powder).
+Heaps for the drawn rounds (looks: "grains" mound, "fine" mound, "powder" = the 1,000-cut finale).
 
-Past round 3 the cubes are smaller than a pixel or two, so they are not built as real
-pieces (round 6 would be 32 million). Instead (DECISIONS.md, 21 Nov 2026):
+Past about 100 cuts the cubes are smaller than a pixel or two, so they are not built as real
+pieces (the 1,000-cut round would be 27 million). Instead (DECISIONS.md, 21 Nov 2026):
   * the heap is one soft, slightly lumpy, gently pointed mound mesh with the bar's volume
     (plus a little for the air between grains);
   * its surface is a grain texture at the round's real cube size, coloured pink, cream
     and mint, with much more pink than the soap really has (55%), so it reads as pink
     soap powder (feedback on test #0003), in soft patches where one colour clusters;
-  * loose grains lie scattered around the base (and, in rounds 4 and 5, on the slopes);
+  * loose grains lie scattered around the base (and, in the "grains" and "fine" looks, on the slopes);
   * a low side light rakes across the heap so the grain shows and one side falls into
     soft shadow (heap_lighting()).
 The CUBES count still comes from the cutting plan (rounds_plan.py), never from this drawing.
@@ -28,10 +28,10 @@ import numpy as np
 # clear majority for the powder to read as pink soap (feedback on test #0003).
 SHARES = (0.55, 0.20, 0.25)
 LOOKS = {   # grain size on screen, how many loose grains, mound bulk, texture softness
-    4: {"loose_per_mm2": 1.6, "bulk": 1.25, "bump": 0.65, "sheen": 0.25, "lumps": 0.06, "around": 1400},
-    5: {"loose_per_mm2": 1.2, "bulk": 1.30, "bump": 0.50, "sheen": 0.35, "lumps": 0.05, "around": 2200},
-    6: {"loose_per_mm2": 0.0, "bulk": 1.35, "bump": 0.35, "sheen": 0.40, "lumps": 0.04, "around": 1800,
-        # round 6's grains are far below a pixel, so the mix blends to one tone: with 55%
+    "grains": {"loose_per_mm2": 1.6, "bulk": 1.25, "bump": 0.65, "sheen": 0.25, "lumps": 0.06, "around": 1400},
+    "fine": {"loose_per_mm2": 1.2, "bulk": 1.30, "bump": 0.50, "sheen": 0.35, "lumps": 0.05, "around": 2200},
+    "powder": {"loose_per_mm2": 0.0, "bulk": 1.35, "bump": 0.35, "sheen": 0.40, "lumps": 0.04, "around": 1800,
+        # the powder round's grains are far below a pixel, so the mix blends to one tone: with 55%
         # pink it read as plain flour on a phone. 70% pink keeps it clearly pink soap powder.
         "shares": (0.70, 0.13, 0.17)},
 }
@@ -343,7 +343,7 @@ def heap_lighting(scene, target, on=True):
 
 def light_mix(scene, target, t):
     """Blend between the normal lighting (t = 0) and the powder lighting (t = 1), so the
-    end of round 6 can ease back to round 1's lighting for a seamless loop."""
+    end of the last round can ease back to round 1's lighting for a seamless loop."""
     if t <= 0:
         heap_lighting(scene, target, False)
         return
@@ -358,7 +358,7 @@ def light_mix(scene, target, t):
 
 def render_heap(scene, recipe, rd, size, out_dir, preview=False, samples=None, seed=11):
     """Builds round rd's final heap and renders one still: heap_round<N>.png."""
-    look = LOOKS.get(rd["round"], LOOKS[6])
+    look = LOOKS.get(rd.get("look"), LOOKS["powder"])
     X, W, H = size
     bar_volume = 0.000142                                        # measured from the bar mesh
     try:

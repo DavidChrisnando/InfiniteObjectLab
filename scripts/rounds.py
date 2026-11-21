@@ -1,5 +1,5 @@
 """
-Makes the six-round video (see rounds_plan.py and DECISIONS.md, 21 Nov 2026).
+Makes the six-round video (10, 25, 50, 100, 250, 1,000 cuts) (see rounds_plan.py and DECISIONS.md, 21 Nov 2026).
 
 How to run (Claude normally does this):
     /Applications/Blender.app/Contents/MacOS/Blender -b template/lab_template.blend \
@@ -185,10 +185,16 @@ def lines_material(name, outer_spec, rd, size):
     sep = nt.nodes.new("ShaderNodeSeparateXYZ")
     nt.links.new(attr.outputs["Vector"], sep.inputs[0])
     cell = min(rd["cell_mm"]) / 1000
-    w = max(0.00003, min(0.00016, 0.08 * cell))      # half-width of a cut line
-    # rounds 5 and 6 have planes under 2 pixels apart: softer lines, so the scored top
-    # reads as a fine texture instead of turning dark
-    strength = min(1.0, (cell / 0.0012) ** 0.5)
+    # half-width of a cut line: at least about half a pixel (0.09 mm at our framing), so
+    # the 250-cut round's lines still show
+    w = max(0.00009, min(0.00016, 0.08 * cell))
+    strength = min(1.0, max(0.85, (cell / 0.0012) ** 0.5))
+    # When planes are closer than about 3 pixels (the 1,000-cut round), single lines would
+    # shimmer, so the area the knife has already scored is drawn as one even, darker,
+    # matte band instead. It grows across the top and up the sides with every cut, so the
+    # bar never looks untouched (feedback on test #0003).
+    fine = cell < 0.0005
+    COVER = 0.8                                      # how strongly the scored band shows
 
     def M(op, a, bval=None):
         node = nt.nodes.new("ShaderNodeMath")
@@ -202,6 +208,16 @@ def lines_material(name, outer_spec, rd, size):
                 nt.links.new(val, node.inputs[idx])
         return node.outputs[0]
 
+    if fine:
+        geo = nt.nodes.new("ShaderNodeNewGeometry")
+        nsep = nt.nodes.new("ShaderNodeSeparateXYZ")
+        nt.links.new(geo.outputs["Normal"], nsep.inputs[0])
+        # fine scoring texture (grooves too small to see one by one)
+        tex = nt.nodes.new("ShaderNodeTexNoise")
+        tex.inputs["Scale"].default_value = 2500.0
+        tex.inputs["Detail"].default_value = 2.0
+        nt.links.new(attr.outputs["Vector"], tex.inputs["Vector"])
+        grain = M("ADD", M("MULTIPLY", tex.outputs["Fac"], 0.8), 0.6)   # about 0.6 to 1.4
     masks = []
     for axis, origin, sign, step, key in (("Z", 0.0, 1, H / (rd["h"] + 1), "Kh"),
                                           ("Y", -W / 2, 1, W / (rd["v"] + 1), "Kv"),
@@ -223,8 +239,19 @@ def lines_material(name, outer_spec, rd, size):
         nt.links.new(dist, mr.inputs["Value"])
         cut_yet = M("LESS_THAN", idx, M("ADD", k.outputs[0], 0.5))
         inside = M("GREATER_THAN", idx, 0.5)
-        masks.append(M("MULTIPLY", M("MULTIPLY", mr.outputs[0], cut_yet), inside))
-    mask = M("MULTIPLY", M("MAXIMUM", M("MAXIMUM", masks[0], masks[1]), masks[2]), strength)
+        if fine:
+            # only on faces the planes cross: a plane parallel to a face leaves no mark on it
+            mr2 = nt.nodes.new("ShaderNodeMapRange")
+            mr2.inputs["From Min"].default_value = 0.55
+            mr2.inputs["From Max"].default_value = 0.85
+            mr2.inputs["To Min"].default_value = 1.0
+            mr2.inputs["To Max"].default_value = 0.0
+            nt.links.new(M("ABSOLUTE", nsep.outputs[axis]), mr2.inputs["Value"])
+            line = M("MULTIPLY", M("MULTIPLY", mr2.outputs[0], grain), COVER)
+        else:
+            line = mr.outputs[0]
+        masks.append(M("MULTIPLY", M("MULTIPLY", line, cut_yet), inside))
+    mask = M("MINIMUM", M("MULTIPLY", M("MAXIMUM", M("MAXIMUM", masks[0], masks[1]), masks[2]), strength), 1.0)
     col = nt.nodes.new("ShaderNodeMix")
     col.data_type = "RGBA"
     col.inputs[6].default_value = (*outer_spec["color"], 1)
@@ -232,6 +259,12 @@ def lines_material(name, outer_spec, rd, size):
                                    outer_spec["color"][2] * 0.32, 1)
     nt.links.new(mask, col.inputs["Factor"])
     nt.links.new(col.outputs[2], b.inputs["Base Color"])
+    # scored soap is matte: the grooves break up the gloss, so the cut area reads even
+    # where the light reflects off the top
+    base_rough = b.inputs["Roughness"].default_value
+    nt.links.new(M("ADD", M("MULTIPLY", mask, 0.9 - base_rough), base_rough), b.inputs["Roughness"])
+    base_coat = b.inputs["Coat Weight"].default_value
+    nt.links.new(M("MULTIPLY", M("SUBTRACT", 1.0, mask), base_coat), b.inputs["Coat Weight"])
     bump = nt.nodes.new("ShaderNodeBump")
     bump.invert = True
     bump.inputs["Strength"].default_value = 0.6
@@ -409,14 +442,18 @@ def _release_plan(rd, pieces):
 
 
 def fall_cache_key(pieces, rd, size, seed=7, with_shape=True):
-    """Name of a round's cached falling. It covers everything that changes the physics:
-    the exact shape of every cube (so a different bar shape, size or roundness is
-    simulated again), the cut timing within the round and the physics settings. Colours,
-    materials, camera and lighting are not part of it, so videos that only change those
-    reuse the falling and skip the simulation."""
+    """Name of a round's cached falling. It covers everything the physics sees: the exact
+    shape of every cube (so a different bar shape, size or roundness is simulated again),
+    the timing of the cross cuts measured from the first one, how long the round runs on
+    after it, and the physics settings. Not part of it: colours, materials, camera,
+    lighting, the round's number and the lengthwise passes before the first cross cut
+    (nothing falls then). So videos that only change those reuse the falling and skip the
+    simulation (21 Nov 2026: the 10-, 50- and 100-cut rounds kept theirs in the new six-round video)."""
     import hashlib
+    F0 = rd["fall_start"]
     rel_plan = {"v": SIM_VERSION, "size": size, "vhc": (rd["v"], rd["h"], rd["cross"]),
-                "cuts": [c["frame"] - rd["start"] for c in rd["cut_list"]], "end": rd["end"] - rd["start"],
+                "cross": [c["frame"] - F0 for c in rd["cut_list"] if c["kind"] == "X"],
+                "after": rd["end"] - F0,
                 "friction": rd.get("friction", 1.0), "seed": seed, "n": len(pieces)}
     extra = {k: rd[k] for k in SIM_KEYS if k in rd and k != "friction"}
     if extra:
@@ -424,7 +461,10 @@ def fall_cache_key(pieces, rd, size, seed=7, with_shape=True):
     if with_shape:
         geo = hashlib.sha1()
         for p in pieces:
-            geo.update(np.round(p["verts"], 7).astype(np.float64).tobytes())
+            # Blender lists a cut cube's corners in a different order on each run (same
+            # shape), so the corners are sorted first: to 1 micrometre, order ignored
+            v = np.round(p["verts"], 6) + 0.0             # + 0.0 turns -0.0 into 0.0
+            geo.update(v[np.lexsort(v.T[::-1])].astype(np.float64).tobytes())
         rel_plan["shape"] = geo.hexdigest()
     return hashlib.sha1(json.dumps(rel_plan, sort_keys=True).encode()).hexdigest()[:16]
 
@@ -439,7 +479,7 @@ def simulate_fall(pieces, centres, rd, size, cache_dir, seed=7):
     frames = rd["end"] - F0 + 1
     key = fall_cache_key(pieces, rd, size, seed)
     os.makedirs(cache_dir, exist_ok=True)
-    cache = os.path.join(cache_dir, f"fall_r{rd['round']}_{key}.npz")
+    cache = os.path.join(cache_dir, f"fall_{key}.npz")
     if os.path.exists(cache):
         d = np.load(cache)
         print(f"[rounds] round {rd['round']}: falling cubes loaded from the cache", flush=True)
@@ -635,7 +675,7 @@ def main():
     import powder_round
     for rd in rounds:
         t = time.perf_counter()
-        if rd["round"] >= 4:                   # grainy, fine and powder rounds: drawn, not real cubes
+        if rd["look"] in powder.LOOKS:         # grain and powder rounds: drawn, not real cubes
             powder_rounds[rd["round"]] = powder_round.PowderRound(scene, recipe, rd, size, coll,
                                                                   lines_material, skin_normals)
             print(f"[rounds] round {rd['round']}: bar, heap and grains set up in "
@@ -788,7 +828,7 @@ def main():
     # ---- qc for this test (frames must be checked before they are deleted)
     import qc_rounds
     report = qc_rounds.check(out_dir, rounds, rows, hits, frames_dir, a, b, mp4, full=not args.preview,
-                             audio_log=audio_log)
+                             audio_log=audio_log, whole_video=len(rounds) == len(plan))
     timing = {"render_s": round(render_s, 1), "s_per_frame": round(render_s / (b - a + 1), 2),
               "frames": b - a + 1, "samples": scene.eevee.taa_render_samples,
               "total_s": round(time.perf_counter() - T0, 1), "qc_passed": report["passed"]}

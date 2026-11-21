@@ -1,6 +1,6 @@
 # Infinite Object Lab: Project Brief v2
 
-Last updated: 21 Nov 2026 (six-round structure, 72 to 75 s, new counter). The master copy of this brief is the Claude doc "Infinite Object Lab: Project Brief v2". This file is a copy of it.
+Last updated: 21 Nov 2026 (six rounds of 10, 25, 50, 100, 250 and 1,000 cuts, about 70 s; sound v4). The master copy of this brief is the Claude doc "Infinite Object Lab: Project Brief v2". This file is a copy of it.
 
 ## 1. Your role
 
@@ -42,10 +42,10 @@ Build an international short-form brand for satisfying 3D animation on TikTok, I
 | Target | Launch (weeks 3 to 5) | Full speed (week 6+) |
 | --- | --- | --- |
 | Videos per day | 1 | 3, then 5 |
-| Length | 72 to 75 s, 9:16 | 72 to 75 s, 9:16 |
+| Length | about 70 s (always over 62 s), 9:16 | about 70 s (always over 62 s), 9:16 |
 | My hands-on time per day | Up to 2 hours | Under 30 minutes |
 
-**Every video is 72 to 75 seconds long** (62 to 65 s decided 20 Nov 2026, replacing "short videos only"; 72 to 75 s from 21 Nov 2026 with the six-round structure). TikTok's Creator Rewards only pays on videos of 60 seconds or more, so every video qualifies from day one. Creator Rewards also needs 10,000 followers and 100,000 views in the last 30 days. The cost: each video takes about 3 times longer to render than a 20-second one, and holding attention for a full minute is harder, so pacing (section 4) matters more.
+**Every video is about 70 seconds long, and always over 62 s** (62 to 65 s decided 20 Nov 2026, replacing "short videos only"; 72 to 75 s from 21 Nov 2026; about 70 s from 21 Nov 2026 with rounds of 10, 25, 50, 100, 250 and 1,000 cuts). TikTok's Creator Rewards only pays on videos of 60 seconds or more, so every video qualifies from day one. Creator Rewards also needs 10,000 followers and 100,000 views in the last 30 days. The cost: each video takes about 3 times longer to render than a 20-second one, and holding attention for a full minute is harder, so pacing (section 4) matters more.
 
 **How the channel can earn, roughly in order:**
 
@@ -72,23 +72,26 @@ The channel should feel like an experimental lab that tests objects to destructi
 
 **Main series: 1 VS 1,000 CUTS.** Examples: ice cube, soap, avocado, rainbow pancake, crystal strawberry, golden apple, chocolate sphere, impossible marble.
 
-**Video structure (six escalating rounds, 72 to 75 s, decided 21 Nov 2026):**
+**Video structure (six escalating rounds, about 70 s, updated 21 Nov 2026: 25 added, 500 removed):**
+
+Every round must end visibly different from the one before.
 
 | Round | Cuts | Length | Ends as |
 | --- | --- | --- | --- |
-| 1 | 10 | ~6 s | about 56 big chunky cubes |
-| 2 | 50 | ~12 s | a few thousand small cubes |
-| 3 | 100 | ~12 s | tens of thousands of tiny cubes |
-| 4 | 250 | ~12 s | a grainy mound |
-| 5 | 500 | ~15 s | a fine mound |
-| 6 | 1,000 | ~16 s | a soft powder mound, held 2 to 3 s |
+| 1 | 10 | ~6 s | big chunky cubes (56, about 14 mm) |
+| 2 | 25 | ~9.5 s | medium cubes (630, about 6.4 mm) |
+| 3 | 50 | ~12 s | small cubes (4,115, about 3.4 mm) |
+| 4 | 100 | ~12 s | tiny cubes (about 30,000, 1.7 mm) |
+| 5 | 250 | ~13.5 s | coarse, grainy sand with visible multicoloured grains |
+| 6 | 1,000 | ~17 s | soft, smooth fine pink powder: the finale, held about 2 s |
 
 1. 0 to 1 s: the object is already on screen with the counter at 0. No intro or title card. First cut lands within the first second.
 2. Every round starts with a fresh, whole bar; CUTS and CUBES reset to 0.
 3. Cut order: vertical lengthwise cuts from above (lines on the top), then horizontal cuts through the bar, then vertical cross cuts. The cuts are split across the three passes so every piece is a near-perfect cube. Until the cross cuts start, the bar keeps its shape and CUBES stays 0.
-4. Cross cuts free the cubes row by row: each row tumbles onto the pile the moment it is freed, so CUBES jumps and the heap grows behind the knife. The last cut drops the last row. No explosion. Each heap is finer than the last: chunky cubes, small cubes, grains, powder.
-5. Cutting speeds up each round, from about 2 cuts a second to about 60. Several cuts per frame are fine in the fast rounds, shown as a motion-blurred knife sweep.
-6. The ending matters most: a soft, fluffy powder mound that catches the light, held 2 to 3 s, then a seamless loop back to round 1's first frame.
+4. Cross cuts free the cubes row by row: each row tumbles onto the pile the moment it is freed, so CUBES jumps and the heap grows behind the knife. The last cut drops the last row. No explosion. Each heap is finer than the last: chunky, medium, small and tiny cubes, then coarse sand, then smooth powder.
+5. During the lengthwise and horizontal passes, cut lines build up on the top and sides of the bar, so it never looks untouched. Where the lines are too fine to see one by one (the 1,000 round), the scored area shows as a matte, grainy band that grows with every cut.
+6. Cutting speeds up each round, from about 2 cuts a second to about 75. Several cuts per frame are fine in the fast rounds, shown as a motion-blurred knife sweep.
+7. The ending matters most: a soft, fluffy powder mound that catches the light, held about 2 s, then a seamless loop back to round 1's first frame.
 
 The counter must always match what happens on screen (section 7 explains how this is guaranteed).
 
@@ -192,7 +195,7 @@ Code rules: plain-English comments, error messages that say what to do, and a 3-
 
 The recommended method is **plan the cuts first, then animate them**. Nothing is calculated live during the render. Every cut is decided in advance, so the animation, the counter and the sounds all come from one list and can never disagree.
 
-**How a round is made (21 Nov 2026).** The grid of cuts is planned first (`rounds_plan.py`). For rounds with visible cubes (1 to 3), every cube is cut from the bar in advance with flat planes, each cut face filled with the inside material, and all cubes sit together in one mesh so the bar looks whole until the knife reaches each plane; cut lines appear on the surface the moment each plane is cut. Rows fall as they are freed: physics runs once before rendering (cached in `output/cache/`) and the result is replayed, so it never jitters and is always the same. Rounds 4 to 6 are drawn (`powder_round.py`): the bar is one mesh with the same cut lines, each cross cut takes the freed slab off its end and the slab crumbles into grains that tumble onto a powder mound (`powder.py`) growing behind the knife; their CUBES count still comes from the plan. In the fast rounds one knife stroke can pass through several planes (at most one stroke every 2 frames, motion-blurred).
+**How a round is made (21 Nov 2026).** The grid of cuts is planned first (`rounds_plan.py`). For rounds with visible cubes (1 to 4: 10 to 100 cuts), every cube is cut from the bar in advance with flat planes, each cut face filled with the inside material, and all cubes sit together in one mesh so the bar looks whole until the knife reaches each plane; cut lines appear on the surface the moment each plane is cut. Rows fall as they are freed: physics runs once before rendering (cached in `output/cache/`, keyed only on what the physics sees, so a new video with the same bar shape and round timing reuses it) and the result is replayed, so it never jitters and is always the same. Rounds 5 and 6 (250 and 1,000 cuts) are drawn (`powder_round.py`): the bar is one mesh with the same cut lines, each cross cut takes the freed slab off its end and the slab crumbles into grains that tumble onto a powder mound (`powder.py`) growing behind the knife; their CUBES count still comes from the plan. In the fast rounds one knife stroke can pass through several planes (at most one stroke every 2 frames, motion-blurred).
 
 **Avoid:**
 
@@ -229,12 +232,14 @@ Build a sound library once, then let the scripts place sounds automatically from
 
 Each recipe picks a sound profile, for example "crystal" = hard cut + settle and tap. Recording a few real cutting sounds on a phone is also worth trying, as real sounds often beat generated ones for ASMR.
 
+**Sound v4 (decided 21 Nov 2026, replaces the families above for the main series):** dry wooden chops only, target `library/sounds/demo_mix_v4.mp3`. Full rules in `library/sounds/README.md` and DECISIONS.md.
+
 **How sync works:**
 
 1. The cut log says the exact frame of every cut. At 30 fps, frame 45 = 1.5 seconds.
-2. `audio_mix.py` places one sound from the right family at each cut, with small random changes in pitch and volume so 1,000 cuts never sound like a loop.
-3. When cutting gets faster than about 10 cuts a second, single hits switch to the rapid chop texture so it doesn't become noise.
-4. Blender's video editor mixes everything into the final video at a consistent volume. If loudness ever varies too much between videos, we add FFmpeg then.
+2. `audio_mix.py` places one hit per knife stroke on its exact frame: `wood_chop` below 8 cuts a second, `wood_tick` at 8 or more, a random file per hit, pitch ±4%, volume 88 to 100%, a steady machine rhythm.
+3. Nothing underneath: no hiss, room tone or swishes, and true silence between passes and rounds.
+4. Mastered in `audio_mix.py` (light compression, limiter at -1 dBTP, about -15 LUFS), then Blender's video editor puts it in the final video. No FFmpeg needed.
 
 **Rules:** no copyrighted music, ever. Before posting, confirm our ElevenLabs plan allows commercial use of generated sounds.
 
@@ -242,7 +247,7 @@ Each recipe picks a sound profile, for example "crystal" = hard cut + settle and
 
 Render with **Eevee**, Blender's fast engine, at 1080 × 1920 and 30 fps. Use Cycles, the slower realistic engine, only for occasional hero videos.
 
-A 74-second video is about 2,200 frames. Five a day is about 11,000 frames, so overnight batch rendering is the plan: Claude queues tomorrow's recipes, the computer renders while I sleep, and I review finished videos in the morning.
+A 70-second video is about 2,100 frames. Five a day is about 10,500 frames, so overnight batch rendering is the plan: Claude queues tomorrow's recipes, the computer renders while I sleep, and I review finished videos in the morning.
 
 Whether that fits overnight depends on the computer. Phase 0 measures the real seconds per frame, and we set the daily target from that number, not from hope. As a rule of thumb for 1-minute videos, an 8-hour night is 28,800 seconds, so about 3 seconds a frame or less fits 5 videos a night; at 4.5 seconds a frame it's 3. Much slower means fewer videos, simpler scenes, or more hardware.
 
@@ -254,7 +259,7 @@ Post the same video natively to each platform, with no other platform's watermar
 
 **Who posts:** me, native schedulers, or Claude in Chrome. When Claude posts, it shows me the batch (videos, captions, times) and posts only after I approve. The simplest routine is one weekly session that schedules the next 7 days natively on each platform.
 
-- **TikTok:** the 72 to 75 s video, which qualifies for Creator Rewards.
+- **TikTok:** the 70 s video, which qualifies for Creator Rewards.
 - **YouTube Shorts and Instagram Reels:** the same video. Shorts allows up to 3 minutes and Reels up to 3 minutes for most accounts, so 65 s fits; Claude confirms current limits before the first post.
 - **Titles:** one consistent pattern, for example "Golden Apple vs 1,000 Cuts".
 - **Cover:** the first frame already shows the object and the counter, so no separate thumbnail is needed.
@@ -272,7 +277,7 @@ Every video passes automatic checks first, then a 30-second look from me. A vide
 **Automatic checks (`qc.py`):**
 
 - Counter, cut log and sound placements all match
-- Correct length (72 to 75 s), 1080 × 1920, 30 fps
+- Correct length (over 62 s, at most 75 s; about 70 s planned), 1080 × 1920, 30 fps
 - CUTS ends each round at its planned number (round 6 at exactly 1,000); CUBES matches the plan
 - No black or frozen frames (checked on the rendered frames before export)
 - Audio present, no clipping, loudness in range
@@ -337,6 +342,6 @@ Three files in the project folder keep track so I never have to remember:
 | Posting and replies | Me, Claude in Chrome, or native schedulers | Claude only posts after I approve each post or batch. |
 | Monthly tool budget | Settled | None |
 | Setting | Wooden chopping board, knife held by hand | Hand added after the core cuts work (section 4). |
-| Video length | 72 to 75 s, every video (six rounds, 21 Nov 2026) | Qualifies for TikTok Creator Rewards. Watch retention data closely. |
+| Video length | about 70 s, always over 62 s, every video (six rounds of 10 to 1,000 cuts, 21 Nov 2026) | Qualifies for TikTok Creator Rewards. Watch retention data closely. |
 | Counting | CUTS = knife cuts per round (round 6 ends at 1,000); CUBES from the plan, ≈ from 10,000 | Both reset every round. |
 | Tools | Claude Code, Blender, ElevenLabs, Git | FFmpeg only if loudness becomes a problem. |

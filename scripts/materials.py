@@ -52,6 +52,9 @@ def outer_from_recipe(name, spec):
     mat = simple(name, spec["color"], spec.get("roughness", 0.3),
                  spec.get("metallic", 0.0), spec.get("coat", 0.0))
     b = _bsdf(mat)
+    # A soft clear coat: at Blender's default (0.03) the coat mirrored the overhead softbox
+    # as a pale, hard-edged rectangle on top of the bar (feedback on test #0003).
+    b.inputs["Coat Roughness"].default_value = spec.get("coat_roughness", 0.3)
     if spec.get("subsurface", 0) > 0:          # soft, slightly see-through look (soap, fruit)
         b.inputs["Subsurface Weight"].default_value = spec["subsurface"]
         b.inputs["Subsurface Radius"].default_value = (0.01, 0.006, 0.004)

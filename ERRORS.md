@@ -57,3 +57,11 @@ Problems we hit and how we fixed them. Newest at the bottom.
 ## 21 Nov 2026: Falling powder grains showed as a green blotch
 - **What happened:** grains coloured by where they sat in the bar were mostly mint (the core), against a pink heap.
 - **Fix:** falling grains use the same pink-heavy mix as the heap.
+
+## 21 Nov 2026: Saved physics would never have been reused
+- **What happened:** the cache name included a fingerprint of every cube's corners, but Blender lists a cut cube's corners in a different order on each run (same shape), so the name changed every time.
+- **Fix:** corners are sorted before the fingerprint is made, and the key now only covers what the physics sees (cross-cut timing from the first cross cut, cube shapes, physics settings). The three saved simulations were renamed and load again.
+
+## 21 Nov 2026: qc crashed saving its JSON report
+- **What happened:** after every check passed, saving `qc_report.json` failed with "Object of type bool is not JSON serializable" (numpy true/false), so the frames were not deleted automatically.
+- **Fix:** check results are turned into plain true/false before saving.

@@ -1,10 +1,10 @@
 """
-Rounds 4 to 6 in motion (grainy, fine and powder rounds). Called by rounds.py.
+Drawn rounds in motion (the 1,000-cut powder finale; also the "grains" and "fine" looks). Called by rounds.py.
 
-Past round 3 the cubes are a pixel or two across, so they are not built one by one
-(round 6 would be 27 million). Instead (DECISIONS.md, 21 Nov 2026):
+Past about 100 cuts the cubes are a pixel or two across, so they are not built one by one
+(the 1,000-cut round would be 27 million). Instead (DECISIONS.md, 21 Nov 2026):
   * The bar is one mesh. Cut lines appear on its surface as the knife makes the
-    lengthwise passes (same grooves as rounds 1 to 3, softer when they are very fine).
+    lengthwise passes (same grooves as the cube rounds, softer when they are very fine).
   * Each cross cut takes the freed slab off the bar's right end (the bar is re-cut at
     the knife's plane, showing the layered inside), and the slab crumbles into grains
     that tumble to the right onto the heap.
@@ -91,7 +91,7 @@ class PowderRound:
         self.xs = [X / 2 - X * k / (C + 1) + EPS for k in range(C + 2)]
         self.cross = [c["frame"] for c in rd["cut_list"] if c["kind"] == "X"]
         self.last = rd["cut_list"][-1]["frame"]
-        self.look = powder.LOOKS.get(self.r, powder.LOOKS[6])
+        self.look = powder.LOOKS.get(rd.get("look"), powder.LOOKS["powder"])
         self.seed = seed + self.r
 
         # ---- the bar, re-cut at the knife's plane after every cross stroke

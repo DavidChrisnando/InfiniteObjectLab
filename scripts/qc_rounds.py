@@ -1,5 +1,5 @@
 """
-Automatic quality checks for the six-round format (called by rounds.py after export,
+Automatic quality checks for the round format (six rounds) (called by rounds.py after export,
 while the frame images still exist). Writes qc_report.txt and qc_report.json.
 
   CUTS     each round has exactly its planned number of cuts, and the knife in the
@@ -9,9 +9,9 @@ while the frame images still exist). Writes qc_report.txt and qc_report.json.
            0 in every round, CUBES uses the approximately sign only from 10,000.
   CUBES    rounds made of real pieces: the final CUBES equals the number of real pieces.
   VIDEO    frame count, fps, 1080 x 1920 for full renders, file size; total length
-           72 to 75 s only when all six rounds are in the video.
+           over 62 s and at most 75 s, only when all six rounds are in the video.
   FRAMES   no black frames; no frozen run longer than 1 s, except the final hold
-           of round 6 (up to 3 s).
+           of the powder round (up to 3 s).
   AUDIO    once there are sounds: a cut sound starts on every knife stroke, no clipping,
            average level in range (audio_mix.check).
 """
@@ -25,7 +25,7 @@ import datetime
 PROJECT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
-def check(out_dir, rounds, rows, hits, frames_dir, first, last, mp4, full, audio_log=None):
+def check(out_dir, rounds, rows, hits, frames_dir, first, last, mp4, full, audio_log=None, whole_video=None):
     import rounds_plan
     res = []
 
@@ -68,9 +68,12 @@ def check(out_dir, rounds, rows, hits, frames_dir, first, last, mp4, full, audio
         add("VIDEO size", (w, h) == (1080, 1920), f"{w} x {h}")
     mb = os.path.getsize(mp4) / 1e6
     add("VIDEO file size", mb < 250, f"{mb:.0f} MB")
-    if len(rounds) == 6:
+    if whole_video is None:
+        whole_video = len(rounds) == 6
+    if whole_video and (first, last) == (1, rounds[-1]["end"]):
         secs = (last - first + 1) / 30
-        add("VIDEO length", 72 <= secs <= 75, f"{secs:.1f} s")
+        # six rounds (10 to 1,000 cuts): about 70 s, and always over 62 s (DECISIONS.md, 21 Nov 2026)
+        add("VIDEO length", 62 < secs <= 75, f"{secs:.1f} s (needs over 62 s, at most 75)")
     else:
         res.append(("VIDEO length", True, f"not checked: test of rounds {[r['round'] for r in rounds]} only"))
 
@@ -92,7 +95,7 @@ def check(out_dir, rounds, rows, hits, frames_dir, first, last, mp4, full, audio
         prev = px
     if run:
         runs.append((run, "end"))
-    end_hold = int(3 * 30) if rounds[-1]["round"] == 6 else 30
+    end_hold = int(3 * 30) if rounds[-1].get("look") == "powder" else 30
     longest = max([r for r, _ in runs[:-1]] + [0])
     last_run = runs[-1][0] if runs and runs[-1][1] == "end" else 0
     add("FRAMES not black", pngs and not black, f"{len(pngs)} frames checked")
