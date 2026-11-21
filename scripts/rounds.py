@@ -408,22 +408,36 @@ def _release_plan(rd, pieces):
     return out
 
 
+def fall_cache_key(pieces, rd, size, seed=7, with_shape=True):
+    """Name of a round's cached falling. It covers everything that changes the physics:
+    the exact shape of every cube (so a different bar shape, size or roundness is
+    simulated again), the cut timing within the round and the physics settings. Colours,
+    materials, camera and lighting are not part of it, so videos that only change those
+    reuse the falling and skip the simulation."""
+    import hashlib
+    rel_plan = {"v": SIM_VERSION, "size": size, "vhc": (rd["v"], rd["h"], rd["cross"]),
+                "cuts": [c["frame"] - rd["start"] for c in rd["cut_list"]], "end": rd["end"] - rd["start"],
+                "friction": rd.get("friction", 1.0), "seed": seed, "n": len(pieces)}
+    extra = {k: rd[k] for k in SIM_KEYS if k in rd and k != "friction"}
+    if extra:
+        rel_plan["extra"] = extra
+    if with_shape:
+        geo = hashlib.sha1()
+        for p in pieces:
+            geo.update(np.round(p["verts"], 7).astype(np.float64).tobytes())
+        rel_plan["shape"] = geo.hexdigest()
+    return hashlib.sha1(json.dumps(rel_plan, sort_keys=True).encode()).hexdigest()[:16]
+
+
 def simulate_fall(pieces, centres, rd, size, cache_dir, seed=7):
     """Runs rigid-body physics once, from the first cross cut to the end of the round.
     Every cube waits in place (held by the animation) until its row is freed. The knife
     then tips the row over in a few frames and lets go, and gravity does the rest.
     Returns (pos (P, F, 3), rot (P, F, 3, 3)) per frame from rd["fall_start"]."""
-    import hashlib
     X, W, H = size
     F0 = rd["fall_start"]
     frames = rd["end"] - F0 + 1
-    rel_plan = {"v": SIM_VERSION, "size": size, "vhc": (rd["v"], rd["h"], rd["cross"]),
-                "cuts": [c["frame"] - rd["start"] for c in rd["cut_list"]], "end": rd["end"] - rd["start"],
-                "friction": rd.get("friction", 1.0), "seed": seed, "n": len(pieces)}
-    extra = {k: rd[k] for k in SIM_KEYS if k in rd and k != "friction"}
-    if extra:                                  # only added when set, so older cached rounds stay valid
-        rel_plan["extra"] = extra
-    key = hashlib.sha1(json.dumps(rel_plan, sort_keys=True).encode()).hexdigest()[:16]
+    key = fall_cache_key(pieces, rd, size, seed)
     os.makedirs(cache_dir, exist_ok=True)
     cache = os.path.join(cache_dir, f"fall_r{rd['round']}_{key}.npz")
     if os.path.exists(cache):
@@ -537,16 +551,16 @@ def simulate_fall(pieces, centres, rd, size, cache_dir, seed=7):
             rot[i, fr - 1] = np.array(mw.to_3x3())
     print(f"[rounds] round {rd['round']}: falling of {P} cubes simulated in "
           f"{time.perf_counter() - t:.0f} s ({frames} frames)", flush=True)
-    for o in objs + [ground]:
-        m = o.data
-        bpy.data.objects.remove(o)
-        bpy.data.meshes.remove(m)
+    np.savez(cache, pos=pos, rot=rot)             # save first: tidying 30,000 objects takes a while
+    # tidy away in one go (removing objects one by one is very slow with tens of thousands)
+    meshes = [o.data for o in objs + [ground]]
+    bpy.data.batch_remove(objs + [ground])
+    bpy.data.batch_remove(meshes)
     with bpy.context.temp_override(scene=sim):
         bpy.ops.rigidbody.world_remove()
     bpy.data.collections.remove(tmp)
     sim.frame_start, sim.frame_end = saved[0], saved[1]
     sim.gravity = saved[2]
-    np.savez(cache, pos=pos, rot=rot)
     return pos, rot
 
 

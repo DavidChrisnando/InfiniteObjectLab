@@ -1,68 +1,79 @@
 """
-Places the ASMR sounds from the cut log (CLAUDE.md section 8). Called by finish.py while
-the final video is put together, so sound and picture come from the same cut log.
+The soundtrack, made from the cut log (CLAUDE.md section 8; sound decision v4 in
+DECISIONS.md, 21 Nov 2026). Called by finish.py while the final video is put together,
+so sound and picture come from the same cut log.
 
-The sound library (made once, e.g. with ElevenLabs) lives in library/sounds/, one folder
-per family, any number of files in each (.wav, .mp3, .flac, .ogg, .m4a):
+Sound v4 = dry wooden chops only (library/sounds/README.md):
+  * wood_chop_01..04 (120 ms) for cutting slower than 8 cuts a second,
+    wood_tick_01..15 (70 ms) for 8 cuts a second or faster
+  * one hit per knife stroke, starting on the stroke's exact frame; a random file per
+    hit (never the same file twice in a row), pitch +-4%, volume 88 to 100%
+  * a machine-steady rhythm within each pass: hits sit exactly on the stroke frames,
+    no extra timing jitter
+  * nothing underneath: no hiss bed, no room tone, no swishes; true digital silence
+    in the pauses between passes and rounds
+  * master: light compression, a limiter at -1 dBTP (true peak), about -15 LUFS
+The target sound is library/sounds/demo_mix_v4.mp3.
 
-    library/sounds/swish/        knife movement before a cut
-    library/sounds/soft_cut/     soap, avocado, cake, pancake
-    library/sounds/crisp_cut/    apple, cucumber
-    library/sounds/hard_cut/     ice, crystal, chocolate, marble
-    library/sounds/juicy_cut/    fruit, jelly
-    library/sounds/rapid_chop/   longer clips (2 to 6 s) of fast chopping
-    library/sounds/settle_tap/   pieces landing and touching
-    library/sounds/powder/       soft powder pouring / sifting (optional; falls back to settle_tap)
-    library/sounds/ambience/     quiet room tone (a clip of 10 s or more; it is looped)
+The mix is built and mastered here sample by sample (numpy), written as one WAV
+(soundtrack.wav next to the video) and laid under the picture as a single strip.
+Every hit is written to audio_log.json, and qc checks it against the cut log.
 
-A recipe picks a profile with "sound_profile" (see PROFILES). Missing folders are skipped
-with a note, so a video can be made before the library is complete; with no sounds at
-all the video is silent and qc says so.
-
-Rules (CLAUDE.md):
-  * one cut sound on every knife stroke, starting exactly on the stroke's frame
-  * small random changes in pitch and volume, never the same file twice in a row
-  * above about 10 cuts a second, single hits change to the rapid-chop texture
-  * every placement is written to audio_log.json, which qc checks against the cut log
-
-Check the library on its own:
-    /Applications/Blender.app/Contents/MacOS/Blender -b --python scripts/audio_mix.py
+Check the library and measure a file on its own:
+    /Applications/Blender.app/Contents/MacOS/Blender -b --python scripts/audio_mix.py [-- file.mp3]
 """
 
 import os
+import re
 import json
+import math
+import wave
 import random
+import numpy as np
 
 PROJECT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LIBRARY = os.path.join(PROJECT, "library", "sounds")
 EXTS = (".wav", ".mp3", ".flac", ".ogg", ".m4a", ".aif", ".aiff")
+SR = 48000
 
-PROFILES = {
-    "soft":    {"cut": "soft_cut", "tap": "settle_tap"},
-    "crisp":   {"cut": "crisp_cut", "tap": "settle_tap"},
-    "crystal": {"cut": "hard_cut", "tap": "settle_tap"},
-    "hard":    {"cut": "hard_cut", "tap": "settle_tap"},
-    "juicy":   {"cut": "juicy_cut", "tap": "settle_tap"},
-}
-RAPID_CPS = 10.0         # cuts per second above which single hits become the rapid-chop texture
-LEVELS = {               # volume of each layer (1.0 = as recorded); tuned once the sounds exist
-    "cut": 0.9, "swish": 0.35, "tap": 0.45, "rapid": 0.8, "powder": 0.5, "ambience": 0.18}
+SLOW, FAST = "wood_chop", "wood_tick"
+FAST_CPS = 8.0                  # cuts per second at which wood_chop changes to wood_tick
+PITCH = 0.04                    # +-4%
+VOLUME = (0.88, 1.00)
+TARGET_LUFS = -15.0
+CEILING_DBTP = -1.0
+COMP = {"threshold_db": -14.0, "ratio": 2.0, "attack_ms": 3.0, "release_ms": 80.0}   # light
+LIMIT_RELEASE_MS = 6.0          # fast: the limiter only shaves the first instant of each chop
 
 
+# ---------------------------------------------------------------- library
 def library():
-    """{family: [file paths]} for every family folder that has sounds."""
+    """{family: [files]} from library/sounds/<family>_<NN>.<ext> (and family sub-folders).
+    Demo mixes and the README are not part of the library."""
     out = {}
     if not os.path.isdir(LIBRARY):
         return out
-    for fam in sorted(os.listdir(LIBRARY)):
-        d = os.path.join(LIBRARY, fam)
-        if os.path.isdir(d):
-            files = sorted(os.path.join(d, f) for f in os.listdir(d) if f.lower().endswith(EXTS))
-            if files:
-                out[fam] = files
+    for root, _, files in os.walk(LIBRARY):
+        for f in sorted(files):
+            if not f.lower().endswith(EXTS) or f.startswith("demo_mix"):
+                continue
+            m = re.match(r"^(.*?)_(\d+)\.[^.]+$", f)
+            fam = m.group(1) if m else os.path.basename(root)
+            out.setdefault(fam, []).append(os.path.join(root, f))
     return out
 
 
+def load(path):
+    """Mono float64 samples at 48 kHz."""
+    import aud
+    s = aud.Sound(path)
+    if int(s.specs[0]) != SR:
+        s = s.resample(SR, False)
+    d = np.asarray(s.data(), dtype=np.float64)
+    return d.mean(axis=1) if d.ndim == 2 else d
+
+
+# ---------------------------------------------------------------- timing
 def strokes(rd):
     """[(frame, cuts in that stroke, kind)] for one round, in order."""
     out = []
@@ -74,173 +85,281 @@ def strokes(rd):
     return out
 
 
-def rate_at(st, i, fps):
-    """Cuts per second around stroke i (over the neighbouring strokes)."""
-    a, b = max(0, i - 3), min(len(st) - 1, i + 3)
+def cut_rate(st, i, fps):
+    """Cuts per second around stroke i, within its own pass (V, H or X)."""
+    kind = st[i][2]
+    a = i
+    while a > 0 and i - a < 3 and st[a - 1][2] == kind:
+        a -= 1
+    b = i
+    while b < len(st) - 1 and b - i < 3 and st[b + 1][2] == kind:
+        b += 1
+    if b == a:
+        return 0.0
     span = (st[b][0] - st[a][0]) / fps
-    n = sum(s[1] for s in st[a:b + 1])
-    return n / span if span > 0 else 0.0
+    return sum(s[1] for s in st[a:b]) / span          # cuts in the strokes that start the gaps
 
 
-class Channels:
-    """Hands out VSE channels so strips never overlap (Blender refuses overlapping strips)."""
-    def __init__(self, first=10, last=120):
-        self.ends = {ch: -1 for ch in range(first, last + 1)}
-
-    def take(self, start, length):
-        for ch, end in self.ends.items():
-            if end < start:
-                self.ends[ch] = start + length
-                return ch
-        raise RuntimeError("audio_mix: out of video-editor channels; too many overlapping sounds")
+# ---------------------------------------------------------------- mastering
+def _biquad_response(b, a, n):
+    w = np.linspace(0, math.pi, n // 2 + 1)
+    z = np.exp(-1j * w)
+    return (b[0] + b[1] * z + b[2] * z * z) / (a[0] + a[1] * z + a[2] * z * z)
 
 
-def place(scene, strips, rounds, fps, profile_name, first_frame=1, seed=3):
-    """Adds the sound strips to the video editor of `scene`. Frames in `rounds` are scene
-    frames of the rendered animation; first_frame is the animation frame that is video
-    frame 1. Returns the placement log (also used by qc), or None if there are no sounds."""
+def _k_weight(x):
+    """ITU-R BS.1770 K-weighting (48 kHz), applied in the frequency domain."""
+    n = 1 << int(math.ceil(math.log2(len(x) + SR)))      # padded: the filter tail never wraps
+    H = (_biquad_response((1.53512485958697, -2.69169618940638, 1.19839281085285),
+                          (1.0, -1.69065929318241, 0.73248077421585), n)
+         * _biquad_response((1.0, -2.0, 1.0), (1.0, -1.99004745483398, 0.99007225036621), n))
+    return np.fft.irfft(np.fft.rfft(x, n) * H, n)[:len(x)]
+
+
+def lufs(x):
+    """Integrated loudness (BS.1770-4, mono, gated). -inf for silence."""
+    y = _k_weight(x)
+    blk, hop = int(0.4 * SR), int(0.1 * SR)
+    if len(y) < blk:
+        return -math.inf
+    c = np.concatenate([[0.0], np.cumsum(y * y)])
+    starts = np.arange(0, len(y) - blk + 1, hop)
+    ms = (c[starts + blk] - c[starts]) / blk
+    L = -0.691 + 10 * np.log10(np.maximum(ms, 1e-20))
+    g = ms[L > -70]
+    if not len(g):
+        return -math.inf
+    rel = -0.691 + 10 * np.log10(g.mean()) - 10
+    g2 = ms[(L > -70) & (L > rel)]
+    return float(-0.691 + 10 * np.log10(g2.mean()))
+
+
+def true_peak_db(x, chunk=SR * 4):
+    """True peak (4x oversampled, band-limited), in dBTP."""
+    peak = 0.0
+    pad = 256
+    for s in range(0, len(x), chunk):
+        seg = x[max(0, s - pad):s + chunk + pad]
+        n = len(seg)
+        up = np.fft.irfft(np.fft.rfft(seg), n * 4) * 4
+        peak = max(peak, float(np.abs(up).max()) if n else 0.0)
+    return 20 * math.log10(max(peak, 1e-12))
+
+
+def _smooth_gain(target_db, attack_ms, release_ms, step_s):
+    """One-pole smoothing of a gain curve in dB: fast down (attack), slow back up (release)."""
+    ka = math.exp(-step_s / (attack_ms / 1000))
+    kr = math.exp(-step_s / (release_ms / 1000))
+    out = np.empty_like(target_db)
+    g = 0.0
+    for i, t in enumerate(target_db):
+        g = ka * g + (1 - ka) * t if t < g else kr * g + (1 - kr) * t
+        out[i] = g
+    return out
+
+
+def _block_gain_to_samples(gb, n, blk):
+    """Per-block gain (linear) to per-sample gain; never above either neighbouring block."""
+    g = np.minimum(gb, np.concatenate([gb[1:], gb[-1:]]))
+    return np.repeat(g, blk)[:n]
+
+
+def compress(x):
+    blk = 48                                                  # 1 ms
+    nb = int(math.ceil(len(x) / blk))
+    xp = np.pad(np.abs(x), (0, nb * blk - len(x))).reshape(nb, blk).max(axis=1)
+    lvl = 20 * np.log10(np.maximum(xp, 1e-9))
+    over = np.maximum(lvl - COMP["threshold_db"], 0)
+    tgt = -over * (1 - 1 / COMP["ratio"])
+    g = _smooth_gain(tgt, COMP["attack_ms"], COMP["release_ms"], blk / SR)
+    return x * _block_gain_to_samples(10 ** (g / 20), len(x), blk)
+
+
+def limit(x, ceiling_db=CEILING_DBTP - 0.3, release_ms=None):
+    """Look-ahead brick-wall limiter on the 4x oversampled peak, so the true peak stays under."""
+    blk = 48
+    nb = int(math.ceil(len(x) / blk))
+    pk = np.zeros(nb)
+    chunk = blk * 4000
+    for s in range(0, nb * blk, chunk):
+        seg = x[max(0, s - 256):s + chunk + 256]
+        up = np.abs(np.fft.irfft(np.fft.rfft(seg), len(seg) * 4)) * 4
+        off = (s - max(0, s - 256)) * 4
+        up = up[off:off + chunk * 4]
+        m = len(up) // (blk * 4)
+        if m:
+            b0 = s // blk
+            pk[b0:b0 + m] = np.maximum(pk[b0:b0 + m], up[:m * blk * 4].reshape(m, blk * 4).max(axis=1))
+    need = np.minimum(0.0, ceiling_db - 20 * np.log10(np.maximum(pk, 1e-9)))
+    look = 3                                                   # 3 ms look-ahead
+    req = need.copy()
+    for k in range(1, look + 1):
+        req[:-k] = np.minimum(req[:-k], need[k:])
+    g = _smooth_gain(req, 0.0001, release_ms or LIMIT_RELEASE_MS, blk / SR)
+    g = np.minimum(g, req)                                     # never above what this block needs
+    return x * _block_gain_to_samples(10 ** (g / 20), len(x), blk)
+
+
+def soft_clip(x, ceiling_db=CEILING_DBTP - 0.5):
+    """Rounds off only the very top of each chop (smoothly, no hard edge). Below about half
+    the ceiling the sound passes through unchanged."""
+    c = 10 ** (ceiling_db / 20)
+    knee = 0.5 * c
+    a = np.abs(x)
+    over = a > knee
+    y = x.copy()
+    y[over] = np.sign(x[over]) * (knee + (c - knee) * np.tanh((a[over] - knee) / (c - knee)))
+    return y
+
+
+def master(dry, target_lufs=TARGET_LUFS):
+    """Light compression, a soft clipper and a true-peak limiter at -1 dBTP, with the input
+    level found so the result is about -15 LUFS.
+
+    Measured 21 Nov 2026: the dry chops are about 20 dB louder at their peak than on
+    average (demo_mix_v4 is -20.9 LUFS at -0.8 dBTP). A limiter alone can't reach -15 LUFS
+    without pumping, because each chop's energy sits in its first few milliseconds; a soft
+    clipper rounding off that first instant is the standard way to make sharp hits loud."""
+    if not np.any(dry):
+        return dry, {"lufs": -math.inf, "true_peak_dbtp": -math.inf}
+    pk = np.abs(dry).max()
+    x0 = compress(dry * (0.89 / pk))                # light: 2:1 above -14 dBFS on the normalised mix
+    lo, hi = -12.0, 24.0                             # loudness rises steadily with gain: halve the range
+    for _ in range(24):
+        gain_db = (lo + hi) / 2
+        y = limit(soft_clip(x0 * 10 ** (gain_db / 20)))
+        L = lufs(y)
+        if abs(L - target_lufs) < 0.1:
+            break
+        lo, hi = (gain_db, hi) if L < target_lufs else (lo, gain_db)
+    tp = true_peak_db(y)
+    if tp > CEILING_DBTP:                   # safety: never over the ceiling
+        y = y * 10 ** ((CEILING_DBTP - 0.05 - tp) / 20)
+        tp = true_peak_db(y)
+    clean = x0 * 10 ** (gain_db / 20)
+    shaved = 20 * math.log10(np.abs(clean).max() / max(np.abs(y).max(), 1e-9))
+    return y, {"lufs": round(lufs(y), 2), "true_peak_dbtp": round(tp, 2), "gain_db": round(gain_db, 2),
+               "peak_shaved_db": round(shaved, 1)}
+
+
+def write_wav(path, y):
+    """16-bit stereo WAV. Silence stays exactly zero."""
+    s = np.clip(np.round(y * 32767), -32767, 32767).astype("<i2")
+    with wave.open(path, "wb") as w:
+        w.setnchannels(2)
+        w.setsampwidth(2)
+        w.setframerate(SR)
+        w.writeframes(np.repeat(s, 2).tobytes())
+
+
+# ---------------------------------------------------------------- the mix
+def build(rounds, fps, first_frame, n_frames, seed=4):
+    """Dry mix (mono, 48 kHz) and the log of every hit."""
     lib = library()
-    if not lib:
-        print("[audio] no sounds in library/sounds yet: the video is silent", flush=True)
-        return None
-    prof = PROFILES.get(profile_name or "soft", PROFILES["soft"])
+    for fam in (SLOW, FAST):
+        if fam not in lib:
+            raise FileNotFoundError(f"audio_mix: no {fam}_NN files in {LIBRARY}. Put the v4 sounds there "
+                                    f"(see library/sounds/README.md).")
+    samples = {f: load(f) for fam in (SLOW, FAST) for f in lib[fam]}
     rnd = random.Random(seed)
-    chans = Channels()
-    sounds = {}
-    log = {"profile": profile_name, "placements": [], "missing": []}
-    last_pick = {}
-
-    def sound(path):
-        if path not in sounds:
-            import bpy
-            sounds[path] = bpy.data.sounds.load(path, check_existing=True)
-        return sounds[path]
-
-    lengths = {}
-
-    def length_frames(path):
-        if path not in lengths:
-            sound(path)
-            try:
-                import aud
-                a = aud.Sound(path)
-                lengths[path] = max(1, int(a.length / a.specs[0] * fps) + 1)
-            except Exception:
-                lengths[path] = fps * 2                   # unknown: assume 2 s
-        return lengths[path]
-
-    def pick(fam):
-        files = lib.get(fam)
-        if not files:
-            if fam not in log["missing"]:
-                log["missing"].append(fam)
-            return None
-        choices = [f for f in files if f != last_pick.get(fam)] or files
-        f = rnd.choice(choices)
-        last_pick[fam] = f
-        return f
-
-    def add(fam, path, frame, volume, pitch=1.0, kind=None, cuts=None):
-        v_frame = frame - first_frame + 1                 # video frame
-        if v_frame < 1:
-            return
-        n = length_frames(path)
-        ch = chans.take(v_frame, n)
-        st = strips.new_sound(f"{fam}_{v_frame}_{ch}", path, channel=ch, frame_start=v_frame)
-        st.volume = volume
-        if hasattr(st, "pitch"):
-            st.pitch = pitch
-        log["placements"].append({"frame": frame, "video_frame": v_frame, "family": fam,
-                                  "file": os.path.relpath(path, PROJECT), "volume": round(volume, 3),
-                                  "pitch": round(pitch, 3), "kind": kind, "cuts": cuts})
-
+    x = np.zeros(int(math.ceil(n_frames / fps * SR)) + SR)
+    log = {"sound": "v4 dry wooden chops", "hits": []}
+    last = {}
     for rd in rounds:
         st = strokes(rd)
-        fast_from = None
         for i, (f, n, kind) in enumerate(st):
-            fast = rate_at(st, i, fps) > RAPID_CPS
-            if fast:
-                # rapid-chop texture: one clip after another while the cutting stays fast
-                if fast_from is None or f >= fast_from:
-                    path = pick("rapid_chop") or pick(prof["cut"])
-                    if path:
-                        add("rapid_chop" if "rapid_chop" in lib else prof["cut"], path, f,
-                            LEVELS["rapid"] * rnd.uniform(0.9, 1.05), rnd.uniform(0.97, 1.03), kind, n)
-                        fast_from = f + length_frames(path) - 3
-                # quieter single hits on top keep every stroke audible and in sync
-                path = pick(prof["cut"])
-                if path:
-                    add(prof["cut"], path, f, LEVELS["cut"] * 0.35 * rnd.uniform(0.8, 1.1),
-                        rnd.uniform(0.92, 1.1), kind, n)
+            fam = FAST if cut_rate(st, i, fps) >= FAST_CPS else SLOW
+            choices = [p for p in lib[fam] if p != last.get(fam)] or lib[fam]
+            path = rnd.choice(choices)
+            last[fam] = path
+            pitch = 1 + rnd.uniform(-PITCH, PITCH)
+            vol = rnd.uniform(*VOLUME)
+            src = samples[path]
+            # pitch: play the file faster or slower (resampled), like a tape
+            m = max(1, int(len(src) / pitch))
+            hit = np.interp(np.arange(m) * pitch, np.arange(len(src)), src) * vol
+            s0 = round((f - first_frame) / fps * SR)              # exactly on the stroke's frame
+            if s0 < 0:
                 continue
-            fast_from = None
-            gap = (f - st[i - 1][0]) if i else 99
-            if gap >= 6:                                   # time to hear the knife move
-                path = pick("swish")
-                if path:
-                    add("swish", path, max(rd["start"], f - min(8, gap - 2)),
-                        LEVELS["swish"] * rnd.uniform(0.8, 1.1), rnd.uniform(0.9, 1.1))
-            path = pick(prof["cut"])
-            if path:
-                add(prof["cut"], path, f, LEVELS["cut"] * rnd.uniform(0.85, 1.05), rnd.uniform(0.9, 1.1), kind, n)
-        # pieces landing: a few taps while each round's heap builds (real cubes), or a soft
-        # pour for the powder rounds
-        tap_fam = "powder" if rd["round"] >= 4 and "powder" in lib else prof["tap"]
-        cross = [s for s in st if s[2] == "X"]
-        step = max(1, len(cross) // 12)
-        for f, n, _ in cross[::step]:
-            path = pick(tap_fam)
-            if path:
-                add(tap_fam, path, f + 3, LEVELS["powder" if tap_fam == "powder" else "tap"] * rnd.uniform(0.7, 1.0),
-                    rnd.uniform(0.85, 1.15))
-    # quiet room tone under everything, looped
-    amb = lib.get("ambience")
-    end = max(rd["end"] for rd in rounds)
-    if amb:
-        f = first_frame
-        while f <= end:
-            path = rnd.choice(amb)
-            n = length_frames(path)
-            add("ambience", path, f, LEVELS["ambience"])
-            f += max(fps, n - 15)
-    log["sound_files"] = sum(len(v) for v in lib.values())
-    print(f"[audio] {len(log['placements'])} sounds placed"
-          + (f"; missing families: {', '.join(log['missing'])}" if log["missing"] else ""), flush=True)
+            x[s0:s0 + m] += hit[:len(x) - s0]
+            log["hits"].append({"frame": f, "video_frame": f - first_frame + 1, "family": fam,
+                                "file": os.path.basename(path), "pitch": round(pitch, 4),
+                                "volume": round(vol, 3), "kind": kind, "cuts": n})
+    return x[:int(round(n_frames / fps * SR))], log
+
+
+def place(scene, strips, rounds, fps, profile_name, first_frame=1, out_dir=None, n_frames=None, seed=4):
+    """Builds and masters the soundtrack, writes soundtrack.wav and lays it under the video.
+    Returns the log (None if the library is empty: the video is then silent)."""
+    lib = library()
+    if SLOW not in lib and FAST not in lib:
+        print("[audio] no v4 sounds in library/sounds yet: the video is silent", flush=True)
+        return None
+    n_frames = n_frames or (max(rd["end"] for rd in rounds) - first_frame + 1)
+    dry, log = build(rounds, fps, first_frame, n_frames, seed)
+    wet, stats = master(dry)
+    log.update(stats)
+    path = os.path.join(out_dir or PROJECT, "soundtrack.wav")
+    write_wav(path, wet)
+    strips.new_sound("soundtrack", path, channel=10, frame_start=1)
+    log["soundtrack"] = path
+    log["dry_lufs"] = round(lufs(dry), 2)
+    print(f"[audio] {len(log['hits'])} hits; mastered to {stats['lufs']} LUFS, true peak "
+          f"{stats['true_peak_dbtp']} dBTP -> {path}", flush=True)
     return log
 
 
-def check(log, rounds, mp4=None):
-    """For qc: every knife stroke has a cut sound (or the rapid-chop texture) starting on
-    its frame, and the mixed audio doesn't clip. Returns [(name, ok, detail)]."""
-    res = []
+# ---------------------------------------------------------------- qc
+def check(log, rounds, mp4=None, fps=30):
+    """For qc: one hit on every knife stroke, on its frame; silence between passes and
+    rounds; loudness and true peak in range. Returns [(name, ok, detail)]."""
     if not log:
         return [("AUDIO", True, "not checked: no sounds in library/sounds yet (video is silent)")]
-    placed = {p["frame"] for p in log["placements"] if p["kind"]}
-    missing = [f for rd in rounds for f, _, _ in strokes(rd) if f not in placed]
-    total = sum(len(strokes(rd)) for rd in rounds)
-    res.append(("AUDIO in sync", not missing,
-                f"a cut sound starts on all {total} knife strokes" if not missing
-                else f"{len(missing)} strokes without a sound, first at frame {missing[0]}"))
+    res = []
+    hit_frames = [h["frame"] for h in log["hits"]]
+    want = [f for rd in rounds for f, _, _ in strokes(rd)]
+    res.append(("AUDIO one hit per stroke", hit_frames == want,
+                f"{len(hit_frames)} hits for {len(want)} knife strokes, each on its stroke's frame"
+                if hit_frames == want else f"{len(hit_frames)} hits for {len(want)} strokes"))
+    y = None
+    if log.get("soundtrack") and os.path.exists(log["soundtrack"]):
+        with wave.open(log["soundtrack"]) as w:
+            y = np.frombuffer(w.readframes(w.getnframes()), "<i2")[::2].astype(np.float64) / 32767
+    if y is not None:
+        L, tp = lufs(y), true_peak_db(y)
+        res.append(("AUDIO loudness", abs(L - TARGET_LUFS) <= 1.0, f"{L:.1f} LUFS (target {TARGET_LUFS:.0f})"))
+        res.append(("AUDIO true peak", tp <= CEILING_DBTP + 0.05, f"{tp:.2f} dBTP (limit {CEILING_DBTP:.0f})"))
+        first = min(rd["start"] for rd in rounds)
+        loud_gaps = []
+        for rd in rounds:                    # pauses: from 0.3 s after a pass's last hit to the next hit
+            st = strokes(rd)
+            for i in range(len(st) - 1):
+                if st[i][2] != st[i + 1][2]:
+                    a = round((st[i][0] + 9 - first) / fps * SR)
+                    b = round((st[i + 1][0] - first) / fps * SR) - 1
+                    if b > a and np.abs(y[a:b]).max() > 0:
+                        loud_gaps.append(st[i][0])
+        res.append(("AUDIO silence between passes", not loud_gaps,
+                    "true silence in every pause between passes" if not loud_gaps
+                    else f"{len(loud_gaps)} pauses not silent, first after frame {loud_gaps[0]}"))
     if mp4:
         try:
             import aud
-            import numpy as np
-            data = np.asarray(aud.Sound(mp4).data())
-            peak = float(np.abs(data).max()) if data.size else 0.0
-            rms = float(np.sqrt(np.mean(data.astype(np.float64) ** 2))) if data.size else 0.0
-            peak_db = 20 * np.log10(max(peak, 1e-9))
-            rms_db = 20 * np.log10(max(rms, 1e-9))
-            res.append(("AUDIO no clipping", peak_db < -0.5, f"peak {peak_db:.1f} dBFS"))
-            res.append(("AUDIO loudness", -30 <= rms_db <= -10, f"average level {rms_db:.1f} dBFS (aim -20 to -14)"))
+            d = np.asarray(aud.Sound(mp4).data(), dtype=np.float64)
+            res.append(("AUDIO in the video", d.size > 0 and np.abs(d).max() > 0.01,
+                        f"sound track present, {d.shape[0] / SR:.1f} s"))
         except Exception as e:
-            res.append(("AUDIO levels", False, f"could not read the video's sound: {e}"))
+            res.append(("AUDIO in the video", False, f"could not read the video's sound: {e}"))
     return res
 
 
 if __name__ == "__main__":
+    import sys
     lib = library()
-    need = ["swish", "soft_cut", "rapid_chop", "settle_tap", "ambience"]
     print(f"Sound library: {LIBRARY}")
-    for fam in sorted(set(need) | set(lib)):
-        print(f"  {fam:12s} {len(lib.get(fam, [])):3d} files" + ("" if lib.get(fam) else "   <- missing"))
-    print(json.dumps({"ready_for_soft_profile": all(f in lib for f in need)}))
+    for fam in (SLOW, FAST):
+        print(f"  {fam:10s} {len(lib.get(fam, [])):3d} files" + ("" if lib.get(fam) else "   <- missing"))
+    args = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
+    for f in args:
+        y = load(f)
+        print(f"{os.path.basename(f)}: {len(y) / SR:.1f} s, {lufs(y):.1f} LUFS, true peak {true_peak_db(y):.2f} dBTP")
