@@ -138,9 +138,11 @@ Gate: one full video (72 to 75 s, six rounds) passes every check and I would pos
 
 - 21 Nov 2026: **Round 6 clip v3: `output/tests/clip_r6_v3/round6_test_clip_v3.mp4`** (qc PASS). Horizontal cuts now go from the top down, the blade stays in the soap between strokes, and the horizontal seams are subtle light pink, only on the sides; the white rings on top are gone. The first pass, the flat blade and the final pass are unchanged.
 
+- 21 Nov 2026: **Round 6 clip v4: `output/tests/clip_r6_v4/round6_test_clip_v4.mp4`** (qc PASS). The blade no longer floats above the bar anywhere in cuts 266 to 330 (frames 133 to 170): the lengthwise returns touch the real top, the turn into the flat pass happens out of frame, and the flat blade stays under the top skin. A new check measured every frame from the clip's start (130) to the last horizontal cut (239) against the soap's real surface: no frame shows a gap.
+
 ## Next
 
-1. **Your judgement:** round 6 clip v3 (the horizontal pass).
+1. **Your judgement:** round 6 clip v4.
 2. Post video #1 (`output/2026-11-21/001_soap_vs_1000_cuts.mp4`).
 3. If the clip is approved: the full render of test_0005 (the template fixes; about 2 h 10 min), then a second object.
 4. `produce.py` for the round format (whole queue overnight, finished videos into `output/YYYY-MM-DD/`).

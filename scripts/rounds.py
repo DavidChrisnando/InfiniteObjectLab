@@ -388,6 +388,43 @@ def bar_half_width(z, size, roundness):
 
 
 BLADE_BODY = 0.036       # the flat blade's width behind its edge (34 mm) plus a little
+BLADE_HALF = 0.001       # half the blade's thickness (it is 2 mm thick at the spine)
+
+
+def soap_top(x, y, size, roundness):
+    """Height of the soap's (rounded) top surface above the point (x, y); None off the bar."""
+    X, W, H = size
+    n = 2.0 / roundness
+    inner = 1 - abs(x / (X / 2)) ** n - abs(y / (W / 2)) ** n
+    if inner <= 0:
+        return None
+    return H / 2 + H / 2 * inner ** (1 / n)
+
+
+# The flat blade is 2 mm thick, so for the planes in the top and bottom few millimetres it
+# is drawn a little further inside the soap (it would poke out of the top, or into the
+# board). The map is strictly increasing, so the plane can still be read back exactly from
+# the knife's height (knife_contacts). Round 6 clip v4.
+FLAT_TOP_MM, FLAT_BOTTOM_MM, FLAT_SQUEEZE = 4.5, 4.0, 0.5
+
+
+def flat_draw_z(z, H):
+    zc, zb = H - FLAT_TOP_MM / 1000, FLAT_BOTTOM_MM / 1000
+    if z > zc:
+        return zc + (z - zc) * FLAT_SQUEEZE
+    if z < zb:
+        return zb - (zb - z) * FLAT_SQUEEZE
+    return z
+
+
+def flat_plane_z(zd, H):
+    """The inverse of flat_draw_z: which plane height a drawn knife height stands for."""
+    zc, zb = H - FLAT_TOP_MM / 1000, FLAT_BOTTOM_MM / 1000
+    if zd > zc:
+        return zc + (zd - zc) / FLAT_SQUEEZE
+    if zd < zb:
+        return zb - (zb - zd) / FLAT_SQUEEZE
+    return zd
 
 
 def knife_keys(knife, rounds, size, roundness=0.3):
@@ -398,8 +435,12 @@ def knife_keys(knife, rounds, size, roundness=0.3):
     # inside the soap at its cut height (only the tip and heel show at the two ends), so it
     # never passes visibly over the bar (round 6 clip v3)
     y_in = W / 2 + 0.004
-    y_out = lambda z: -bar_half_width(z, size, roundness) - 0.001
-    y_back = lambda z: min(bar_half_width(z, size, roundness) - BLADE_BODY, y_out(z) + 0.004)
+    zd = lambda z: flat_draw_z(z, H)
+    y_out = lambda z: -bar_half_width(zd(z), size, roundness) - 0.001
+    y_back = lambda z: min(bar_half_width(zd(z), size, roundness) - BLADE_BODY, y_out(z) + 0.004)
+    # lengthwise strokes in the very fast rounds: between strokes the edge comes up to the
+    # soap's real (rounded) top at that plane, never above it
+    v_top = lambda y: (soap_top(KNIFE_X_ALONG * 0, y, size, roundness) or H * 0.5) - 0.0003
     keys = []                         # (frame, loc, quat, interpolation, easing)
 
     def add(f, loc, q, interp="QUAD", ease="EASE_IN", must=False):
@@ -422,19 +463,21 @@ def knife_keys(knife, rounds, size, roundness=0.3):
                 cuts.append(c)
         clear = max(0.006, min(0.03, rd["mean_interval"] * 0.0016))
         z_up = H + clear
+        # very fast rounds (250 and 1,000 cuts): between lengthwise strokes the edge only comes
+        # up to the top surface, so the blade never floats above the bar (round 6 clip v4)
+        fast_v = rd["mean_interval"] < 2
         lead = max(2, round(0.5 * rd["mean_interval"]))
 
         def ready(c):
             if c["kind"] == "H":
-                first = c is next(x for x in cuts if x["kind"] == "H")
-                return (KNIFE_X_ALONG, y_in if first else y_back(c["pos"]), c["pos"]), Q_HORIZ
+                return (KNIFE_X_ALONG, y_back(c["pos"]), zd(c["pos"])), Q_HORIZ
             if c["kind"] == "V":
-                return (KNIFE_X_ALONG, c["pos"], z_up), Q_VERT
+                return (KNIFE_X_ALONG, c["pos"], v_top(c["pos"]) if fast_v else z_up), Q_VERT
             return (c["pos"], 0.0, z_up), Q_CROSS
 
         def contact(c):
             if c["kind"] == "H":
-                return (KNIFE_X_ALONG, y_out(c["pos"]), c["pos"]), Q_HORIZ
+                return (KNIFE_X_ALONG, y_out(c["pos"]), zd(c["pos"])), Q_HORIZ
             if c["kind"] == "V":
                 return (KNIFE_X_ALONG, c["pos"], 0.0), Q_VERT
             return (c["pos"], 0.0, 0.0), Q_CROSS
@@ -443,7 +486,9 @@ def knife_keys(knife, rounds, size, roundness=0.3):
             """Knife pulled straight back out of the cut it just made."""
             loc, q = contact(c)
             if c["kind"] == "H":
-                return (loc[0], y_back(loc[2]), loc[2]), q
+                return (loc[0], y_back(c["pos"]), loc[2]), q
+            if c["kind"] == "V" and fast_v:
+                return (loc[0], loc[1], v_top(c["pos"])), q
             return (loc[0], loc[1], z_up), q
 
         loc, q = ready(cuts[0])
@@ -458,6 +503,16 @@ def knife_keys(knife, rounds, size, roundness=0.3):
             gap = nxt["frame"] - c["frame"]
             oloc, oq = out_of_slit(c)
             nloc, nq = ready(nxt)
+            if c["kind"] == "V" and nxt["kind"] == "H":
+                # into the flat pass without ever going over the bar (round 6 clip v4): the
+                # upright blade slides out of its last slit along its own length to the right,
+                # out of frame; turns flat out of shot; and slides back in from the right at
+                # the top layer's height, already inside the soap for the first stroke
+                OUT_X = 0.30                                     # the whole knife is out of frame here
+                add(c["frame"] + 3, (OUT_X, c["pos"], 0.0), Q_VERT, "SINE", "EASE_IN")
+                add(c["frame"] + 4, (OUT_X, nloc[1], nloc[2]), nq, "LINEAR")
+                add(nxt["frame"] - lead, nloc, nq, "SINE", "EASE_OUT")
+                continue
             if nxt["kind"] != c["kind"]:                         # turn the knife round, clear of the bar
                 add(c["frame"] + 2, oloc, oq, "SINE", "EASE_IN_OUT")
                 if c["kind"] == "H":                             # back out behind the bar, up, then stand upright
@@ -466,11 +521,6 @@ def knife_keys(knife, rounds, size, roundness=0.3):
                     add(c["frame"] + 4, (oloc[0], y_in + 0.006, H + 0.02), oq, "SINE", "EASE_IN_OUT")
                     mid = (c["frame"] + 4 + nxt["frame"] - lead) // 2
                     add(mid, (max(nloc[0], X / 2) + 0.01, y_in + 0.01, H + 0.03), nq, "SINE", "EASE_IN_OUT")
-                if nxt["kind"] == "H":                           # up, over the back edge, tip flat (the blade
-                    # swings back, away from the bar), then down just behind the bar
-                    add(c["frame"] + 4, (oloc[0], y_in + 0.002, H + 0.02), oq, "SINE", "EASE_IN_OUT")
-                    mid = (c["frame"] + 4 + nxt["frame"] - lead) // 2
-                    add(mid, (KNIFE_X_ALONG, y_in + 0.002, H + 0.012), nq, "SINE", "EASE_IN_OUT")
                 add(nxt["frame"] - lead, nloc, nq)
             elif gap >= 4:
                 add(c["frame"] + max(1, round(0.35 * gap)), oloc, oq, "SINE", "EASE_IN_OUT")
@@ -504,6 +554,50 @@ def knife_keys(knife, rounds, size, roundness=0.3):
     return keys
 
 
+def flat_pass_gaps(knife, rounds, size, frames=None, roundness=0.3):
+    """For qc (round 6 clip v4). On every frame of each horizontal pass (from the frame after
+    the last lengthwise cut to the last horizontal cut), and on any extra frames asked for,
+    compares the knife with the soap's real, rounded top surface:
+      * a gap: every part of the knife over the bar is above the soap (it floats);
+      * with the flat blade, any part of it above the soap's top face (where the top is
+        within 1.5 mm of full height). Where the soap curves down at its ends and edges, the
+        blade coming out through the side is how a flat cut looks, so that is allowed.
+    Returns [(frame, mm)] for the frames that fail (empty = never)."""
+    X, W, H = size
+    n = 2.0 / roundness
+    objs = [knife] + [o for o in knife.children_recursive if o.type == "MESH"]
+    local = [(o, np.array([v.co[:] for v in o.data.vertices])) for o in objs if o.type == "MESH"]
+    check = set(frames or [])
+    for rd in rounds:
+        vs = [c["frame"] for c in rd["cut_list"] if c["kind"] == "V"]
+        hs = [c["frame"] for c in rd["cut_list"] if c["kind"] == "H"]
+        if vs and hs:
+            check.update(range(max(vs) + 1, max(hs) + 1))
+    sc = bpy.context.scene
+    out = []
+    for f in sorted(check):
+        sc.frame_set(f)
+        flat = abs(knife.rotation_quaternion[1]) > 0.3
+        rel, on_top = [], []
+        for o, V in local:
+            M = np.array(o.matrix_world)
+            P = V @ M[:3, :3].T + M[:3, 3]
+            inner = 1 - np.abs(P[:, 0] / (X / 2)) ** n - np.abs(P[:, 1] / (W / 2)) ** n
+            over = inner > 0
+            if over.any():
+                top = H / 2 + H / 2 * inner[over] ** (1 / n)
+                rel.append(P[over, 2] - top)            # height above the soap's top there
+                on_top.append((P[over, 2] - top)[top > H - 0.0015])
+        if not rel:
+            continue
+        rel, on_top = np.concatenate(rel), np.concatenate(on_top)
+        if rel.min() > 0.0003:
+            out.append((f, round(float(rel.min()) * 1000, 1)))
+        elif flat and on_top.size and on_top.max() > 0.0003:
+            out.append((f, round(float(on_top.max()) * 1000, 1)))
+    return out
+
+
 def knife_contacts(knife, rounds, size, roundness=0.3):
     """Independent check: on which frames does the knife complete a cut? (edge reaches the
     board, or, for horizontal cuts, comes out of the far side)."""
@@ -525,7 +619,8 @@ def knife_contacts(knife, rounds, size, roundness=0.3):
                 zf = z.evaluate(f)
                 edge_out = -bar_half_width(zf, size, roundness)
                 if y.evaluate(f) <= edge_out < y.evaluate(f - 1) and abs(qx.evaluate(f - 1)) > 0.3:
-                    kind, plane = "H", (H - zf) / (H / (rd["h"] + 1))      # counted from the top
+                    # the plane the knife stands for (see flat_draw_z), counted from the top
+                    kind, plane = "H", (H - flat_plane_z(zf, H)) / (H / (rd["h"] + 1))
             elif z.evaluate(f) <= 1e-6 < z.evaluate(f - 1):
                 if along_x:
                     kind, plane = "V", (y.evaluate(f) + W / 2) / (W / (rd["v"] + 1))
@@ -902,6 +997,19 @@ def main():
     for rd in rounds:
         if len(rd["cut_list"]) != rd["cuts"]:
             problems.append(f"round {rd['round']} has {len(rd['cut_list'])} cuts, not {rd['cuts']}")
+    # the knife never floats above the bar: every frame of the flat passes, plus every frame
+    # of a test clip up to its round's cross pass (that pass keeps its lift between strokes)
+    extra = range(int(args.frames.split("-")[0]), int(args.frames.split("-")[1]) + 1) if args.frames else None
+    gaps = flat_pass_gaps(knife, rounds, size, frames=extra, roundness=roundness)
+    def up_to_last_flat_cut(f):
+        r = next(r for r in rounds if r["start"] <= f <= r["end"])
+        hs = [c["frame"] for c in r["cut_list"] if c["kind"] == "H"]
+        return bool(hs) and f <= max(hs)
+    gaps = [(f, g) for f, g in gaps if up_to_last_flat_cut(f)]
+    print("[rounds] knife height check: " + ("the blade is never above the bar's top on any checked frame"
+          if not gaps else f"the blade is above the bar on {len(gaps)} frames, first {gaps[:5]} (frame, mm)"), flush=True)
+    if gaps:
+        problems.append(f"knife floats above the bar on {len(gaps)} frames (first {gaps[0][0]})")
     print("[rounds] checks: " + ("knife and plan agree on all "
                                  f"{len(planned)} cuts" if not problems else "; ".join(problems)), flush=True)
     bpy.ops.wm.save_as_mainfile(filepath=os.path.join(out_dir, "scene.blend"), compress=True)
