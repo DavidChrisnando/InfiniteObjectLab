@@ -1,0 +1,78 @@
+{
+  "_about": "Locked base for every video (22 Nov 2026): six rounds 10/25/50/100/250/1,000, cut order V/H/X, falling cubes with these physics settings (their cache is shared by every video with this bar), powder ending with a 2 s hold, sound v4. The round 6 horizontal-pass fix (clip v4) lives in scripts/rounds.py. A new video copies this file and changes only 'material' (and title/test_number).",
+  "object": {
+    "shape": "rounded_box",
+    "size": [
+      0.09,
+      0.058,
+      0.032
+    ],
+    "roundness": 0.28
+  },
+  "rounds": [
+    {
+      "cuts": 10,
+      "seconds": 6,
+      "collapse_s": 1.4,
+      "hold_s": 0.6,
+      "look": "cubes"
+    },
+    {
+      "cuts": 25,
+      "seconds": 9.5,
+      "collapse_s": 1.5,
+      "hold_s": 0.8,
+      "look": "cubes",
+      "friction": 3.0,
+      "sim_cube_m": 0.25,
+      "angular_damping": 0.95,
+      "substeps": 40
+    },
+    {
+      "cuts": 50,
+      "seconds": 12,
+      "collapse_s": 1.5,
+      "hold_s": 0.8,
+      "look": "small_cubes",
+      "tip": "gentle",
+      "friction": 3.0,
+      "sim_cube_m": 0.25,
+      "angular_damping": 0.95,
+      "substeps": 40
+    },
+    {
+      "cuts": 100,
+      "seconds": 12,
+      "collapse_s": 1.5,
+      "hold_s": 0.8,
+      "look": "tiny_cubes",
+      "tip": "gentle",
+      "friction": 3.0,
+      "sim_cube_m": 0.25,
+      "angular_damping": 0.95,
+      "substeps": 20
+    },
+    {
+      "cuts": 250,
+      "seconds": 13.5,
+      "collapse_s": 1.5,
+      "hold_s": 0.8,
+      "look": "grains"
+    },
+    {
+      "cuts": 1000,
+      "seconds": 17,
+      "collapse_s": 1.6,
+      "hold_s": 2.0,
+      "look": "powder"
+    }
+  ],
+  "camera": {
+    "yaw_deg": 12,
+    "elevation_deg": 45,
+    "width_cm": 20,
+    "aim_z_cm": 1.2,
+    "aim_x_cm": 1.5
+  },
+  "sound_profile": "soft"
+}
