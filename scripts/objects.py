@@ -11,6 +11,8 @@ Recipe example:
 Shapes so far:
     rounded_box  soap bar, cake, brick (roundness 0.1 = boxy, 1.0 = egg-like)
     sphere       apple, ball, marble
+    lime, onion  lying on their side, stem axis along X: an ellipsoid body plus real end
+                 details (lime nubs; onion neck and root). Smooth-shaded.
     chocolate_slab  a real milk chocolate bar (22 Nov 2026): thin plate with a grid of tapered,
                  bevelled squares, each with a small pressed rectangle, joined by grooves.
                  A modelled shape: shaded with its own flat faces (MESH_SHAPES below).
@@ -107,8 +109,41 @@ def _chocolate_slab(bm, spec):
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
 
 
-SHAPES = {"rounded_box": _rounded_box, "sphere": _sphere, "chocolate_slab": _chocolate_slab}
-MESH_SHAPES = {"chocolate_slab"}        # modelled shapes: shaded with their own faces, not a formula
+def _lying_fruit(bm, spec, kind):
+    """Round fruit and veg lying on their side, their stem axis along X (the bar's long axis),
+    so the details that stick out (a lime's nubs, an onion's neck and root) sit at the two
+    ends, where the knife's tip and heel already pass. The body is an exact ellipsoid of
+    "size", which is also the knife's model of it (roundness 1.0)."""
+    import math
+    X, W, H = spec["size"]
+    bmesh.ops.create_uvsphere(bm, u_segments=128, v_segments=96, radius=1.0)
+    # poles along X (pole-to-pole lines run along the fruit, like an onion's skin)
+    bmesh.ops.rotate(bm, verts=bm.verts, cent=(0, 0, 0), matrix=__import__("mathutils").Matrix.Rotation(math.radians(90), 3, "Y"))
+    for v in bm.verts:
+        x, y, z = v.co
+        u = x                                    # -1 .. 1 along the axis
+        r = (y * y + z * z) ** 0.5               # 0 at the poles
+        if kind == "lime":
+            nub = spec.get("nub_mm", 3.0) / 1000 / (X / 2)
+            t = max(0.0, (abs(u) - 0.82) / 0.18)
+            x = u * (1 + nub * t ** 3)           # both ends drawn out into a soft point
+        elif kind == "onion":
+            neck = spec.get("neck_mm", 8.0) / 1000 / (X / 2)
+            if u > 0:                            # +X: the neck, tapering to a point
+                t = max(0.0, (u - 0.55) / 0.45)
+                x = u * (1 + neck * t ** 2.2)
+                y, z = y * (1 - 0.35 * t ** 1.5), z * (1 - 0.35 * t ** 1.5)
+            else:                                # -X: the root, flattened into a small disc
+                t = max(0.0, (-u - 0.8) / 0.2)
+                x = u * (1 - 0.06 * t)
+        v.co = (x * X / 2, y * W / 2, z * H / 2)
+
+
+SHAPES = {"rounded_box": _rounded_box, "sphere": _sphere, "chocolate_slab": _chocolate_slab,
+          "lime": lambda bm, spec: _lying_fruit(bm, spec, "lime"),
+          "onion": lambda bm, spec: _lying_fruit(bm, spec, "onion")}
+MESH_SHAPES = {"chocolate_slab", "lime", "onion"}   # modelled shapes, not a formula
+SMOOTH_MESH_SHAPES = {"lime", "onion"}             # organic: smooth skin, normals from the whole object
 
 
 def build(spec, name="Subject"):
@@ -128,7 +163,7 @@ def build(spec, name="Subject"):
     bmesh.ops.translate(bm, vec=(0, 0, -min_z), verts=bm.verts)
     bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-7)
     for f in bm.faces:
-        f.smooth = shape not in MESH_SHAPES
+        f.smooth = shape not in MESH_SHAPES or shape in SMOOTH_MESH_SHAPES
     mesh = bpy.data.meshes.new(name)
     bm.to_mesh(mesh)
     bm.free()

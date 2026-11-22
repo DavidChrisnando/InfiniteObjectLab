@@ -152,6 +152,10 @@ def outer_from_recipe(name, spec):
         add_grain(mat, spec["grain"])
     if spec.get("pressed_squares"):
         add_pressed_squares(mat, spec["pressed_squares"])
+    if spec.get("stripes"):
+        add_stripes(mat, spec["stripes"])
+    if spec.get("sheen"):
+        b.inputs["Sheen Weight"].default_value = spec["sheen"]
     return mat
 
 
@@ -224,6 +228,114 @@ def add_pressed_squares(mat, p):
     return mat
 
 
+def _M(nt, op, x, y=None):
+    n = nt.nodes.new("ShaderNodeMath")
+    n.operation = op
+    for i, v in enumerate((x, y)):
+        if v is None:
+            continue
+        if isinstance(v, (int, float)):
+            n.inputs[i].default_value = v
+        else:
+            nt.links.new(v, n.inputs[i])
+    return n.outputs[0]
+
+
+def add_segments(mat, g, depth, centre):
+    """Citrus segments (lime, 22 Nov 2026): around the fruit's stem axis (X), thin pale
+    membranes run out from a small pale core to the pith, splitting the flesh into "count"
+    wedges, and each wedge has a juice-vesicle texture (small elongated cells, lighter edges).
+        "segments": {"count": 10, "membrane": [r, g, b], "membrane_w": 0.035 (share of a wedge),
+                     "core": 0.14 (core radius, share of the fruit), "until": 0.86 (where the
+                     pith starts), "vesicle_mm": 1.2, "vesicle_light": 0.25}"""
+    import math
+    nt = mat.node_tree
+    b = _bsdf(mat)
+    M = lambda *a: _M(nt, *a)
+    attr = nt.nodes.new("ShaderNodeAttribute")
+    attr.attribute_name = "rest"
+    sep = nt.nodes.new("ShaderNodeSeparateXYZ")
+    nt.links.new(attr.outputs["Vector"], sep.inputs[0])
+    yy = sep.outputs["Y"]
+    zz = M("SUBTRACT", sep.outputs["Z"], centre[2])
+    ang = M("ARCTAN2", zz, yy)                                  # -pi .. pi around the stem axis
+    u = M("FRACT", M("DIVIDE", M("ADD", ang, math.pi), 2 * math.pi / g.get("count", 10)))
+    edge = M("MINIMUM", u, M("SUBTRACT", 1.0, u))               # 0 on a membrane, 0.5 mid-wedge
+    flesh = M("LESS_THAN", depth, g.get("until", 0.86))         # inside the pith ring
+    memb = M("LESS_THAN", edge, g.get("membrane_w", 0.035))
+    core = M("LESS_THAN", depth, g.get("core", 0.14))
+    pale = M("MULTIPLY", flesh, M("MAXIMUM", memb, core))
+    # juice vesicles: elongated cells pointing out from the axis, lighter at their edges
+    vor = nt.nodes.new("ShaderNodeTexVoronoi")
+    vor.feature = "DISTANCE_TO_EDGE"
+    vor.inputs["Scale"].default_value = 1.0 / (g.get("vesicle_mm", 1.2) / 1000)
+    mp = nt.nodes.new("ShaderNodeMapping")
+    mp.inputs["Scale"].default_value = (0.5, 1.0, 1.0)          # stretched along the axis
+    nt.links.new(attr.outputs["Vector"], mp.inputs["Vector"])
+    nt.links.new(mp.outputs["Vector"], vor.inputs["Vector"])
+    ves = M("MULTIPLY", M("MULTIPLY", M("LESS_THAN", vor.outputs["Distance"], 0.08), flesh), g.get("vesicle_light", 0.25))
+    src = b.inputs["Base Color"].links[0].from_socket
+    mix1 = nt.nodes.new("ShaderNodeMix")
+    mix1.data_type = "RGBA"
+    mix1.blend_type = "SCREEN"
+    nt.links.new(src, mix1.inputs[6])
+    mix1.inputs[7].default_value = (1, 1, 0.9, 1)
+    nt.links.new(ves, mix1.inputs["Factor"])
+    mix2 = nt.nodes.new("ShaderNodeMix")
+    mix2.data_type = "RGBA"
+    nt.links.new(mix1.outputs[2], mix2.inputs[6])
+    mix2.inputs[7].default_value = (*g.get("membrane", [0.75, 0.8, 0.55]), 1)
+    nt.links.new(pale, mix2.inputs["Factor"])
+    nt.links.new(mix2.outputs[2], b.inputs["Base Color"])
+    # the flesh is juicy: glossier than pith and membranes
+    nt.links.new(M("SUBTRACT", b.inputs["Roughness"].default_value, M("MULTIPLY", M("SUBTRACT", flesh, pale), 0.3)),
+                 b.inputs["Roughness"])
+    return mat
+
+
+def add_stripes(mat, g):
+    """Fine lines running pole to pole along the stem axis (X), like an onion's papery skin:
+    "count" lines around the fruit, wavy, some darker and some lighter.
+        "stripes": {"count": 46, "width": 0.18, "dark": 0.35, "light": 0.2, "wave": 0.6}"""
+    nt = mat.node_tree
+    b = _bsdf(mat)
+    M = lambda *a: _M(nt, *a)
+    attr = nt.nodes.new("ShaderNodeAttribute")
+    attr.attribute_name = "rest"
+    sep = nt.nodes.new("ShaderNodeSeparateXYZ")
+    nt.links.new(attr.outputs["Vector"], sep.inputs[0])
+    import math
+    ang = M("ARCTAN2", M("SUBTRACT", sep.outputs["Z"], g.get("centre_z", 0.0)), sep.outputs["Y"])
+    noise = nt.nodes.new("ShaderNodeTexNoise")
+    noise.inputs["Scale"].default_value = 40.0
+    nt.links.new(attr.outputs["Vector"], noise.inputs["Vector"])
+    t = M("ADD", M("MULTIPLY", ang, g.get("count", 46) / (2 * math.pi)), M("MULTIPLY", noise.outputs["Fac"], g.get("wave", 0.6)))
+    f = M("FRACT", t)
+    line = M("LESS_THAN", M("MINIMUM", f, M("SUBTRACT", 1.0, f)), g.get("width", 0.18) / 2)
+    odd = M("GREATER_THAN", M("FRACT", M("MULTIPLY", M("FLOOR", t), 0.5)), 0.25)       # alternate dark / light lines
+    k = M("ADD", 1.0, M("MULTIPLY", line, M("SUBTRACT", M("MULTIPLY", odd, g.get("light", 0.2) + g.get("dark", 0.35)), g.get("dark", 0.35))))
+    mul = nt.nodes.new("ShaderNodeMix")
+    mul.data_type = "RGBA"
+    mul.blend_type = "MULTIPLY"
+    mul.inputs["Factor"].default_value = 1.0
+    mul.inputs[6].default_value = b.inputs["Base Color"].default_value[:]
+    if b.inputs["Base Color"].is_linked:
+        nt.links.new(b.inputs["Base Color"].links[0].from_socket, mul.inputs[6])
+    comb = nt.nodes.new("ShaderNodeCombineColor")
+    for i in range(3):
+        nt.links.new(k, comb.inputs[i])
+    nt.links.new(comb.outputs[0], mul.inputs[7])
+    nt.links.new(mul.outputs[2], b.inputs["Base Color"])
+    bump = nt.nodes.new("ShaderNodeBump")
+    bump.inputs["Strength"].default_value = 0.25
+    bump.inputs["Distance"].default_value = 0.0002
+    nt.links.new(line, bump.inputs["Height"])
+    if b.inputs["Normal"].is_linked:
+        nt.links.new(b.inputs["Normal"].links[0].from_socket, bump.inputs["Normal"])
+    nt.links.new(bump.outputs["Normal"], b.inputs["Normal"])
+    return mat
+
+
 def inside_from_recipe(name, spec, half_size, centre):
     """Inside material. With "layers", draws rounded rings that follow the object's shape."""
     layers = spec.get("layers") or [{"color": spec["color"]}]
@@ -259,7 +371,12 @@ def inside_from_recipe(name, spec, half_size, centre):
     nt.links.new(div.outputs[0], sq.inputs[1])
     nt.links.new(sq.outputs[0], sq4.inputs[0])
     nt.links.new(sq.outputs[0], sq4.inputs[1])
-    nt.links.new(sq4.outputs[0], dot.inputs[0])
+    if spec.get("ring_power", 4) == 2:
+        # rings that follow an egg or sphere (onion): plain distance, sqrt(x^2 + y^2 + z^2)
+        nt.links.new(sq.outputs[0], dot.inputs[0])
+        root.inputs[1].default_value = 0.5
+    else:                                      # rounded-box rings (soap): (x^4 + y^4 + z^4)^0.25
+        nt.links.new(sq4.outputs[0], dot.inputs[0])
     nt.links.new(dot.outputs["Value"], root.inputs[0])
     # colour bands: sharp edges between layers
     ramp = nt.nodes.new("ShaderNodeValToRGB")
@@ -276,6 +393,8 @@ def inside_from_recipe(name, spec, half_size, centre):
         e.color = (*layer["color"], 1)
     nt.links.new(root.outputs[0], ramp.inputs["Fac"])
     nt.links.new(ramp.outputs["Color"], b.inputs["Base Color"])
+    if spec.get("segments"):
+        add_segments(mat, spec["segments"], root.outputs[0], centre)
     if spec.get("grain"):
         # grain on top of the layer colours (22 Nov 2026): before, layered insides (chalk,
         # chocolate) silently got no grain and no crumbly edges, so cut faces read as foam

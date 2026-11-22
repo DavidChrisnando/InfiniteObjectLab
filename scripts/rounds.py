@@ -195,10 +195,33 @@ FLAT_SKIN = {"on": False}      # set from the recipe in main(): True for objects
 def skin_normals(mesh, V, mats, size, roundness):
     """Custom normals: the skin (material 0) uses the true shape's normal, so seams between
     uncut pieces vanish and the rounded bar shades perfectly smoothly. Cut faces stay flat."""
-    if FLAT_SKIN["on"]:
+    if FLAT_SKIN["on"] and FLAT_SKIN.get("kd") is None:
         # modelled shapes (chocolate slab...): their own faces carry the detail, so the
         # skin keeps the mesh's flat face normals (no formula smoothing over the bevels)
         mesh.polygons.foreach_set("use_smooth", [False] * len(mesh.polygons))
+        return
+    if FLAT_SKIN["on"]:
+        # organic modelled shapes (lime, onion): every skin point takes the smooth normal of
+        # the nearest point on the uncut object, so pieces shade exactly like the whole fruit;
+        # cut faces stay flat
+        nl = len(mesh.loops)
+        lv = np.zeros(nl, dtype=np.int64)
+        mesh.loops.foreach_get("vertex_index", lv)
+        ls = np.zeros(len(mesh.polygons), dtype=np.int64)
+        lt = np.zeros(len(mesh.polygons), dtype=np.int64)
+        mesh.polygons.foreach_get("loop_start", ls)
+        mesh.polygons.foreach_get("loop_total", lt)
+        pn = np.zeros(len(mesh.polygons) * 3)
+        mesh.polygons.foreach_get("normal", pn)
+        pn = pn.reshape(-1, 3)
+        order = np.argsort(ls)
+        lmat = np.repeat(np.array(mats)[order], lt[order])
+        lpn = np.repeat(pn[order], lt[order], axis=0)
+        kd, N = FLAT_SKIN["kd"], FLAT_SKIN["normals"]
+        vn = np.array([N[kd.find(V[i])[1]] for i in range(len(V))])
+        normals = np.where((lmat == 0)[:, None], vn[lv], lpn)
+        mesh.polygons.foreach_set("use_smooth", [True] * len(mesh.polygons))
+        mesh.normals_split_custom_set(normals.tolist())
         return
     X, W, H = size
     half = np.array([X / 2, W / 2, H / 2])
@@ -735,26 +758,34 @@ def handle_gaps(knife, rounds, size):
     return bad
 
 
-def frame_gaps(knife, rounds, scene):
-    """qc (22 Nov 2026): on every cross-cut frame the whole knife, blade and handle, is in
-    the picture (1% margin). Lengthwise and flat passes are not checked: the 22 cm knife lying
-    along the object is always cropped at its handle end, at any framing. Returns the frames
-    that fail (empty = never)."""
+def frame_gaps(knife, rounds, scene, size):
+    """qc framing rule (22 Nov 2026, your call: framed like a hand-held shot): on every cut
+    frame the cut point is in the picture; on cross cuts the whole blade is too; when the
+    knife lies along the object (lengthwise and flat cuts) the part of the blade over the
+    object is. The handle may crop at the frame edge. 1% margin.
+    Returns the frames that fail (empty = never)."""
     from mathutils import Vector
     from bpy_extras.object_utils import world_to_camera_view
-    parts = [knife] + [o for o in knife.children_recursive if o.type == "MESH"]
-    local = [(o, np.array([v.co[:] for v in o.data.vertices])[::7]) for o in parts if o.type == "MESH"]
+    X, W, H = size
+    V = np.array([v.co[:] for v in knife.data.vertices])[::5]       # the blade only (the handle is a child)
+
+    def visible(P):
+        return all(0.01 <= q.x <= 0.99 and 0.01 <= q.y <= 0.99 and q.z > 0
+                   for q in (world_to_camera_view(scene, scene.camera, Vector(p)) for p in P))
     bad = []
-    for f in sorted({c["frame"] for rd in rounds for c in rd["cut_list"] if c["kind"] == "X"}):
-        scene.frame_set(f)
-        for o, V in local:
-            M = np.array(o.matrix_world)
+    for rd in rounds:
+        for c in rd["cut_list"]:
+            scene.frame_set(c["frame"])
+            M = np.array(knife.matrix_world)
             P = V @ M[:3, :3].T + M[:3, 3]
-            if any(not (0.01 <= q.x <= 0.99 and 0.01 <= q.y <= 0.99 and q.z > 0)
-                   for q in (world_to_camera_view(scene, scene.camera, Vector(p)) for p in P)):
-                bad.append(f)
-                break
-    return bad
+            if c["kind"] != "X":
+                P = P[(np.abs(P[:, 0]) < X / 2) & (np.abs(P[:, 1]) < W / 2)]      # the blade over the object
+            # the cut point: where the cut plane meets the object, at the knife's height
+            k = {"V": (0.0, c["pos"]), "H": (0.0, 0.0), "X": (c["pos"], 0.0)}[c["kind"]]
+            z = c["pos"] if c["kind"] == "H" else 0.0
+            if not visible(list(P) + [(k[0], k[1], z)]):
+                bad.append(c["frame"])
+    return sorted(set(bad))
 
 
 def knife_contacts(knife, rounds, size, roundness=0.3):
@@ -1055,6 +1086,26 @@ def main():
                     aim.location.z + dist * math.sin(elev))
     cam.animation_data_clear()
     aim.animation_data_clear()
+    pb = cs.get("pull_back")
+    if pb:
+        # the one slow planned camera move (CLAUDE.md section 5), 22 Nov 2026: the video opens
+        # close (the object fills most of the frame on frame 0, the thumbnail), then eases back
+        # along the same line of sight, before anything falls, so the heaps fit for the rest of
+        # the video. Same angle and lighting throughout.
+        f0, f1 = pb["frames"]
+        d1 = pb["to_width_cm"] / 100 / (36 * (1080 / 1920) / cam.data.lens)
+        start = cam.location.copy()
+        for f, dd in ((f0, dist), (f1, d1)):
+            cam.location = (aim.location.x + dd * math.cos(elev) * math.sin(yaw),
+                            aim.location.y - dd * math.cos(elev) * math.cos(yaw),
+                            aim.location.z + dd * math.sin(elev))
+            cam.keyframe_insert("location", frame=f)
+        import animate
+        for fc in animate._fcurves(cam.animation_data.action):
+            for kp in fc.keyframe_points:
+                kp.interpolation = "SINE"
+                kp.easing = "EASE_IN_OUT"
+        cam.location = start
 
     if not rounds:                      # heaps only (e.g. --rounds "" --heaps 4,5,6)
         import powder
@@ -1079,6 +1130,17 @@ def main():
 
     # the bar (one shared mesh, never shown itself) and the materials
     bar = objects.build(recipe["object"], "Bar")
+    BV = np.array([v.co[:] for v in bar.data.vertices])
+    reach = (2 * np.abs(BV[:, 0]).max(), 2 * np.abs(BV[:, 1]).max(), BV[:, 2].max())   # real extent, details included
+    FLAT_SKIN["kd"] = None
+    if recipe["object"].get("shape") in getattr(objects, "SMOOTH_MESH_SHAPES", ()):
+        from mathutils.kdtree import KDTree
+        kd = KDTree(len(BV))
+        for i, co in enumerate(BV):
+            kd.insert(co, i)
+        kd.balance()
+        FLAT_SKIN["kd"] = kd
+        FLAT_SKIN["normals"] = np.array([v.normal[:] for v in bar.data.vertices])
     coll = bpy.data.collections["SUBJECT"]
     inside_half = (X / 2 * recipe["material"]["inside"].get("along_x", 3.0), W / 2, H / 2)
     built = {}
@@ -1253,16 +1315,16 @@ def main():
     knife_problems = []
     if gaps:
         knife_problems.append(f"knife floats above the object on {len(gaps)} frames (first {gaps[0][0]})")
-    hbad = handle_gaps(knife, rounds, size)
+    hbad = handle_gaps(knife, rounds, reach)        # the object's real reach (onion neck, lime nubs)
     print("[rounds] knife handle check: " + ("the handle never touches or overhangs the object"
           if not hbad else f"the handle is over or in the object on {len(hbad)} frames, first {hbad[:5]}"), flush=True)
     if hbad:
         knife_problems.append(f"knife handle over or in the object on {len(hbad)} frames (first {hbad[0]})")
-    fbad = frame_gaps(knife, rounds, scene)
-    print("[rounds] knife framing check: " + ("the whole knife is in frame on every cross cut"
-          if not fbad else f"the knife leaves the frame on {len(fbad)} cross-cut frames, first {fbad[:5]}"), flush=True)
+    fbad = frame_gaps(knife, rounds, scene, size)
+    print("[rounds] knife framing check: " + ("the cut point and the blade stay in frame on every cut"
+          if not fbad else f"the blade or cut point leaves the frame on {len(fbad)} cut frames, first {fbad[:5]}"), flush=True)
     if fbad:
-        knife_problems.append(f"knife partly out of frame on {len(fbad)} cross-cut frames (first {fbad[0]})")
+        knife_problems.append(f"blade or cut point out of frame on {len(fbad)} cut frames (first {fbad[0]})")
     all_problems = problems + knife_problems
     print("[rounds] checks: " + ("knife and plan agree on all "
                                  f"{len(planned)} cuts" if not all_problems else "; ".join(all_problems)), flush=True)
@@ -1296,10 +1358,13 @@ def main():
         # a frame number ending in "c" (e.g. 150c) is a close-up: the camera moves in on the
         # bar's freshest cross-cut face at that frame (material previews, 22 Nov 2026)
         home = (cam.location.copy(), aim.location.copy(), cam.data.lens)
+        cam_action = cam.animation_data.action if cam.animation_data else None
         for item in args.stills.split(","):
             close = item.endswith("c")
             f = int(item.rstrip("c"))
             cam.location, aim.location, cam.data.lens = home[0].copy(), home[1].copy(), home[2]
+            if cam.animation_data:                 # a planned pull-back: the close-up holds still
+                cam.animation_data.action = cam_action if not close else None
             if close:
                 done = [c for rd in rounds for c in rd["cut_list"] if c["kind"] == "X" and c["frame"] <= f
                         and rd["start"] <= f <= rd["end"]]
@@ -1315,6 +1380,8 @@ def main():
             r.filepath = os.path.join(out_dir, f"still_{f:04d}{'c' if close else ''}.png")
             bpy.ops.render.render(write_still=True)
         cam.location, aim.location, cam.data.lens = home
+        if cam.animation_data:
+            cam.animation_data.action = cam_action
         print(f"[rounds] stills saved in {out_dir}", flush=True)
         return
     a, b = (1, total_frames)

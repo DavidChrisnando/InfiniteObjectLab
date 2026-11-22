@@ -1,0 +1,167 @@
+{
+    "test_number": 6,
+    "title": "Lime vs 1,000 Cuts",
+    "object": {
+        "shape": "lime",
+        "size": [
+            0.062,
+            0.052,
+            0.052
+        ],
+        "roundness": 1.0,
+        "nub_mm": 3.0
+    },
+    "rounds": [
+        {
+            "cuts": 10,
+            "seconds": 6,
+            "collapse_s": 1.4,
+            "hold_s": 0.6,
+            "look": "cubes",
+            "tip": "gentle",
+            "friction": 4.0,
+            "angular_damping": 0.97,
+            "substeps": 20
+        },
+        {
+            "cuts": 25,
+            "seconds": 9.5,
+            "collapse_s": 1.5,
+            "hold_s": 0.8,
+            "look": "cubes",
+            "friction": 3.0,
+            "sim_cube_m": 0.25,
+            "angular_damping": 0.95,
+            "substeps": 40
+        },
+        {
+            "cuts": 50,
+            "seconds": 12,
+            "collapse_s": 1.5,
+            "hold_s": 0.8,
+            "look": "small_cubes",
+            "tip": "gentle",
+            "friction": 3.0,
+            "sim_cube_m": 0.25,
+            "angular_damping": 0.95,
+            "substeps": 40
+        },
+        {
+            "cuts": 100,
+            "seconds": 12,
+            "collapse_s": 1.5,
+            "hold_s": 0.8,
+            "look": "tiny_cubes",
+            "tip": "gentle",
+            "friction": 3.0,
+            "sim_cube_m": 0.25,
+            "angular_damping": 0.95,
+            "substeps": 20
+        },
+        {
+            "cuts": 250,
+            "seconds": 13.5,
+            "collapse_s": 1.5,
+            "hold_s": 0.8,
+            "look": "grains"
+        },
+        {
+            "cuts": 1000,
+            "seconds": 17,
+            "collapse_s": 1.6,
+            "hold_s": 2.0,
+            "look": "powder"
+        }
+    ],
+    "camera": {
+        "yaw_deg": 12,
+        "elevation_deg": 45,
+        "width_cm": 9.4,
+        "aim_z_cm": 2.6,
+        "aim_x_cm": 0.0,
+        "pull_back": {
+            "to_width_cm": 14.0,
+            "frames": [
+                30,
+                93
+            ]
+        }
+    },
+    "sound_profile": "soft",
+    "material": {
+        "_about": "Lime v1 (22 Nov 2026): deep glossy green peel with pores and soft mottling, small pointed nubs; inside thin green rind, white pith ring, juicy yellow-green flesh in 10 segments with pale membranes and a pale core; pile: pale green.",
+        "outer": {
+            "color": [
+                0.035,
+                0.16,
+                0.012
+            ],
+            "roughness": 0.33,
+            "coat": 0.25,
+            "coat_roughness": 0.3,
+            "grain": {
+                "scale_mm": 0.4,
+                "coarse_mm": 1.5,
+                "color_var": 0.06,
+                "coarse_var": 0.12,
+                "bump": 0.45,
+                "pits": 0.12,
+                "pit_depth": 0.25,
+                "sparkle": 0.0
+            }
+        },
+        "inside": {
+            "layers": [
+                {
+                    "color": [
+                        0.06,
+                        0.25,
+                        0.02
+                    ],
+                    "until": 0.965
+                },
+                {
+                    "color": [
+                        0.75,
+                        0.8,
+                        0.55
+                    ],
+                    "until": 0.885
+                },
+                {
+                    "color": [
+                        0.25,
+                        0.45,
+                        0.05
+                    ]
+                }
+            ],
+            "roughness": 0.4,
+            "along_x": 1.0,
+            "ring_power": 2,
+            "segments": {
+                "count": 10,
+                "membrane": [
+                    0.7,
+                    0.78,
+                    0.45
+                ],
+                "membrane_w": 0.03,
+                "core": 0.12,
+                "until": 0.885,
+                "vesicle_mm": 1.2,
+                "vesicle_light": 0.22
+            }
+        },
+        "powder_look": {
+            "sheen": 0.1,
+            "shares": [
+                0.2,
+                0.15,
+                0.65
+            ],
+            "glint_rough": 0.5
+        }
+    },
+    "recipe_note": "Sphere family (sphere_base.json): lime lying on its side, nubs at both ends."
+}

@@ -127,7 +127,7 @@ def check(out_dir, rounds, rows, hits, frames_dir, first, last, mp4, full, audio
     if knife_problems is None:
         res.append(("KNIFE position", None, "skipped: the picture was reused, the knife was not re-checked"))
     else:
-        add("KNIFE position", not knife_problems, "never floats above the object, handle never touches it, fully in frame on every cross cut"
+        add("KNIFE position", not knife_problems, "never floats above the object, handle never touches it, blade and cut point in frame on every cut"
             if not knife_problems else "; ".join(knife_problems))
     wrong = []
     for row in rows[first - 1:last]:

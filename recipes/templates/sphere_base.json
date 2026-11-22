@@ -1,0 +1,83 @@
+{
+    "_about": "Sphere family base (22 Nov 2026): the locked six-round base (board, knife, lighting, counter, tag, sound v4, rounds, cut order, round 6 fix, powder ending) with a round object lying on its side, stem axis along X. 'size' is the body ellipsoid (also the knife's model of it, roundness 1.0); real end details (nubs, neck, root) stick out along X. Camera per object: the object fills about 72% of the frame width; the handle may crop, the blade and cut point never do (knife framing check). Copy it and change 'object' and 'material'.",
+    "object": {
+        "shape": "lime",
+        "size": [
+            0.062,
+            0.052,
+            0.052
+        ],
+        "roundness": 1.0,
+        "nub_mm": 3.0
+    },
+    "rounds": [
+        {
+            "cuts": 10,
+            "seconds": 6,
+            "collapse_s": 1.4,
+            "hold_s": 0.6,
+            "look": "cubes",
+            "tip": "gentle",
+            "friction": 4.0,
+            "angular_damping": 0.97,
+            "substeps": 20
+        },
+        {
+            "cuts": 25,
+            "seconds": 9.5,
+            "collapse_s": 1.5,
+            "hold_s": 0.8,
+            "look": "cubes",
+            "friction": 3.0,
+            "sim_cube_m": 0.25,
+            "angular_damping": 0.95,
+            "substeps": 40
+        },
+        {
+            "cuts": 50,
+            "seconds": 12,
+            "collapse_s": 1.5,
+            "hold_s": 0.8,
+            "look": "small_cubes",
+            "tip": "gentle",
+            "friction": 3.0,
+            "sim_cube_m": 0.25,
+            "angular_damping": 0.95,
+            "substeps": 40
+        },
+        {
+            "cuts": 100,
+            "seconds": 12,
+            "collapse_s": 1.5,
+            "hold_s": 0.8,
+            "look": "tiny_cubes",
+            "tip": "gentle",
+            "friction": 3.0,
+            "sim_cube_m": 0.25,
+            "angular_damping": 0.95,
+            "substeps": 20
+        },
+        {
+            "cuts": 250,
+            "seconds": 13.5,
+            "collapse_s": 1.5,
+            "hold_s": 0.8,
+            "look": "grains"
+        },
+        {
+            "cuts": 1000,
+            "seconds": 17,
+            "collapse_s": 1.6,
+            "hold_s": 2.0,
+            "look": "powder"
+        }
+    ],
+    "camera": {
+        "yaw_deg": 12,
+        "elevation_deg": 45,
+        "width_cm": 9.4,
+        "aim_z_cm": 2.6,
+        "aim_x_cm": 0.0
+    },
+    "sound_profile": "soft"
+}
