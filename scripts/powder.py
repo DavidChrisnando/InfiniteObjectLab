@@ -63,20 +63,22 @@ def _noise2(x, y, seed, octaves=4, base=1.0):
     return out
 
 
-def mound_mesh(name, volume, seed, lumps):
-    """A soft heap: gently pointed top, flaring skirt, slightly uneven outline and surface."""
-    q, p = 1.35, 1.25                          # profile h = H0 (1 - r^q)^p: q < 2 gives a softly pointed top
+def mound_size(volume):
+    """(a, b, H0) of the heap holding this volume: length radius, width radius, height."""
+    q, p = 1.35, 1.25
     ratio = 1.08                               # footprint length / width
     slope = 0.85                               # height / length radius
     # volume = a b H0 * integral of 2 pi r (1 - r^q)^p dr over 0..1, with b = a / ratio, H0 = slope a
     rr_ = np.linspace(0, 1, 4001)
     shape_int = np.trapezoid(2 * math.pi * rr_ * (1 - rr_ ** q) ** p, rr_)
     a = (volume * ratio / (shape_int * slope)) ** (1 / 3)
-    b, H0 = a / ratio, slope * a
-    step = 0.0003
-    xs = np.arange(-a * 1.15, a * 1.15 + step, step)
-    ys = np.arange(-b * 1.15, b * 1.15 + step, step)
-    X, Y = np.meshgrid(xs, ys)
+    return a, a / ratio, slope * a
+
+
+def mound_heights(X, Y, a, b, H0, seed, lumps):
+    """Heap heights at points X, Y (relative to its centre): gently pointed top, flaring skirt,
+    slightly uneven outline and surface, a solid rounded foot."""
+    q, p = 1.35, 1.25                          # profile h = H0 (1 - r^q)^p: q < 2 gives a softly pointed top
     ang = np.arctan2(Y / b, X / a)
     edge = (1 + 0.07 * _noise2(np.cos(ang) * 3, np.sin(ang) * 3, seed, 3)       # uneven outline
             + 0.025 * _noise2(np.cos(ang) * 14, np.sin(ang) * 14, seed + 3, 2))  # ragged at small scale
@@ -88,7 +90,17 @@ def mound_mesh(name, volume, seed, lumps):
     # rounded drop to the board. (The old thin dusted skirt read as translucent: video #1.)
     rr = np.sqrt(r2)
     rim = 0.0015 * np.clip((1.0 - rr) / 0.035, 0, 1) ** 0.5
-    h = np.where(rr < 1.0, np.maximum(h, rim), 0)
+    return np.where(rr < 1.0, np.maximum(h, rim), 0)
+
+
+def mound_mesh(name, volume, seed, lumps):
+    """A soft heap: gently pointed top, flaring skirt, slightly uneven outline and surface."""
+    a, b, H0 = mound_size(volume)
+    step = 0.0003
+    xs = np.arange(-a * 1.15, a * 1.15 + step, step)
+    ys = np.arange(-b * 1.15, b * 1.15 + step, step)
+    X, Y = np.meshgrid(xs, ys)
+    h = mound_heights(X, Y, a, b, H0, seed, lumps)
     ny, nx = h.shape
     verts = np.stack([X, Y, h], axis=-1).reshape(-1, 3)
     idx = np.arange(nx * ny).reshape(ny, nx)
