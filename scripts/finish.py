@@ -274,7 +274,8 @@ def make_video_counter(frames_dir, first, last, fps, width, height, rows, mp4_pa
     if audio:
         import audio_mix
         audio_log = audio_mix.place(sc, strips, audio[0], fps, audio[1], first_frame=first,
-                                    out_dir=os.path.dirname(mp4_path), n_frames=length)
+                                    out_dir=os.path.dirname(mp4_path), n_frames=length,
+                                    flat_family=audio[2] if len(audio) > 2 else None)
     sc.render.image_settings.media_type = "VIDEO"
     sc.render.image_settings.file_format = "FFMPEG"
     sc.render.ffmpeg.format = "MPEG4"

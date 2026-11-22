@@ -141,6 +141,16 @@ def plan(recipe, fps=30):
         end = frame + total - 1 + extra
         if last + collapse + hold > end:               # rounding: never cut into the collapse
             end = last + collapse + hold
+        # the finale's ending (22 Nov 2026): after the last cut the knife lies flat and makes
+        # one slow scrape that gathers the powder ridge into the cone, then lifts away for the
+        # usual hold. Default for the last round when it is a powder round; "scrape_s": 0 turns it off.
+        look = rs.get("look", "cubes")
+        scrape_s = rs.get("scrape_s", SCRAPE_S if (r == len(rounds_spec) and look == "powder") else 0)
+        scrape = None
+        if scrape_s:
+            push = round(scrape_s * fps)
+            scrape = {"pre": SCRAPE_PRE, "push": push, "post": SCRAPE_POST}
+            end = max(end, last + SCRAPE_PRE + push + SCRAPE_POST + hold)
         out.append({"round": r, "cuts": N, "lengthwise": L, "cross": C, "h": h, "v": v,
                     "cell_mm": [round(dx * 1000, 3), round(dy * 1000, 3), round(dz * 1000, 3)],
                     "start": frame, "end": end, "cut_list": cuts,
@@ -148,11 +158,35 @@ def plan(recipe, fps=30):
                     "fall_start": frames[L],                 # first cross cut: rows start falling
                     "slab_cubes": slabs, "cubes_after_cross": cubes_after,
                     "cubes_final": cubes_after[-1], "mean_interval": round(mean, 2), "pause": pause,
-                    "look": rs.get("look", "cubes"),
+                    "look": rs.get("look", "cubes"), "scrape": scrape,
                     # falling settings, if the recipe sets any (see rounds.simulate_fall)
                     **{k: rs[k] for k in ("friction", "tip", "sim_cube_m", "substeps", "angular_damping", "slide_cells") if k in rs}})
         frame = end + 1
     return out
+
+
+# the ending scrape, in frames after the last cut: lift and lay the knife flat, push, lift away
+SCRAPE_S = 1.4          # the push itself: slow
+SCRAPE_PRE = 16         # last cut -> knife flat on the board at the ridge's left end
+SCRAPE_POST = 18        # end of the push -> knife out of shot
+
+
+def scrape_frames(rd):
+    """(down, done, gone) for a round that ends with the scrape, else None: the knife lands
+    flat on the board, finishes its push, and has left the shot. Counted from the last cut,
+    so it stays right when rounds are shifted for a test clip."""
+    s = rd.get("scrape")
+    if not s:
+        return None
+    down = rd["cut_list"][-1]["frame"] + s["pre"]
+    return down, down + s["push"], down + s["push"] + s["post"]
+
+
+def scrape_ease(u):
+    """Where the push is at u (0..1) of its time: Blender's SINE ease-in-out, the same curve
+    the knife's keyframes use, so the powder moves exactly with the blade."""
+    u = min(1.0, max(0.0, u))
+    return (1 - math.cos(math.pi * u)) / 2
 
 
 def counts_at(rd, f):

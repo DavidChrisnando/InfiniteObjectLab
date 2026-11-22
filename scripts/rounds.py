@@ -67,6 +67,31 @@ Q_VERT = Quaternion((0, 0, 1), math.radians(-90))                 # blade along 
 # blade was seen end-on and looked like an upright blade standing beside the bar.)
 Q_HORIZ = Quaternion((1, 0, 0), math.radians(-90)) @ Q_VERT       # blade flat along X, edge facing -Y: cuts z = const
 KNIFE_X_ALONG = -0.017   # knife centre when the blade runs along X: keeps the curved tip off the bar
+# The finale's scrape (22 Nov 2026): the blade lies on its side, edge on the board, body
+# leaning back over the cleared board, and pushes the ridge into the cone. It lies as flat as
+# the handle allows (the handle is thicker than the blade): set by scrape_tilt() from the mesh.
+SCRAPE = {"tilt_deg": 60.0, "lift": 0.0}
+
+
+def scrape_tilt(knife):
+    """The flattest tilt (degrees from upright, at most 78) at which the handle stays at least
+    0.8 mm above the board while the blade rests on it. Tilted, the blade rests on its bevel
+    face, not the very edge, so the knife is lifted by "lift" until its lowest point just
+    touches the board. Returns (degrees, lift)."""
+    B = np.array([v.co[:] for v in knife.data.vertices])
+    Hd = np.array([(ch.matrix_local @ Vector(v.co))[:] for ch in knife.children if ch.type == "MESH"
+                   for v in ch.data.vertices])
+    rot_z = lambda P, t: P[:, 0] * math.sin(t) + P[:, 2] * math.cos(t)   # rotated -t about the blade's length
+    for deg in range(78, 20, -1):
+        t = math.radians(deg)
+        lift = max(0.0, -rot_z(B, t).min())
+        if len(Hd) == 0 or rot_z(Hd, t).min() + lift >= 0.0008:
+            return float(deg), lift
+    return 20.0, max(0.0, -rot_z(B, math.radians(20)).min())
+
+
+def q_scrape():
+    return Quaternion((0, 1, 0), -math.radians(SCRAPE["tilt_deg"]))
 
 
 # ---------------------------------------------------------------- pieces
@@ -660,6 +685,21 @@ def knife_keys(knife, rounds, size, roundness=0.3):
         # shot. (Lifting straight up took the handle behind the CUTS number: test #0003.)
         last = cuts[-1]
         loc, q = contact(last)
+        sc = rd.get("scrape")
+        if sc and "x0" in sc:
+            # the finale (22 Nov 2026): lift just clear, lay the blade on its side at the ridge's
+            # left end, push slowly right to gather the ridge into the cone (powder_round.py
+            # moves the powder with this same curve), then pull back, lift and slide away left
+            down, done, gone = rounds_plan.scrape_frames(rd)
+            qs = q_scrape()
+            add(last["frame"] + 5, (loc[0], 0.0, H + 0.012), q, "SINE", "EASE_IN_OUT")
+            add(down - 4, (sc["x0"], 0.0, SCRAPE["lift"] + 0.006), qs, "SINE", "EASE_IN_OUT")
+            add(down, (sc["x0"], 0.0, SCRAPE["lift"]), qs, "SINE", "EASE_IN_OUT", must=True)
+            add(done, (sc["x1"], 0.0, SCRAPE["lift"]), qs, "SINE", "EASE_IN_OUT", must=True)
+            add(done + 6, (sc["x1"] - 0.012, 0.0, 0.014), qs, "SINE", "EASE_IN_OUT")
+            add(gone, (sc["x1"] - 0.32, 0.0, 0.04), qs, "SINE", "EASE_IN")
+            add(gone + 1, (sc["x1"] - 0.32, 0.0, 0.35), qs, "CONSTANT")
+            continue
         add(last["frame"] + 5, (loc[0] - 0.02, loc[1], H + 0.015), q, "SINE", "EASE_IN_OUT")
         add(last["frame"] + 20, (loc[0] - 0.32, loc[1], H + 0.03), q, "SINE", "EASE_IN")
         add(last["frame"] + 21, (loc[0] - 0.32, loc[1], 0.35), q, "CONSTANT")   # out of shot until the next round
@@ -730,6 +770,29 @@ def flat_pass_gaps(knife, rounds, size, frames=None, roundness=0.3):
         elif flat and on_top.size and on_top.max() > 0.0003:
             out.append((f, round(float(on_top.max()) * 1000, 1)))
     return out
+
+
+def scrape_gaps(knife, rounds, scene):
+    """For qc (22 Nov 2026): during the ending scrape no part of the knife (handle included)
+    goes into the board, and while it pushes its edge stays on the board. Returns
+    [(frame, what)]."""
+    pts = [(knife, np.array([v.co[:] + (1.0,) for v in knife.data.vertices]))]
+    pts += [(ch, np.array([v.co[:] + (1.0,) for v in ch.data.vertices])) for ch in knife.children if ch.type == "MESH"]
+    bad = []
+    for rd in rounds:
+        sf = rounds_plan.scrape_frames(rd)
+        if not sf or "x0" not in rd["scrape"]:
+            continue
+        down, done, _ = sf
+        for f in range(down - 4, done + 7):
+            scene.frame_set(f)
+            low = min((np.array(o.matrix_world) @ V.T)[2].min() for o, V in pts)
+            edge = (np.array(knife.matrix_world) @ pts[0][1].T)[2].min()
+            if low < -0.001:
+                bad.append((f, f"{-low * 1000:.1f} mm into the board"))
+            elif down <= f <= done and edge > 0.001:
+                bad.append((f, f"edge {edge * 1000:.1f} mm above the board while scraping"))
+    return bad
 
 
 def handle_gaps(knife, rounds, size):
@@ -811,6 +874,8 @@ def knife_contacts(knife, rounds, size, roundness=0.3):
                 if y.evaluate(f) <= edge_out < y.evaluate(f - 1) and abs(qx.evaluate(f - 1)) > 0.3:
                     # the plane the knife stands for (see flat_draw_z), counted from the top
                     kind, plane = "H", (H - flat_plane_z(zf, H)) / (H / (rd["h"] + 1))
+            elif abs(qy.evaluate(f)) > 0.15:
+                pass                                   # the blade lies on its side: the ending scrape, not a cut
             elif z.evaluate(f) <= 1e-6 < z.evaluate(f - 1):
                 if along_x:
                     kind, plane = "V", (y.evaluate(f) + W / 2) / (W / (rd["v"] + 1))
@@ -1223,6 +1288,7 @@ def main():
     bpy.data.objects.remove(bar)
 
     knife = bpy.data.objects["Knife"]
+    SCRAPE["tilt_deg"], SCRAPE["lift"] = scrape_tilt(knife)
     knife_keys(knife, rounds, size, roundness)
     hits = knife_contacts(knife, rounds, size, roundness)
 
@@ -1260,7 +1326,7 @@ def main():
             if cur["round"] == last_round:
                 u = min(1.0, (cur["end"] - f) / 30)
                 t = u * u * (3 - 2 * u)
-            target = (powder_rounds[cur["round"]].heap_at(cur["end"])[0], 0, 0)
+            target = (powder_rounds[cur["round"]].light_x, 0, 0)
             powder.light_mix(scene, target, t)
         else:
             powder.heap_lighting(scene, (0, 0, 0), False)
@@ -1325,6 +1391,24 @@ def main():
           if not fbad else f"the blade or cut point leaves the frame on {len(fbad)} cut frames, first {fbad[:5]}"), flush=True)
     if fbad:
         knife_problems.append(f"blade or cut point out of frame on {len(fbad)} cut frames (first {fbad[0]})")
+    sbad = scrape_gaps(knife, rounds, scene)
+    if any(rounds_plan.scrape_frames(rd) for rd in rounds):
+        print("[rounds] knife scrape check: " + (f"the blade lies {SCRAPE['tilt_deg']:.0f} degrees from upright, "
+              "edge on the board, nothing in the board" if not sbad else f"problems on {len(sbad)} frames, first {sbad[:3]}"),
+              flush=True)
+    if sbad:
+        knife_problems.append(f"scrape: {sbad[0][1]} on {len(sbad)} frames (first {sbad[0][0]})")
+    # the powder stays where it falls: it may only move during the ending scrape (22 Nov 2026)
+    powder_check = {"checked": 0, "problems": []}
+    for rn, pr in powder_rounds.items():
+        bad = pr.stay_problems()
+        powder_check["checked"] += 1
+        if bad:
+            powder_check["problems"].append(f"round {rn}: the powder moves on {len(bad)} frames outside the "
+                                            f"scrape (first {bad[0]})")
+    if powder_rounds:
+        print("[rounds] powder check: " + ("the powder only grows where it falls and moves only during the scrape"
+              if not powder_check["problems"] else "; ".join(powder_check["problems"])), flush=True)
     all_problems = problems + knife_problems
     print("[rounds] checks: " + ("knife and plan agree on all "
                                  f"{len(planned)} cuts" if not all_problems else "; ".join(all_problems)), flush=True)
@@ -1409,14 +1493,16 @@ def main():
     w_px = round(1080 * r.resolution_percentage / 100)
     h_px = round(1920 * r.resolution_percentage / 100)
     audio_log = finish.make_video_counter(frames_dir, a, b, FPS, w_px, h_px, rows, mp4,
-                                          audio=(rounds, recipe.get("sound_profile", "soft")))
+                                          audio=(rounds, recipe.get("sound_profile", "soft"),
+                                                 recipe.get("flat_cut_sound")))
     json.dump(audio_log, open(os.path.join(out_dir, "audio_log.json"), "w"), indent=1)
 
     # ---- qc for this test (frames must be checked before they are deleted)
     import qc_rounds
     report = qc_rounds.check(out_dir, rounds, rows, hits, frames_dir, a, b, mp4, full=not args.preview,
                              audio_log=audio_log, whole_video=len(rounds) == len(plan),
-                             knife_problems=knife_problems)
+                             knife_problems=knife_problems,
+                             powder=powder_check if powder_rounds else {"checked": 0, "problems": []})
     timing = {"render_s": round(render_s, 1), "s_per_frame": round(render_s / max(done, 1), 2),
               "frames": b - a + 1, "frames_rendered_this_run": done, "samples": scene.eevee.taa_render_samples,
               "total_s": round(time.perf_counter() - T0, 1), "qc_passed": report["passed"]}

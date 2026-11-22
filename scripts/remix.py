@@ -42,7 +42,10 @@ def _scene(name, n_frames):
 
 
 def main():
-    src_dir, out_mp4 = [os.path.abspath(a) for a in sys.argv[sys.argv.index("--") + 1:][:2]]
+    argv = sys.argv[sys.argv.index("--") + 1:]
+    src_dir, out_mp4 = [os.path.abspath(a) for a in argv[:2]]
+    # --flat-cut hslice_a: a different sound for the flat (horizontal) strokes (22 Nov 2026)
+    flat = argv[argv.index("--flat-cut") + 1] if "--flat-cut" in argv else None
     src_mp4 = sorted(glob.glob(os.path.join(src_dir, "*.mp4")))[0]
     log = json.load(open(os.path.join(src_dir, "cutlog.json")))
     rows = json.load(open(os.path.join(src_dir, "counter.json")))
@@ -52,7 +55,7 @@ def main():
     os.makedirs(files, exist_ok=True)
 
     # 1. the new soundtrack, from the cut log
-    dry, alog = audio_mix.build(rounds, FPS, 1, n_frames)
+    dry, alog = audio_mix.build(rounds, FPS, 1, n_frames, flat_family=flat)
     wet, stats = audio_mix.master(dry)
     alog.update(stats)
     wav = os.path.join(files, "soundtrack.wav")

@@ -20,6 +20,14 @@ Sound v4 = dry wooden chops only (library/sounds/README.md):
   * master: light compression, a limiter at -1 dBTP (true peak), about -15 LUFS
 The target sound is library/sounds/demo_mix_v4.mp3.
 
+Added 22 Nov 2026:
+  * flat (horizontal) strokes never touch the board, so they can have their own quiet,
+    short sound instead of the wood chop/tick: the recipe's "flat_cut_sound" names the family
+    (test options hslice_a = dry "shk" slice, hslice_b = the tick without its board knock,
+    hslice_c = a tiny crackle). Lengthwise and cross cuts keep the v4 chop/tick exactly.
+  * the finale's ending scrape (rounds_plan.scrape_frames) gets one soft scrape
+    (powder_scrape_NN), for the length of the push, fading out as the knife lifts.
+
 The mix is built and mastered here sample by sample (numpy), written as one WAV
 (soundtrack.wav next to the video) and laid under the picture as a single strip.
 Every hit is written to audio_log.json, and qc checks it against the cut log.
@@ -35,6 +43,8 @@ import math
 import wave
 import random
 import numpy as np
+
+import rounds_plan
 
 PROJECT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LIBRARY = os.path.join(PROJECT, "library", "sounds")
@@ -53,6 +63,8 @@ MAX_CPS = 25.0                  # chops a second: one per cut up to here, thinne
 FINALE_CPS = (25.0, 40.0)       # the last round's limit rises from 25 to 40 chops a second
 SHORT_ABOVE_CPS = 25.5          # faster than this, each tick is shortened ...
 SHORT_MS, SHORT_FADE_MS = 40.0, 6.0   # ... to 40 ms, with a short fade so it doesn't click
+FLAT_GAIN = {"hslice_a": 0.40, "hslice_b": 0.40, "hslice_c": 0.30}   # flat strokes: quiet next to the chops
+SCRAPE, SCRAPE_GAIN = "powder_scrape", 0.30
 
 
 # ---------------------------------------------------------------- library
@@ -301,17 +313,18 @@ def write_wav(path, y):
 
 
 # ---------------------------------------------------------------- the mix
-def build(rounds, fps, first_frame, n_frames, seed=4):
+def build(rounds, fps, first_frame, n_frames, seed=4, flat_family=None):
     """Dry mix (mono, 48 kHz) and the log of every hit."""
     lib = library()
-    for fam in (SLOW, FAST):
+    for fam in (SLOW, FAST) + ((flat_family,) if flat_family else ()):
         if fam not in lib:
-            raise FileNotFoundError(f"audio_mix: no {fam}_NN files in {LIBRARY}. Put the v4 sounds there "
+            raise FileNotFoundError(f"audio_mix: no {fam}_NN files in {LIBRARY}. Put the sounds there "
                                     f"(see library/sounds/README.md).")
-    samples = {f: load(f) for fam in (SLOW, FAST) for f in lib[fam]}
+    fams = (SLOW, FAST) + ((flat_family,) if flat_family else ()) + ((SCRAPE,) if SCRAPE in lib else ())
+    samples = {f: load(f) for fam in fams for f in lib[fam]}
     rnd = random.Random(seed)
     x = np.zeros(int(math.ceil(n_frames / fps * SR)) + SR)
-    log = {"sound": "v4 dry wooden chops", "hits": []}
+    log = {"sound": "v4 dry wooden chops", "hits": [], "flat_family": flat_family}
     last = {}
     short = int(SHORT_MS / 1000 * SR)
     fade = np.linspace(1.0, 0.0, int(SHORT_FADE_MS / 1000 * SR))
@@ -321,11 +334,14 @@ def build(rounds, fps, first_frame, n_frames, seed=4):
         finale = rd is rounds[-1] and rd.get("look") == "powder"
         for t, kind, cps, cut_cps, sf in chop_times(rd, fps, finale):
             fam = fam_at[sf]
+            gain = 1.0
+            if kind == "H" and flat_family:              # the blade never touches the board here
+                fam, gain = flat_family, FLAT_GAIN.get(flat_family, 0.4)
             choices = [p for p in lib[fam] if p != last.get(fam)] or lib[fam]
             path = rnd.choice(choices)
             last[fam] = path
             pitch = 1 + rnd.uniform(-PITCH, PITCH)
-            vol = rnd.uniform(*VOLUME)
+            vol = rnd.uniform(*VOLUME) * gain
             src = samples[path]
             # pitch: play the file faster or slower (resampled), like a tape
             m = max(1, int(len(src) / pitch))
@@ -343,10 +359,25 @@ def build(rounds, fps, first_frame, n_frames, seed=4):
                                 "family": fam, "file": os.path.basename(path), "pitch": round(pitch, 4),
                                 "volume": round(vol, 3), "kind": kind, "chops_per_s": round(cps, 1),
                                 "cuts_per_s": round(cut_cps, 1), "short": m == short, "round": rd["round"]})
+        sf = rounds_plan.scrape_frames(rd) if SCRAPE in lib else None
+        if sf:                                           # the ending scrape: one soft push
+            down, done, _ = sf
+            src = samples[lib[SCRAPE][0]]
+            n = min(len(src), int(((done - down) / fps + 0.25) * SR))
+            seg = src[:n] * SCRAPE_GAIN
+            fo = min(n, int(0.3 * SR))
+            seg[-fo:] *= np.linspace(1, 0, fo) ** 2
+            s0 = round((down - first_frame) / fps * SR)
+            if 0 <= s0 < len(x):
+                seg = seg[:len(x) - s0]
+                x[s0:s0 + len(seg)] += seg
+                log["scrape"] = {"frame": down, "time_s": round(s0 / SR, 5), "length_s": round(len(seg) / SR, 3),
+                                 "file": os.path.basename(lib[SCRAPE][0]), "round": rd["round"]}
     return x[:int(round(n_frames / fps * SR))], log
 
 
-def place(scene, strips, rounds, fps, profile_name, first_frame=1, out_dir=None, n_frames=None, seed=4):
+def place(scene, strips, rounds, fps, profile_name, first_frame=1, out_dir=None, n_frames=None, seed=4,
+          flat_family=None):
     """Builds and masters the soundtrack, writes soundtrack.wav and lays it under the video.
     Returns the log (None if the library is empty: the video is then silent)."""
     lib = library()
@@ -354,7 +385,7 @@ def place(scene, strips, rounds, fps, profile_name, first_frame=1, out_dir=None,
         print("[audio] no v4 sounds in library/sounds yet: the video is silent", flush=True)
         return None
     n_frames = n_frames or (max(rd["end"] for rd in rounds) - first_frame + 1)
-    dry, log = build(rounds, fps, first_frame, n_frames, seed)
+    dry, log = build(rounds, fps, first_frame, n_frames, seed, flat_family)
     wet, stats = master(dry)
     log.update(stats)
     path = os.path.join(out_dir or PROJECT, "soundtrack.wav")
@@ -422,6 +453,18 @@ def check(log, rounds, mp4=None, fps=30, window=None):
             ok &= top <= MAX_CPS + 0.01
             detail.append(f"round {rd['round']}: {len(hs)} chops, up to {top:.0f} a second")
     res.append(("AUDIO chop speed", ok, "; ".join(detail)))
+    if log.get("flat_family"):
+        wrong = [h for h in log["hits"] if (h["kind"] == "H") != (h["family"] == log["flat_family"])]
+        nh = sum(1 for h in log["hits"] if h["kind"] == "H")
+        res.append(("AUDIO flat cuts", not wrong, f"{nh} flat strokes use {log['flat_family']}; lengthwise and "
+                    "cross cuts keep the wood chop/tick" if not wrong else f"{len(wrong)} hits use the wrong sound"))
+    want_scrape = [rd for rd in rounds if rounds_plan.scrape_frames(rd)
+                   and (window is None or window[0] <= rounds_plan.scrape_frames(rd)[0] <= window[1])]
+    if want_scrape and SCRAPE in library():
+        sc = log.get("scrape")
+        ok = bool(sc) and sc["frame"] == rounds_plan.scrape_frames(want_scrape[0])[0]
+        res.append(("AUDIO ending scrape", ok, f"soft scrape from frame {sc['frame']} for {sc['length_s']} s"
+                    if ok else "no scrape sound where the knife scrapes"))
     y = None
     if log.get("soundtrack") and os.path.exists(log["soundtrack"]):
         with wave.open(log["soundtrack"]) as w:

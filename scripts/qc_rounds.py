@@ -108,7 +108,7 @@ def _tag_checks(movie, frames_dir, first, last, full):
 
 
 def check(out_dir, rounds, rows, hits, frames_dir, first, last, mp4, full, audio_log=None, whole_video=None,
-          knife_problems=None):
+          knife_problems=None, powder=None):
     import rounds_plan
     res = []
 
@@ -129,6 +129,15 @@ def check(out_dir, rounds, rows, hits, frames_dir, first, last, mp4, full, audio
     else:
         add("KNIFE position", not knife_problems, "never floats above the object, handle never touches it, blade and cut point in frame on every cut"
             if not knife_problems else "; ".join(knife_problems))
+    # the powder stays where it falls and moves only during the ending scrape (checked before
+    # rendering on every frame of the powder rounds, rounds.py; 22 Nov 2026)
+    if powder is None:
+        if any(rd.get("look") in ("grains", "fine", "powder") for rd in rounds):
+            res.append(("POWDER stays where it falls", None, "skipped: the picture was reused, the powder was not re-checked"))
+    elif powder["checked"]:
+        add("POWDER stays where it falls", not powder["problems"],
+            "only grows where it lands; moves only during the ending scrape" if not powder["problems"]
+            else "; ".join(powder["problems"]))
     wrong = []
     for row in rows[first - 1:last]:
         rd = next(r for r in rounds if r["round"] == row["round"])

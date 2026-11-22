@@ -28,3 +28,6 @@ f_[0-9]*.png
 .DS_Store
 __pycache__/
 *.pyc
+
+# the sound library is kept, WAV files included (22 Nov 2026)
+!library/sounds/*.wav
