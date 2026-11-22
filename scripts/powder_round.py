@@ -457,10 +457,36 @@ class PowderRound:
             out.append((ev["pos"][j][vis], rot[vis], ev["sc"][vis], ev["gcol"][vis]))
         return out
 
+    def _ridge_trickle(self, f):
+        """A round that ends as a ridge (no scrape): after its last cut a few crumbs keep rolling
+        off the ridge's edges and come to rest just beside it, so the end of the round is never
+        a frozen picture (23 Nov 2026: #003 v4 held still for 48 frames and failed qc)."""
+        start = self.cross[-1] + LAND + 2
+        if f < start:
+            return []
+        out_P, out_r, out_s, out_c = [], [], [], []
+        pick = self.lam_final / self.lam_final.sum()
+        for fe in range(start, f + 1):
+            rng = np.random.default_rng(self.seed * 6007 + fe)
+            n = TRICKLE_PER_FRAME * 2
+            x = rng.choice(self.gx, n, p=pick)
+            side = rng.choice([-1.0, 1.0], n)
+            r0, r1 = rng.uniform(0.7, 0.9, n), rng.uniform(1.0, 1.2, n)
+            k = min(1.0, (f - fe) / 12.0)
+            k = k * (2 - k)                                         # rolls out, slowing to a stop
+            r = r0 + (r1 - r0) * k
+            y = side * self.Wr * r
+            z = self.floor(f, x, y) + self.fall_grain * 0.5
+            out_P.append(np.stack([x, y, z], 1))
+            out_r.append(rng.uniform(0, 2 * math.pi, (n, 3)) + (r - r0)[:, None] * 40)
+            out_s.append(rng.uniform(0.7, 1.15, n))
+            out_c.append(rng.choice([0.05, powder.shares(self.look)[0] + 0.02, 0.95], n, p=powder.shares(self.look)))
+        return [(np.concatenate(out_P), np.concatenate(out_r), np.concatenate(out_s), np.concatenate(out_c))]
+
     def _trickle(self, f):
         """After the scrape: a few grains roll down the cone's slopes and come to rest at the foot."""
         if not self.sf:
-            return []
+            return self._ridge_trickle(f)
         start = self.sf[1] + 4
         if f < start:
             return []
