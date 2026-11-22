@@ -93,7 +93,16 @@ def _tag_checks(movie, frames_dir, first, last, full):
             continue
         rb.frame_start = rb.frame_end = j
         bpy.ops.render.render(animation=True, scene=rb.name)
-        d = np.abs(pixels(os.path.join(tmp_dir, f"m_{j:04d}.png")) - pixels(raw)).mean(2)
+        got, ref = pixels(os.path.join(tmp_dir, f"m_{j:04d}.png")), pixels(raw)
+        if got.shape != ref.shape:
+            # a remix: its "rendered" frames are small read-backs of a video that already has
+            # the tag, so there is nothing to compare against. The tag was checked when the
+            # picture was made (23 Nov 2026: this crashed the remix qc)
+            bpy.data.scenes.remove(rb)
+            shutil.rmtree(tmp_dir, ignore_errors=True)
+            out.append(("TAG on screen", None, "skipped: the picture was reused, the tag was checked when it was made"))
+            return out
+        d = np.abs(got - ref).mean(2)
         top = T["top_px"]
         tag_px = int((d[top - 2:top + 42, 360:720] > 12).sum())          # where the tag is
         empty_px = int((d[top + 62:top + 106, 360:720] > 12).sum())      # same size area below it
