@@ -194,16 +194,25 @@ Gate: one full video (72 to 75 s, six rounds) passes every check and I would pos
   5. **#004 chalk: previews done** (`output/previews/004_chalk/`, material v3 after 2 fixes; the cut faces still read a little smooth). **Full render skipped:** it needs about 7.5 GB (4.4 GB of frames plus 3 GB spare), and only 5.8 GB was free (macOS update files outside the project).
   6. `POSTING.md` (captions) and `MORNING.md` (night report) written.
 
+- 22 Nov 2026 (morning, your answers):
+  1. **Video #001 posted version: `output/2026-11-21/001_soap_vs_1000_cuts_tag.mp4`** (with the @infiniteobjectlab tag, 2,108 frames, 70.3 s). This is the one that was posted. The untagged `001_soap_vs_1000_cuts.mp4` was deleted at your request.
+  2. Spotify cache cleared: **19.1 GB free**. #004 chalk unblocked.
+  3. **Chalk cut faces fixed:** layered inside materials never got their grain (materials.py only added it when every layer had the same colour), so chalk cut faces rendered flat. Fixed; chalk v4 uses the kinetic-sand grain system, finer and chalkier. preview_b checked (reads as chalk), and the full #004 render started.
+  4. **Covers:** now a frame from the 1,000 round with the knife, the bar and the pile in view (`covers.py` picks it from the cut log). #002 and #003 covers remade; the old frame-1 and powder-pile covers were deleted.
+  5. **POSTING.md** rewritten in your caption format.
+  6. **#003 chocolate v2 (a real chocolate bar):** crisp block (roundness 0.06, edges round off over about 1 mm), 6 x 4 pressed squares on top with bevels and grooves, true satin finish, lighter matte cut faces with fine texture and tiny edge chips. Previews in `output/previews/003_chocolate_v2/` (a, b, c), **waiting for your approval**. New physics was needed (a new shape): rounds 1 to 3 are done and saved; round 4 still needs about 85 min, once, before the full render.
+
 ## Next
 
-1. **Your decisions in MORNING.md:** free about 2 GB, the chalk cut-face look, the caption format.
-2. Render #004 chalk: `produce.py -- recipes/queue/004_chalk.json --full --out output/2026-11-22/004_chalk_vs_1000_cuts_files` (add `--resume` after any interruption), then `covers.py`.
-3. Post videos #001, #002 and #003 (captions in POSTING.md).
-4. Update the master brief (the Claude doc) to match CLAUDE.md (tag, resume).
+1. **Your approval:** chocolate v2 previews (`output/previews/003_chocolate_v2/`).
+2. Then the full #003 v2 render: about 85 min of new physics for round 4 plus about 2 h of rendering, saved as `003_chocolate_vs_1000_cuts_v2.mp4`. The current #003 video is kept until you approve v2.
+3. Finish #004 chalk (rendering now): qc, cleanup, cover.
+4. Post videos #002, #003 and #004 (captions in POSTING.md).
+5. Update the master brief (the Claude doc) to match CLAUDE.md (tag, resume, covers).
 
 ## Blocked
 
-- #004 full render: needs about 7.5 GB free; 5.9 GB now (22 Nov 2026)
+- Nothing
 
 ## Measurements
 
