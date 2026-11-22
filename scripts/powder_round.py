@@ -156,12 +156,18 @@ class PowderRound:
         # at most about a third of the object's height, crumbs splayed out to the sides
         self.Wr = W / 2 + 0.35 * max(W, H)
         self.peak = RIDGE_HEIGHT * H
-        self.kern = max(0.003, 0.25 * H)                    # and spill a little to the right
+        self.kern = min(max(0.003, 0.25 * H), 0.006)       # and spill a little to the right (at most 6 mm:
+                                                            # the onion's 1.7 cm ran the ridge out of frame)
         self.sf = rounds_plan.scrape_frames(rd)
         a, b, H0 = powder.mound_size(bar_volume * self.look["bulk"])
+        ridge_left, ridge_right = self.face_x(C), X / 2 + 3 * self.kern
+        # the cone is gathered from the ridge, so it is never much longer than the ridge (a big
+        # round object's full-volume cone was 12.8 cm wide and ended half out of frame)
+        cap = 0.55 * (ridge_right - ridge_left)
+        if a > cap:
+            a, b, H0 = a * cap / a, b * cap / a, H0 * cap / a
         self.a, self.b, self.H0 = a, b, H0
         self.sy = max(1.0, 1.05 * self.Wr / b)              # the cone is at least as wide as the ridge
-        ridge_left, ridge_right = self.face_x(C), X / 2 + 3 * self.kern
         x_lo, x_hi, y_hi = ridge_left - 0.006, X / 2 + 6 * self.kern, self.Wr * 1.12
         if self.sf:
             # the push starts just left of the ridge and stops where the finished cone's far
