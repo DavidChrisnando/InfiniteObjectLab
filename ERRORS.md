@@ -93,3 +93,7 @@ Problems we hit and how we fixed them. Newest at the bottom.
 ## 22 Nov 2026: not enough disk for #004 chalk
 - **What happened:** free space fell from 9 GB to 5.8 GB during the #003 render, while the project stayed at about 0.6 GB (macOS update snapshot `MSUPrepareUpdate`, outside the project). A full video needs about 4.4 GB of frames plus 3 GB spare.
 - **Fix:** none tonight. The #004 render was skipped per the disk rule. Freeing about 2 GB (installing the macOS update, or clearing Spotify's cache) unblocks it.
+
+## 23 Nov 2026: onion preview crashed at the powder round
+- **What happened:** at 12:42 AM the 005_onion stills run stopped while setting up round 5: `powder.py` line 125, `shell, cream, mint = _layer_colors(recipe)`, "too many values to unpack (expected 3)". The onion's inside has 22 rings (in 3 colours); the powder code assumed exactly 3 layers. Rounds 1 to 4's physics had already finished and was cached, so nothing was lost but the stills.
+- **Fix:** `_layer_colors` takes the distinct inside colours from the outside in; with more than 3 it keeps the outermost plus the two that fill most of the inside (by volume), with fewer it repeats the last. A recipe can also set `material.powder_colors`. Every recipe checked: all others give exactly the same colours as before; the onion gets skin, purple edge, pale flesh (its shares 12/28/60 were written for that order).
