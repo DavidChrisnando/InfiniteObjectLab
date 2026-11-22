@@ -1,64 +1,35 @@
-# Morning report: 22 Nov 2026
+# Morning report: 23 Nov 2026
 
 Nothing was posted anywhere. The Mac was kept awake with caffeinate all night.
 
-## Videos
+## Videos finished tonight
 
-| Video | Status | qc | File |
-| --- | --- | --- | --- |
-| #002 Kinetic Sand Block vs 1,000 Cuts | **Done** | **PASS, 29/29** (incl. the 2 new tag checks) | `output/2026-11-22/002_kinetic_sand_vs_1000_cuts.mp4` (70.3 s, 52 MB) |
-| #003 Chocolate Bar vs 1,000 Cuts | **Done** | **PASS, 29/29** | `output/2026-11-22/003_chocolate_vs_1000_cuts.mp4` (70.3 s, 45 MB) |
-| #004 Chalk Block vs 1,000 Cuts | **Skipped: not enough disk space** (previews done) | n/a | not rendered |
+| Video | qc | File |
+| --- | --- | --- |
+| #003 Chocolate Bar v4 (powder stays where it falls) | **PASS, every check** | `output/2026-11-23/003_chocolate_vs_1000_cuts_v4.mp4` (71.2 s, 46 MB) + `_cover.jpg` |
+| #005 Red Onion | **PASS, every check** | `output/2026-11-23/005_onion_vs_1000_cuts.mp4` (71.2 s) + `_cover.jpg` |
+| #006 Lime | **PASS, every check** | `output/2026-11-23/006_lime_vs_1000_cuts.mp4` (71.2 s) + `_cover.jpg` |
 
-Each finished video has two covers next to it: `*_cover.jpg` (frame 1, the brief's cover) and `*_cover_end.jpg` (the final powder pile).
+v3 of the chocolate is kept (`output/2026-11-22/003_chocolate_vs_1000_cuts_v3.mp4`) until you approve v4. All three new videos have their captions in POSTING.md.
 
-**#002:** the restart stopped it at frame 1,407 of 2,108. Every saved frame was complete, so it resumed from frame 1,408 instead of starting over (saved about 75 minutes).
+## Not done
 
-**#003 chocolate:** previews in `output/previews/003_chocolate/`. The first version read as caramel or terracotta clay (too orange and too light). Fix 1 made it a darker, less orange milk chocolate with a stronger satin sheen, which reads as chocolate at phone size. The cocoa finale is dark brown, matte and has no sparkle.
+- **#007 orange and #008 tomato: no time left.** Each full video takes about 2 hours to render. The fixes below (and a re-render of #003 v4) used the first part of the night. The orange recipe is written (`recipes/queue/007_orange.json`, built from the lime: orange pore-textured peel, thick white pith, 11 juicy segments) but has no previews yet and needs about 1 hour of new physics. The tomato needs new code (seed pockets with jelly, a stem) and was not started.
 
-## Skipped: #004 chalk full render
+## What I fixed tonight
 
-- A full video needs about **4.4 GB of frames** (measured on #002) plus your 3 GB spare: about **7.5 GB**.
-- Free space after #003 was **5.8 GB**. It dropped from 9 GB during the night while the project stayed at about 0.6 GB. The space went **outside the project**: macOS is preparing a system update (snapshot `MSUPrepareUpdate`), which is probably also what restarted the Mac last night. I didn't touch anything outside the project.
-- Everything deletable inside the project came to about 0.03 GB, so I skipped the render as your rule says.
-- **To render it:** free about 2 GB (or let the macOS update install), then I run one command (below).
+1. **Powder look (job 1, two tries).** The ridge is now low (at most about 28% of the object's height), wide, crumbly and ragged, with loose grains and no imprint of the object. During the scrape a pile pressed against the blade grows into the cone over the whole push. Test clip and stills: `output/tests/powder_fix/` (qc PASS). Checked frame by frame: the ridge never slides, the scrape is smooth, the cone ending is clean.
+2. **Round 5 froze for 1.6 s** after its last cut (the new ridge had nothing moving), so #003 v4's first full render failed qc. Fix: crumbs keep rolling off the ridge. Rather than render the whole video again (2 hours), only frames 1,530 to 1,593 were re-rendered and put back in (new `scripts/patch.py`); the whole video then passed qc.
+3. **Frame 0 for round objects:** the knife now hovers with its silver face angled above the object (it read as a black bar). For a few frames before each round's first cut the upright blade still passes through its usual dark pose.
+4. **Onion crash** (22 rings in 3 colours broke the powder colours), **lime cut count** (the knife missed 63 flat cuts on round objects), **onion crash at frame 1,998** (its root end leaves no piece): all fixed, see ERRORS.md.
+5. **Round objects' piles stay in frame:** round 4's heaps (23,500 tiny cubes) spilled off the right edge. The camera's one planned move now pulls back and pans a little right (onion 20 cm, lime 16.5 cm); frame 0 is unchanged.
 
-## Chalk previews (`output/previews/004_chalk/`)
+## What I need you to decide
 
-Two fixes made, per your limit:
-1. v1 was washed out (pale foam or ice). Fix 1 gave it a deeper, saturated sky blue.
-2. The cut faces looked too smooth. Fix 2 gave them a coarser grain.
+1. **Approve #003 chocolate v4** (or keep v3). If you approve it, I delete v3 and its cover.
+2. **Pick the flat-cut sound: A, B or C.** 6-second excerpts of a slow and a fast flat pass (`output/tests/flat_cut_sound/option_X_round3.mp4` and `_round5.mp4`, plus `current_tick_*.mp4` to compare) and full #002 versions (`002_option_X.mp4`). All three pass qc. Once you pick, I re-mix every video without re-rendering.
+3. **Approve each new video before posting:** #003 v4, #005 onion, #006 lime.
 
-Verdict after fix 2:
-- **Colour and both piles pass:** the round 3 pile reads as blue chalk cubes, and the finale as blue chalk dust.
-- **Cut faces still read a little smooth** (more foam board than powdery chalk), so it's not quite chalk yet.
-- **No real dust puff:** landing cubes leave chalk crumbs on the board, but there's no airborne puff. That needs a new effect, which I didn't want to add untested overnight.
+Free disk space now: **9.8 GB** (nothing had to be deleted for space tonight; the disk check passed before every full render).
 
-## What was deleted
-
-- #002 and #003 frames: automatic cleanup after each video passed qc (about 4.4 GB each, freed again after each video)
-- Spare soundtrack.wav files for #002 and #003 (13 MB each), as was done for #001
-- #002's first-run log
-- Preview leftovers (frames, scene files)
-
-Nothing on the keep list was touched.
-
-## Free disk space now
-
-**5.9 GB.**
-
-## Also new overnight
-
-- **@infiniteobjectlab tag** on every video, just under the CUTS number, plus 2 qc checks for it.
-- **`--resume`** for interrupted renders.
-- **`scripts/covers.py`** makes the two cover stills.
-- **Close-up option for preview stills** (`--stills 112c`).
-- **POSTING.md** has captions for #002, #003 and #004.
-
-## For you to decide
-
-1. **Free about 2 GB for #004.** Install the pending macOS update, or clear Spotify's cache (3.5 GB, in Spotify's settings). Then tell me "render #004" (it takes about 2 h 10 min).
-2. **The chalk cut faces:** OK as they are, or should I try a dustier, chalkier cut face first? And do you want a real dust puff when cubes land? That's a new effect, about one session of work.
-3. **Captions:** your message was cut off after `TikTok and Instagram: "1 [object]`, and video #1's caption isn't saved anywhere in the project. Please check the format in POSTING.md, or paste the full instruction and I'll redo them.
-
-Also: `output/2026-11-21/001_soap_vs_1000_cuts_tag.mp4` (77 MB) was made at 01:15 last night and isn't mentioned in any note. I've kept it, since it may be a tagged version of #001. Tell me if it can go.
+Every video was checked by me before its full render (previews in `output/previews/005_onion/` and `006_lime/`) and after it (frames read back from the finished MP4: frame 0, the piles, the ridge, the scrape and the cone).

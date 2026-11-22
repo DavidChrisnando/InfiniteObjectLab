@@ -226,11 +226,14 @@ Gate: one full video (72 to 75 s, six rounds) passes every check and I would pos
 
 - 23 Nov 2026 (early morning): **#005 red onion done**: `output/2026-11-23/005_onion_vs_1000_cuts.mp4` (71.2 s) + `_cover.jpg`, qc PASS on every check. The first render crashed at frame 1,998 (the onion's flattened root end: its last cut leaves no piece); fixed and resumed from the saved frames. Camera: opens at 10.7 cm, pulls back to 20 cm and pans 1.5 cm right during round 1 so round 4's heap stays in frame.
 
+- 23 Nov 2026 (morning): **#006 lime done**: `output/2026-11-23/006_lime_vs_1000_cuts.mp4` (71.2 s) + `_cover.jpg`, qc PASS on every check. Camera: opens at 9.4 cm, pulls back to 16.5 cm and pans 0.3 cm right.
+
 ## Next
 
-1. Onion and lime previews (`output/previews/005_onion/`, `output/previews/006_lime/`): rendering now, with their rounds 2 to 4 physics for the first time. Check them, then **your approval** before any full render.
-2. Post #002 and #003 (captions in POSTING.md).
-3. Next objects after onion and lime: see "Plan: real objects" below.
+1. Your approvals: #003 chocolate v4 (then delete v3), #005 onion, #006 lime. Then post #002 and the approved ones (captions in POSTING.md).
+2. Your pick of the flat-cut sound (A, B or C), then re-mix every video with `remix.py --flat-cut hslice_x` (no re-rendering) and set `"flat_cut_sound"` in the recipes.
+3. #007 orange: recipe ready (`recipes/queue/007_orange.json`); previews (about 1 h of new physics), then the full render.
+4. #008 tomato: needs new code (seed pockets with jelly, a stem), then previews.
 
 ## Blocked
 
