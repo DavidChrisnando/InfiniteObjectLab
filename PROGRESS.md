@@ -202,13 +202,21 @@ Gate: one full video (72 to 75 s, six rounds) passes every check and I would pos
   5. **POSTING.md** rewritten in your caption format.
   6. **#003 chocolate v2 (a real chocolate bar):** crisp block (roundness 0.06, edges round off over about 1 mm), 6 x 4 pressed squares on top with bevels and grooves, true satin finish, lighter matte cut faces with fine texture and tiny edge chips. Previews in `output/previews/003_chocolate_v2/` (a, b, c), **waiting for your approval**. New physics was needed (a new shape): rounds 1 to 3 are done and saved; round 4 still needs about 85 min, once, before the full render.
 
+- 22 Nov 2026 (evening): **Chocolate v3, a real chocolate bar** (`recipes/queue/003_chocolate_v3.json`, from the new `recipes/templates/slab_base.json`). Previews in `output/previews/003_chocolate_v3/` (a to d, `preview_clip.mp4` with sound, qc PASS on all 22 checks, and `preview_b_vs_reference.png`). **Waiting for your approval.**
+  - The bar: 8 x 4 tapered squares with bevelled tops, pressed rectangles and grooves (objects.py `chocolate_slab`), 9.2 x 4.6 x 1 cm. Round 1 cuts exactly along the grooves: 32 squares that slide apart and stay upright.
+  - Size limit found: when the knife lies along the bar, its handle starts about 50 mm from the centre, so objects must stay under about 9.4 cm long. At 13.6 cm the handle passed through the bar on every lengthwise cut. New permanent check `handle_gaps`.
+  - Slicer fix: a cut cell holding separate bits (two squares' tops over a groove) is now split into separate pieces. Before, 81 of round 2's pieces were two bits glued by an invisible bridge.
+  - Knife qc: knife problems have their own list, appear in the qc report as "KNIFE position", stop the run before rendering, and show as SKIP when a picture is reused (remix).
+  - Physics for this bar: done once (about 21 min) and saved. The full render now needs **about 2 h 10 min**, with no new physics.
+  - Open issue: at the scene's camera distance the 9.2 cm bar fills about a quarter of the frame width; the reference's object fills about three quarters.
+  - Chalk cylinder work paused. The chocolate v2 render was stopped before any frames (its rounds 1 to 3 physics are in output/cache).
+
 ## Next
 
-1. **Your approval:** chocolate v2 previews (`output/previews/003_chocolate_v2/`).
-2. Then the full #003 v2 render: about 85 min of new physics for round 4 plus about 2 h of rendering, saved as `003_chocolate_vs_1000_cuts_v2.mp4`. The current #003 video is kept until you approve v2.
-3. Finish #004 chalk (rendering now): qc, cleanup, cover.
-4. Post videos #002, #003 and #004 (captions in POSTING.md).
-5. Update the master brief (the Claude doc) to match CLAUDE.md (tag, resume, covers).
+1. **Your approval of chocolate v3**, and your call on the object size in the frame (see the evening entry).
+2. Then the full #003 v3 render (about 2 h 10 min, physics already saved), qc, cleanup, cover, POSTING.md; delete the old #003 video and its cover once v3 passes.
+3. Next objects: see "Plan: real objects" below.
+4. Post #002 (and #003 once done).
 
 ## Blocked
 
