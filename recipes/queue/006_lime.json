@@ -80,11 +80,12 @@
         "aim_z_cm": 2.6,
         "aim_x_cm": 0.0,
         "pull_back": {
-            "to_width_cm": 14.0,
+            "to_width_cm": 16.5,
             "frames": [
                 30,
                 93
-            ]
+            ],
+            "to_aim_x_cm": 0.3
         },
         "knife_start": {
             "tilt_deg": -45,

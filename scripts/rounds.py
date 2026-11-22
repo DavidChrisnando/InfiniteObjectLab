@@ -1180,18 +1180,26 @@ def main():
         # the video. Same angle and lighting throughout.
         f0, f1 = pb["frames"]
         d1 = pb["to_width_cm"] / 100 / (36 * (1080 / 1920) / cam.data.lens)
-        start = cam.location.copy()
-        for f, dd in ((f0, dist), (f1, d1)):
-            cam.location = (aim.location.x + dd * math.cos(elev) * math.sin(yaw),
+        # optional pan in the same move (23 Nov 2026): camera and aim slide together along x, so
+        # the angle never changes; round objects' heaps lie right of centre (pieces tip right)
+        pan = pb.get("to_aim_x_cm", cs.get("aim_x_cm", 0)) / 100 - aim.location.x
+        start, ax0 = cam.location.copy(), aim.location.x
+        for f, dd, px in ((f0, dist, 0.0), (f1, d1, pan)):
+            cam.location = (ax0 + px + dd * math.cos(elev) * math.sin(yaw),
                             aim.location.y - dd * math.cos(elev) * math.cos(yaw),
                             aim.location.z + dd * math.sin(elev))
             cam.keyframe_insert("location", frame=f)
+            if pan:
+                aim.location.x = ax0 + px
+                aim.keyframe_insert("location", frame=f)
         import animate
-        for fc in animate._fcurves(cam.animation_data.action):
-            for kp in fc.keyframe_points:
-                kp.interpolation = "SINE"
-                kp.easing = "EASE_IN_OUT"
-        cam.location = start
+        for ob in (cam, aim):
+            if ob.animation_data and ob.animation_data.action:
+                for fc in animate._fcurves(ob.animation_data.action):
+                    for kp in fc.keyframe_points:
+                        kp.interpolation = "SINE"
+                        kp.easing = "EASE_IN_OUT"
+        cam.location, aim.location.x = start, ax0
 
     if not rounds:                      # heaps only (e.g. --rounds "" --heaps 4,5,6)
         import powder
@@ -1474,12 +1482,15 @@ def main():
         # bar's freshest cross-cut face at that frame (material previews, 22 Nov 2026)
         home = (cam.location.copy(), aim.location.copy(), cam.data.lens)
         cam_action = cam.animation_data.action if cam.animation_data else None
+        aim_action = aim.animation_data.action if aim.animation_data else None
         for item in args.stills.split(","):
             close = item.endswith("c")
             f = int(item.rstrip("c"))
             cam.location, aim.location, cam.data.lens = home[0].copy(), home[1].copy(), home[2]
             if cam.animation_data:                 # a planned pull-back: the close-up holds still
                 cam.animation_data.action = cam_action if not close else None
+            if aim.animation_data:
+                aim.animation_data.action = aim_action if not close else None
             if close:
                 done = [c for rd in rounds for c in rd["cut_list"] if c["kind"] == "X" and c["frame"] <= f
                         and rd["start"] <= f <= rd["end"]]
@@ -1497,6 +1508,8 @@ def main():
         cam.location, aim.location, cam.data.lens = home
         if cam.animation_data:
             cam.animation_data.action = cam_action
+        if aim.animation_data:
+            aim.animation_data.action = aim_action
         print(f"[rounds] stills saved in {out_dir}", flush=True)
         return
     a, b = (1, total_frames)
