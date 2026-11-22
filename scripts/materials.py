@@ -150,6 +150,77 @@ def outer_from_recipe(name, spec):
         b.inputs["Subsurface Scale"].default_value = 0.2
     if spec.get("grain"):
         add_grain(mat, spec["grain"])
+    if spec.get("pressed_squares"):
+        add_pressed_squares(mat, spec["pressed_squares"])
+    return mat
+
+
+def add_pressed_squares(mat, p):
+    """A chocolate bar's top (22 Nov 2026): a grid of pressed squares, each with a small
+    bevel, thin darker grooves between them. Drawn as shading (colour + bump on both the
+    base and the satin coat, so the coat catches soft highlights along every square's edge),
+    pinned to each piece's "rest" position so a cut cube keeps its bit of the pattern.
+        "pressed_squares": {"nx": squares along the bar, "ny": across, "size": [X, W] (m),
+                            "top_z": bar height (m), "groove_mm", "bevel_mm", "depth_mm",
+                            "groove_dark": how much darker the grooves are (0..1)}
+    Only the top face gets it (it fades out over the top 1.5 mm of the sides)."""
+    nt = mat.node_tree
+    b = _bsdf(mat)
+
+    def M(op, x, y=None):
+        n = nt.nodes.new("ShaderNodeMath")
+        n.operation = op
+        for i, v in enumerate((x, y)):
+            if v is None:
+                continue
+            if isinstance(v, (int, float)):
+                n.inputs[i].default_value = v
+            else:
+                nt.links.new(v, n.inputs[i])
+        return n.outputs[0]
+    X, W = p["size"]
+    top = p["top_z"]
+    sx, sy = X / p.get("nx", 6), W / p.get("ny", 4)
+    groove, bevel = p.get("groove_mm", 1.0) / 1000, p.get("bevel_mm", 1.2) / 1000
+    attr = nt.nodes.new("ShaderNodeAttribute")
+    attr.attribute_name = "rest"
+    sep = nt.nodes.new("ShaderNodeSeparateXYZ")
+    nt.links.new(attr.outputs["Vector"], sep.inputs[0])
+
+    def edge_dist(coord, origin, step):
+        u = M("FRACT", M("DIVIDE", M("SUBTRACT", coord, origin), step))
+        return M("MULTIPLY", M("MINIMUM", u, M("SUBTRACT", 1.0, u)), step)     # metres to the nearest groove
+    d = M("MINIMUM", edge_dist(sep.outputs["X"], -X / 2, sx), edge_dist(sep.outputs["Y"], -W / 2, sy))
+    # 0 in the groove, rising over the bevel, 1 on the square's flat top
+    h = M("MINIMUM", M("MAXIMUM", M("DIVIDE", M("SUBTRACT", d, groove / 2), bevel), 0.0), 1.0)
+    h = M("MULTIPLY", M("MULTIPLY", h, h), M("SUBTRACT", 3.0, M("MULTIPLY", h, 2.0)))    # smooth shoulder
+    on_top = nt.nodes.new("ShaderNodeMapRange")
+    on_top.inputs["From Min"].default_value, on_top.inputs["From Max"].default_value = top - 0.0015, top - 0.0003
+    nt.links.new(sep.outputs["Z"], on_top.inputs["Value"])
+    w = on_top.outputs["Result"]
+    height = M("MULTIPLY", h, w)
+    # grooves a little darker (they get less light in real life)
+    dark = M("SUBTRACT", 1.0, M("MULTIPLY", M("SUBTRACT", 1.0, height), M("MULTIPLY", w, p.get("groove_dark", 0.3))))
+    mul = nt.nodes.new("ShaderNodeMix")
+    mul.data_type = "RGBA"
+    mul.blend_type = "MULTIPLY"
+    mul.inputs["Factor"].default_value = 1.0
+    mul.inputs[6].default_value = b.inputs["Base Color"].default_value[:]
+    if b.inputs["Base Color"].is_linked:
+        nt.links.new(b.inputs["Base Color"].links[0].from_socket, mul.inputs[6])
+    comb = nt.nodes.new("ShaderNodeCombineColor")
+    for i in range(3):
+        nt.links.new(dark, comb.inputs[i])
+    nt.links.new(comb.outputs[0], mul.inputs[7])
+    nt.links.new(mul.outputs[2], b.inputs["Base Color"])
+    bump = nt.nodes.new("ShaderNodeBump")
+    bump.inputs["Strength"].default_value = 1.0
+    bump.inputs["Distance"].default_value = p.get("depth_mm", 1.2) / 1000
+    nt.links.new(height, bump.inputs["Height"])
+    if b.inputs["Normal"].is_linked:
+        nt.links.new(b.inputs["Normal"].links[0].from_socket, bump.inputs["Normal"])
+    nt.links.new(bump.outputs["Normal"], b.inputs["Normal"])
+    nt.links.new(bump.outputs["Normal"], b.inputs["Coat Normal"])   # the satin coat follows the squares too
     return mat
 
 
