@@ -564,7 +564,13 @@ def knife_keys(knife, rounds, size, roundness=0.3):
     y_in = W / 2 + 0.004
     zd = lambda z: flat_draw_z(z, H)
     y_out = lambda z: -bar_half_width(zd(z), size, roundness) - 0.001
-    y_back = lambda z: min(bar_half_width(zd(z), size, roundness) - BLADE_BODY, y_out(z) + 0.004)
+    # (23 Nov 2026) near the top and bottom of a round object the slice is narrower than the
+    # blade's body, and "keep the whole blade inside" put the back position in FRONT of the
+    # out position: the stroke ran backwards and the cut counter missed it (lime: 63 flat
+    # cuts). Every stroke now moves at least 2 mm forward; the blade's back pokes out behind
+    # a narrow slice, as a real one would.
+    y_back = lambda z: max(min(bar_half_width(zd(z), size, roundness) - BLADE_BODY, y_out(z) + 0.004),
+                           y_out(z) + 0.002)
     # lengthwise strokes in the very fast rounds: between strokes the edge comes up to the
     # soap's real (rounded) top at that plane, never above it
     v_top = lambda y: (soap_top(KNIFE_X_ALONG * 0, y, size, roundness) or H * 0.5) - 0.0003
@@ -1304,9 +1310,16 @@ def main():
     extra = range(int(args.frames.split("-")[0]), int(args.frames.split("-")[1]) + 1) if args.frames else None
     gaps = flat_pass_gaps(knife, rounds, size, frames=extra, roundness=roundness)
     def up_to_last_flat_cut(f):
+        # the flat pass always; a test clip's lengthwise pass only in the very fast rounds,
+        # where the edge comes up only to the top between strokes. In slower rounds the knife
+        # lifts between lengthwise strokes like a real hand (23 Nov 2026: the lime's round 1
+        # clip was stopped for that, while the full video's check, rightly, allowed it)
         r = next(r for r in rounds if r["start"] <= f <= r["end"])
         hs = [c["frame"] for c in r["cut_list"] if c["kind"] == "H"]
-        return bool(hs) and f <= max(hs)
+        vs = [c["frame"] for c in r["cut_list"] if c["kind"] == "V"]
+        if not hs or f > max(hs):
+            return False
+        return f > max(vs or [0]) or r["mean_interval"] < 2
     gaps = [(f, g) for f, g in gaps if up_to_last_flat_cut(f)]
     print("[rounds] knife height check: " + ("the blade is never above the bar's top on any checked frame"
           if not gaps else f"the blade is above the bar on {len(gaps)} frames, first {gaps[:5]} (frame, mm)"), flush=True)
