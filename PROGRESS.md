@@ -224,6 +224,8 @@ Gate: one full video (72 to 75 s, six rounds) passes every check and I would pos
   - Flat-cut sound options A, B, C ready in `output/tests/flat_cut_sound/` (not chosen; all videos still use the v4 tick).
   - Sphere family: frame 0 knife pose fixed (silver blade angled above the object); onion powder-colour crash fixed; lime's missed flat cuts fixed (every flat stroke 4 mm); ridge spill and cone size capped so big round objects' powder stays in frame.
 
+- 23 Nov 2026 (early morning): **#005 red onion done**: `output/2026-11-23/005_onion_vs_1000_cuts.mp4` (71.2 s) + `_cover.jpg`, qc PASS on every check. The first render crashed at frame 1,998 (the onion's flattened root end: its last cut leaves no piece); fixed and resumed from the saved frames. Camera: opens at 10.7 cm, pulls back to 20 cm and pans 1.5 cm right during round 1 so round 4's heap stays in frame.
+
 ## Next
 
 1. Onion and lime previews (`output/previews/005_onion/`, `output/previews/006_lime/`): rendering now, with their rounds 2 to 4 physics for the first time. Check them, then **your approval** before any full render.
