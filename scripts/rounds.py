@@ -595,13 +595,13 @@ def knife_keys(knife, rounds, size, roundness=0.3):
     y_in = W / 2 + 0.004
     zd = lambda z: flat_draw_z(z, H)
     y_out = lambda z: -bar_half_width(zd(z), size, roundness) - 0.001
-    # (23 Nov 2026) near the top and bottom of a round object the slice is narrower than the
-    # blade's body, and "keep the whole blade inside" put the back position in FRONT of the
-    # out position: the stroke ran backwards and the cut counter missed it (lime: 63 flat
-    # cuts). Every stroke now moves at least 2 mm forward; the blade's back pokes out behind
-    # a narrow slice, as a real one would.
-    y_back = lambda z: max(min(bar_half_width(zd(z), size, roundness) - BLADE_BODY, y_out(z) + 0.004),
-                           y_out(z) + 0.002)
+    # (23 Nov 2026) every flat stroke is 4 mm long. The old "keep the whole blade inside"
+    # limit put the back position in FRONT of the out position on a round object's narrow top
+    # and bottom slices (the stroke ran backwards: the lime's counter missed 63 flat cuts), and
+    # a shorter 2 mm stroke crossed the edge a frame early. On soap and chocolate the stroke was
+    # always 4 mm already, so their knife moves are unchanged. On a narrow slice the blade's
+    # back pokes out behind, as a real one would.
+    y_back = lambda z: y_out(z) + 0.004
     # lengthwise strokes in the very fast rounds: between strokes the edge comes up to the
     # soap's real (rounded) top at that plane, never above it
     v_top = lambda y: (soap_top(KNIFE_X_ALONG * 0, y, size, roundness) or H * 0.5) - 0.0003
