@@ -219,6 +219,11 @@ Gate: one full video (72 to 75 s, six rounds) passes every check and I would pos
 
 - 22 Nov 2026 (late): **#003 chocolate v3 done.** `output/2026-11-22/003_chocolate_vs_1000_cuts_v3.mp4` (70.3 s, 40 MB) and `003_chocolate_vs_1000_cuts_v3_cover.jpg` (frame 1890: knife, 16 squares left, cocoa mound). qc PASS on all 30 checks, including KNIFE position and the tag. Render 3.77 s a frame, 2 h 18 min in total. Cleanup ran. The old #003 video, its cover and its files folder were deleted; POSTING.md now points at v3.
 
+- 23 Nov 2026 (night): **#003 chocolate v4 done** (powder stays where it falls): `output/2026-11-23/003_chocolate_vs_1000_cuts_v4.mp4` (71.2 s, 46 MB) + `_cover.jpg`. qc PASS on every check. The first full render failed one check (round 5 ended with 48 still frames: the new ridge had nothing moving after the knife left); fixed (crumbs keep rolling off the ridge) and only frames 1530 to 1593 were re-rendered and put back in with the new `scripts/patch.py`, then the whole video went through qc again. v3 is kept until you approve v4.
+  - Powder look (your call): the ridge is low (at most about 28% of the object's height), wide, crumbly and ragged with loose grains, no imprint; the scrape pile grows against the blade over the whole push. Test clip and stills: `output/tests/powder_fix/`.
+  - Flat-cut sound options A, B, C ready in `output/tests/flat_cut_sound/` (not chosen; all videos still use the v4 tick).
+  - Sphere family: frame 0 knife pose fixed (silver blade angled above the object); onion powder-colour crash fixed; lime's missed flat cuts fixed (every flat stroke 4 mm); ridge spill and cone size capped so big round objects' powder stays in frame.
+
 ## Next
 
 1. Onion and lime previews (`output/previews/005_onion/`, `output/previews/006_lime/`): rendering now, with their rounds 2 to 4 physics for the first time. Check them, then **your approval** before any full render.
