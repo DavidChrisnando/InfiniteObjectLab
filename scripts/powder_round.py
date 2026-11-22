@@ -549,6 +549,11 @@ class PowderRound:
         bm.to_mesh(mesh)
         bm.free()
         nv = len(mesh.vertices)
+        if nv == 0:
+            # nothing of the object is left on this side of the cut (the onion's flattened root
+            # end: its last cut leaves no piece; 23 Nov 2026, crashed the onion's first render)
+            self.bar.hide_render = self.bar.hide_viewport = True
+            return
         V = np.zeros(nv * 3)
         mesh.vertices.foreach_get("co", V)
         rest = mesh.attributes.get("rest") or mesh.attributes.new("rest", "FLOAT_VECTOR", "POINT")
