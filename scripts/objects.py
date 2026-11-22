@@ -11,6 +11,9 @@ Recipe example:
 Shapes so far:
     rounded_box  soap bar, cake, brick (roundness 0.1 = boxy, 1.0 = egg-like)
     sphere       apple, ball, marble
+    chocolate_slab  a real milk chocolate bar (22 Nov 2026): thin plate with a grid of tapered,
+                 bevelled squares, each with a small pressed rectangle, joined by grooves.
+                 A modelled shape: shaded with its own flat faces (MESH_SHAPES below).
 """
 
 import bpy
@@ -34,7 +37,78 @@ def _sphere(bm, size):
     bmesh.ops.scale(bm, vec=(sx / 2, sy / 2, sz / 2), verts=bm.verts)
 
 
-SHAPES = {"rounded_box": _rounded_box, "sphere": _sphere}
+def _profile(n, cell, groove, taper, bevel, recess_w, recess_ramp):
+    """1-D breakpoints (position, square height 0..1, recess 0..1) across n squares of width
+    cell, starting at 0. Square height: 0 in the groove, up the tapered wall, round the
+    small bevel to 1 on the top. Recess: 1 inside the pressed rectangle, ramping at its edge."""
+    pts = []
+    for i in range(n):
+        x0 = i * cell
+        local = [(0.0, 0.0), (groove / 2, 0.0), (groove / 2 + taper, 0.85), (groove / 2 + taper + bevel, 1.0)]
+        c = cell / 2
+        rw = recess_w / 2
+        local += [(c - rw - recess_ramp, 1.0), (c - rw, 1.0), (c + rw, 1.0), (c + rw + recess_ramp, 1.0)]
+        local += [(cell - groove / 2 - taper - bevel, 1.0), (cell - groove / 2 - taper, 0.85),
+                  (cell - groove / 2, 0.0)]
+        for u, hgt in local:
+            if c - rw - recess_ramp < u < c + rw + recess_ramp:
+                rec = 1.0 if c - rw <= u <= c + rw else 0.0
+            else:
+                rec = 0.0
+            pts.append((x0 + u, hgt, rec))
+    pts.append((n * cell, 0.0, 0.0))
+    return sorted({round(p[0], 9): p for p in pts}.values())     # one point per position
+
+
+def _chocolate_slab(bm, spec):
+    """Heightfield over a grid whose lines sit exactly on every wall, bevel and recess edge,
+    so the tapered walls stay straight and sharp with few vertices (a frustum is exactly
+    min(profile_x, profile_y)). Closed: top surface, flat bottom, four side walls."""
+    X, W, H = spec["size"]
+    nx, ny = spec.get("squares", [8, 4])
+    plate = spec.get("plate_mm", 3.5) / 1000
+    groove = spec.get("groove_mm", 1.0) / 1000
+    taper = spec.get("taper_mm", 1.6) / 1000
+    bevel = spec.get("bevel_mm", 0.6) / 1000
+    recess_d = spec.get("recess_mm", 0.35) / 1000
+    chamfer = spec.get("chamfer_mm", 0.4) / 1000   # keep below half the groove
+    cx, cy = X / nx, W / ny
+    rx = _profile(nx, cx, groove, taper, bevel, spec.get("recess_frac", [0.42, 0.3])[0] * cx, 0.0005)
+    ry = _profile(ny, cy, groove, taper, bevel, spec.get("recess_frac", [0.42, 0.3])[1] * cy, 0.0005)
+    # chamfer the plate edge: an extra line just inside each end
+    def with_chamfer(pr, L):
+        pr = list(pr)
+        pr.insert(1, (chamfer, 0.0, 0.0))
+        pr.insert(len(pr) - 1, (L - chamfer, 0.0, 0.0))
+        return sorted({round(p[0], 9): p for p in pr}.values())
+    rx, ry = with_chamfer(rx, X), with_chamfer(ry, W)
+    xs = [p[0] - X / 2 for p in rx]
+    ys = [p[0] - W / 2 for p in ry]
+    top = []
+    for j, (_, hy, ry_rec) in enumerate(ry):
+        row = []
+        for i, (_, hx, rx_rec) in enumerate(rx):
+            z = plate + (H - plate) * min(hx, hy) - recess_d * min(rx_rec, ry_rec)
+            if i in (0, len(rx) - 1) or j in (0, len(ry) - 1):
+                z = plate - chamfer          # the chamfered outer edge of the plate
+            row.append(bm.verts.new((xs[i], ys[j], z)))
+        top.append(row)
+    bot = [[bm.verts.new((xs[i], ys[j], 0.0)) for i in range(len(xs))] for j in range(len(ys))]
+    NX, NY = len(xs), len(ys)
+    for j in range(NY - 1):
+        for i in range(NX - 1):
+            bm.faces.new((top[j][i], top[j][i + 1], top[j + 1][i + 1], top[j + 1][i]))
+            bm.faces.new((bot[j][i], bot[j + 1][i], bot[j + 1][i + 1], bot[j][i + 1]))
+    ring = [(0, i) for i in range(NX - 1)] + [(j, NX - 1) for j in range(NY - 1)] + \
+           [(NY - 1, i) for i in range(NX - 1, 0, -1)] + [(j, 0) for j in range(NY - 1, 0, -1)]
+    for k in range(len(ring)):
+        (j0, i0), (j1, i1) = ring[k], ring[(k + 1) % len(ring)]
+        bm.faces.new((top[j0][i0], bot[j0][i0], bot[j1][i1], top[j1][i1]))
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+
+
+SHAPES = {"rounded_box": _rounded_box, "sphere": _sphere, "chocolate_slab": _chocolate_slab}
+MESH_SHAPES = {"chocolate_slab"}        # modelled shapes: shaded with their own faces, not a formula
 
 
 def build(spec, name="Subject"):
@@ -45,6 +119,8 @@ def build(spec, name="Subject"):
     bm = bmesh.new()
     if shape == "rounded_box":
         _rounded_box(bm, spec["size"], spec.get("roundness", 0.3))
+    elif shape in MESH_SHAPES:
+        SHAPES[shape](bm, spec)
     else:
         _sphere(bm, spec["size"])
     # sit the object on the board: lowest point at z = 0
@@ -52,7 +128,7 @@ def build(spec, name="Subject"):
     bmesh.ops.translate(bm, vec=(0, 0, -min_z), verts=bm.verts)
     bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-7)
     for f in bm.faces:
-        f.smooth = True
+        f.smooth = shape not in MESH_SHAPES
     mesh = bpy.data.meshes.new(name)
     bm.to_mesh(mesh)
     bm.free()

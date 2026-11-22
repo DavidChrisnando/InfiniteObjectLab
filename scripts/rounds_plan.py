@@ -86,7 +86,11 @@ def plan(recipe, fps=30):
     out, frame = [], 1
     for r, rs in enumerate(rounds_spec, start=1):
         N, D = rs["cuts"], rs["seconds"]
-        v, h, C = choose_split(N, X, W, H)
+        # a round can fix its own split, e.g. a chocolate bar's round 1 cuts exactly along its
+        # grooves: "split": [3, 0, 7] = 3 lengthwise, no horizontal, 7 cross -> 32 squares
+        v, h, C = rs["split"] if "split" in rs else choose_split(N, X, W, H)
+        if v + h + C != N:
+            raise SystemExit(f"round {r}: split {rs['split']} adds up to {v + h + C} cuts, not {N}")
         L = v + h
         total = round(D * fps)
         collapse = round(rs.get("collapse_s", 1.4) * fps)
@@ -146,7 +150,7 @@ def plan(recipe, fps=30):
                     "cubes_final": cubes_after[-1], "mean_interval": round(mean, 2), "pause": pause,
                     "look": rs.get("look", "cubes"),
                     # falling settings, if the recipe sets any (see rounds.simulate_fall)
-                    **{k: rs[k] for k in ("friction", "tip", "sim_cube_m", "substeps", "angular_damping") if k in rs}})
+                    **{k: rs[k] for k in ("friction", "tip", "sim_cube_m", "substeps", "angular_damping", "slide_cells") if k in rs}})
         frame = end + 1
     return out
 

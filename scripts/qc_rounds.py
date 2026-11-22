@@ -107,7 +107,8 @@ def _tag_checks(movie, frames_dir, first, last, full):
     return out
 
 
-def check(out_dir, rounds, rows, hits, frames_dir, first, last, mp4, full, audio_log=None, whole_video=None):
+def check(out_dir, rounds, rows, hits, frames_dir, first, last, mp4, full, audio_log=None, whole_video=None,
+          knife_problems=None):
     import rounds_plan
     res = []
 
@@ -121,6 +122,13 @@ def check(out_dir, rounds, rows, hits, frames_dir, first, last, mp4, full, audio
     add("CUTS match the knife", hits == planned,
         f"knife completes {len(hits)} cuts, cut log has {len(planned)}"
         + ("; all on the same frames" if hits == planned else ""))
+    # the knife never floats above the object and its handle never touches it (checked on
+    # every frame of the knife's passes before rendering, rounds.py; 22 Nov 2026)
+    if knife_problems is None:
+        res.append(("KNIFE position", None, "skipped: the picture was reused, the knife was not re-checked"))
+    else:
+        add("KNIFE position", not knife_problems, "never floats above the object, handle never touches it"
+            if not knife_problems else "; ".join(knife_problems))
     wrong = []
     for row in rows[first - 1:last]:
         rd = next(r for r in rounds if r["round"] == row["round"])
@@ -189,10 +197,12 @@ def check(out_dir, rounds, rows, hits, frames_dir, first, last, mp4, full, audio
     res += audio_mix.check(audio_log, [rd for rd in rounds if rd["start"] <= last and rd["end"] >= first], mp4,
                            window=(first, last))
 
-    res = [(n, bool(ok), str(d)) for n, ok, d in res]   # numpy True/False -> plain, so JSON can save them
-    passed = all(ok for _, ok, _ in res)
+    # ok is True (pass), False (fail) or None (skipped: not checked this time, never a failure)
+    res = [(n, None if ok is None else bool(ok), str(d)) for n, ok, d in res]   # numpy bools -> plain, for JSON
+    passed = all(ok is not False for _, ok, _ in res)
+    label = {True: "PASS", False: "FAIL", None: "SKIP"}
     lines = [f"QC report for {os.path.basename(out_dir)}: {'PASS' if passed else 'FAIL'}", ""]
-    lines += [f"{'PASS' if ok else 'FAIL'}  {n}: {d}" for n, ok, d in res]
+    lines += [f"{label[ok]}  {n}: {d}" for n, ok, d in res]
     text = "\n".join(lines)
     print(text, flush=True)
     open(os.path.join(out_dir, "qc_report.txt"), "w").write(text + "\n")

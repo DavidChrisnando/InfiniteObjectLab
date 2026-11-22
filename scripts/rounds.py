@@ -81,6 +81,35 @@ def _cut(bm, co, no, keep_positive):
             f.smooth = False
 
 
+def _islands(bm):
+    """The separate solid bits of a cut cell, as bmeshes (the cell itself if it is one bit)."""
+    bm.faces.ensure_lookup_table()
+    seen, groups = set(), []
+    for f0 in bm.faces:
+        if f0.index in seen:
+            continue
+        stack, group = [f0], []
+        seen.add(f0.index)
+        while stack:
+            f = stack.pop()
+            group.append(f.index)
+            for e in f.edges:
+                for g in e.link_faces:
+                    if g.index not in seen:
+                        seen.add(g.index)
+                        stack.append(g)
+        groups.append(set(group))
+    if len(groups) == 1:
+        return [bm]
+    parts = []
+    for g in groups:
+        part = bm.copy()
+        part.faces.ensure_lookup_table()
+        bmesh.ops.delete(part, geom=[f for f in part.faces if f.index not in g], context="FACES")
+        parts.append(part)
+    return parts
+
+
 def build_pieces(bar_mesh, rd, size):
     """Every cube of the round as arrays. Returns a list of dicts: verts (n,3), faces, mats, slab, iy, iz."""
     X, W, H = size
@@ -116,12 +145,19 @@ def build_pieces(bar_mesh, rd, size):
                 if k < c and cb.faces:
                     _cut(cb, (xs[k + 1], 0, 0), (1, 0, 0), True)
                 if cb.faces and cb.calc_volume() > 1e-12:
-                    cb.verts.index_update()
-                    pieces.append({
-                        "verts": np.array([vv.co[:] for vv in cb.verts]),
-                        "faces": [[vv.index for vv in f.verts] for f in cb.faces],
-                        "mats": [f.material_index for f in cb.faces],
-                        "slab": k, "iy": iy, "iz": iz})
+                    # a cell can hold separate bits (e.g. two chocolate squares' tops with a
+                    # groove of air between them): each becomes its own piece, or the bits
+                    # would fall as one lump joined by an invisible bridge (22 Nov 2026)
+                    for part in _islands(cb):
+                        part.verts.index_update()
+                        if part.calc_volume() > 1e-12:
+                            pieces.append({
+                                "verts": np.array([vv.co[:] for vv in part.verts]),
+                                "faces": [[vv.index for vv in f.verts] for f in part.faces],
+                                "mats": [f.material_index for f in part.faces],
+                                "slab": k, "iy": iy, "iz": iz})
+                        if part is not cb:
+                            part.free()
                 cb.free()
             st.free()
     base.free()
@@ -153,9 +189,17 @@ def join_pieces(name, pieces, size, roundness, outer_mat, inside_mat, collection
     return obj, V, np.concatenate(pid)
 
 
+FLAT_SKIN = {"on": False}      # set from the recipe in main(): True for objects.MESH_SHAPES
+
+
 def skin_normals(mesh, V, mats, size, roundness):
     """Custom normals: the skin (material 0) uses the true shape's normal, so seams between
     uncut pieces vanish and the rounded bar shades perfectly smoothly. Cut faces stay flat."""
+    if FLAT_SKIN["on"]:
+        # modelled shapes (chocolate slab...): their own faces carry the detail, so the
+        # skin keeps the mesh's flat face normals (no formula smoothing over the bevels)
+        mesh.polygons.foreach_set("use_smooth", [False] * len(mesh.polygons))
+        return
     X, W, H = size
     half = np.array([X / 2, W / 2, H / 2])
     n = 2.0 / roundness
@@ -665,6 +709,32 @@ def flat_pass_gaps(knife, rounds, size, frames=None, roundness=0.3):
     return out
 
 
+def handle_gaps(knife, rounds, size):
+    """qc (22 Nov 2026): the knife's handle must never be over or inside the object. When the
+    knife lies along the bar (lengthwise and flat passes) its handle starts about 50 mm from the
+    centre, so an object longer than about 9.4 cm had the handle passing through its end.
+    Checks every frame of those passes. Returns the frames that fail (empty = never)."""
+    X, W, H = size
+    parts = [o for o in knife.children_recursive if o.type == "MESH"]
+    local = [(o, np.array([v.co[:] for v in o.data.vertices])) for o in parts]
+    frames = set()
+    for rd in rounds:
+        lw = [c["frame"] for c in rd["cut_list"] if c["kind"] in ("V", "H")]
+        if lw:
+            frames.update(range(rd["start"], max(lw) + 6))
+    sc = bpy.context.scene
+    bad = []
+    for f in sorted(frames):
+        sc.frame_set(f)
+        for o, V in local:
+            M = np.array(o.matrix_world)
+            P = V @ M[:3, :3].T + M[:3, 3]
+            if ((np.abs(P[:, 0]) < X / 2) & (np.abs(P[:, 1]) < W / 2) & (P[:, 2] < H + 0.001)).any():
+                bad.append(f)
+                break
+    return bad
+
+
 def knife_contacts(knife, rounds, size, roundness=0.3):
     """Independent check: on which frames does the knife complete a cut? (edge reaches the
     board, or, for horizontal cuts, comes out of the far side)."""
@@ -713,7 +783,9 @@ SIM_VERSION = 5        # bump when the simulation code changes, so old cached re
 # Round 2's heap: friction 3 + 20 substeps made it twice as tall and 20% tighter (measured
 # 21 Nov 2026); the substeps matter most, because small fast cubes need finer physics steps
 # to stack instead of sliding apart.
-SIM_KEYS = ("friction", "tip", "sim_cube_m", "substeps", "angular_damping")
+#   tip "slide"      flat pieces: the row slides "slide_cells" of a cell along the board and
+#                    stays upright (chocolate squares, 22 Nov 2026)
+SIM_KEYS = ("friction", "tip", "sim_cube_m", "substeps", "angular_damping", "slide_cells")
 
 
 def _release_plan(rd, pieces):
@@ -802,6 +874,8 @@ def simulate_fall(pieces, centres, rd, size, cache_dir, seed=7):
     xs = [X / 2 - dx * k for k in range(rd["cross"] + 2)]
     tip_base = math.atan2(dx, H)                   # a whole row would balance up to this lean
     T = max(2, min(4, round(0.6 * rd["mean_interval"])))   # frames the knife spends tipping a row
+    if rd.get("tip") == "slide":
+        T = 6                                       # a quick nudge, not a fling
     release = _release_plan(rd, pieces)
     rng = np.random.default_rng(seed)
     objs = []
@@ -837,12 +911,18 @@ def simulate_fall(pieces, centres, rd, size, cache_dir, seed=7):
         c = centres[i]
         pivot = np.array([xs[p["slab"]], c[1], 0.0])
         top = p["iz"] / max(1, rd["h"])        # 0 bottom layer .. 1 top layer
-        if rd.get("tip") == "gentle":          # just past the balance point: the row leans onto the pile
+        slide = 0.0
+        if rd.get("tip") == "slide":           # flat pieces (chocolate squares): the row is pushed
+            lean = math.radians(1.5 * rng.random())     # along the board and stays upright
+            # rows freed earlier end up further out, so every row gets its own gap, and the
+            # columns fan out a little: a bar broken into loose squares
+            slide = rd.get("slide_cells", 0.25) * X / (rd["cross"] + 1) * (rd["cross"] + 1 - min(p["slab"], rd["cross"]))
+        elif rd.get("tip") == "gentle":        # just past the balance point: the row leans onto the pile
             lean = tip_base + math.radians(2.5 + 2 * rng.random() + 1.5 * top)
         else:
             lean = tip_base + math.radians(5 + 4 * rng.random() + 5 * top)
         wob = (math.radians(rng.normal(0, 3)), math.radians(rng.normal(0, 3)))
-        fan = (p["iy"] - rd["v"] / 2) * 0.05 * (W / (rd["v"] + 1))
+        fan = (p["iy"] - rd["v"] / 2) * (0.25 if rd.get("tip") == "slide" else 0.05) * (W / (rd["v"] + 1))
         rb.kinematic = True
         o.location = c * S
         o.rotation_quaternion = Quaternion()
@@ -857,7 +937,7 @@ def simulate_fall(pieces, centres, rd, size, cache_dir, seed=7):
             q = (Quaternion((0, 1, 0), side * lean * u) @ Quaternion((1, 0, 0), wob[0] * u)
                  @ Quaternion((0, 0, 1), wob[1] * u))
             R = np.array(q.to_matrix())
-            loc = pivot + R @ (c - pivot) + np.array([0, fan * u, 0])
+            loc = pivot + R @ (c - pivot) + np.array([slide * u, fan * u, 0])
             o.location = loc * S
             o.rotation_quaternion = q
             o.keyframe_insert("location", frame=sf + j)
@@ -937,6 +1017,7 @@ def main():
     scene.render.fps = FPS
     size = tuple(recipe["object"]["size"])
     roundness = recipe["object"].get("roundness", 0.3)
+    FLAT_SKIN["on"] = recipe["object"].get("shape") in objects.MESH_SHAPES
     X, W, H = size
     plan = rounds_plan.plan(recipe, FPS)
     wanted = [int(r) for r in args.rounds.split(",") if r]
@@ -1145,11 +1226,25 @@ def main():
     gaps = [(f, g) for f, g in gaps if up_to_last_flat_cut(f)]
     print("[rounds] knife height check: " + ("the blade is never above the bar's top on any checked frame"
           if not gaps else f"the blade is above the bar on {len(gaps)} frames, first {gaps[:5]} (frame, mm)"), flush=True)
+    # knife position problems get their own list: they go into the qc report, and any of them
+    # stops the run before rendering (no point rendering a video that will fail)
+    knife_problems = []
     if gaps:
-        problems.append(f"knife floats above the bar on {len(gaps)} frames (first {gaps[0][0]})")
+        knife_problems.append(f"knife floats above the object on {len(gaps)} frames (first {gaps[0][0]})")
+    hbad = handle_gaps(knife, rounds, size)
+    print("[rounds] knife handle check: " + ("the handle never touches or overhangs the object"
+          if not hbad else f"the handle is over or in the object on {len(hbad)} frames, first {hbad[:5]}"), flush=True)
+    if hbad:
+        knife_problems.append(f"knife handle over or in the object on {len(hbad)} frames (first {hbad[0]})")
+    all_problems = problems + knife_problems
     print("[rounds] checks: " + ("knife and plan agree on all "
-                                 f"{len(planned)} cuts" if not problems else "; ".join(problems)), flush=True)
+                                 f"{len(planned)} cuts" if not all_problems else "; ".join(all_problems)), flush=True)
     bpy.ops.wm.save_as_mainfile(filepath=os.path.join(out_dir, "scene.blend"), compress=True)
+    if knife_problems and not args.no_render:
+        raise SystemExit("[rounds] STOPPED before rendering: " + "; ".join(knife_problems)
+                         + ". Nothing was rendered. Usually the object is too big for the knife's path "
+                         "(keep it under about 9.4 cm long) or its height model ('roundness') doesn't match "
+                         "the mesh. Fix the recipe, then run again. scene.blend is saved for inspection.")
 
     if args.heaps:
         import powder
@@ -1226,7 +1321,8 @@ def main():
     # ---- qc for this test (frames must be checked before they are deleted)
     import qc_rounds
     report = qc_rounds.check(out_dir, rounds, rows, hits, frames_dir, a, b, mp4, full=not args.preview,
-                             audio_log=audio_log, whole_video=len(rounds) == len(plan))
+                             audio_log=audio_log, whole_video=len(rounds) == len(plan),
+                             knife_problems=knife_problems)
     timing = {"render_s": round(render_s, 1), "s_per_frame": round(render_s / max(done, 1), 2),
               "frames": b - a + 1, "frames_rendered_this_run": done, "samples": scene.eevee.taa_render_samples,
               "total_s": round(time.perf_counter() - T0, 1), "qc_passed": report["passed"]}

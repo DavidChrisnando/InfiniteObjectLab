@@ -214,6 +214,65 @@ Gate: one full video (72 to 75 s, six rounds) passes every check and I would pos
 
 - Nothing
 
+## Plan: real objects (22 Nov 2026, plan only, nothing built yet except the chocolate slab)
+
+Standard: each object must read instantly at thumbnail size on frame 0 with the knife over it,
+modelled in its real shape with real surface detail and a real inside. Every piece keeps the
+real skin on its outer side and the real inside on its cut faces. The scene (board, knife,
+camera, lighting, counter, tag, sound, rounds, cut order, round 6 fix, qc, cleanup) stays as it is.
+
+**Originality (CLAUDE.md section 4):** this list is almost the same as InfiniteSlice01's grid,
+and the chocolate spec matches one of their videos. Use them as the quality bar, but give each
+object our own design (our own square motif, our own bill design, our own order) so the
+channel doesn't read as a copy. Your call.
+
+**How physics reuse really works:** the physics cache is keyed on the exact geometry of every
+piece, so only objects with identical geometry share physics (e.g. a white- or dark-chocolate
+bar on the same slab mesh is free). A shape family shares the modelling code, the knife's model
+of the shape and the checks; each new geometry pays its physics once.
+
+**Time per video:** render about 2 h 05 min (3.4 s a frame) for every video. On top of that,
+the first time a geometry is used, physics for rounds 1 to 4 runs once: time grows with
+round 4's piece count (the 30,000-cube soap took about 85 min; the 10,700-piece slab, see
+Measurements). Modelling time per object is listed separately (Claude's session time, not
+render time).
+
+### Slab family (flat top, knife model = crisp block; built: `chocolate_slab` in objects.py)
+
+| Object | How it's modelled | Inside | Modelling | First render |
+| --- | --- | --- | --- | --- |
+| Chocolate bar | Done: plate + 4 x 8 tapered, bevelled squares with a pressed rectangle, grooves | Lighter matte chocolate, fine texture, chips | done | physics measured now + 2 h 05 min |
+| Cash stack | Box of stacked bills: paper band round the middle, our own fictional "LAB" note design (never a real currency), slight fanning of the edge sheets | Many thin paper layers along the height (inside layers along z), band colour where cut | 1 session | about 1 h physics + 2 h 05 min |
+| Ice cream sandwich | Two cookie wafers with a dimple grid (heightfield, like the slab) and soft rounded edges, vanilla filling bulging slightly | Wafer / cream / wafer layers along the height | 1 session | about 1 h + 2 h 05 min |
+| Steak | Organic outline (heightfield with a lumpy footprint), fat cap along one edge, marbling veins on the surface | Red meat with 3-D fat marbling that carries through every cut, fat edge on one side | 1 to 2 sessions | about 1 h + 2 h 05 min |
+
+### Sphere family (knife model already exists: roundness 1.0 = an exact sphere or ellipsoid)
+
+| Object | How it's modelled | Inside | Modelling | First render |
+| --- | --- | --- | --- | --- |
+| Onion | Sphere pinched at the top and root, papery skin with fine lines from pole to pole, small root tuft | Concentric rings: the existing ring layers already do this | 1 session (easiest) | about 1.5 h + 2 h 05 min |
+| Lime | Slightly egg-shaped sphere with pointed ends, peel pores (fine cell bump), small stem nub | Thin rind, white pith ring, green flesh in 8 to 10 radial segments with juice-vesicle texture | 1 session | about 1.5 h + 2 h 05 min |
+| Melon (cantaloupe) | Large sphere, raised netting pattern on the rind | Green rind, pale-orange flesh, seed cavity with seeds in the centre | 1 to 2 sessions | about 1.5 h + 2 h 05 min |
+| Strawberry | Rounded cone, seeds sitting in small dimples, green leafy calyx on top | White core fading to red flesh at the edge | 2 sessions (calyx is fiddly) | about 1.5 h + 2 h 05 min |
+
+### Cylinder family (needs the knife's model of a lying cylinder first: about 1 session)
+
+| Object | How it's modelled | Inside | Modelling | First render |
+| --- | --- | --- | --- | --- |
+| Chalk stick | Cylinder with slightly rounded ends; the chalk material is ready | Pale dusty blue, powdery cut faces | 0.5 session after the family | about 1 h + 2 h 05 min |
+| Cucumber | Cylinder with tapered ends, fine bumps, dark stripes along the length | Pale green flesh, three-lobed seed core | 1 session | about 1 h + 2 h 05 min |
+| Banana | Curved and faceted (5 ridges), stem and dark tip. The curve means the knife can't use a simple formula: it needs to measure the real surface (see below) | Cream flesh with a faint seed core | 2 sessions | about 1 h + 2 h 05 min |
+
+### Layer stack
+
+| Object | How it's modelled | Inside | Modelling | First render |
+| --- | --- | --- | --- | --- |
+| Cake | Round or square cake: sponge layers with cream between, frosting on top with soft drips down the sides | Sponge / cream layers visible on every cut | 1 to 2 sessions | about 1 h + 2 h 05 min |
+
+**Recommended order:** onion and lime (the sphere knife model already works) → ice cream sandwich and cash stack (reuse the slab's heightfield code) → the cylinder family → steak, cake, strawberry → banana.
+
+**One structural upgrade worth considering:** letting the knife measure the real mesh (instead of a formula) for its height checks. That makes any shape safe, banana and steak included. About 1 to 2 sessions, once.
+
 ## Measurements
 
 | Date | Test | Result |

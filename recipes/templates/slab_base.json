@@ -1,0 +1,99 @@
+{
+    "_about": "Slab base (22 Nov 2026): the locked six-round base (same board, knife, camera, lighting, counter, tag, sound v4, rounds, cut order, round 6 fix, powder ending) with a thin modelled slab instead of the soap bar. A new slab video copies this and changes only 'object' details (squares, plate) and 'material'. Round 1's 'split' [3, 0, 7] cuts along the grooves of a 4 x 8 grid. Size 9.2 x 4.6 x 1 cm (11.5 mm squares): when the knife lies along the bar its handle starts about 50 mm from the centre (fixed knife choreography), so a slab must stay under about 9.4 cm long; at 13.6 and 11.2 cm the handle passed through the bar's end. 'roundness' 0.06 is the knife's model of the slab (a crisp block 1 cm high); the mesh itself is modelled (objects.py chocolate_slab).",
+    "object": {
+        "shape": "chocolate_slab",
+        "size": [
+            0.092,
+            0.046,
+            0.01
+        ],
+        "roundness": 0.06,
+        "squares": [
+            8,
+            4
+        ],
+        "plate_mm": 3.5,
+        "groove_mm": 1.0,
+        "taper_mm": 1.6,
+        "bevel_mm": 0.6,
+        "recess_mm": 0.35,
+        "recess_frac": [
+            0.42,
+            0.3
+        ],
+        "chamfer_mm": 0.4
+    },
+    "rounds": [
+        {
+            "cuts": 10,
+            "seconds": 6,
+            "collapse_s": 1.4,
+            "hold_s": 0.6,
+            "look": "cubes",
+            "split": [
+                3,
+                0,
+                7
+            ],
+            "tip": "slide",
+            "slide_cells": 0.25
+        },
+        {
+            "cuts": 25,
+            "seconds": 9.5,
+            "collapse_s": 1.5,
+            "hold_s": 0.8,
+            "look": "cubes",
+            "friction": 3.0,
+            "sim_cube_m": 0.25,
+            "angular_damping": 0.95,
+            "substeps": 40
+        },
+        {
+            "cuts": 50,
+            "seconds": 12,
+            "collapse_s": 1.5,
+            "hold_s": 0.8,
+            "look": "small_cubes",
+            "tip": "gentle",
+            "friction": 3.0,
+            "sim_cube_m": 0.25,
+            "angular_damping": 0.95,
+            "substeps": 40
+        },
+        {
+            "cuts": 100,
+            "seconds": 12,
+            "collapse_s": 1.5,
+            "hold_s": 0.8,
+            "look": "tiny_cubes",
+            "tip": "gentle",
+            "friction": 3.0,
+            "sim_cube_m": 0.25,
+            "angular_damping": 0.95,
+            "substeps": 20
+        },
+        {
+            "cuts": 250,
+            "seconds": 13.5,
+            "collapse_s": 1.5,
+            "hold_s": 0.8,
+            "look": "grains"
+        },
+        {
+            "cuts": 1000,
+            "seconds": 17,
+            "collapse_s": 1.6,
+            "hold_s": 2.0,
+            "look": "powder"
+        }
+    ],
+    "camera": {
+        "yaw_deg": 12,
+        "elevation_deg": 45,
+        "width_cm": 20,
+        "aim_z_cm": 1.2,
+        "aim_x_cm": 1.5
+    },
+    "sound_profile": "soft"
+}
