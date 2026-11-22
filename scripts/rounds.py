@@ -1434,8 +1434,9 @@ def main():
     r.image_settings.file_format = "PNG"
     r.image_settings.color_mode = "RGB"
     # light compression: level 90 took 4.4 s per frame to save, level 15 almost nothing.
-    # The frames are deleted after the MP4 is made, so their size matters little.
-    r.image_settings.compression = 15
+    # Level 50 saves just as fast and makes frames about 12% smaller (measured 23 Nov 2026:
+    # 1.67 MB vs 1.9 MB), which matters for the disk rule (a full video's frames peak at about 4 GB).
+    r.image_settings.compression = 50
     frames_dir = os.path.join(out_dir, "frames")
     os.makedirs(frames_dir, exist_ok=True)
     if args.stills:
