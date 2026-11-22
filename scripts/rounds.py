@@ -71,6 +71,12 @@ KNIFE_X_ALONG = -0.017   # knife centre when the blade runs along X: keeps the c
 # leaning back over the cleared board, and pushes the ridge into the cone. It lies as flat as
 # the handle allows (the handle is thicker than the blade): set by scrape_tilt() from the mesh.
 SCRAPE = {"tilt_deg": 60.0, "lift": 0.0}
+# The knife's pose at the start of each round (23 Nov 2026, sphere family): instead of waiting
+# upright right above the object (on a close camera it read as a flat black bar across the
+# top of frame 0), it hovers a little higher with its blade tipped back, so its silver face
+# catches the top light, then eases into position for the first cut. Recipe:
+# camera "knife_start": {"tilt_deg": -40, "yaw_deg": 15, "lift_cm": 2}. Off when not set.
+KNIFE_START = {}
 
 
 def scrape_tilt(knife):
@@ -650,8 +656,17 @@ def knife_keys(knife, rounds, size, roundness=0.3):
             return (loc[0], loc[1], z_up), q
 
         loc, q = ready(cuts[0])
-        add(rd["start"], loc, q, "CONSTANT")                     # waiting, ready for cut 1
-        add(cuts[0]["frame"] - lead, loc, q)
+        if KNIFE_START.get("tilt_deg"):
+            ks = KNIFE_START
+            hq = (Quaternion((0, 0, 1), math.radians(ks.get("yaw_deg", 0)))
+                  @ Quaternion((1, 0, 0), math.radians(ks["tilt_deg"])) @ q)
+            hloc = (loc[0], loc[1], max(loc[2], H) + ks.get("lift_cm", 2.0) / 100)
+            add(rd["start"], hloc, hq, "CONSTANT")               # hovering, face to the light
+            add(rd["start"] + 2, hloc, hq, "SINE", "EASE_IN_OUT")
+            add(cuts[0]["frame"] - lead, loc, q)                 # ready for cut 1
+        else:
+            add(rd["start"], loc, q, "CONSTANT")                 # waiting, ready for cut 1
+            add(cuts[0]["frame"] - lead, loc, q)
         for k, c in enumerate(cuts):
             loc, q = contact(c)
             add(c["frame"], loc, q, "QUAD", "EASE_OUT", must=True)
@@ -1295,6 +1310,8 @@ def main():
 
     knife = bpy.data.objects["Knife"]
     SCRAPE["tilt_deg"], SCRAPE["lift"] = scrape_tilt(knife)
+    KNIFE_START.clear()
+    KNIFE_START.update(recipe.get("camera", {}).get("knife_start", {}))
     knife_keys(knife, rounds, size, roundness)
     hits = knife_contacts(knife, rounds, size, roundness)
 

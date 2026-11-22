@@ -85,6 +85,11 @@
                 30,
                 93
             ]
+        },
+        "knife_start": {
+            "tilt_deg": -45,
+            "yaw_deg": 40,
+            "lift_cm": 0.8
         }
     },
     "sound_profile": "soft",

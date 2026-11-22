@@ -34,7 +34,7 @@ FALL_LIFE = 9          # frames a falling grain is followed for (it lands well b
 PER_STROKE = 1800      # grains drawn for each knife stroke that frees bar
 TRICKLE_PER_FRAME = 3  # grains rolling down the heap after the scrape
 RIDGE_BULK = 1.0       # the ridge has the object's own volume (the gathered cone is fluffier: look "bulk")
-SETTLE = 0.45          # share of the push after which the wave and ridge start settling into the cone
+RIDGE_HEIGHT = 0.28    # the ridge's highest point, as a share of the object's height
 LAND = 6               # frames over which a freed slab's grains settle onto the ridge
 
 
@@ -152,8 +152,10 @@ class PowderRound:
         # finale the scrape pushes the ridge into a wave against the blade, which settles into
         # the cone; ridge, wave and cone are the same surface, so nothing pops or swaps.
         self.volume = bar_volume
-        self.spread_y = 0.5 * H + 0.1 * W                  # crumbs splay out sideways as they fall
-        self.Wr = W / 2 + self.spread_y
+        # low, wide and flat (23 Nov 2026, your call: the first ridge read as a solid loaf):
+        # at most about a third of the object's height, crumbs splayed out to the sides
+        self.Wr = W / 2 + 0.35 * max(W, H)
+        self.peak = RIDGE_HEIGHT * H
         self.kern = max(0.003, 0.25 * H)                    # and spill a little to the right
         self.sf = rounds_plan.scrape_frames(rd)
         a, b, H0 = powder.mound_size(bar_volume * self.look["bulk"])
@@ -179,15 +181,18 @@ class PowderRound:
                            * _slab_profile(self.gx, self.face_x(k), self.face_x(k - 1), self.kern)
                            for k in range(1, C + 1)])                  # volume per metre along x, per cut
         self.lam_final = self.K.sum(0)
+        self.lam_scale = 1.0 / self.lam_final.max()
         GX, GY = np.meshgrid(self.gx, self.gy, indexing="ij")
         self.GX, self.GY = GX, GY
-        # an uneven outline: the ends wander a few mm (per y), the sides a few % (per x)
-        self.D = (min(0.003, 0.3 * self.kern) * powder._noise2(GY * 150, GY * 0, self.seed + 11, 2))
-        e = 1 + 0.06 * powder._noise2(GX * 80, GX * 0, self.seed + 12, 2)
+        # ragged ends and sides, and a crumbly surface: irregular noise pinned to the board, so
+        # it never slides and never shows a pattern or an imprint of the object
+        self.D = 0.004 * powder.fbm(GX * 0, GY, 0.008, self.seed + 11)
+        e = 1 + 0.22 * powder.fbm(GX, GY, 0.010, self.seed + 12)
         ry = np.clip(np.abs(GY) / (self.Wr * e), 0, 1)
-        self.P2 = (1 - ry ** 2) ** 0.8 / (self.Wr * e * 1.415)          # rounded cross-section, integrates to 1
-        self.lumps = (1 + 0.06 * powder._noise2(GX * 250, GY * 250, self.seed + 7, 3)
-                      + 0.03 * powder._noise2(GX * 900, GY * 900, self.seed + 8, 2))
+        self.P2 = (1 - ry ** 2) ** 1.2                                  # low, flat mound across
+        self.tex = (0.62 + 0.28 * powder.fbm(GX, GY, 0.005, self.seed + 7, 3)
+                    + 0.16 * powder.fbm(GX, GY, 0.0014, self.seed + 8, 2))
+        self.cumf = np.cumsum(self.lam_final) / self.lam_final.sum()
         self.ridge_full = self._ridge(self.lam_final)
         self.cone = (powder.mound_heights(GX - self.xc, GY / self.sy, a, b, H0, self.seed, self.look["lumps"])
                      if self.sf else None)
@@ -212,32 +217,32 @@ class PowderRound:
         pick = self.lam_final / self.lam_final.sum()
         # coarse grains lying on the ridge ("grains" look): fixed spots on the board, they rise
         # with the ridge under them and never move sideways
-        self.surf = None
-        if self.look["loose_per_mm2"] > 0:
-            area_mm2 = (ridge_right - ridge_left) * 2 * self.Wr * 1e6 * 0.6
-            n = int(self.look["loose_per_mm2"] * area_mm2 / 4)
-            ix = rng.choice(nx, n, p=pick)
-            iy = np.clip(np.round((rng.uniform(-0.95, 0.95, n) * self.Wr - self.gy[0]) / step).astype(int), 0, ny - 1)
-            xy = np.stack([self.gx[ix], self.gy[iy]], 1)
-            gm = powder.powder_material(f"Grains{self.r}", recipe, self.grain, self.look, use_instancer=True)
-            obj = _points_object(f"RidgeGrains{self.r}", cell[1] / 1000, gm, coll)
-            self.surf = (obj, ix, iy, xy, rng.uniform(0, 2 * math.pi, (n, 3)), rng.uniform(0.7, 1.15, n),
-                         self._colour(xy, rng), cell[1] / 1000)
+        # (powder rounds too: little clumps of at least 0.5 mm, so the ridge reads as loose powder)
+        area_mm2 = (ridge_right - ridge_left) * 2 * self.Wr * 1e6 * 0.6
+        n = int(max(self.look["loose_per_mm2"], 1.2) * area_mm2 / 4)
+        g = cell[1] / 1000 if self.look["loose_per_mm2"] > 0 else max(cell[1] / 1000, 0.0005)
+        ix = rng.choice(nx, n, p=pick)
+        iy = np.clip(np.round((rng.uniform(-0.9, 0.9, n) * self.Wr - self.gy[0]) / step).astype(int), 0, ny - 1)
+        xy = np.stack([self.gx[ix], self.gy[iy]], 1)
+        gm = powder.powder_material(f"Grains{self.r}", recipe, self.grain, self.look, use_instancer=True)
+        obj = _points_object(f"RidgeGrains{self.r}", g, gm, coll, shape="grain")
+        self.surf = (obj, ix, iy, xy, rng.uniform(0, 2 * math.pi, (n, 3)), rng.uniform(0.6, 1.3, n),
+                     self._colour(xy, rng), g)
         # loose bits on the board along the ridge's sides, each appearing as its slab lands
         lg = max(self.grain, 0.00035)          # loose bits: at least 0.35 mm, so they show
         self.loose_mat = powder.powder_material(f"LooseMat{self.r}", recipe, self.grain, self.look,
                                                 use_instancer=True)
-        n = self.look["around"]
+        n = int(self.look["around"] * 1.5)
         ix = rng.choice(nx, n, p=pick)
         lx = self.gx[ix] + rng.uniform(-step / 2, step / 2, n)
-        ly = rng.choice([-1.0, 1.0], n) * self.Wr * (1.06 + rng.exponential(0.10, n))
+        ly = rng.choice([-1.0, 1.0], n) * self.Wr * (0.85 + rng.exponential(0.18, n))
         faces = np.array([self.face_x(k) for k in range(1, C + 1)])
         slab = np.array([int(np.argmax(faces <= x)) + 1 if (faces <= x).any() else C for x in lx])
         self.side = {"p": np.stack([lx, ly, np.full(n, lg * 0.45)], 1),
                      "appear": np.array([self.cross[k - 1] for k in slab]) + LAND,
                      "rot": rng.uniform(0, 2 * math.pi, (n, 3)), "sc": rng.uniform(0.6, 1.2, n),
                      "gcol": self._colour(lx, rng)}
-        self.side_obj = _points_object(f"RidgeLoose{self.r}", lg, self.loose_mat, coll)
+        self.side_obj = _points_object(f"RidgeLoose{self.r}", lg, self.loose_mat, coll, shape="grain")
         # the finished cone's own loose grains around its foot: they settle in as the cone forms
         self.around = None
         if self.sf:
@@ -248,7 +253,6 @@ class PowderRound:
             self.around.data.vertices.foreach_get("co", self.around_p0)
             self.around_p0 = self.around_p0.reshape(-1, 3)
             self.around_order = np.random.default_rng(self.seed + 5).permutation(m)
-            self.cum = np.cumsum(self.lam_final) * step              # swept volume left of x
             self.light_x = self.xc
         else:
             self.light_x = float((self.gx * self.lam_final).sum() / self.lam_final.sum())
@@ -282,7 +286,9 @@ class PowderRound:
         return self._lam_cache[f]
 
     def _ridge(self, lam):
-        return np.interp(self.GX - self.D, self.gx, lam, left=0.0, right=0.0) * self.P2 * self.lumps
+        L = np.interp(self.GX - self.D, self.gx, lam, left=0.0, right=0.0) * self.lam_scale
+        # the small constant breaks the thin edges into patches of crumbs (ragged, never a clean line)
+        return self.peak * np.clip(L * self.P2 * self.tex - 0.08, 0, None) / 0.92
 
     def xb(self, f):
         """The scraping blade's edge (x) at frame f."""
@@ -296,25 +302,34 @@ class PowderRound:
         down, done, _ = self.sf
         return min(1.0, (f - down) / (done - down))
 
+    def pile_params(self, f):
+        """During the push: (centre x, scale, share gathered) of the pile pressed against the
+        blade. It grows over the whole push, from what the blade has passed plus a share of what
+        is still ahead, so it reaches the full cone exactly as the push ends."""
+        u = self._gather(f)
+        xb = self.xb(f)
+        S = float(np.interp(xb, self.gx, self.cumf, left=0.0, right=1.0))
+        w = S + (1 - S) * u * u
+        sc = max(w, 1e-6) ** (1 / 3)
+        return xb + self.a * sc, sc, w
+
     def field(self, f):
         """Powder heights on the grid (x by y) at frame f.
-        Cutting: the ridge, growing in place. The push: everything the blade has passed rides
-        in a wave pressed against it, on top of the ridge still ahead; over the last third of
-        the push wave and ridge settle into the cone. After the push: the cone."""
+        Cutting: the ridge, growing in place. The push: the ridge behind the blade is gone, the
+        pile pressed against the blade grows into the cone over the whole push, and the ridge
+        still ahead lies under and around it. After the push: the cone."""
         if not self.sf or f < self.sf[0]:
             return self._ridge(self.lam(f))
         u = self._gather(f)
         if u >= 1:
             return self.cone
         xb = self.xb(f)
-        ahead = np.where(self.GX >= xb, self.ridge_full, 0.0)
-        M = float(np.interp(xb, self.gx, self.cum, left=0.0, right=self.cum[-1]))   # volume swept so far
-        Lb = max(0.004, math.sqrt(6.25 * M / (self.Wr * 1.415)))                    # the wave's length
-        t = (self.GX - xb) / Lb
-        g = np.where((t >= 0) & (t < 1), (1 - np.clip(t, 0, 1)) ** 1.5, 0.0) / (0.4 * Lb)
-        wave = M * g * self.P2 * self.lumps
-        w = _smooth(SETTLE, 1.0, u)
-        return (1 - w) * (ahead + wave) + w * self.cone
+        # what is still ahead is drawn into the pile over the last 40% of the push (no pop at the end)
+        ahead = np.where(self.GX >= xb, self.ridge_full, 0.0) * (1 - _smooth(0.6, 1.0, u))
+        xcp, sc, _ = self.pile_params(f)
+        pile = sc * powder.mound_heights((self.GX - xcp) / sc, self.GY / (self.sy * sc), self.a, self.b, self.H0,
+                                         self.seed, self.look["lumps"])
+        return np.maximum(ahead, pile)
 
     def pile_at(self, f):
         """(centre x, scale) of the finished cone once the push is over, else None."""
@@ -329,9 +344,9 @@ class PowderRound:
 
     def floor(self, f, x, y):
         """Where a falling grain lands: the ridge's surface, roughly (no lumps)."""
-        lam = np.interp(x, self.gx, self.lam(f), left=0.0, right=0.0)
+        L = np.interp(x, self.gx, self.lam(f), left=0.0, right=0.0) * self.lam_scale
         ry = np.clip(np.abs(y) / self.Wr, 0, 1)
-        return lam * (1 - ry ** 2) ** 0.8 / (self.Wr * 1.415)
+        return self.peak * np.clip(L * (1 - ry ** 2) ** 1.2 * 0.62 - 0.08, 0, None) / 0.92
 
     def _lookup(self, Hf, x, y):
         i = np.clip(np.round((x - self.gx[0]) / self.step).astype(int), 0, len(self.gx) - 1)
@@ -526,17 +541,24 @@ class PowderRound:
         if self.surf:
             obj, ix, iy, xy, rot, sc, gcol, g = self.surf
             h = Hf[ix, iy]
-            vis = h > g
+            vis = (h > g * 0.5) & (h <= self.ridge_full[ix, iy] + 1e-9)   # on the ridge, not under the pile
+            if self.sf and f >= self.sf[0]:
+                vis &= xy[:, 0] >= self.xb(min(f, self.sf[1]))
             _set_points(obj, np.column_stack([xy[vis], h[vis] + g * 0.3]), rot[vis], sc[vis], gcol[vis])
         gi, gp = self.side_grains(f, Hf)
         sd = self.side
         _set_points(self.side_obj, gp, sd["rot"][gi], sd["sc"][gi], sd["gcol"][gi])
         if self.around is not None:
-            # the cone's own loose grains settle in as it forms (last third of the push)
-            w = _smooth(SETTLE, 1.0, self._gather(f)) if self.sf and f >= self.sf[0] else 0.0
+            # the cone's own loose grains: they come with the pile as it grows against the blade
+            pushing = self.sf and self.sf[0] <= f < self.sf[1]
+            w = self.pile_params(f)[2] if pushing else (1.0 if self.sf and f >= self.sf[1] else 0.0)
             self.around.hide_render = self.around.hide_viewport = w <= 0
             if w > 0:
                 P = self.around_p0.copy()
+                if pushing:
+                    xcp, sc, _ = self.pile_params(f)
+                    P = (P - np.array([self.xc, 0, 0])) * np.array([sc, sc, 1.0]) + np.array([xcp, 0, 0])
+                    P[P[:, 0] < self.xb(f), 2] = -0.01
                 P[self.around_order[int(len(P) * w):], 2] = -0.01
                 self.around.data.vertices.foreach_set("co", P.ravel())
                 self.around.data.update()

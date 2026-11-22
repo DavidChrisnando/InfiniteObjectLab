@@ -63,6 +63,31 @@ def _noise2(x, y, seed, octaves=4, base=1.0):
     return out
 
 
+def vnoise(X, Y, cell, seed):
+    """Irregular smooth noise in -1..1 (random values on a grid of the given cell size, blended
+    smoothly). Unlike _noise2's sine waves it has no direction or repeating pattern, so a powder
+    surface built from it never looks stamped or printed (23 Nov 2026)."""
+    rng = np.random.default_rng(seed)
+    T = rng.uniform(-1, 1, (257, 257))
+    u, v = X / cell + 1000.3, Y / cell + 1000.7
+    i, j = np.floor(u).astype(np.int64), np.floor(v).astype(np.int64)
+    fu, fv = u - i, v - j
+    fu, fv = fu * fu * (3 - 2 * fu), fv * fv * (3 - 2 * fv)
+    i, j = i % 256, j % 256
+    a, b, c, d = T[i, j], T[i + 1, j], T[i, j + 1], T[i + 1, j + 1]
+    return (a * (1 - fu) + b * fu) * (1 - fv) + (c * (1 - fu) + d * fu) * fv
+
+
+def fbm(X, Y, cell, seed, octaves=3):
+    """vnoise at several sizes (cell, cell/2, ...), each half as strong: natural-looking roughness."""
+    out, amp, tot = 0.0, 1.0, 0.0
+    for k in range(octaves):
+        out = out + amp * vnoise(X, Y, cell / 2 ** k, seed + 31 * k)
+        tot += amp
+        amp *= 0.5
+    return out / tot
+
+
 def mound_size(volume):
     """(a, b, H0) of the heap holding this volume: length radius, width radius, height."""
     q, p = 1.35, 1.25

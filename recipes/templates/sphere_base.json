@@ -77,7 +77,12 @@
         "elevation_deg": 45,
         "width_cm": 9.4,
         "aim_z_cm": 2.6,
-        "aim_x_cm": 0.0
+        "aim_x_cm": 0.0,
+        "knife_start": {
+            "tilt_deg": -45,
+            "yaw_deg": 40,
+            "lift_cm": 0.8
+        }
     },
     "sound_profile": "soft"
 }
