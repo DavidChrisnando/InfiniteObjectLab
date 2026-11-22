@@ -97,3 +97,12 @@ Problems we hit and how we fixed them. Newest at the bottom.
 ## 23 Nov 2026: onion preview crashed at the powder round
 - **What happened:** at 12:42 AM the 005_onion stills run stopped while setting up round 5: `powder.py` line 125, `shell, cream, mint = _layer_colors(recipe)`, "too many values to unpack (expected 3)". The onion's inside has 22 rings (in 3 colours); the powder code assumed exactly 3 layers. Rounds 1 to 4's physics had already finished and was cached, so nothing was lost but the stills.
 - **Fix:** `_layer_colors` takes the distinct inside colours from the outside in; with more than 3 it keeps the outermost plus the two that fill most of the inside (by volume), with fewer it repeats the last. A recipe can also set `material.powder_colors`. Every recipe checked: all others give exactly the same colours as before; the onion gets skin, purple edge, pale flesh (its shares 12/28/60 were written for that order).
+
+## 23 Nov 2026: lime's knife missed 63 flat cuts (cut count 1,372 of 1,435)
+- **What happened:** the lime preview's pre-render check reported "knife completes 1372 cuts; the plan has 1435". All misses were flat (horizontal) cuts in rounds 2 to 6. Between flat strokes the knife backs into the object only as far as keeps its 36 mm blade body inside; near the top and bottom of a round object the slice is narrower than that, so the "back" position landed in FRONT of the "out" position, the stroke ran backwards and the counter (which reads the knife's movement) missed it. Soap and chocolate are wide enough that it never happened (their counts were exact).
+- **Fix:** every flat stroke now moves at least 2 mm forward (`rounds.py` y_back); on a narrow slice the blade's back pokes out behind, as a real one would. The chocolate's knife moves are unchanged.
+- Also: a test clip's knife-height check flagged the lime's round 1 lengthwise strokes for lifting between cuts, which the full video's check rightly allows (only the very fast rounds keep the edge on the top). The clip check now follows the same rule.
+
+## 23 Nov 2026: remix qc crashed on the tag check
+- **What happened:** re-mixing #002 with the flat-cut sound options crashed in qc: the tag pixel check compared a full-size read-back with the remix's 10%-size check frames. The MP4s were fine.
+- **Fix:** on a remix (picture reused) the tag check shows SKIP, like the knife and powder checks.
