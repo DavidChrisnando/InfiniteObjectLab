@@ -111,6 +111,8 @@ def add_grain(mat, g):
     mul.blend_type = "MULTIPLY"
     mul.inputs["Factor"].default_value = 1.0
     mul.inputs[6].default_value = b.inputs["Base Color"].default_value[:]
+    if b.inputs["Base Color"].is_linked:           # layered colours: multiply on top of them
+        nt.links.new(b.inputs["Base Color"].links[0].from_socket, mul.inputs[6])
     comb = nt.nodes.new("ShaderNodeCombineColor")
     for i in range(3):
         nt.links.new(shade, comb.inputs[i])
@@ -203,6 +205,10 @@ def inside_from_recipe(name, spec, half_size, centre):
         e.color = (*layer["color"], 1)
     nt.links.new(root.outputs[0], ramp.inputs["Fac"])
     nt.links.new(ramp.outputs["Color"], b.inputs["Base Color"])
+    if spec.get("grain"):
+        # grain on top of the layer colours (22 Nov 2026): before, layered insides (chalk,
+        # chocolate) silently got no grain and no crumbly edges, so cut faces read as foam
+        add_grain(mat, spec["grain"])
     return mat
 
 

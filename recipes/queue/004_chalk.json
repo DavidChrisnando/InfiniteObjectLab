@@ -77,7 +77,7 @@
     },
     "sound_profile": "soft",
     "material": {
-        "_about": "Sky-blue sidewalk chalk v2 (v1 read as pale foam/ice: washed out; v2 cut faces too smooth -> v3 coarser grain) (22 Nov 2026): very matte and dusty, slightly porous with tiny pits; cut faces powdery and a bit lighter; slightly crumbly edges and a small settle on landing; chalk dust crumbs around landed cubes; finale a soft blue chalk dust pile, matte, no sparkle.",
+        "_about": "Sky-blue sidewalk chalk v4 (22 Nov 2026): skin as v3 (approved colour). Cut faces use the kinetic sand grain system, finer and chalkier: two grain sizes (0.14 + 0.45 mm), soft missing-grain pits, crumbly cut edges, fully matte; lighter by being whiter (less saturated) with blue kept below clipping so the grain shows (v3's 0.93 blue clipped flat and read as foam). No dust puff.",
         "outer": {
             "color": [
                 0.04,
@@ -103,41 +103,42 @@
             "layers": [
                 {
                     "color": [
-                        0.035,
-                        0.27,
-                        0.82
+                        0.1,
+                        0.38,
+                        0.7
                     ],
                     "until": 0.995
                 },
                 {
                     "color": [
-                        0.085,
-                        0.42,
-                        0.93
+                        0.15,
+                        0.47,
+                        0.74
                     ],
                     "until": 0.7
                 },
                 {
                     "color": [
-                        0.085,
-                        0.42,
-                        0.93
+                        0.15,
+                        0.47,
+                        0.74
                     ]
                 }
             ],
             "roughness": 1.0,
             "grain": {
-                "scale_mm": 0.18,
-                "coarse_mm": 0.6,
+                "scale_mm": 0.14,
+                "coarse_mm": 0.45,
                 "color_var": 0.3,
-                "coarse_var": 0.24,
-                "bump": 0.95,
-                "pits": 0.09,
-                "pit_depth": 0.6
+                "coarse_var": 0.2,
+                "bump": 0.9,
+                "pits": 0.08,
+                "pit_depth": 0.45,
+                "sparkle": 0.0
             }
         },
         "crumbly": {
-            "edge": 0.07,
+            "edge": 0.08,
             "jitter": 0.025,
             "strength": 0.6
         },
