@@ -44,6 +44,7 @@ Cutting one kinetic sand block 10, 25, 50, 100, 250, then 1,000 times.
 
 - Video: `output/2026-11-22/003_chocolate_vs_1000_cuts_v3.mp4` (real 4 × 8 chocolate bar, 16 cm framing; qc PASS 22 Nov 2026)
 - Cover: `output/2026-11-22/003_chocolate_vs_1000_cuts_v3_cover.jpg`
+- **v4 (powder stays where it falls, ending scrape), waiting for your approval:** `output/2026-11-23/003_chocolate_vs_1000_cuts_v4.mp4` and `003_chocolate_vs_1000_cuts_v4_cover.jpg`. Same captions. If you approve v4, post it instead of v3.
 
 **TikTok and Instagram**
 
@@ -69,10 +70,9 @@ Cutting one chocolate bar 10, 25, 50, 100, 250, then 1,000 times.
 
 ---
 
-## #004 Chalk Block
+## #004 Chalk Block (dropped 22 Nov 2026: not rendered, nothing to post)
 
-- Video: `output/2026-11-22/004_chalk_vs_1000_cuts.mp4`
-- Cover: `output/2026-11-22/004_chalk_vs_1000_cuts_cover.jpg`
+- The bar version was dropped; a chalk stick is paused in the plan (PROGRESS.md).
 
 **TikTok and Instagram**
 
@@ -94,4 +94,62 @@ Cutting one chocolate bar 10, 25, 50, 100, 250, then 1,000 times.
 Cutting one chalk block 10, 25, 50, 100, 250, then 1,000 times.
 
 #satisfying #asmr #chalkcutting #oddlysatisfying #satisfyingvideos #3danimation #asmrsounds
+```
+
+---
+
+## #005 Red Onion
+
+- Video: `output/2026-11-23/005_onion_vs_1000_cuts.mp4` (not rendered yet: see MORNING.md)
+- Cover: `output/2026-11-23/005_onion_vs_1000_cuts_cover.jpg`
+
+**TikTok and Instagram**
+
+```
+1 red onion vs 1,000 cuts 🔪 wait for the end
+
+#satisfying #asmr #onioncutting #oddlysatisfying #satisfyingvideos #3danimation #asmrsounds
+```
+
+**YouTube title**
+
+```
+1 Red Onion vs 1,000 Cuts 🔪 #shorts #satisfying
+```
+
+**YouTube description**
+
+```
+Cutting one red onion 10, 25, 50, 100, 250, then 1,000 times.
+
+#satisfying #asmr #onioncutting #oddlysatisfying #satisfyingvideos #3danimation #asmrsounds
+```
+
+---
+
+## #006 Lime
+
+- Video: `output/2026-11-23/006_lime_vs_1000_cuts.mp4` (not rendered yet: see MORNING.md)
+- Cover: `output/2026-11-23/006_lime_vs_1000_cuts_cover.jpg`
+
+**TikTok and Instagram**
+
+```
+1 lime vs 1,000 cuts 🔪 wait for the end
+
+#satisfying #asmr #limecutting #oddlysatisfying #satisfyingvideos #3danimation #asmrsounds
+```
+
+**YouTube title**
+
+```
+1 Lime vs 1,000 Cuts 🔪 #shorts #satisfying
+```
+
+**YouTube description**
+
+```
+Cutting one lime 10, 25, 50, 100, 250, then 1,000 times.
+
+#satisfying #asmr #limecutting #oddlysatisfying #satisfyingvideos #3danimation #asmrsounds
 ```
