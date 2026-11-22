@@ -217,12 +217,13 @@ Gate: one full video (72 to 75 s, six rounds) passes every check and I would pos
   - New in the scripts: lime/onion shapes, smooth skin normals taken from the whole object, egg-shaped rings, citrus segments, onion skin lines, camera pull-back, the new framing rule (blade and cut point), handle check against the object's real reach.
   - Round 1 tested for both: all knife checks pass. Full preview sets (a to d + 5 s clip) are queued to start automatically after the #003 render (the Mac's memory is full while it renders).
 
+- 22 Nov 2026 (late): **#003 chocolate v3 done.** `output/2026-11-22/003_chocolate_vs_1000_cuts_v3.mp4` (70.3 s, 40 MB) and `003_chocolate_vs_1000_cuts_v3_cover.jpg` (frame 1890: knife, 16 squares left, cocoa mound). qc PASS on all 30 checks, including KNIFE position and the tag. Render 3.77 s a frame, 2 h 18 min in total. Cleanup ran. The old #003 video, its cover and its files folder were deleted; POSTING.md now points at v3.
+
 ## Next
 
-1. **Your approval of chocolate v3**, and your call on the object size in the frame (see the evening entry).
-2. Then the full #003 v3 render (about 2 h 10 min, physics already saved), qc, cleanup, cover, POSTING.md; delete the old #003 video and its cover once v3 passes.
-3. Next objects: see "Plan: real objects" below.
-4. Post #002 (and #003 once done).
+1. Onion and lime previews (`output/previews/005_onion/`, `output/previews/006_lime/`): rendering now, with their rounds 2 to 4 physics for the first time. Check them, then **your approval** before any full render.
+2. Post #002 and #003 (captions in POSTING.md).
+3. Next objects after onion and lime: see "Plan: real objects" below.
 
 ## Blocked
 

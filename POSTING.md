@@ -42,8 +42,8 @@ Cutting one kinetic sand block 10, 25, 50, 100, 250, then 1,000 times.
 
 ## #003 Chocolate Bar
 
-- Video: `output/2026-11-22/003_chocolate_vs_1000_cuts.mp4` for now; it becomes `003_chocolate_vs_1000_cuts_v2.mp4` (real chocolate bar shape) once you approve v2
-- Cover: `output/2026-11-22/003_chocolate_vs_1000_cuts_cover.jpg` (remade for v2)
+- Video: `output/2026-11-22/003_chocolate_vs_1000_cuts_v3.mp4` (real 4 × 8 chocolate bar, 16 cm framing; qc PASS 22 Nov 2026)
+- Cover: `output/2026-11-22/003_chocolate_vs_1000_cuts_v3_cover.jpg`
 
 **TikTok and Instagram**
 
