@@ -114,8 +114,34 @@ def mound_mesh(name, volume, seed, lumps):
 
 
 def _layer_colors(recipe):
-    layers = recipe["material"]["inside"]["layers"]       # shell, cream, core
-    return [tuple(l["color"]) for l in layers]
+    """The three powder colours (outer, second, third; their mix is set by the look's "shares"),
+    from any number of inside layers (23 Nov 2026: the onion has 22 rings in 3 colours, which
+    crashed the old "shell, cream, mint = layers"). The distinct colours in the order they
+    first appear from the outside in; with more than 3, the outermost plus the two that fill
+    the most of the inside; with fewer, the last one repeats. A recipe can also set
+    material "powder_colors" directly."""
+    m = recipe["material"]
+    if m.get("powder_colors"):
+        cols = [tuple(c) for c in m["powder_colors"]]
+    else:
+        # layers run from the outside in; each "until" is the ring's inner edge (as a share of
+        # the radius), the last layer is the core. Volume of a ring ~ outer^3 - inner^3.
+        vol, order, outer = {}, [], 1.0
+        for l in m["inside"]["layers"]:
+            c = tuple(l["color"])
+            inner = l.get("until") or 0.0
+            if c not in vol:
+                vol[c] = 0.0
+                order.append(c)
+            vol[c] += abs(outer ** 3 - inner ** 3)
+            outer = inner
+        if len(order) > 3:
+            keep = set(sorted(order[1:], key=lambda c: -vol[c])[:2])
+            order = [order[0]] + [c for c in order[1:] if c in keep]
+        cols = order
+    while len(cols) < 3:
+        cols.append(cols[-1])
+    return cols[:3]
 
 
 def powder_material(name, recipe, grain, look, use_instancer=False, world=False):
