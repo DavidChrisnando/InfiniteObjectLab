@@ -208,7 +208,7 @@ Gate: one full video (72 to 75 s, six rounds) passes every check and I would pos
   - Slicer fix: a cut cell holding separate bits (two squares' tops over a groove) is now split into separate pieces. Before, 81 of round 2's pieces were two bits glued by an invisible bridge.
   - Knife qc: knife problems have their own list, appear in the qc report as "KNIFE position", stop the run before rendering, and show as SKIP when a picture is reused (remix).
   - Physics for this bar: done once (about 21 min) and saved. The full render now needs **about 2 h 10 min**, with no new physics.
-  - Open issue: at the scene's camera distance the 9.2 cm bar fills about a quarter of the frame width; the reference's object fills about three quarters.
+  - Framing: the slab family's camera is now 16 cm wide, aimed 1 cm right (same angle and lighting); the bar fills about 58% of the frame width (46% before). Closer than that crops the knife on cross cuts. New pre-render check: the knife is fully in frame on every cross cut (#002's soap recipe passes it too). Previews re-rendered at this framing; clip qc PASS.
   - Chalk cylinder work paused. The chocolate v2 render was stopped before any frames (its rounds 1 to 3 physics are in output/cache).
 
 ## Next

@@ -1,5 +1,5 @@
 {
-    "_about": "Slab base (22 Nov 2026): the locked six-round base (same board, knife, camera, lighting, counter, tag, sound v4, rounds, cut order, round 6 fix, powder ending) with a thin modelled slab instead of the soap bar. A new slab video copies this and changes only 'object' details (squares, plate) and 'material'. Round 1's 'split' [3, 0, 7] cuts along the grooves of a 4 x 8 grid. Size 9.2 x 4.6 x 1 cm (11.5 mm squares): when the knife lies along the bar its handle starts about 50 mm from the centre (fixed knife choreography), so a slab must stay under about 9.4 cm long; at 13.6 and 11.2 cm the handle passed through the bar's end. 'roundness' 0.06 is the knife's model of the slab (a crisp block 1 cm high); the mesh itself is modelled (objects.py chocolate_slab).",
+    "_about": "Slab base (22 Nov 2026): the locked six-round base (same board, knife, camera, lighting, counter, tag, sound v4, rounds, cut order, round 6 fix, powder ending) with a thin modelled slab instead of the soap bar. A new slab video copies this and changes only 'object' details (squares, plate) and 'material'. Round 1's 'split' [3, 0, 7] cuts along the grooves of a 4 x 8 grid. Size 9.2 x 4.6 x 1 cm (11.5 mm squares): when the knife lies along the bar its handle starts about 50 mm from the centre (fixed knife choreography), so a slab must stay under about 9.4 cm long; at 13.6 and 11.2 cm the handle passed through the bar's end. 'roundness' 0.06 is the knife's model of the slab (a crisp block 1 cm high); the mesh itself is modelled (objects.py chocolate_slab). Camera (slab family, 22 Nov 2026): 16 cm wide, aimed 1 cm right of centre, same angle and lighting: the closest framing where the knife and handle are fully in frame on every cross cut (measured, all six rounds).",
     "object": {
         "shape": "chocolate_slab",
         "size": [
@@ -91,9 +91,9 @@
     "camera": {
         "yaw_deg": 12,
         "elevation_deg": 45,
-        "width_cm": 20,
+        "width_cm": 16,
         "aim_z_cm": 1.2,
-        "aim_x_cm": 1.5
+        "aim_x_cm": 1.0
     },
     "sound_profile": "soft"
 }

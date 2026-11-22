@@ -92,9 +92,9 @@
     "camera": {
         "yaw_deg": 12,
         "elevation_deg": 45,
-        "width_cm": 20,
+        "width_cm": 16,
         "aim_z_cm": 1.2,
-        "aim_x_cm": 1.5
+        "aim_x_cm": 1.0
     },
     "sound_profile": "soft",
     "material": {

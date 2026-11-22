@@ -735,6 +735,28 @@ def handle_gaps(knife, rounds, size):
     return bad
 
 
+def frame_gaps(knife, rounds, scene):
+    """qc (22 Nov 2026): on every cross-cut frame the whole knife, blade and handle, is in
+    the picture (1% margin). Lengthwise and flat passes are not checked: the 22 cm knife lying
+    along the object is always cropped at its handle end, at any framing. Returns the frames
+    that fail (empty = never)."""
+    from mathutils import Vector
+    from bpy_extras.object_utils import world_to_camera_view
+    parts = [knife] + [o for o in knife.children_recursive if o.type == "MESH"]
+    local = [(o, np.array([v.co[:] for v in o.data.vertices])[::7]) for o in parts if o.type == "MESH"]
+    bad = []
+    for f in sorted({c["frame"] for rd in rounds for c in rd["cut_list"] if c["kind"] == "X"}):
+        scene.frame_set(f)
+        for o, V in local:
+            M = np.array(o.matrix_world)
+            P = V @ M[:3, :3].T + M[:3, 3]
+            if any(not (0.01 <= q.x <= 0.99 and 0.01 <= q.y <= 0.99 and q.z > 0)
+                   for q in (world_to_camera_view(scene, scene.camera, Vector(p)) for p in P)):
+                bad.append(f)
+                break
+    return bad
+
+
 def knife_contacts(knife, rounds, size, roundness=0.3):
     """Independent check: on which frames does the knife complete a cut? (edge reaches the
     board, or, for horizontal cuts, comes out of the far side)."""
@@ -1236,6 +1258,11 @@ def main():
           if not hbad else f"the handle is over or in the object on {len(hbad)} frames, first {hbad[:5]}"), flush=True)
     if hbad:
         knife_problems.append(f"knife handle over or in the object on {len(hbad)} frames (first {hbad[0]})")
+    fbad = frame_gaps(knife, rounds, scene)
+    print("[rounds] knife framing check: " + ("the whole knife is in frame on every cross cut"
+          if not fbad else f"the knife leaves the frame on {len(fbad)} cross-cut frames, first {fbad[:5]}"), flush=True)
+    if fbad:
+        knife_problems.append(f"knife partly out of frame on {len(fbad)} cross-cut frames (first {fbad[0]})")
     all_problems = problems + knife_problems
     print("[rounds] checks: " + ("knife and plan agree on all "
                                  f"{len(planned)} cuts" if not all_problems else "; ".join(all_problems)), flush=True)
