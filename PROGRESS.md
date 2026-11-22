@@ -211,6 +211,12 @@ Gate: one full video (72 to 75 s, six rounds) passes every check and I would pos
   - Framing: the slab family's camera is now 16 cm wide, aimed 1 cm right (same angle and lighting); the bar fills about 58% of the frame width (46% before). Closer than that crops the knife on cross cuts. New pre-render check: the knife is fully in frame on every cross cut (#002's soap recipe passes it too). Previews re-rendered at this framing; clip qc PASS.
   - Chalk cylinder work paused. The chocolate v2 render was stopped before any frames (its rounds 1 to 3 physics are in output/cache).
 
+- 22 Nov 2026 (night): **#003 v3 full render running** (approved; 16 cm framing). **Onion and lime built** (sphere family, `recipes/templates/sphere_base.json`; recipes `005_onion.json`, `006_lime.json`):
+  - Lime: deep green glossy peel with pores and pointed nubs; inside thin rind, white pith ring, 10 segments with pale membranes and juice-vesicle texture.
+  - Red onion: lying on its side with a tapering neck and flattened root, papery skin with pole-to-pole lines; inside concentric rings (purple edge over pale lavender flesh).
+  - New in the scripts: lime/onion shapes, smooth skin normals taken from the whole object, egg-shaped rings, citrus segments, onion skin lines, camera pull-back, the new framing rule (blade and cut point), handle check against the object's real reach.
+  - Round 1 tested for both: all knife checks pass. Full preview sets (a to d + 5 s clip) are queued to start automatically after the #003 render (the Mac's memory is full while it renders).
+
 ## Next
 
 1. **Your approval of chocolate v3**, and your call on the object size in the frame (see the evening entry).
