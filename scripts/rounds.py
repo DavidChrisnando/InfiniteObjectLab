@@ -278,6 +278,12 @@ def skin_normals(mesh, V, mats, size, roundness):
 
 
 # ---------------------------------------------------------------- surface cut lines
+# Round objects (lime, onion, orange): horizontal cut planes draw nothing on the outer skin.
+# On a curved skin they showed as contour rings like wood grain (23 Nov 2026, your call); they
+# only belong on a box's flat side faces. Set in main from the object's shape.
+ROUND_SKIN = {"on": False}
+
+
 def lines_material(name, outer_spec, rd, size):
     """Soap skin with thin grooves on every plane cut so far (Kh, Kv, Kc set per frame)."""
     X, W, H = size
@@ -344,6 +350,15 @@ def lines_material(name, outer_spec, rd, size):
     side_mr.inputs["To Max"].default_value = 0.0
     nt.links.new(M("ABSOLUTE", nsep.outputs["Z"]), side_mr.inputs["Value"])
     side = side_mr.outputs[0]
+    # round objects: lengthwise cut lines only on the top of the skin, where the blade goes in
+    # (on the front-facing skin of a lime they drew concentric rings; 23 Nov 2026)
+    top_mr = nt.nodes.new("ShaderNodeMapRange")
+    top_mr.inputs["From Min"].default_value = 0.45
+    top_mr.inputs["From Max"].default_value = 0.7
+    top_mr.inputs["To Min"].default_value = 0.0
+    top_mr.inputs["To Max"].default_value = 1.0
+    nt.links.new(nsep.outputs["Z"], top_mr.inputs["Value"])
+    top = top_mr.outputs[0]
     if fine:
         # fine scoring texture (grooves too small to see one by one)
         tex = nt.nodes.new("ShaderNodeTexNoise")
@@ -374,7 +389,10 @@ def lines_material(name, outer_spec, rd, size):
         cut_yet = M("LESS_THAN", idx, M("ADD", k.outputs[0], 0.5))
         inside = M("GREATER_THAN", idx, 0.5)
         light_axis = None
-        if axis == "Z" and fine:
+        if axis == "Z" and ROUND_SKIN["on"]:
+            line = M("MULTIPLY", inside, 0.0)              # no horizontal seams on a round skin
+            groove_m = None
+        elif axis == "Z" and fine:
             # horizontal seams in the finest round: thin, slightly lighter pink lines on the
             # sides every 6 planes, no dark band (round 6 clip v3)
             t6 = M("DIVIDE", t, 6.0)
@@ -409,6 +427,8 @@ def lines_material(name, outer_spec, rd, size):
         m_axis = M("MULTIPLY", M("MULTIPLY", line, cut_yet), inside)
         if groove_m is not None:
             m_axis = M("MAXIMUM", m_axis, groove_m)
+        if axis == "Y" and ROUND_SKIN["on"]:
+            m_axis = M("MULTIPLY", m_axis, top)
         masks.append(m_axis)
         # flash: a thin bright line on the plane(s) the knife has just cut, fading over
         # 3 frames (1, 0.55, 0.25). Set per frame: <key>_lo, <key>_hi (planes), <key>_flash.
@@ -421,7 +441,8 @@ def lines_material(name, outer_spec, rd, size):
         fl = M("MULTIPLY", M("MULTIPLY", lineshape(dist, wf), in_range), fs.outputs[0])
         if axis == "Z":
             # a horizontal stroke's hit is a soft lighter-pink line on the sides, not a white one
-            lights.append(M("MULTIPLY", fl, side))
+            # (none at all on a round skin)
+            lights.append(M("MULTIPLY", fl, 0.0 if ROUND_SKIN["on"] else side))
             if light_axis is not None:
                 lights.append(light_axis)
             flashes.append(M("MULTIPLY", fl, 0.0))
@@ -1157,6 +1178,7 @@ def main():
     size = tuple(recipe["object"]["size"])
     roundness = recipe["object"].get("roundness", 0.3)
     FLAT_SKIN["on"] = recipe["object"].get("shape") in objects.MESH_SHAPES
+    ROUND_SKIN["on"] = recipe["object"].get("shape") in objects.SMOOTH_MESH_SHAPES
     X, W, H = size
     plan = rounds_plan.plan(recipe, FPS)
     wanted = [int(r) for r in args.rounds.split(",") if r]
