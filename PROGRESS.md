@@ -232,6 +232,8 @@ Gate: one full video (72 to 75 s, six rounds) passes every check and I would pos
 
 - 23 Nov 2026 (evening): **#007 orange done**: `output/2026-11-23/007_orange_vs_1000_cuts.mp4` (71.2 s, 50 MB) + `_cover.jpg`, qc PASS on all 32 checks. Previews (`output/previews/007_orange/`): v1 read as peach and white at phone size, so the material was changed once (v2: brighter peel, deeper flesh with fainter cell walls, orange-tinted membranes, thinner creamier pith, less white powder; colours only, physics reused). v2 stills `v2_preview_*.png`. New physics for the orange shape: round 4 took 50 min (23,801 cubes). Render 3.5 s a frame, 2 h 12 min. Frames now go to `~/IOL_render` (not synced) because ~/Documents is in iCloud Drive and macOS was moving project files to the cloud (see ERRORS.md). New scripts: `full_render.sh`, `previews.sh`, `cache_keys.py`.
 
+- 23 Nov 2026 (late evening): **#005 onion re-rendered without the skin rings**: `output/2026-11-23/005_onion_vs_1000_cuts.mp4` (71.2 s, 44 MB) + new `_cover.jpg`, qc PASS on all 32 checks; the old version was replaced only after the new one passed. Check stills before the render: `output/previews/005_onion/v2_*.png` (frame 0 clean; round 2 flat pass shows only the pole-to-pole skin lines). Physics from the cache (downloaded back from iCloud). **Cache cleanup:** `scripts/cache_keys.py` listed the 20 caches the current recipes use (`output/cache_keys_23nov.txt`); the other 18 (317 MB, all from 22 Nov) were deleted, but freed no local space because iCloud had already made them cloud-only.
+
 ## Next
 
 See HANDOVER.md "Next jobs": check the orange, re-render #005 onion, #008 tomato previews, then the cucumber (new cylinder family).
