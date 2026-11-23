@@ -234,13 +234,15 @@ Gate: one full video (72 to 75 s, six rounds) passes every check and I would pos
 
 - 23 Nov 2026 (late evening): **#005 onion re-rendered without the skin rings**: `output/2026-11-23/005_onion_vs_1000_cuts.mp4` (71.2 s, 44 MB) + new `_cover.jpg`, qc PASS on all 32 checks; the old version was replaced only after the new one passed. Check stills before the render: `output/previews/005_onion/v2_*.png` (frame 0 clean; round 2 flat pass shows only the pole-to-pole skin lines). Physics from the cache (downloaded back from iCloud). **Cache cleanup:** `scripts/cache_keys.py` listed the 20 caches the current recipes use (`output/cache_keys_23nov.txt`); the other 18 (317 MB, all from 22 Nov) were deleted, but freed no local space because iCloud had already made them cloud-only.
 
+- 23 Nov 2026 (night): **#008 tomato previews** (`output/previews/008_tomato/`): new physics for rounds 1 to 4 (round 4: 22,942 cubes), stills a to f, round 1 clip qc PASS, knife and plan agree on all 1,435 cuts. v1 inside read as citrus and the skin had polygon blotches; fixed once (v2 stills `v2_preview_*.png`): new optional `seeds` in `materials.py` segments, no cell net, glossy jelly, smooth skin. The stem is still a small nub (a leafy top needs new physics). **Full render waits for your approval.** Report: MORNING.md.
+
 ## Next
 
-See HANDOVER.md "Next jobs": check the orange, re-render #005 onion, #008 tomato previews, then the cucumber (new cylinder family).
+See HANDOVER.md "Next jobs": #008 tomato full render once approved, then the cucumber (new cylinder family).
 
 ## Blocked
 
-- Nothing
+- #008 tomato full render: waits for your approval (MORNING.md).
 
 ## Plan: real objects (22 Nov 2026, plan only, nothing built yet except the chocolate slab)
 

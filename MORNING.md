@@ -1,35 +1,54 @@
-# Morning report: 23 Nov 2026
+# Report: 23 Nov 2026 (evening, 17:30 to 23:40)
 
-Nothing was posted anywhere. The Mac was kept awake with caffeinate all night.
+Nothing was posted anywhere. The Mac was kept awake with caffeinate the whole time. iCloud Drive was not touched.
 
-## Videos finished tonight
+## Done
 
-| Video | qc | File |
+| Job | Result | File |
 | --- | --- | --- |
-| #003 Chocolate Bar v4 (powder stays where it falls) | **PASS, every check** | `output/2026-11-23/003_chocolate_vs_1000_cuts_v4.mp4` (71.2 s, 46 MB) + `_cover.jpg` |
-| #005 Red Onion | **PASS, every check** | `output/2026-11-23/005_onion_vs_1000_cuts.mp4` (71.2 s) + `_cover.jpg` |
-| #006 Lime | **PASS, every check** | `output/2026-11-23/006_lime_vs_1000_cuts.mp4` (71.2 s) + `_cover.jpg` |
+| #007 Orange | **qc PASS, all 32 checks.** 71.2 s, 50 MB. Waiting for your approval | `output/2026-11-23/007_orange_vs_1000_cuts.mp4` + `_cover.jpg` |
+| #005 Red onion, re-rendered without the skin rings | **qc PASS, all 32 checks.** 71.2 s, 44 MB. The old version was replaced only after the new one passed. Waiting for your approval | `output/2026-11-23/005_onion_vs_1000_cuts.mp4` + `_cover.jpg` |
+| #008 Tomato previews | Done and checked (below). **Full video not rendered: waiting for your approval** | `output/previews/008_tomato/` |
+| Physics cache clean-up | 18 unused caches deleted (317 MB), 20 in use kept | list: `output/cache_keys_23nov.txt` |
 
-v3 of the chocolate is kept (`output/2026-11-22/003_chocolate_vs_1000_cuts_v3.mp4`) until you approve v4. All three new videos have their captions in POSTING.md.
+Captions for #005 and #007 are in POSTING.md. POSTING.md also now says #003 chocolate v4 is posted and #006 lime is approved.
 
-## Not done
+## What I checked and fixed
 
-- **#007 orange and #008 tomato: no time left.** Each full video takes about 2 hours to render. The fixes below (and a re-render of #003 v4) used the first part of the night. The orange recipe is written (`recipes/queue/007_orange.json`, built from the lime: orange pore-textured peel, thick white pith, 11 juicy segments) but has no previews yet and needs about 1 hour of new physics. The tomato needs new code (seed pockets with jelly, a stem) and was not started.
+**#007 orange.** The first previews passed on shape, piles, knife and powder. But at phone size the inside read as **peach and white rather than orange**: the flesh was pale and the thick white pith made lots of white cubes. I fixed the colours once (v2):
+- Brighter peel.
+- Deeper, juicier flesh with fainter cell lines.
+- Orange-tinted membranes.
+- Thinner, creamier pith.
+- Less white in the powder.
 
-## What I fixed tonight
+That's colours only, so the physics was reused. v2 passed: it reads as an orange, the inside shows peel, pith and 11 segments, the piles stay in frame, the knife never floats (qc checks every frame), the powder stays put, and frame 0 is clean. Stills: `output/previews/007_orange/v2_preview_*.png`. One small thing: a few round 2 cubes slide to the right edge of the frame, the same as on the lime.
 
-1. **Powder look (job 1, two tries).** The ridge is now low (at most about 28% of the object's height), wide, crumbly and ragged, with loose grains and no imprint of the object. During the scrape a pile pressed against the blade grows into the cone over the whole push. Test clip and stills: `output/tests/powder_fix/` (qc PASS). Checked frame by frame: the ridge never slides, the scrape is smooth, the cone ending is clean.
-2. **Round 5 froze for 1.6 s** after its last cut (the new ridge had nothing moving), so #003 v4's first full render failed qc. Fix: crumbs keep rolling off the ridge. Rather than render the whole video again (2 hours), only frames 1,530 to 1,593 were re-rendered and put back in (new `scripts/patch.py`); the whole video then passed qc.
-3. **Frame 0 for round objects:** the knife now hovers with its silver face angled above the object (it read as a black bar). For a few frames before each round's first cut the upright blade still passes through its usual dark pose.
-4. **Onion crash** (22 rings in 3 colours broke the powder colours), **lime cut count** (the knife missed 63 flat cuts on round objects), **onion crash at frame 1,998** (its root end leaves no piece): all fixed, see ERRORS.md.
-5. **Round objects' piles stay in frame:** round 4's heaps (23,500 tiny cubes) spilled off the right edge. The camera's one planned move now pulls back and pans a little right (onion 20 cm, lime 16.5 cm); frame 0 is unchanged.
+**#005 onion.** Before the full render I checked a frame in round 2's flat cuts, where the rings used to show. Now there are only the onion's own pole-to-pole skin lines. Stills: `output/previews/005_onion/v2_*.png`.
+
+**#008 tomato.** The first previews had two problems:
+- The four seed chambers looked like **citrus** (cream jelly with the orange's cell pattern).
+- The skin had polygon-shaped blotches.
+
+I fixed both once (v2): smooth glossy red skin; red walls around a lighter, glossy jelly with **pale seeds** (a new seeds option in the material code, used only by the tomato). Stills: `output/previews/008_tomato/v2_preview_*.png`. The round 1 test clip passed qc. The stills for the later rounds (ridge, scrape, final cone) are from v1: same shape and motion, older colours.
+
+Still weak on the tomato: **the stem is a small green nub with no leafy top**. A proper green top changes the shape, so it needs new physics (about 1 hour) before the full render.
+
+## Skipped, and why
+
+- **Tomato full render:** waiting for your approval, as you asked.
+- **Emptying the Trash** (earlier today): Finder refused. Right-click the Trash in the Dock → Empty Trash.
+
+## Problem found: the project is inside iCloud Drive
+
+Your Documents folder is synced to iCloud, and macOS had moved over 1,000 project files to the cloud. Those included the physics caches, the sound library, scripts, finished videos and Git's own files. Nothing is lost, but every read waits for a download, and Git hung or failed twice. To work around it, every render now writes its frames to `~/IOL_render` (not synced) and only moves the finished files into the project. Deleting the old caches freed no space on the Mac for the same reason: they were already cloud-only. Details are in ERRORS.md.
+
+## Free disk space
+
+**11 GB free** (`df -h /`). A full render needs 6.8 GB, so the tomato can go next. macOS is also preparing a system update in the background, which takes space now and then.
 
 ## What I need you to decide
 
-1. **Approve #003 chocolate v4** (or keep v3). If you approve it, I delete v3 and its cover.
-2. **Pick the flat-cut sound: A, B or C.** 6-second excerpts of a slow and a fast flat pass (`output/tests/flat_cut_sound/option_X_round3.mp4` and `_round5.mp4`, plus `current_tick_*.mp4` to compare) and full #002 versions (`002_option_X.mp4`). All three pass qc. Once you pick, I re-mix every video without re-rendering.
-3. **Approve each new video before posting:** #003 v4, #005 onion, #006 lime.
-
-Free disk space now: **9.8 GB** (nothing had to be deleted for space tonight; the disk check passed before every full render).
-
-Every video was checked by me before its full render (previews in `output/previews/005_onion/` and `006_lime/`) and after it (frames read back from the finished MP4: frame 0, the piles, the ridge, the scrape and the cone).
+1. **Approve #007 orange and the new #005 onion** for posting (or tell me what to change).
+2. **Tomato:** OK to render the full video as v2 is? Or add a leafy green top first (about 1 extra hour of physics, then I re-check the previews)?
+3. **Move the project out of iCloud?** I recommend moving it to `~/InfiniteObjectLab`, which isn't synced, and updating the scripts' paths. The other option is turning off "Optimize Mac Storage" (System Settings → your name → iCloud → Drive). Wait until your iCloud upload has finished either way.
