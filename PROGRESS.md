@@ -242,6 +242,8 @@ Gate: one full video (72 to 75 s, six rounds) passes every check and I would pos
 
 - 24 Nov 2026 (early morning): **#008 tomato done**: `output/2026-11-24/008_tomato_vs_1000_cuts.mp4` (69.3 s, 40 MB) + frame-0 cover, qc PASS on all 32 checks (first video with the new ending: 1 s after the last cut, no scrape, and the slice_only flat cuts). Render 3.6 s a frame, 2 h 14 min. **#007 orange v3.1 full render started** 05:24. Short-edit test `output/tests/short_edit/006_lime_short.mp4` (49.2 s, qc PASS; `scripts/short_edit.py`). Cylinder family code and the #009 cucumber recipe written (Blender not run yet).
 
+- 24 Nov 2026 (morning): **#007 orange re-rendered with the v3.1 materials**: `output/2026-11-23/007_orange_vs_1000_cuts.mp4` (69.3 s, 49 MB) + cover, qc PASS on all 32 checks; the stopgap re-mix was replaced only after it passed. Render 3.6 s a frame, 2 h 12 min. #009 cucumber previews started 07:36 (new physics).
+
 ## Next
 
 See HANDOVER.md "Next jobs": #008 tomato full render once approved, then the cucumber (new cylinder family).

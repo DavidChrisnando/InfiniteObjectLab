@@ -157,7 +157,7 @@ Cutting one lime 10, 25, 50, 100, 250, then 1,000 times.
 
 ## #007 Orange
 
-- Video: `output/2026-11-23/007_orange_vs_1000_cuts.mp4` (**68.2 s**, 78 MB: re-mixed 24 Nov 2026, slice_only flat cuts, no end scrape, qc PASS. **Stopgap: the orange is being re-made with new materials; don't post this one**)
+- Video: `output/2026-11-23/007_orange_vs_1000_cuts.mp4` (**re-rendered 24 Nov 2026 with the v3.1 materials**: 69.3 s, 49 MB, qc PASS on all 32 checks, new ending, slice_only flat cuts; waiting for your approval)
 - Cover: `output/2026-11-23/007_orange_vs_1000_cuts_cover.jpg`
 
 **TikTok and Instagram**
