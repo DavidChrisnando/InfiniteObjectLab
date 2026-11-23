@@ -144,13 +144,19 @@ def plan(recipe, fps=30):
         # the finale's ending (22 Nov 2026): after the last cut the knife lies flat and makes
         # one slow scrape that gathers the powder ridge into the cone, then lifts away for the
         # usual hold. Default for the last round when it is a powder round; "scrape_s": 0 turns it off.
+        # 24 Nov 2026 (your call): NO scrape by default any more. The video ends 1 s after the
+        # last cut has settled ("end_hold_s", default 1.0): last cut + collapse + 1 s, the powder
+        # left as the ridge where it fell, no cone and no scrape sound. A recipe can still ask for
+        # the old ending with "scrape_s" on its last round.
         look = rs.get("look", "cubes")
-        scrape_s = rs.get("scrape_s", SCRAPE_S if (r == len(rounds_spec) and look == "powder") else 0)
+        scrape_s = rs.get("scrape_s", 0)
         scrape = None
         if scrape_s:
             push = round(scrape_s * fps)
             scrape = {"pre": SCRAPE_PRE, "push": push, "post": SCRAPE_POST}
             end = max(end, last + SCRAPE_PRE + push + SCRAPE_POST + hold)
+        elif r == len(rounds_spec):
+            end = last + collapse + round(rs.get("end_hold_s", 1.0) * fps)
         out.append({"round": r, "cuts": N, "lengthwise": L, "cross": C, "h": h, "v": v,
                     "cell_mm": [round(dx * 1000, 3), round(dy * 1000, 3), round(dz * 1000, 3)],
                     "start": frame, "end": end, "cut_list": cuts,

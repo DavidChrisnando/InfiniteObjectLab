@@ -9,7 +9,8 @@ while the frame images still exist). Writes qc_report.txt and qc_report.json.
            0 in every round, CUBES uses the approximately sign only from 10,000.
   CUBES    rounds made of real pieces: the final CUBES equals the number of real pieces.
   VIDEO    frame count, fps, 1080 x 1920 for full renders, file size; total length
-           over 62 s and at most 75 s, only when all six rounds are in the video.
+           over 60 s and at most 75 s, only when all six rounds are in the video (24 Nov 2026:
+           over 60 s, TikTok Creator Rewards; videos end 1 s after the last cut, about 68 to 69 s).
   FRAMES   no black frames; no frozen run longer than 1 s, except the final hold
            of the powder round (up to 3 s).
   AUDIO    once there are sounds: a cut sound starts on every knife stroke, no clipping,
@@ -138,14 +139,14 @@ def check(out_dir, rounds, rows, hits, frames_dir, first, last, mp4, full, audio
     else:
         add("KNIFE position", not knife_problems, "never floats above the object, handle never touches it, blade and cut point in frame on every cut"
             if not knife_problems else "; ".join(knife_problems))
-    # the powder stays where it falls and moves only during the ending scrape (checked before
+    # the powder stays where it falls (no end scrape from 24 Nov 2026) (checked before
     # rendering on every frame of the powder rounds, rounds.py; 22 Nov 2026)
     if powder is None:
         if any(rd.get("look") in ("grains", "fine", "powder") for rd in rounds):
             res.append(("POWDER stays where it falls", None, "skipped: the picture was reused, the powder was not re-checked"))
     elif powder["checked"]:
         add("POWDER stays where it falls", not powder["problems"],
-            "only grows where it lands; moves only during the ending scrape" if not powder["problems"]
+            "only grows where it lands and never moves after that" if not powder["problems"]
             else "; ".join(powder["problems"]))
     wrong = []
     for row in rows[first - 1:last]:
@@ -180,8 +181,8 @@ def check(out_dir, rounds, rows, hits, frames_dir, first, last, mp4, full, audio
         whole_video = len(rounds) == 6
     if whole_video and (first, last) == (1, rounds[-1]["end"]):
         secs = (last - first + 1) / 30
-        # six rounds (10 to 1,000 cuts): about 70 s, and always over 62 s (DECISIONS.md, 21 Nov 2026)
-        add("VIDEO length", 62 < secs <= 75, f"{secs:.1f} s (needs over 62 s, at most 75)")
+        # six rounds (10 to 1,000 cuts), no end scrape (24 Nov 2026): about 68 to 69 s, always over 60 s
+        add("VIDEO length", 60 < secs <= 75, f"{secs:.1f} s (needs over 60 s, at most 75)")
     else:
         res.append(("VIDEO length", True, f"not checked: test of rounds {[r['round'] for r in rounds]} only"))
 

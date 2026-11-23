@@ -477,13 +477,7 @@ def check(log, rounds, mp4=None, fps=30, window=None):
         nh = sum(1 for h in log["hits"] if h["kind"] == "H")
         res.append(("AUDIO flat cuts", not wrong, f"{nh} flat strokes use {log['flat_family']}; lengthwise and "
                     "cross cuts keep the wood chop/tick" if not wrong else f"{len(wrong)} hits use the wrong sound"))
-    want_scrape = [rd for rd in rounds if rounds_plan.scrape_frames(rd)
-                   and (window is None or window[0] <= rounds_plan.scrape_frames(rd)[0] <= window[1])]
-    if want_scrape and SCRAPE in library():
-        sc = log.get("scrape")
-        ok = bool(sc) and sc["frame"] == rounds_plan.scrape_frames(want_scrape[0])[0]
-        res.append(("AUDIO ending scrape", ok, f"soft scrape from frame {sc['frame']} for {sc['length_s']} s"
-                    if ok else "no scrape sound where the knife scrapes"))
+    # (24 Nov 2026) no ending-scrape check: videos have no scrape from #005 on
     y = None
     if log.get("soundtrack") and os.path.exists(log["soundtrack"]):
         with wave.open(log["soundtrack"]) as w:

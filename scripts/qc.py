@@ -15,7 +15,7 @@ Checks (see CLAUDE.md section 11 and DECISIONS.md):
            equals the cut log's count.
   COUNTER  what the panel showed on every video frame (counter.json) equals both of the above.
            First frame shows CUTS 0 and PIECES 1.
-  VIDEO    62 to 65 s, 1080 x 1920 (full renders), 30 fps, file size under 250 MB.
+  VIDEO    over 60 s (24 Nov 2026), 1080 x 1920 (full renders), 30 fps, file size under 250 MB.
   FRAMES   no black frames; no long runs of identical frames.
   OVERLAP  Stage 1 pieces never pass through each other.
   AUDIO    not checked yet (there is no sound until audio_mix.py exists).
@@ -134,7 +134,7 @@ else:
 
 # ---- VIDEO file ----
 mp4s = [f for f in os.listdir(folder) if f.endswith(".mp4")]
-check("VIDEO length", 62 * fps <= len(video) <= 65 * fps, f"{len(video) / fps:.1f} s planned")
+check("VIDEO length", len(video) > 60 * fps, f"{len(video) / fps:.1f} s planned (needs over 60 s, 24 Nov 2026)")
 if mp4s:
     path = os.path.join(folder, mp4s[0])
     sc = bpy.data.scenes.new("QC")
