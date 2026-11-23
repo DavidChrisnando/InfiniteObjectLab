@@ -99,7 +99,7 @@ Cutting one chalk block 10, 25, 50, 100, 250, then 1,000 times.
 
 ## #005 Red Onion
 
-- Video: `output/2026-11-23/005_onion_vs_1000_cuts.mp4` (re-rendered without the skin rings 23 Nov 2026, 71.2 s, 44 MB, qc PASS on all 32 checks; waiting for your approval)
+- Video: `output/2026-11-23/005_onion_vs_1000_cuts.mp4` (**68.2 s**, 67 MB: re-mixed 24 Nov 2026 with the slice_only flat-cut sound and no end scrape, qc PASS; ready to post)
 - Cover: `output/2026-11-23/005_onion_vs_1000_cuts_cover.jpg`
 
 **TikTok and Instagram**
