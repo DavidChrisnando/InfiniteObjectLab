@@ -2,7 +2,7 @@
 
 Captions for videos ready to post. **Nothing has been posted.** You (or Claude in Chrome, after your approval) post them natively on each platform.
 
-Every video is 70.3 s, 1080 × 1920, 30 fps, with the @infiniteobjectlab tag burned in. The cover (`*_cover.jpg`, next to each video) is a frame from the 1,000-cut round with the knife, the bar and the pile all in view; `scripts/covers.py` makes it.
+Every video is 70.3 s (#001, #002) or 71.2 s (#003 on), 1080 × 1920, 30 fps, with the @infiniteobjectlab tag burned in. The cover (`*_cover.jpg`, next to each video) is a frame from the 1,000-cut round with the knife, the bar and the pile all in view; `scripts/covers.py` makes it.
 
 Format (22 Nov 2026):
 - TikTok and Instagram: `1 [object] vs 1,000 cuts 🔪 wait for the end`, a blank line, then the hashtags
@@ -42,7 +42,7 @@ Cutting one kinetic sand block 10, 25, 50, 100, 250, then 1,000 times.
 
 ## #003 Chocolate Bar
 
-- Video: `output/2026-11-23/003_chocolate_vs_1000_cuts_v4.mp4` (approved 23 Nov 2026; v3 deleted)
+- Video: `output/2026-11-23/003_chocolate_vs_1000_cuts_v4.mp4` (approved and **posted** 23 Nov 2026; v3 deleted)
 - Cover: `output/2026-11-23/003_chocolate_vs_1000_cuts_v4_cover.jpg`
 
 **TikTok and Instagram**
@@ -128,7 +128,7 @@ Cutting one red onion 10, 25, 50, 100, 250, then 1,000 times.
 
 ## #006 Lime
 
-- Video: `output/2026-11-23/006_lime_vs_1000_cuts.mp4` (re-rendered without the skin rings, qc PASS 23 Nov 2026; waiting for your approval)
+- Video: `output/2026-11-23/006_lime_vs_1000_cuts.mp4` (re-rendered without the skin rings, qc PASS 23 Nov 2026; **approved** 23 Nov 2026, not posted yet)
 - Cover: `output/2026-11-23/006_lime_vs_1000_cuts_cover.jpg`
 
 **TikTok and Instagram**
