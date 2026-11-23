@@ -2,7 +2,7 @@
 
 Captions for videos ready to post. **Nothing has been posted.** You (or Claude in Chrome, after your approval) post them natively on each platform.
 
-Every video is 70.3 s (#001, #002) or 71.2 s (#003 on), 1080 × 1920, 30 fps, with the @infiniteobjectlab tag burned in. The cover (`*_cover.jpg`, next to each video) is a frame from the 1,000-cut round with the knife, the bar and the pile all in view; `scripts/covers.py` makes it.
+Lengths: #001 and #002 70.3 s, #003 71.2 s, #005 to #007 68.2 s (no end scrape from #005, 24 Nov 2026), new renders about 69.3 s; all 1080 × 1920, 30 fps, with the @infiniteobjectlab tag burned in. The cover (`*_cover.jpg`, next to each video) is a frame from the 1,000-cut round with the knife, the bar and the pile all in view; `scripts/covers.py` makes it.
 
 Format (22 Nov 2026):
 - TikTok and Instagram: `1 [object] vs 1,000 cuts 🔪 wait for the end`, a blank line, then the hashtags
@@ -13,7 +13,7 @@ Format (22 Nov 2026):
 
 ## #002 Kinetic Sand Block
 
-- Video: `output/2026-11-22/002_kinetic_sand_vs_1000_cuts.mp4`
+- Video: `output/2026-11-22/002_kinetic_sand_vs_1000_cuts.mp4` (70.3 s, 52 MB: re-mixed 24 Nov 2026 with the slice_only flat-cut sound, original ending kept; qc PASS)
 - Cover: `output/2026-11-22/002_kinetic_sand_vs_1000_cuts_cover.jpg`
 
 **TikTok and Instagram**
@@ -128,7 +128,7 @@ Cutting one red onion 10, 25, 50, 100, 250, then 1,000 times.
 
 ## #006 Lime
 
-- Video: `output/2026-11-23/006_lime_vs_1000_cuts.mp4` (re-rendered without the skin rings, qc PASS 23 Nov 2026; **approved** 23 Nov 2026, not posted yet)
+- Video: `output/2026-11-23/006_lime_vs_1000_cuts.mp4` (**68.2 s**, 71 MB: re-mixed 24 Nov 2026 with the slice_only flat-cut sound and no end scrape, qc PASS; approved, not posted yet)
 - Cover: `output/2026-11-23/006_lime_vs_1000_cuts_cover.jpg`
 
 **TikTok and Instagram**
@@ -157,7 +157,7 @@ Cutting one lime 10, 25, 50, 100, 250, then 1,000 times.
 
 ## #007 Orange
 
-- Video: `output/2026-11-23/007_orange_vs_1000_cuts.mp4` (71.2 s, 50 MB, qc PASS on all 32 checks, 23 Nov 2026; waiting for your approval)
+- Video: `output/2026-11-23/007_orange_vs_1000_cuts.mp4` (**68.2 s**, 78 MB: re-mixed 24 Nov 2026, slice_only flat cuts, no end scrape, qc PASS. **Stopgap: the orange is being re-made with new materials; don't post this one**)
 - Cover: `output/2026-11-23/007_orange_vs_1000_cuts_cover.jpg`
 
 **TikTok and Instagram**

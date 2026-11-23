@@ -236,13 +236,15 @@ Gate: one full video (72 to 75 s, six rounds) passes every check and I would pos
 
 - 23 Nov 2026 (night): **#008 tomato previews** (`output/previews/008_tomato/`): new physics for rounds 1 to 4 (round 4: 22,942 cubes), stills a to f, round 1 clip qc PASS, knife and plan agree on all 1,435 cuts. v1 inside read as citrus and the skin had polygon blotches; fixed once (v2 stills `v2_preview_*.png`): new optional `seeds` in `materials.py` segments, no cell net, glossy jelly, smooth skin. The stem is still a small nub (a leafy top needs new physics). **Full render waits for your approval.** Report: MORNING.md.
 
+- 24 Nov 2026 (night): **Project moved to `~/InfiniteObjectLab`** (out of iCloud; old copy `~/Documents/InfiniteObjectLab_OLD_iCloud` for you to delete). **Flat-cut sound `slice_only`** (wood_chop high-passed at 2.2 kHz, impact ducked, 40 ms) at a fixed level about 4 dB under the slow chops, every round. **No end scrape** from #005 on: future videos end 1 s after the last cut (about 69.3 s); qc needs over 60 s. Re-mixed without re-rendering (`scripts/remix_audio.py`, `scripts/qc_remix.py`), every one qc PASS: **#005 onion 68.2 s, #006 lime 68.2 s, #007 orange 68.2 s** (cut where the scrape started, last frame held 1 s), **#002 kinetic sand 70.3 s** (flat-cut sound only, ending kept). Covers unchanged. #007's re-mix is a stopgap until its new materials. **#008 tomato v3 previews** (`output/previews/008_tomato/`): squat stem-up tomato with a 6-leaf calyx, pinkish-red walls, translucent jelly, small seeds; new physics (round 4: 74 min, cached); clip qc PASS. Full render waits for your approval.
+
 ## Next
 
 See HANDOVER.md "Next jobs": #008 tomato full render once approved, then the cucumber (new cylinder family).
 
 ## Blocked
 
-- #008 tomato full render: waits for your approval (MORNING.md).
+- #008 tomato full render: waits for your approval of the v3 previews.
 
 ## Plan: real objects (22 Nov 2026, plan only, nothing built yet except the chocolate slab)
 

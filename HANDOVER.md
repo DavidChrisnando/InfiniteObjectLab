@@ -7,20 +7,21 @@ Read CLAUDE.md (the brief), then this file, then PROGRESS.md. DECISIONS.md says 
 | # | Video | State | File |
 | --- | --- | --- | --- |
 | 001 | Soap | **posted** (tagged version) | `output/2026-11-21/001_soap_vs_1000_cuts_tag.mp4` |
-| 002 | Kinetic sand block | done, qc PASS, **not posted** | `output/2026-11-22/002_kinetic_sand_vs_1000_cuts.mp4` |
+| 002 | Kinetic sand block | re-mixed 24 Nov (slice_only flat cuts, ending kept), 70.3 s, qc PASS, **not posted** | `output/2026-11-22/002_kinetic_sand_vs_1000_cuts.mp4` |
 | 003 | Chocolate bar v4 | **posted** | `output/2026-11-23/003_chocolate_vs_1000_cuts_v4.mp4` |
-| 005 | Red onion | **re-rendered without the skin rings** 23 Nov, qc PASS 32/32, waiting for approval | `output/2026-11-23/005_onion_vs_1000_cuts.mp4` |
-| 006 | Lime | done, qc PASS, **approved**, not posted | `output/2026-11-23/006_lime_vs_1000_cuts.mp4` |
-| 007 | Orange (material v2) | done 23 Nov, qc PASS 32/32, waiting for approval | `output/2026-11-23/007_orange_vs_1000_cuts.mp4` |
-| 008 | Tomato (material v2) | previews done and checked (physics cached), **full render waits for the user's approval** | `output/previews/008_tomato/` |
+| 005 | Red onion | re-mixed 24 Nov (slice_only flat cuts, no end scrape), 68.2 s, qc PASS; the user is posting it | `output/2026-11-23/005_onion_vs_1000_cuts.mp4` |
+| 006 | Lime | re-mixed 24 Nov, 68.2 s, qc PASS, approved, not posted | `output/2026-11-23/006_lime_vs_1000_cuts.mp4` |
+| 007 | Orange | re-mixed 24 Nov (68.2 s, qc PASS) as a **stopgap**: new materials (v3) in progress, then a full re-render | `output/2026-11-23/007_orange_vs_1000_cuts.mp4` |
+| 008 | Tomato v3 (squat, stem-up, calyx) | previews done 24 Nov (physics cached), **full render waits for the user's approval** | `output/previews/008_tomato/` |
 
 Every finished video has `<name>_cover.jpg` next to it and captions in POSTING.md. Nothing is posted without the user's approval.
 
-## How jobs run now (23 Nov 2026 evening)
+## How jobs run now (24 Nov 2026)
 
 - Full video: `nohup caffeinate -i -s -m scripts/full_render.sh <rec> <name> > /dev/null 2>&1 &` (disk check, render, qc, cleanup, cover; a re-render replaces the old file only after qc PASS). Log: `output/queue.log`, last line `JOB DONE <rec> PASS|FAIL|SKIPPED`.
 - Previews: `nohup caffeinate -i -s -m scripts/previews.sh <rec> > /dev/null 2>&1 &` (never starts a full render). Last line `PREVIEWS DONE <rec>`.
 - **The project is `~/InfiniteObjectLab`** (moved out of iCloud-synced Documents on 24 Nov 2026; DECISIONS.md). Both scripts render straight into the project. `run_queue.sh` and `finish_orange_previews.sh` are retired.
+- Re-mix a finished video without Blender: `scripts/remix_audio.py` (add `--no-scrape` to cut at the scrape and hold 1 s), then `scripts/qc_remix.py`. Videos have no end scrape from #005 on (DECISIONS.md, 24 Nov).
 - Which physics caches recipes use: `scripts/cache_keys.py` (list in `output/cache_keys_23nov.txt`).
 
 ## Pending decisions (the user's)
