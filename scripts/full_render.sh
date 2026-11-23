@@ -5,8 +5,8 @@
 #
 #   nohup caffeinate -i -s -m scripts/full_render.sh 007_orange 007_orange_vs_1000_cuts > /dev/null 2>&1 &
 #
-# A re-render of a finished video (e.g. 005_onion) renders into <name>_new_files and only
-# replaces the old MP4, cover and files folder once the new one passes qc.
+# A re-render of a finished video (e.g. 005_onion) only replaces the old MP4, cover and
+# files folder once the new one passes qc.
 # Last log line: "JOB DONE <rec> PASS" or "JOB DONE <rec> FAIL ..." or "JOB DONE <rec> SKIPPED ...".
 setopt NULL_GLOB
 P=/Users/davidchrisnando/Documents/InfiniteObjectLab
@@ -21,8 +21,12 @@ O=$P/output/2026-11-23
 # one render at a time
 while pgrep -f "Blender.*(produce|rounds)\.py" >/dev/null; do sleep 30; done
 
-replace=0; V=$O/${name}_files
-if [ -f $O/$name.mp4 ]; then replace=1; V=$O/${name}_new_files; fi
+replace=0
+[ -f $O/$name.mp4 ] && replace=1
+# Frames are written OUTSIDE the project (23 Nov 2026): ~/Documents is synced to iCloud Drive,
+# so 3.8 GB of frames there would be uploaded and could be moved to the cloud before the
+# encoder reads them back. ~/IOL_render is not synced. Only the finished files come back.
+W=$HOME/IOL_render; V=$W/${name}_files
 mkdir -p $V
 
 # disk rule: peak about 3.8 GB of frames + 3 GB spare (frames already saved by --resume count as used)
@@ -36,12 +40,12 @@ $B -b template/lab_template.blend --python scripts/produce.py -- recipes/queue/$
 rc=$?
 log "$rec full render: exit $rc ; $(grep -m1 'QC report' $V/qc_report.txt 2>/dev/null)"
 if grep -q ": PASS" $V/qc_report.txt 2>/dev/null && [ -f $V/$rec.mp4 ]; then
-  rm -f $V/soundtrack.wav
+  rm -rf $V/soundtrack.wav $V/frames $V/qc_frames $V/scene.blend $V/scene.blend1
   if (( replace )); then
     rm -rf $O/${name}_files $O/$name.mp4 $O/${name}_cover.jpg      # the old version, only now
-    mv $V $O/${name}_files; V=$O/${name}_files
   fi
   mv $V/$rec.mp4 $O/$name.mp4
+  rm -rf $O/${name}_files; mv $V $O/${name}_files
   $B -b --factory-startup --python scripts/covers.py -- $O/$name.mp4 >> $LOG 2>&1
   log "JOB DONE $rec PASS -> output/2026-11-23/$name.mp4 + cover"
 else
