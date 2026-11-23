@@ -106,3 +106,9 @@ Problems we hit and how we fixed them. Newest at the bottom.
 ## 23 Nov 2026: remix qc crashed on the tag check
 - **What happened:** re-mixing #002 with the flat-cut sound options crashed in qc: the tag pixel check compared a full-size read-back with the remix's 10%-size check frames. The MP4s were fine.
 - **Fix:** on a remix (picture reused) the tag check shows SKIP, like the knife and powder checks.
+
+## 23 Nov 2026: project files moved to iCloud ("dataless"), git and reads stalled
+- **What happened:** ~/Documents is synced to iCloud Drive (Desktop & Documents), with macOS storage optimisation on. With the disk nearly full and a big iCloud upload running, macOS replaced over 1,000 project files with cloud placeholders (`ls -lO` shows `compressed,dataless`): physics caches, sounds, scripts, previews, finished MP4s and `.git/objects`, even a recipe a minute after it was saved. Reading one waits for iCloud to download it, so `git diff` hung for about 5 minutes. Nothing was lost (only uploaded files are replaced).
+- **Fix (for now):** renders write their frames to `~/IOL_render` (not synced) and only the finished MP4 and reports come back into the project (`scripts/full_render.sh`, `scripts/previews.sh`). Otherwise about 3.8 GB of frames per video would be uploaded and could be moved to the cloud before the encoder reads them.
+- **Real fix (your call):** keep the project out of iCloud. Either move it to a folder that isn't synced (e.g. `~/InfiniteObjectLab`; the scripts' paths would then be updated), or turn off "Optimize Mac Storage" (System Settings → Apple Account → iCloud → Drive).
+- **Side effect:** deleting the 18 unused physics caches (317 MB) freed no space on the Mac, because they were already cloud-only.
