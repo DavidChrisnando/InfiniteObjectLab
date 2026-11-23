@@ -42,9 +42,8 @@ Cutting one kinetic sand block 10, 25, 50, 100, 250, then 1,000 times.
 
 ## #003 Chocolate Bar
 
-- Video: `output/2026-11-22/003_chocolate_vs_1000_cuts_v3.mp4` (real 4 × 8 chocolate bar, 16 cm framing; qc PASS 22 Nov 2026)
-- Cover: `output/2026-11-22/003_chocolate_vs_1000_cuts_v3_cover.jpg`
-- **v4 (powder stays where it falls, ending scrape), waiting for your approval:** `output/2026-11-23/003_chocolate_vs_1000_cuts_v4.mp4` and `003_chocolate_vs_1000_cuts_v4_cover.jpg`. Same captions. If you approve v4, post it instead of v3.
+- Video: `output/2026-11-23/003_chocolate_vs_1000_cuts_v4.mp4` (approved 23 Nov 2026; v3 deleted)
+- Cover: `output/2026-11-23/003_chocolate_vs_1000_cuts_v4_cover.jpg`
 
 **TikTok and Instagram**
 
@@ -129,7 +128,7 @@ Cutting one red onion 10, 25, 50, 100, 250, then 1,000 times.
 
 ## #006 Lime
 
-- Video: `output/2026-11-23/006_lime_vs_1000_cuts.mp4` (71.2 s, qc PASS 23 Nov 2026; waiting for your approval)
+- Video: `output/2026-11-23/006_lime_vs_1000_cuts.mp4` (being re-rendered without the contour rings on the skin, 23 Nov 2026)
 - Cover: `output/2026-11-23/006_lime_vs_1000_cuts_cover.jpg`
 
 **TikTok and Instagram**
