@@ -174,9 +174,29 @@ def add_stem(mat, g):
     nt.links.new(attr.outputs["Vector"], sep.inputs[0])
     mr = nt.nodes.new("ShaderNodeMapRange")
     mr.interpolation_type = "SMOOTHSTEP"
-    mr.inputs["From Min"].default_value = g["from_x"] - g.get("soft", 0.002)
-    mr.inputs["From Max"].default_value = g["from_x"]
-    nt.links.new(sep.outputs["X"], mr.inputs["Value"])
+    out = g.get("outside")
+    if out:
+        # calyx (upright tomato, 24 Nov 2026): green wherever the skin sits outside the body
+        # ellipsoid, i.e. on the raised leaves and stem (objects.py), with a soft edge.
+        #   "outside": {"half": [X/2, W/2, H/2], "centre": [0, 0, H/2], "from": 1.006, "to": 1.014}
+        sub = nt.nodes.new("ShaderNodeVectorMath")
+        sub.operation = "SUBTRACT"
+        sub.inputs[1].default_value = out["centre"]
+        div = nt.nodes.new("ShaderNodeVectorMath")
+        div.operation = "DIVIDE"
+        div.inputs[1].default_value = out["half"]
+        ln = nt.nodes.new("ShaderNodeVectorMath")
+        ln.operation = "LENGTH"
+        nt.links.new(attr.outputs["Vector"], sub.inputs[0])
+        nt.links.new(sub.outputs[0], div.inputs[0])
+        nt.links.new(div.outputs[0], ln.inputs[0])
+        mr.inputs["From Min"].default_value = out.get("from", 1.006)
+        mr.inputs["From Max"].default_value = out.get("to", 1.014)
+        nt.links.new(ln.outputs["Value"], mr.inputs["Value"])
+    else:
+        mr.inputs["From Min"].default_value = g["from_x"] - g.get("soft", 0.002)
+        mr.inputs["From Max"].default_value = g["from_x"]
+        nt.links.new(sep.outputs["X"], mr.inputs["Value"])
     k = mr.outputs[0]
     mix = nt.nodes.new("ShaderNodeMix")
     mix.data_type = "RGBA"
@@ -292,7 +312,11 @@ def add_segments(mat, g, depth, centre):
     nt.links.new(attr.outputs["Vector"], sep.inputs[0])
     yy = sep.outputs["Y"]
     zz = M("SUBTRACT", sep.outputs["Z"], centre[2])
-    ang = M("ARCTAN2", zz, yy)                                  # -pi .. pi around the stem axis
+    if g.get("axis", "x") == "z":
+        # upright fruit (tomato v3, 24 Nov 2026): chambers around the vertical stem axis
+        ang = M("ARCTAN2", yy, M("SUBTRACT", sep.outputs["X"], centre[0]))
+    else:
+        ang = M("ARCTAN2", zz, yy)                              # -pi .. pi around the stem axis
     u = M("FRACT", M("DIVIDE", M("ADD", ang, math.pi), 2 * math.pi / g.get("count", 10)))
     edge = M("MINIMUM", u, M("SUBTRACT", 1.0, u))               # 0 on a membrane, 0.5 mid-wedge
     flesh = M("LESS_THAN", depth, g.get("until", 0.86))         # inside the pith ring
@@ -333,7 +357,8 @@ def add_segments(mat, g, depth, centre):
         sv.feature = "F1"
         sv.inputs["Scale"].default_value = 1.0 / (sd.get("mm", 2.4) / 1000)
         smp = nt.nodes.new("ShaderNodeMapping")
-        smp.inputs["Scale"].default_value = (0.6, 1.0, 1.0)     # oval, longer along the axis
+        smp.inputs["Scale"].default_value = ((1.0, 1.0, 0.6) if g.get("axis", "x") == "z"
+                                             else (0.6, 1.0, 1.0))   # oval, longer along the axis
         nt.links.new(attr.outputs["Vector"], smp.inputs["Vector"])
         nt.links.new(smp.outputs["Vector"], sv.inputs["Vector"])
         sep_c = nt.nodes.new("ShaderNodeSeparateColor")
@@ -350,9 +375,22 @@ def add_segments(mat, g, depth, centre):
         mix3.inputs[7].default_value = (*sd.get("color", [0.85, 0.72, 0.4]), 1)
         nt.links.new(seed, mix3.inputs["Factor"])
         out = mix3.outputs[2]
+    jl = g.get("jelly")
+    if jl:
+        # translucent jelly (tomato v3, 24 Nov 2026): the chambers (flesh minus walls and core)
+        # get subsurface light and extra gloss, so they read as wet gel, not opaque paste.
+        #   "jelly": {"subsurface": 0.6, "gloss": 0.25}
+        jmask = M("MULTIPLY", flesh, M("SUBTRACT", 1.0, pale))
+        nt.links.new(M("MULTIPLY", jmask, jl.get("subsurface", 0.6)), b.inputs["Subsurface Weight"])
+        b.inputs["Subsurface Radius"].default_value = (0.012, 0.005, 0.002)
+        b.inputs["Subsurface Scale"].default_value = 0.3
+        jgloss = jl.get("gloss", 0.25)
+    else:
+        jgloss = 0.0
     nt.links.new(out, b.inputs["Base Color"])
     # the flesh is juicy: glossier than pith and membranes
-    nt.links.new(M("SUBTRACT", b.inputs["Roughness"].default_value, M("MULTIPLY", M("SUBTRACT", flesh, pale), 0.3)),
+    nt.links.new(M("SUBTRACT", b.inputs["Roughness"].default_value,
+                   M("MULTIPLY", M("SUBTRACT", flesh, pale), 0.3 + jgloss)),
                  b.inputs["Roughness"])
     return mat
 

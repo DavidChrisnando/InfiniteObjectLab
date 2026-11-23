@@ -136,6 +136,35 @@ def _lying_fruit(bm, spec, kind):
             else:                                # -X: the root, flattened into a small disc
                 t = max(0.0, (-u - 0.8) / 0.2)
                 x = u * (1 - 0.06 * t)
+        elif kind == "tomato" and spec.get("upright"):
+            # 24 Nov 2026 (v3): a squat round tomato standing stem-up. The body is the exact
+            # ellipsoid of "size" (wider than tall). The calyx is raised out of the same skin, so
+            # the mesh stays one closed surface: "leaves" thin pointed leaves lying on the
+            # shoulders, plus a short stem in the middle. The green colour comes from the material
+            # (skin that sits outside the body ellipsoid, see materials.add_stem "outside").
+            cx = spec.get("calyx", {})
+            n = cx.get("leaves", 6)
+            reach = cx.get("reach", 0.42)            # leaf length, as polar angle (radians) from the top
+            thick = cx.get("leaf_mm", 0.7) / 1000 / (H / 2)
+            st_r = cx.get("stem_radius", 0.075)      # stem radius, polar angle (radians)
+            st_h = cx.get("stem_mm", 5.0) / 1000 / (H / 2)
+            # this branch works with the poles along Z (stem axis vertical), so undo the X rotation
+            x, y, z = -z, y, x                        # inverse of the 90° turn about Y above
+            if z > 0:
+                theta = math.acos(max(-1.0, min(1.0, z)))      # 0 at the top pole
+                phi = math.atan2(y, x)
+                lobe = (0.5 + 0.5 * math.cos(n * phi + cx.get("twist", 0.3))) ** 3   # 1 mid-leaf, 0 between
+                tip = reach * lobe ** 0.5                       # pointed: narrower towards the tip
+                lift = 0.0
+                if theta < tip:
+                    edge = min(1.0, (tip - theta) / 0.03)       # soft 0.03 rad edge, no cliff
+                    lift = thick * edge * (1 - 0.5 * (theta / max(tip, 1e-6)) ** 2)
+                if theta < st_r:                                # the stem: rounded top
+                    lift = max(lift, st_h * (1 - (theta / st_r) ** 2) ** 0.5 + thick)
+                k = 1 + lift
+                x, y, z = x * k, y * k, z * k
+            v.co = (x * X / 2, y * W / 2, z * H / 2)
+            continue
         elif kind == "tomato":
             # 23 Nov 2026: a slightly squashed ball, flattened at both ends, with a short stem
             # at +X (lying on its side, so the stem sits where the knife's heel passes)

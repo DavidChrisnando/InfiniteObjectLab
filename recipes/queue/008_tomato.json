@@ -4,13 +4,21 @@
     "object": {
         "shape": "tomato",
         "size": [
-            0.055,
-            0.065,
-            0.062
+            0.064,
+            0.064,
+            0.052
         ],
         "roundness": 1.0,
-        "stem_mm": 4.0,
-        "stem_radius": 0.09
+        "upright": true,
+        "calyx": {
+            "leaves": 6,
+            "reach": 0.42,
+            "leaf_mm": 0.7,
+            "stem_radius": 0.075,
+            "stem_mm": 5.0,
+            "twist": 0.3
+        },
+        "_about": "v3 (24 Nov 2026): squat round tomato standing stem-up (wider than tall), green calyx of 6 thin pointed leaves and a short stem raised out of the skin."
     },
     "rounds": [
         {
@@ -78,7 +86,7 @@
         "yaw_deg": 12,
         "elevation_deg": 45,
         "width_cm": 10.0,
-        "aim_z_cm": 3.3,
+        "aim_z_cm": 2.8,
         "aim_x_cm": 0.0,
         "pull_back": {
             "to_width_cm": 17.0,
@@ -96,35 +104,47 @@
     },
     "sound_profile": "soft",
     "material": {
-        "_about": "Tomato v1 (23 Nov 2026): glossy red skin with a small green stem at one end (lying on its side); inside a thin skin, thick red flesh walls, 4 seed chambers of yellow-orange jelly with pale seeds, a red centre; pile: red with a little yellow. v2 (23 Nov 2026, Claude's preview check): v1's chambers read as citrus (cell net, cream jelly) and the skin had polygon blotches, so: no cell net, glossy lighter red-orange jelly with pale seeds, no coarse skin patches.",
+        "_about": "Tomato v3 (24 Nov 2026, your notes on v2): squat and stem-up with a green calyx; smooth glossy skin with a softer coat (no hard pale highlight patch); inside pinkish-red walls, translucent red-gold jelly in 4 chambers around the vertical axis, small pale seeds in the jelly; pile: red with a little gold.",
         "outer": {
             "color": [
                 0.5,
                 0.02,
                 0.008
             ],
-            "roughness": 0.22,
-            "coat": 0.45,
-            "coat_roughness": 0.12,
+            "roughness": 0.45,
+            "coat": 0.3,
+            "coat_roughness": 0.5,
             "grain": {
                 "scale_mm": 0.6,
                 "coarse_mm": 3.0,
                 "color_var": 0.03,
                 "coarse_var": 0.0,
-                "bump": 0.12,
+                "bump": 0.04,
                 "pits": 0.0,
                 "pit_depth": 0.0,
                 "sparkle": 0.0
             },
             "stem": {
                 "color": [
-                    0.07,
+                    0.06,
                     0.2,
                     0.03
                 ],
-                "from_x": 0.0245,
-                "soft": 0.0015,
-                "roughness": 0.6
+                "roughness": 0.65,
+                "outside": {
+                    "half": [
+                        0.032,
+                        0.032,
+                        0.026
+                    ],
+                    "centre": [
+                        0.0,
+                        0.0,
+                        0.026
+                    ],
+                    "from": 1.006,
+                    "to": 1.014
+                }
             }
         },
         "inside": {
@@ -139,46 +159,51 @@
                 },
                 {
                     "color": [
-                        0.72,
-                        0.08,
-                        0.03
+                        0.78,
+                        0.13,
+                        0.1
                     ],
                     "until": 0.8
                 },
                 {
                     "color": [
-                        0.82,
-                        0.3,
-                        0.06
+                        0.78,
+                        0.24,
+                        0.035
                     ]
                 }
             ],
-            "roughness": 0.4,
+            "roughness": 0.45,
             "along_x": 1.0,
             "ring_power": 2,
             "segments": {
                 "count": 4,
                 "membrane": [
-                    0.72,
-                    0.08,
-                    0.03
+                    0.78,
+                    0.13,
+                    0.1
                 ],
-                "membrane_w": 0.1,
-                "core": 0.28,
+                "membrane_w": 0.09,
+                "core": 0.26,
                 "until": 0.8,
                 "vesicle_mm": 1.8,
                 "vesicle_light": 0.0,
                 "seeds": {
-                    "mm": 2.4,
-                    "size": 0.28,
-                    "share": 0.6,
+                    "mm": 1.8,
+                    "size": 0.2,
+                    "share": 0.55,
                     "color": [
-                        0.85,
-                        0.72,
-                        0.4
+                        0.92,
+                        0.86,
+                        0.6
                     ],
-                    "from": 0.35,
+                    "from": 0.34,
                     "to": 0.72
+                },
+                "axis": "z",
+                "jelly": {
+                    "subsurface": 1.0,
+                    "gloss": 0.1
                 }
             }
         },
