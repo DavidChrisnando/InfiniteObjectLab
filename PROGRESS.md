@@ -230,6 +230,8 @@ Gate: one full video (72 to 75 s, six rounds) passes every check and I would pos
 
 - 23 Nov 2026 (afternoon): chocolate v4 approved (v3 deleted); flat-cut sound decided: keep the v4 tick. Round objects no longer show cut-line rings on the skin (no horizontal seams; lengthwise lines only on the top). **#006 lime re-rendered**: qc PASS, cover. #005 onion still has the rings (re-render next). Tomato shape and recipe written (untested). Handover: see HANDOVER.md; `scripts/run_queue.sh` runs the orange previews and full render on its own (log: output/queue.log). Free disk at handover: 4.0 GB (the orange full render will probably be skipped for space).
 
+- 23 Nov 2026 (evening): **#007 orange done**: `output/2026-11-23/007_orange_vs_1000_cuts.mp4` (71.2 s, 50 MB) + `_cover.jpg`, qc PASS on all 32 checks. Previews (`output/previews/007_orange/`): v1 read as peach and white at phone size, so the material was changed once (v2: brighter peel, deeper flesh with fainter cell walls, orange-tinted membranes, thinner creamier pith, less white powder; colours only, physics reused). v2 stills `v2_preview_*.png`. New physics for the orange shape: round 4 took 50 min (23,801 cubes). Render 3.5 s a frame, 2 h 12 min. Frames now go to `~/IOL_render` (not synced) because ~/Documents is in iCloud Drive and macOS was moving project files to the cloud (see ERRORS.md). New scripts: `full_render.sh`, `previews.sh`, `cache_keys.py`.
+
 ## Next
 
 See HANDOVER.md "Next jobs": check the orange, re-render #005 onion, #008 tomato previews, then the cucumber (new cylinder family).

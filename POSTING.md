@@ -152,3 +152,32 @@ Cutting one lime 10, 25, 50, 100, 250, then 1,000 times.
 
 #satisfying #asmr #limecutting #oddlysatisfying #satisfyingvideos #3danimation #asmrsounds
 ```
+
+---
+
+## #007 Orange
+
+- Video: `output/2026-11-23/007_orange_vs_1000_cuts.mp4` (71.2 s, 50 MB, qc PASS on all 32 checks, 23 Nov 2026; waiting for your approval)
+- Cover: `output/2026-11-23/007_orange_vs_1000_cuts_cover.jpg`
+
+**TikTok and Instagram**
+
+```
+1 orange vs 1,000 cuts 🔪 wait for the end
+
+#satisfying #asmr #orangecutting #oddlysatisfying #satisfyingvideos #3danimation #asmrsounds
+```
+
+**YouTube title**
+
+```
+1 Orange vs 1,000 Cuts 🔪 #shorts #satisfying
+```
+
+**YouTube description**
+
+```
+Cutting one orange 10, 25, 50, 100, 250, then 1,000 times.
+
+#satisfying #asmr #orangecutting #oddlysatisfying #satisfyingvideos #3danimation #asmrsounds
+```
