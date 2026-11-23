@@ -156,6 +156,40 @@ def outer_from_recipe(name, spec):
         add_stripes(mat, spec["stripes"])
     if spec.get("sheen"):
         b.inputs["Sheen Weight"].default_value = spec["sheen"]
+    if spec.get("stem"):
+        add_stem(mat, spec["stem"])
+    return mat
+
+
+def add_stem(mat, g):
+    """A green stem patch at the +X end of a lying fruit (tomato, 23 Nov 2026): the skin turns
+    to the stem colour, matte, from "from_x" (m, along the axis) outwards, with a soft edge.
+        "stem": {"color": [r, g, b], "from_x": 0.031, "soft": 0.002, "roughness": 0.6}"""
+    nt = mat.node_tree
+    b = _bsdf(mat)
+    M = lambda *a: _M(nt, *a)
+    attr = nt.nodes.new("ShaderNodeAttribute")
+    attr.attribute_name = "rest"
+    sep = nt.nodes.new("ShaderNodeSeparateXYZ")
+    nt.links.new(attr.outputs["Vector"], sep.inputs[0])
+    mr = nt.nodes.new("ShaderNodeMapRange")
+    mr.interpolation_type = "SMOOTHSTEP"
+    mr.inputs["From Min"].default_value = g["from_x"] - g.get("soft", 0.002)
+    mr.inputs["From Max"].default_value = g["from_x"]
+    nt.links.new(sep.outputs["X"], mr.inputs["Value"])
+    k = mr.outputs[0]
+    mix = nt.nodes.new("ShaderNodeMix")
+    mix.data_type = "RGBA"
+    if b.inputs["Base Color"].is_linked:
+        nt.links.new(b.inputs["Base Color"].links[0].from_socket, mix.inputs[6])
+    else:
+        mix.inputs[6].default_value = b.inputs["Base Color"].default_value
+    mix.inputs[7].default_value = (*g["color"], 1)
+    nt.links.new(k, mix.inputs["Factor"])
+    nt.links.new(mix.outputs[2], b.inputs["Base Color"])
+    rough = b.inputs["Roughness"]
+    base_r = rough.links[0].from_socket if rough.is_linked else rough.default_value
+    nt.links.new(M("ADD", base_r, M("MULTIPLY", k, g.get("roughness", 0.6) - (rough.default_value if not rough.is_linked else 0.3))), rough)
     return mat
 
 

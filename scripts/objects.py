@@ -136,14 +136,25 @@ def _lying_fruit(bm, spec, kind):
             else:                                # -X: the root, flattened into a small disc
                 t = max(0.0, (-u - 0.8) / 0.2)
                 x = u * (1 - 0.06 * t)
+        elif kind == "tomato":
+            # 23 Nov 2026: a slightly squashed ball, flattened at both ends, with a short stem
+            # at +X (lying on its side, so the stem sits where the knife's heel passes)
+            stem = spec.get("stem_mm", 4.0) / 1000 / (X / 2)
+            sr = spec.get("stem_radius", 0.09)               # stem thickness, share of the radius
+            flat = 1 - 0.07 * max(0.0, abs(u) - 0.6) / 0.4   # shoulders flatter than a sphere
+            x = u * flat
+            if u > 0 and r < sr:
+                x = x + stem * (1 - (r / sr) ** 2) ** 0.5
+        v.co = (x * X / 2, y * W / 2, z * H / 2)
         v.co = (x * X / 2, y * W / 2, z * H / 2)
 
 
 SHAPES = {"rounded_box": _rounded_box, "sphere": _sphere, "chocolate_slab": _chocolate_slab,
           "lime": lambda bm, spec: _lying_fruit(bm, spec, "lime"),
-          "onion": lambda bm, spec: _lying_fruit(bm, spec, "onion")}
-MESH_SHAPES = {"chocolate_slab", "lime", "onion"}   # modelled shapes, not a formula
-SMOOTH_MESH_SHAPES = {"lime", "onion"}             # organic: smooth skin, normals from the whole object
+          "onion": lambda bm, spec: _lying_fruit(bm, spec, "onion"),
+          "tomato": lambda bm, spec: _lying_fruit(bm, spec, "tomato")}
+MESH_SHAPES = {"chocolate_slab", "lime", "onion", "tomato"}   # modelled shapes, not a formula
+SMOOTH_MESH_SHAPES = {"lime", "onion", "tomato"}   # organic: smooth skin, normals from the whole object
 
 
 def build(spec, name="Subject"):
