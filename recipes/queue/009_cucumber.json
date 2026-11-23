@@ -86,23 +86,23 @@
     },
     "sound_profile": "soft",
     "material": {
-        "_about": "Cucumber v1 (24 Nov 2026): dark green waxy skin, glossy but not plastic, faint lighter stripes along the length, small bumps; inside a thin darker green rind, pale translucent green flesh, a seed core of 3 chambers with pale seeds in clear jelly.",
+        "_about": "Cucumber v1 (24 Nov 2026): dark green waxy skin, glossy but not plastic, faint lighter stripes along the length, small bumps; inside a thin darker green rind, pale translucent green flesh, a seed core of 3 chambers with pale seeds in clear jelly. v2 (24 Nov 2026, Claude's preview check): v1's skin was pebbled all over (read as avocado) and the seed core barely showed, so: smoother waxy skin with light bumps, visible lighter stripes; a darker translucent seed core with whiter, larger seeds. v3 (fix 2): less translucency so the darker 3-chamber seed core shows, softer narrower stripes.",
         "outer": {
             "color": [
-                0.02,
-                0.07,
-                0.012
+                0.025,
+                0.1,
+                0.015
             ],
             "roughness": 0.4,
             "coat": 0.35,
             "coat_roughness": 0.3,
             "specular": 0.35,
             "grain": {
-                "scale_mm": 1.4,
-                "coarse_mm": 4.0,
-                "color_var": 0.04,
-                "coarse_var": 0.08,
-                "bump": 0.6,
+                "scale_mm": 0.8,
+                "coarse_mm": 6.0,
+                "color_var": 0.05,
+                "coarse_var": 0.06,
+                "bump": 0.15,
                 "pits": 0.0,
                 "pit_depth": 0.0,
                 "sparkle": 0.0
@@ -111,7 +111,7 @@
                 "count": 10,
                 "width": 0.35,
                 "dark": 0.0,
-                "light": 0.3,
+                "light": 0.4,
                 "wave": 0.25,
                 "centre_z": 0.015
             }
@@ -138,29 +138,29 @@
                     "color": [
                         0.55,
                         0.75,
-                        0.35
+                        0.33
                     ],
                     "until": 0.5
                 },
                 {
                     "color": [
-                        0.72,
-                        0.84,
-                        0.55
+                        0.3,
+                        0.48,
+                        0.18
                     ]
                 }
             ],
             "roughness": 0.35,
             "along_x": 3.0,
             "ring_power": 2,
-            "subsurface": 0.5,
+            "subsurface": 0.25,
             "segments": {
                 "count": 3,
                 "axis": "x",
                 "membrane": [
                     0.55,
                     0.75,
-                    0.35
+                    0.33
                 ],
                 "membrane_w": 0.1,
                 "core": 0.05,
@@ -168,20 +168,20 @@
                 "vesicle_mm": 1.2,
                 "vesicle_light": 0.0,
                 "jelly": {
-                    "subsurface": 0.8,
+                    "subsurface": 0.4,
                     "gloss": 0.15
                 },
                 "seeds": {
                     "mm": 2.2,
-                    "size": 0.28,
-                    "share": 0.55,
+                    "size": 0.32,
+                    "share": 0.7,
                     "color": [
-                        0.9,
-                        0.9,
-                        0.75
+                        0.95,
+                        0.95,
+                        0.85
                     ],
-                    "from": 0.16,
-                    "to": 0.45
+                    "from": 0.14,
+                    "to": 0.42
                 }
             }
         },
