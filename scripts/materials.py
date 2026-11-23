@@ -156,8 +156,71 @@ def outer_from_recipe(name, spec):
         add_stripes(mat, spec["stripes"])
     if spec.get("sheen"):
         b.inputs["Sheen Weight"].default_value = spec["sheen"]
+    if "specular" in spec:      # base-layer reflection strength (0.5 = Blender default); lower keeps colours saturated
+        b.inputs["Specular IOR Level"].default_value = spec["specular"]
     if spec.get("stem"):
         add_stem(mat, spec["stem"])
+    if spec.get("deepen_bottom"):
+        add_deepen_bottom(mat, spec["deepen_bottom"])
+    if spec.get("navel"):
+        add_navel(mat, spec["navel"])
+    return mat
+
+
+def add_deepen_bottom(mat, g):
+    """The skin a little deeper (darker, more saturated) toward the bottom (orange v3, 24 Nov 2026).
+        "deepen_bottom": {"height": H (m), "amount": 0.25 (darker at the board), "from": 0.6 (share
+        of the height where it starts)}"""
+    nt = mat.node_tree
+    b = _bsdf(mat)
+    M = lambda *a: _M(nt, *a)
+    attr = nt.nodes.new("ShaderNodeAttribute")
+    attr.attribute_name = "rest"
+    sep = nt.nodes.new("ShaderNodeSeparateXYZ")
+    nt.links.new(attr.outputs["Vector"], sep.inputs[0])
+    u = M("MINIMUM", 1.0, M("DIVIDE", sep.outputs["Z"], g["height"] * g.get("from", 0.6)))   # 0 at the board
+    k = M("SUBTRACT", 1.0, M("MULTIPLY", M("SUBTRACT", 1.0, u), g.get("amount", 0.25)))
+    mix = nt.nodes.new("ShaderNodeMix")
+    mix.data_type = "RGBA"
+    mix.blend_type = "MULTIPLY"
+    mix.inputs["Factor"].default_value = 1.0
+    if b.inputs["Base Color"].is_linked:
+        nt.links.new(b.inputs["Base Color"].links[0].from_socket, mix.inputs[6])
+    else:
+        mix.inputs[6].default_value = b.inputs["Base Color"].default_value
+    comb = nt.nodes.new("ShaderNodeCombineColor")
+    nt.links.new(k, comb.inputs[0])
+    nt.links.new(M("POWER", k, 1.4), comb.inputs[1])            # green drops faster: deeper orange
+    nt.links.new(M("POWER", k, 1.4), comb.inputs[2])
+    nt.links.new(comb.outputs[0], mix.inputs[7])
+    nt.links.new(mix.outputs[2], b.inputs["Base Color"])
+    return mat
+
+
+def add_navel(mat, g):
+    """A small navel dimple on the skin (orange v3, 24 Nov 2026), shaded with a bump (the mesh,
+    and so the cached physics, is unchanged).
+        "navel": {"at": [x, y, z] (m, on the skin), "r_mm": 3.0, "depth_mm": 0.6}"""
+    nt = mat.node_tree
+    b = _bsdf(mat)
+    M = lambda *a: _M(nt, *a)
+    attr = nt.nodes.new("ShaderNodeAttribute")
+    attr.attribute_name = "rest"
+    d = nt.nodes.new("ShaderNodeVectorMath")
+    d.operation = "DISTANCE"
+    d.inputs[1].default_value = g["at"]
+    nt.links.new(attr.outputs["Vector"], d.inputs[0])
+    r = g.get("r_mm", 3.0) / 1000
+    q = M("DIVIDE", d.outputs["Value"], r)
+    # a dimple with a slightly raised lip: -exp(-q^2) + 0.25 exp(-(q-1.2)^2 * 4)
+    dip = M("MULTIPLY", -1.0, M("EXPONENT", M("MULTIPLY", -1.0, M("MULTIPLY", q, q))))
+    lip = M("MULTIPLY", 0.25, M("EXPONENT", M("MULTIPLY", -4.0, M("POWER", M("SUBTRACT", q, 1.2), 2.0))))
+    bump = nt.nodes.new("ShaderNodeBump")
+    bump.inputs["Distance"].default_value = g.get("depth_mm", 0.6) / 1000
+    nt.links.new(M("ADD", dip, lip), bump.inputs["Height"])
+    if b.inputs["Normal"].is_linked:
+        nt.links.new(b.inputs["Normal"].links[0].from_socket, bump.inputs["Normal"])
+    nt.links.new(bump.outputs["Normal"], b.inputs["Normal"])
     return mat
 
 
@@ -333,6 +396,45 @@ def add_segments(mat, g, depth, centre):
     nt.links.new(mp.outputs["Vector"], vor.inputs["Vector"])
     ves = M("MULTIPLY", M("MULTIPLY", M("LESS_THAN", vor.outputs["Distance"], 0.08), flesh), g.get("vesicle_light", 0.25))
     src = b.inputs["Base Color"].links[0].from_socket
+    sc = g.get("sacs")
+    if sc:
+        # juice sacs (orange v3, 24 Nov 2026): long teardrop cells pointing out from the centre,
+        # lighter in the middle and a little darker at their edges, no pale net between them.
+        # Built in polar coordinates around the fruit's axis: radial length "len_mm", width "w_mm".
+        #   "sacs": {"len_mm": 4.0, "w_mm": 1.3, "radius_mm": 35, "light": 0.35, "dark": 0.25, "vary": 0.12}
+        R = sc.get("radius_mm", 35.0)
+        rad = depth                                            # 0 at the centre, 1 at the skin
+        # plain angle (not angle x radius: that sheared every radial line into a spiral). The
+        # sacs fan out like real ones: about w_mm wide halfway out, narrower at the core.
+        arc = M("MULTIPLY", ang, 0.5)
+        ax = M("SUBTRACT", sep.outputs["Z"], centre[2]) if g.get("axis", "x") == "z" else sep.outputs["X"]
+        comb = nt.nodes.new("ShaderNodeCombineXYZ")
+        nt.links.new(M("MULTIPLY", rad, R / sc.get("len_mm", 4.0)), comb.inputs[0])
+        nt.links.new(M("MULTIPLY", arc, R / sc.get("w_mm", 1.3)), comb.inputs[1])
+        nt.links.new(M("MULTIPLY", ax, 1000.0 / sc.get("w_mm", 1.3)), comb.inputs[2])
+        sv2 = nt.nodes.new("ShaderNodeTexVoronoi")
+        sv2.feature = "F1"
+        sv2.inputs["Scale"].default_value = 1.0
+        nt.links.new(comb.outputs[0], sv2.inputs["Vector"])
+        sep2 = nt.nodes.new("ShaderNodeSeparateColor")
+        nt.links.new(sv2.outputs["Color"], sep2.inputs[0])
+        dd = sv2.outputs["Distance"]
+        centre_l = M("SUBTRACT", 1.0, M("MINIMUM", 1.0, M("DIVIDE", dd, 0.5)))      # 1 mid-sac, 0 at the edge
+        edge_d = M("MAXIMUM", 0.0, M("DIVIDE", M("SUBTRACT", dd, 0.38), 0.2))       # 0 inside, up to 1 at the edge
+        shade = M("ADD", M("ADD", 1.0, M("MULTIPLY", centre_l, sc.get("light", 0.35))),
+                  M("SUBTRACT", M("MULTIPLY", M("SUBTRACT", sep2.outputs[0], 0.5), 2 * sc.get("vary", 0.12)),
+                    M("MULTIPLY", M("MINIMUM", edge_d, 1.0), sc.get("dark", 0.25))))
+        k = M("ADD", 1.0, M("MULTIPLY", flesh, M("SUBTRACT", shade, 1.0)))         # only in the flesh
+        kc = nt.nodes.new("ShaderNodeCombineColor")
+        for i in range(3):
+            nt.links.new(k, kc.inputs[i])
+        mul = nt.nodes.new("ShaderNodeMix")
+        mul.data_type = "RGBA"
+        mul.blend_type = "MULTIPLY"
+        mul.inputs["Factor"].default_value = 1.0
+        nt.links.new(src, mul.inputs[6])
+        nt.links.new(kc.outputs[0], mul.inputs[7])
+        src = mul.outputs[2]
     mix1 = nt.nodes.new("ShaderNodeMix")
     mix1.data_type = "RGBA"
     mix1.blend_type = "SCREEN"
