@@ -99,7 +99,7 @@ Cutting one chalk block 10, 25, 50, 100, 250, then 1,000 times.
 
 ## #005 Red Onion
 
-- Video: `output/2026-11-23/005_onion_vs_1000_cuts.mp4` (71.2 s, qc PASS 23 Nov 2026; waiting for your approval)
+- Video: `output/2026-11-23/005_onion_vs_1000_cuts.mp4` (71.2 s, qc PASS; **has skin contour rings: re-render before posting**)
 - Cover: `output/2026-11-23/005_onion_vs_1000_cuts_cover.jpg`
 
 **TikTok and Instagram**
@@ -128,7 +128,7 @@ Cutting one red onion 10, 25, 50, 100, 250, then 1,000 times.
 
 ## #006 Lime
 
-- Video: `output/2026-11-23/006_lime_vs_1000_cuts.mp4` (being re-rendered without the contour rings on the skin, 23 Nov 2026)
+- Video: `output/2026-11-23/006_lime_vs_1000_cuts.mp4` (re-rendered without the skin rings, qc PASS 23 Nov 2026; waiting for your approval)
 - Cover: `output/2026-11-23/006_lime_vs_1000_cuts_cover.jpg`
 
 **TikTok and Instagram**

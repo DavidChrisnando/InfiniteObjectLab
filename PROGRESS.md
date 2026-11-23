@@ -228,12 +228,11 @@ Gate: one full video (72 to 75 s, six rounds) passes every check and I would pos
 
 - 23 Nov 2026 (morning): **#006 lime done**: `output/2026-11-23/006_lime_vs_1000_cuts.mp4` (71.2 s) + `_cover.jpg`, qc PASS on every check. Camera: opens at 9.4 cm, pulls back to 16.5 cm and pans 0.3 cm right.
 
+- 23 Nov 2026 (afternoon): chocolate v4 approved (v3 deleted); flat-cut sound decided: keep the v4 tick. Round objects no longer show cut-line rings on the skin (no horizontal seams; lengthwise lines only on the top). **#006 lime re-rendered**: qc PASS, cover. #005 onion still has the rings (re-render next). Tomato shape and recipe written (untested). Handover: see HANDOVER.md; `scripts/run_queue.sh` runs the orange previews and full render on its own (log: output/queue.log). Free disk at handover: 4.0 GB (the orange full render will probably be skipped for space).
+
 ## Next
 
-1. Your approvals: #003 chocolate v4 (then delete v3), #005 onion, #006 lime. Then post #002 and the approved ones (captions in POSTING.md).
-2. Your pick of the flat-cut sound (A, B or C), then re-mix every video with `remix.py --flat-cut hslice_x` (no re-rendering) and set `"flat_cut_sound"` in the recipes.
-3. #007 orange: recipe ready (`recipes/queue/007_orange.json`); previews (about 1 h of new physics), then the full render.
-4. #008 tomato: needs new code (seed pockets with jelly, a stem), then previews.
+See HANDOVER.md "Next jobs": check the orange, re-render #005 onion, #008 tomato previews, then the cucumber (new cylinder family).
 
 ## Blocked
 
