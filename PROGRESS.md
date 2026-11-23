@@ -240,13 +240,15 @@ Gate: one full video (72 to 75 s, six rounds) passes every check and I would pos
 
 - 24 Nov 2026 (night, later): **#007 orange v3 materials** (materials only, physics cache reused): saturated waxy peel deepening toward the bottom, fine pores, navel bump on top; inside juicy translucent yellow-orange flesh with radial juice sacs (new `sacs` option; no cell net), thin white membranes, about 2 mm white pith, small core. New material options in `materials.py`: `deepen_bottom`, `navel`, `specular` (outer), `sacs` and `jelly` (segments). Peel colour limit: the scene's AgX Punchy view softens very saturated colours, so RGB(240,130,0) isn't reachable; the peel now renders about (212,116,59) in the light, clearly orange. Previews `output/previews/007_orange/v3_*.png` (2 fixes used: v1 sac pattern spiralled like wood grain, fixed). **Waiting for your approval** before the full render (new ending, slice_only flat cuts).
 
+- 24 Nov 2026 (early morning): **#008 tomato done**: `output/2026-11-24/008_tomato_vs_1000_cuts.mp4` (69.3 s, 40 MB) + frame-0 cover, qc PASS on all 32 checks (first video with the new ending: 1 s after the last cut, no scrape, and the slice_only flat cuts). Render 3.6 s a frame, 2 h 14 min. **#007 orange v3.1 full render started** 05:24. Short-edit test `output/tests/short_edit/006_lime_short.mp4` (49.2 s, qc PASS; `scripts/short_edit.py`). Cylinder family code and the #009 cucumber recipe written (Blender not run yet).
+
 ## Next
 
 See HANDOVER.md "Next jobs": #008 tomato full render once approved, then the cucumber (new cylinder family).
 
 ## Blocked
 
-- #008 tomato full render: waits for your approval of the v3 previews.
+- Nothing
 
 ## Plan: real objects (22 Nov 2026, plan only, nothing built yet except the chocolate slab)
 

@@ -181,3 +181,32 @@ Cutting one orange 10, 25, 50, 100, 250, then 1,000 times.
 
 #satisfying #asmr #orangecutting #oddlysatisfying #satisfyingvideos #3danimation #asmrsounds
 ```
+
+---
+
+## #008 Tomato
+
+- Video: `output/2026-11-24/008_tomato_vs_1000_cuts.mp4` (69.3 s, 40 MB, qc PASS on all 32 checks, 24 Nov 2026; new ending, slice_only flat cuts; waiting for your approval)
+- Cover: `output/2026-11-24/008_tomato_vs_1000_cuts_cover.jpg` (frame 0, as asked 24 Nov)
+
+**TikTok and Instagram**
+
+```
+1 tomato vs 1,000 cuts 🔪 wait for the end
+
+#satisfying #asmr #tomatocutting #oddlysatisfying #satisfyingvideos #3danimation #asmrsounds
+```
+
+**YouTube title**
+
+```
+1 Tomato vs 1,000 Cuts 🔪 #shorts #satisfying
+```
+
+**YouTube description**
+
+```
+Cutting one tomato 10, 25, 50, 100, 250, then 1,000 times.
+
+#satisfying #asmr #tomatocutting #oddlysatisfying #satisfyingvideos #3danimation #asmrsounds
+```
