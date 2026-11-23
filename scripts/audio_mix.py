@@ -63,7 +63,17 @@ MAX_CPS = 25.0                  # chops a second: one per cut up to here, thinne
 FINALE_CPS = (25.0, 40.0)       # the last round's limit rises from 25 to 40 chops a second
 SHORT_ABOVE_CPS = 25.5          # faster than this, each tick is shortened ...
 SHORT_MS, SHORT_FADE_MS = 40.0, 6.0   # ... to 40 ms, with a short fade so it doesn't click
-FLAT_GAIN = {"hslice_a": 0.40, "hslice_b": 0.40, "hslice_c": 0.30}   # flat strokes: quiet next to the chops
+FLAT_GAIN = {"hslice_a": 0.40, "hslice_b": 0.40, "hslice_c": 0.30,   # flat strokes: quiet next to the chops
+             # slice_only (24 Nov 2026): the wood_chop high-passed at 2.2 kHz, impact ducked, 40 ms long
+             # (scripts/make_slice_only.py). 0.33 puts it about 4 dB under the slow chops AFTER
+             # mastering (K-weighted energy of each hit's first 25 ms, #005 onion: round 3 -3.9 dB;
+             # the mastering shaves the chops' first instant, so the dry gap must be larger, about
+             # 9 dB). The level is the same in every round (rounds 3, 5, 6 within 0.3 dB); in the
+             # fast rounds the shorter wood_tick is quieter, so flat cuts sit about 0.7 dB under it.
+             "slice_only": 0.33}
+# Flat (horizontal) strokes use this family in every video unless the recipe names another
+# "flat_cut_sound" (24 Nov 2026, replaces the v4 tick on flat cuts).
+DEFAULT_FLAT = "slice_only"
 SCRAPE, SCRAPE_GAIN = "powder_scrape", 0.30
 
 
@@ -85,8 +95,15 @@ def library():
 
 
 def load(path):
-    """Mono float64 samples at 48 kHz."""
-    import aud
+    """Mono float64 samples at 48 kHz. Inside Blender this uses Blender's audio module; outside
+    it (scripts/remix_audio.py, 24 Nov 2026) ffmpeg decodes the file."""
+    try:
+        import aud
+    except ImportError:
+        import subprocess
+        raw = subprocess.run(["ffmpeg", "-v", "error", "-i", path, "-ac", "1", "-ar", str(SR), "-f", "f64le", "-"],
+                             check=True, capture_output=True).stdout
+        return np.frombuffer(raw, "<f8").copy()
     s = aud.Sound(path)
     if int(s.specs[0]) != SR:
         s = s.resample(SR, False)
@@ -316,6 +333,8 @@ def write_wav(path, y):
 def build(rounds, fps, first_frame, n_frames, seed=4, flat_family=None):
     """Dry mix (mono, 48 kHz) and the log of every hit."""
     lib = library()
+    if flat_family is None and DEFAULT_FLAT in lib:
+        flat_family = DEFAULT_FLAT
     for fam in (SLOW, FAST) + ((flat_family,) if flat_family else ()):
         if fam not in lib:
             raise FileNotFoundError(f"audio_mix: no {fam}_NN files in {LIBRARY}. Put the sounds there "
@@ -488,10 +507,9 @@ def check(log, rounds, mp4=None, fps=30, window=None):
                     else f"{len(loud_gaps)} pauses not silent, first after frame {loud_gaps[0]}"))
     if mp4:
         try:
-            import aud
-            d = np.asarray(aud.Sound(mp4).data(), dtype=np.float64)
+            d = load(mp4)
             res.append(("AUDIO in the video", d.size > 0 and np.abs(d).max() > 0.01,
-                        f"sound track present, {d.shape[0] / SR:.1f} s"))
+                        f"sound track present, {len(d) / SR:.1f} s"))
         except Exception as e:
             res.append(("AUDIO in the video", False, f"could not read the video's sound: {e}"))
     return res
