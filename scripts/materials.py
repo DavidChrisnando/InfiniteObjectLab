@@ -320,7 +320,37 @@ def add_segments(mat, g, depth, centre):
     nt.links.new(mix1.outputs[2], mix2.inputs[6])
     mix2.inputs[7].default_value = (*g.get("membrane", [0.75, 0.8, 0.55]), 1)
     nt.links.new(pale, mix2.inputs["Factor"])
-    nt.links.new(mix2.outputs[2], b.inputs["Base Color"])
+    out = mix2.outputs[2]
+    sd = g.get("seeds")
+    if sd:
+        # seeds in the jelly (tomato, 23 Nov 2026): small pale oval dots scattered through each
+        # chamber, away from the walls, the core and the outer flesh. Optional: only recipes
+        # with "seeds" get them.
+        #   "seeds": {"mm": 2.4 (spacing), "size": 0.28 (dot radius, share of the spacing),
+        #             "share": 0.6 (share of spots that hold a seed), "color": [r, g, b],
+        #             "from": 0.35, "to": 0.7 (depth band they sit in)}
+        sv = nt.nodes.new("ShaderNodeTexVoronoi")
+        sv.feature = "F1"
+        sv.inputs["Scale"].default_value = 1.0 / (sd.get("mm", 2.4) / 1000)
+        smp = nt.nodes.new("ShaderNodeMapping")
+        smp.inputs["Scale"].default_value = (0.6, 1.0, 1.0)     # oval, longer along the axis
+        nt.links.new(attr.outputs["Vector"], smp.inputs["Vector"])
+        nt.links.new(smp.outputs["Vector"], sv.inputs["Vector"])
+        sep_c = nt.nodes.new("ShaderNodeSeparateColor")
+        nt.links.new(sv.outputs["Color"], sep_c.inputs[0])
+        dot = M("LESS_THAN", sv.outputs["Distance"], sd.get("size", 0.28))
+        keep = M("LESS_THAN", sep_c.outputs[0], sd.get("share", 0.6))
+        band = M("MULTIPLY", M("GREATER_THAN", depth, sd.get("from", 0.35)),
+                 M("LESS_THAN", depth, sd.get("to", 0.7)))
+        jelly = M("MULTIPLY", flesh, M("SUBTRACT", 1.0, pale))
+        seed = M("MULTIPLY", M("MULTIPLY", dot, keep), M("MULTIPLY", band, jelly))
+        mix3 = nt.nodes.new("ShaderNodeMix")
+        mix3.data_type = "RGBA"
+        nt.links.new(out, mix3.inputs[6])
+        mix3.inputs[7].default_value = (*sd.get("color", [0.85, 0.72, 0.4]), 1)
+        nt.links.new(seed, mix3.inputs["Factor"])
+        out = mix3.outputs[2]
+    nt.links.new(out, b.inputs["Base Color"])
     # the flesh is juicy: glossier than pith and membranes
     nt.links.new(M("SUBTRACT", b.inputs["Roughness"].default_value, M("MULTIPLY", M("SUBTRACT", flesh, pale), 0.3)),
                  b.inputs["Roughness"])

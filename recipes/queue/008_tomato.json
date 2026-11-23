@@ -96,7 +96,7 @@
     },
     "sound_profile": "soft",
     "material": {
-        "_about": "Tomato v1 (23 Nov 2026): glossy red skin with a small green stem at one end (lying on its side); inside a thin skin, thick red flesh walls, 4 seed chambers of yellow-orange jelly with pale seeds, a red centre; pile: red with a little yellow.",
+        "_about": "Tomato v1 (23 Nov 2026): glossy red skin with a small green stem at one end (lying on its side); inside a thin skin, thick red flesh walls, 4 seed chambers of yellow-orange jelly with pale seeds, a red centre; pile: red with a little yellow. v2 (23 Nov 2026, Claude's preview check): v1's chambers read as citrus (cell net, cream jelly) and the skin had polygon blotches, so: no cell net, glossy lighter red-orange jelly with pale seeds, no coarse skin patches.",
         "outer": {
             "color": [
                 0.5,
@@ -109,8 +109,8 @@
             "grain": {
                 "scale_mm": 0.6,
                 "coarse_mm": 3.0,
-                "color_var": 0.05,
-                "coarse_var": 0.1,
+                "color_var": 0.03,
+                "coarse_var": 0.0,
                 "bump": 0.12,
                 "pits": 0.0,
                 "pit_depth": 0.0,
@@ -147,9 +147,9 @@
                 },
                 {
                     "color": [
-                        0.8,
-                        0.45,
-                        0.12
+                        0.82,
+                        0.3,
+                        0.06
                     ]
                 }
             ],
@@ -167,7 +167,19 @@
                 "core": 0.28,
                 "until": 0.8,
                 "vesicle_mm": 1.8,
-                "vesicle_light": 0.35
+                "vesicle_light": 0.0,
+                "seeds": {
+                    "mm": 2.4,
+                    "size": 0.28,
+                    "share": 0.6,
+                    "color": [
+                        0.85,
+                        0.72,
+                        0.4
+                    ],
+                    "from": 0.35,
+                    "to": 0.72
+                }
             }
         },
         "powder_look": {
