@@ -1,54 +1,41 @@
-# Report: 23 Nov 2026 (evening, 17:30 to 23:40)
+# Report: 24 Nov 2026 (03:10 to 10:30)
 
-Nothing was posted anywhere. The Mac was kept awake with caffeinate the whole time. iCloud Drive was not touched.
+Nothing was posted. One render at a time; the Mac was kept awake with caffeinate. Every job below is finished and committed; nothing is running.
+
+## Something you should know first
+
+At about 03:35 the project folder was moved to `~/Desktop/InfiniteObjectLab`. I don't know what moved it: nothing in my session did. The Desktop is synced to iCloud, just like Documents. The tomato render was running, so its frames ended up split between the two places. I moved the project back to `~/InfiniteObjectLab` (an instant rename on the same disk) and put the frames back together, with none missing. The render carried on without stopping. Git was clean and no file had been made cloud-only. Please don't drag the project onto the Desktop or into Documents. Details are in ERRORS.md.
 
 ## Done
 
-| Job | Result | File |
-| --- | --- | --- |
-| #007 Orange | **qc PASS, all 32 checks.** 71.2 s, 50 MB. Waiting for your approval | `output/2026-11-23/007_orange_vs_1000_cuts.mp4` + `_cover.jpg` |
-| #005 Red onion, re-rendered without the skin rings | **qc PASS, all 32 checks.** 71.2 s, 44 MB. The old version was replaced only after the new one passed. Waiting for your approval | `output/2026-11-23/005_onion_vs_1000_cuts.mp4` + `_cover.jpg` |
-| #008 Tomato previews | Done and checked (below). **Full video not rendered: waiting for your approval** | `output/previews/008_tomato/` |
-| Physics cache clean-up | 18 unused caches deleted (317 MB), 20 in use kept | list: `output/cache_keys_23nov.txt` |
+| Video | qc | Length | File |
+| --- | --- | --- | --- |
+| #008 Tomato v3 | **PASS**, all 32 checks | 69.3 s | `output/2026-11-24/008_tomato_vs_1000_cuts.mp4` + `_cover.jpg` (frame 0, as you asked) |
+| #007 Orange v3.1 (your approved stills) | **PASS**, all 32 checks | 69.3 s | `output/2026-11-23/007_orange_vs_1000_cuts.mp4` + `_cover.jpg` (replaced the stopgap only after it passed) |
+| #009 Cucumber (first cylinder video) | **PASS**, all 32 checks | 69.3 s | `output/2026-11-24/009_cucumber_vs_1000_cuts.mp4` + `_cover.jpg` |
+| Lime short edit (test) | **PASS** (no 60 s rule) | 49.2 s | `output/tests/short_edit/006_lime_short.mp4` |
 
-Captions for #005 and #007 are in POSTING.md. POSTING.md also now says #003 chocolate v4 is posted and #006 lime is approved.
+All three new videos have the new ending (1 s after the last cut, no scrape) and the slice-only flat cuts. Captions are in POSTING.md.
 
-## What I checked and fixed
+## Notes on each job
 
-**#007 orange.** The first previews passed on shape, piles, knife and powder. But at phone size the inside read as **peach and white rather than orange**: the flesh was pale and the thick white pith made lots of white cubes. I fixed the colours once (v2):
-- Brighter peel.
-- Deeper, juicier flesh with fainter cell lines.
-- Orange-tinted membranes.
-- Thinner, creamier pith.
-- Less white in the powder.
-
-That's colours only, so the physics was reused. v2 passed: it reads as an orange, the inside shows peel, pith and 11 segments, the piles stay in frame, the knife never floats (qc checks every frame), the powder stays put, and frame 0 is clean. Stills: `output/previews/007_orange/v2_preview_*.png`. One small thing: a few round 2 cubes slide to the right edge of the frame, the same as on the lime.
-
-**#005 onion.** Before the full render I checked a frame in round 2's flat cuts, where the rings used to show. Now there are only the onion's own pole-to-pole skin lines. Stills: `output/previews/005_onion/v2_*.png`.
-
-**#008 tomato.** The first previews had two problems:
-- The four seed chambers looked like **citrus** (cream jelly with the orange's cell pattern).
-- The skin had polygon-shaped blotches.
-
-I fixed both once (v2): smooth glossy red skin; red walls around a lighter, glossy jelly with **pale seeds** (a new seeds option in the material code, used only by the tomato). Stills: `output/previews/008_tomato/v2_preview_*.png`. The round 1 test clip passed qc. The stills for the later rounds (ridge, scrape, final cone) are from v1: same shape and motion, older colours.
-
-Still weak on the tomato: **the stem is a small green nub with no leafy top**. A proper green top changes the shape, so it needs new physics (about 1 hour) before the full render.
-
-## Skipped, and why
-
-- **Tomato full render:** waiting for your approval, as you asked.
-- **Emptying the Trash** (earlier today): Finder refused. Right-click the Trash in the Dock → Empty Trash.
-
-## Problem found: the project is inside iCloud Drive
-
-Your Documents folder is synced to iCloud, and macOS had moved over 1,000 project files to the cloud. Those included the physics caches, the sound library, scripts, finished videos and Git's own files. Nothing is lost, but every read waits for a download, and Git hung or failed twice. To work around it, every render now writes its frames to `~/IOL_render` (not synced) and only moves the finished files into the project. Deleting the old caches freed no space on the Mac for the same reason: they were already cloud-only. Details are in ERRORS.md.
+- **Tomato:** squat and stem-up, with a green calyx, translucent jelly and seeds. It rendered at 3.6 s a frame and took 2 h 14 min.
+- **Orange:** rendered from your approved v3.1 stills with no colour changes. The peel measures about RGB(210,107,45) under the scene's AgX colour setting.
+- **Cucumber:** built as a snack cucumber, **9.2 × 3.0 cm instead of 20 × 4 cm**. When the knife lies along anything longer than about 9.4 cm, its handle passes through the object (the 22 Nov chocolate bar finding), so I kept the cucumber shape at a size the knife can cut.
+  - **New code:** the knife's model of the object now has its own setting for the long axis (`roundness_x`), so a lying cylinder's top stays level along its length. The cucumber mesh is built from the same formula.
+  - **Knife checks:** all pass — never above the top, the handle clear of the object, the cut point in frame, and knife and plan agreeing on all 1,435 cuts.
+  - **Physics:** new, cached. Round 4's 19,211 cubes took 29 minutes.
+  - **Previews:** I used both allowed fixes. v1's skin was pebbled all over and read like an avocado. v2 is smooth and waxy with soft stripes.
+  - **Weak spot:** the darker 3-chamber seed core hardly stands out from the flesh. The seeds, the dark rind and the pale flesh all show.
+- **Lime short edit:** rounds 1 to 4 sped up (6 → 2.5 s, 9.5 → 4 s, 12 → 6 s, 12 → 8 s); rounds 5 and 6 at normal speed. Frames are dropped, never blended. Every original chop and slice was moved to its new time at its original pitch: 826 of 826 hits, in order. Loudness -15.0 LUFS. No recipes were changed.
+  - **Why 49 s and not ~40 s:** rounds 5 and 6 at normal speed already last 28.7 s, so ~40 s is impossible unless they're sped up or trimmed too.
 
 ## Free disk space
 
-**11 GB free** (`df -h /`). A full render needs 6.8 GB, so the tomato can go next. macOS is also preparing a system update in the background, which takes space now and then.
+**19 GB** free.
 
 ## What I need you to decide
 
-1. **Approve #007 orange and the new #005 onion** for posting (or tell me what to change).
-2. **Tomato:** OK to render the full video as v2 is? Or add a leafy green top first (about 1 extra hour of physics, then I re-check the previews)?
-3. **Move the project out of iCloud?** I recommend moving it to `~/InfiniteObjectLab`, which isn't synced, and updating the scripts' paths. The other option is turning off "Optimize Mac Storage" (System Settings → your name → iCloud → Drive). Wait until your iCloud upload has finished either way.
+1. **Approve the new videos:** #008 tomato, #007 orange and #009 cucumber. For the cucumber, either accept the weak seed core or let me make the core darker and more translucent first (materials only, then a 2-hour re-render).
+2. **Posting order.** Posted so far: #001 soap, #003 chocolate and, I believe, #005 onion. Ready: #006 lime (approved), #002 kinetic sand, plus the three above once approved. My suggestion is to alternate fruit and non-fruit so each post feels different: lime, kinetic sand, tomato, orange, cucumber.
+3. **The lime short edit:** is a ~49 s version worth testing as a separate post? Or should I make a true 40 s version by also speeding up rounds 5 and 6 a little? Note that under 60 s doesn't qualify for TikTok Creator Rewards. Separately, covers aren't consistent: the tomato's is frame 0, as you asked; the orange and cucumber use the 1,000-cut round as before. Say which you want and I'll make them all match.
