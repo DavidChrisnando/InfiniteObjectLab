@@ -95,24 +95,24 @@
     },
     "sound_profile": "soft",
     "material": {
-        "_about": "Orange v3 (24 Nov 2026, your notes): saturated orange peel (target RGB 240,130,0), slightly deeper toward the bottom, waxy clear coat with visible highlights, fine dimpled pores, a small navel dimple on top; inside juicy yellow-orange flesh in 11 segments with radial teardrop juice sacs and a wet translucent sheen (no cell net), thin white membranes, thin white pith (about 2.5 mm), small white core. Materials only: the shape and the cached physics are unchanged (already about 4.5% wider than tall).",
+        "_about": "Orange v3 (24 Nov 2026, your notes): saturated orange peel (target RGB 240,130,0), slightly deeper toward the bottom, waxy clear coat with visible highlights, fine dimpled pores, a small navel dimple on top; inside juicy yellow-orange flesh in 11 segments with radial teardrop juice sacs and a wet translucent sheen (no cell net), thin white membranes, thin white pith (about 2.5 mm), small white core. Materials only: the shape and the cached physics are unchanged (already about 4.5% wider than tall). v3.1 (24 Nov 2026): deeper peel base (AgX limits the bright saturated orange), darker pores, pith about 1.5 mm and creamy, creamy membranes.",
         "outer": {
             "color": [
-                0.7,
-                0.12,
+                0.62,
+                0.105,
                 0.0
             ],
             "roughness": 0.42,
-            "coat": 0.5,
+            "coat": 0.35,
             "coat_roughness": 0.15,
             "grain": {
                 "scale_mm": 0.5,
                 "coarse_mm": 2.0,
-                "color_var": 0.04,
+                "color_var": 0.03,
                 "coarse_var": 0.06,
                 "bump": 0.9,
                 "pits": 0.35,
-                "pit_depth": 0.5,
+                "pit_depth": 0.75,
                 "sparkle": 0.0
             },
             "deepen_bottom": {
@@ -129,7 +129,7 @@
                 "r_mm": 3.0,
                 "depth_mm": 0.6
             },
-            "specular": 0.2
+            "specular": 0.1
         },
         "inside": {
             "layers": [
@@ -143,11 +143,11 @@
                 },
                 {
                     "color": [
-                        0.92,
                         0.9,
-                        0.82
+                        0.84,
+                        0.66
                     ],
-                    "until": 0.92
+                    "until": 0.932
                 },
                 {
                     "color": [
@@ -163,13 +163,13 @@
             "segments": {
                 "count": 11,
                 "membrane": [
-                    0.92,
                     0.9,
-                    0.82
+                    0.85,
+                    0.7
                 ],
                 "membrane_w": 0.02,
                 "core": 0.08,
-                "until": 0.92,
+                "until": 0.932,
                 "vesicle_mm": 1.2,
                 "vesicle_light": 0.0,
                 "jelly": {
