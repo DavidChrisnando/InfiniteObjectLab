@@ -244,9 +244,11 @@ Gate: one full video (72 to 75 s, six rounds) passes every check and I would pos
 
 - 24 Nov 2026 (morning): **#007 orange re-rendered with the v3.1 materials**: `output/2026-11-23/007_orange_vs_1000_cuts.mp4` (69.3 s, 49 MB) + cover, qc PASS on all 32 checks; the stopgap re-mix was replaced only after it passed. Render 3.6 s a frame, 2 h 12 min. #009 cucumber previews started 07:36 (new physics).
 
+- 24 Nov 2026 (morning): **#009 cucumber done**, the first cylinder-family video: `output/2026-11-24/009_cucumber_vs_1000_cuts.mp4` (69.3 s, 37 MB) + cover, qc PASS on all 32 checks. New in the code: the knife's model has its own long-axis exponent (`roundness_x`) so a lying cylinder's top stays level along its length; `cucumber` shape in objects.py (same formula as the knife's model, slight bow away from the camera); flesh translucency option. Snack-cucumber size 9.2 x 3.0 cm (the knife handle limit is about 9.4 cm). New physics: round 4 19,211 cubes in 29 min. Materials fixed twice after the previews (v1 skin pebbled like an avocado). Weak spot: the darker 3-chamber seed core hardly shows against the flesh (seeds and rind do).
+
 ## Next
 
-See HANDOVER.md "Next jobs": #008 tomato full render once approved, then the cucumber (new cylinder family).
+See HANDOVER.md "Next jobs".
 
 ## Blocked
 

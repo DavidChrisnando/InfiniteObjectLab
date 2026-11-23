@@ -210,3 +210,32 @@ Cutting one tomato 10, 25, 50, 100, 250, then 1,000 times.
 
 #satisfying #asmr #tomatocutting #oddlysatisfying #satisfyingvideos #3danimation #asmrsounds
 ```
+
+---
+
+## #009 Cucumber
+
+- Video: `output/2026-11-24/009_cucumber_vs_1000_cuts.mp4` (69.3 s, 37 MB, qc PASS on all 32 checks, 24 Nov 2026; first cylinder-family video; waiting for your approval)
+- Cover: `output/2026-11-24/009_cucumber_vs_1000_cuts_cover.jpg`
+
+**TikTok and Instagram**
+
+```
+1 cucumber vs 1,000 cuts 🔪 wait for the end
+
+#satisfying #asmr #cucumbercutting #oddlysatisfying #satisfyingvideos #3danimation #asmrsounds
+```
+
+**YouTube title**
+
+```
+1 Cucumber vs 1,000 Cuts 🔪 #shorts #satisfying
+```
+
+**YouTube description**
+
+```
+Cutting one cucumber 10, 25, 50, 100, 250, then 1,000 times.
+
+#satisfying #asmr #cucumbercutting #oddlysatisfying #satisfyingvideos #3danimation #asmrsounds
+```

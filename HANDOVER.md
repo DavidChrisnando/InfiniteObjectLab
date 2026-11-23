@@ -11,8 +11,9 @@ Read CLAUDE.md (the brief), then this file, then PROGRESS.md. DECISIONS.md says 
 | 003 | Chocolate bar v4 | **posted** | `output/2026-11-23/003_chocolate_vs_1000_cuts_v4.mp4` |
 | 005 | Red onion | re-mixed 24 Nov (slice_only flat cuts, no end scrape), 68.2 s, qc PASS; the user is posting it | `output/2026-11-23/005_onion_vs_1000_cuts.mp4` |
 | 006 | Lime | re-mixed 24 Nov, 68.2 s, qc PASS, approved, not posted | `output/2026-11-23/006_lime_vs_1000_cuts.mp4` |
-| 007 | Orange | re-mixed 24 Nov (68.2 s, qc PASS) as a **stopgap**: new materials (v3) in progress, then a full re-render | `output/2026-11-23/007_orange_vs_1000_cuts.mp4` |
-| 008 | Tomato v3 (squat, stem-up, calyx) | previews done 24 Nov (physics cached), **full render waits for the user's approval** | `output/previews/008_tomato/` |
+| 007 | Orange v3.1 | re-rendered 24 Nov, 69.3 s, qc PASS, waiting for approval | `output/2026-11-23/007_orange_vs_1000_cuts.mp4` |
+| 008 | Tomato v3 | done 24 Nov, 69.3 s, qc PASS, frame-0 cover, waiting for approval | `output/2026-11-24/008_tomato_vs_1000_cuts.mp4` |
+| 009 | Cucumber (cylinder family) | done 24 Nov, 69.3 s, qc PASS, waiting for approval | `output/2026-11-24/009_cucumber_vs_1000_cuts.mp4` |
 
 Every finished video has `<name>_cover.jpg` next to it and captions in POSTING.md. Nothing is posted without the user's approval.
 
@@ -31,8 +32,8 @@ Every finished video has `<name>_cover.jpg` next to it and captions in POSTING.m
 
 ## Next jobs, in order
 
-1. #008 tomato full render once approved: `scripts/full_render.sh 008_tomato 008_tomato_vs_1000_cuts` (physics cached), then a POSTING entry.
-2. Cucumber: a new **cylinder family** (a lying cylinder). The knife's model of the object needs a cylinder version first; see PROGRESS.md "Cylinder family". Previews before any full render.
+1. The user's decisions in MORNING.md (posting order, the lime short edit, the cucumber seed core).
+2. More cylinder-family objects (chalk stick, banana needs the knife to measure the real surface).
 
 ## Known issues
 
