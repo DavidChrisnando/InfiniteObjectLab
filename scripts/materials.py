@@ -483,8 +483,10 @@ def add_segments(mat, g, depth, centre):
         # get subsurface light and extra gloss, so they read as wet gel, not opaque paste.
         #   "jelly": {"subsurface": 0.6, "gloss": 0.25}
         jmask = M("MULTIPLY", flesh, M("SUBTRACT", 1.0, pale))
-        nt.links.new(M("MULTIPLY", jmask, jl.get("subsurface", 0.6)), b.inputs["Subsurface Weight"])
-        b.inputs["Subsurface Radius"].default_value = (0.012, 0.005, 0.002)
+        base_ss = b.inputs["Subsurface Weight"].default_value       # flesh translucency, if any
+        nt.links.new(M("MAXIMUM", base_ss, M("MULTIPLY", jmask, jl.get("subsurface", 0.6))), b.inputs["Subsurface Weight"])
+        if not base_ss:
+            b.inputs["Subsurface Radius"].default_value = (0.012, 0.005, 0.002)
         b.inputs["Subsurface Scale"].default_value = 0.3
         jgloss = jl.get("gloss", 0.25)
     else:
@@ -544,6 +546,12 @@ def inside_from_recipe(name, spec, half_size, centre):
     """Inside material. With "layers", draws rounded rings that follow the object's shape."""
     layers = spec.get("layers") or [{"color": spec["color"]}]
     mat = simple(name, layers[-1]["color"], spec.get("roughness", 0.45))
+    if spec.get("subsurface"):
+        # translucent flesh all through (cucumber, 24 Nov 2026): light scatters inside it
+        bb = _bsdf(mat)
+        bb.inputs["Subsurface Weight"].default_value = spec["subsurface"]
+        bb.inputs["Subsurface Radius"].default_value = (0.004, 0.006, 0.003)
+        bb.inputs["Subsurface Scale"].default_value = 0.4
     if len(layers) == 1 or all(tuple(l["color"]) == tuple(layers[-1]["color"]) for l in layers):
         if spec.get("grain"):                # one even colour all through (kinetic sand)
             add_grain(mat, spec["grain"])

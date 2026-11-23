@@ -570,11 +570,22 @@ BLADE_BODY = 0.036       # the flat blade's width behind its edge (34 mm) plus a
 BLADE_HALF = 0.001       # half the blade's thickness (it is 2 mm thick at the spine)
 
 
+# The knife's model of the object (24 Nov 2026, cylinder family): |x/a|^nx + |y/b|^n + |z'/c|^n <= 1
+# with n = 2 / roundness and nx = 2 / roundness_x. Without "roundness_x" nx = n (every shape
+# before the cucumber). A lying cylinder (cucumber): roundness 1.0 = a round cross-section,
+# roundness_x about 0.3 = a long straight body whose ends round off and taper.
+SHAPE = {"nx": None}
+
+
+def _nx(n):
+    return SHAPE["nx"] or n
+
+
 def soap_top(x, y, size, roundness):
     """Height of the soap's (rounded) top surface above the point (x, y); None off the bar."""
     X, W, H = size
     n = 2.0 / roundness
-    inner = 1 - abs(x / (X / 2)) ** n - abs(y / (W / 2)) ** n
+    inner = 1 - abs(x / (X / 2)) ** _nx(n) - abs(y / (W / 2)) ** n
     if inner <= 0:
         return None
     return H / 2 + H / 2 * inner ** (1 / n)
@@ -795,7 +806,7 @@ def flat_pass_gaps(knife, rounds, size, frames=None, roundness=0.3):
         for o, V in local:
             M = np.array(o.matrix_world)
             P = V @ M[:3, :3].T + M[:3, 3]
-            inner = 1 - np.abs(P[:, 0] / (X / 2)) ** n - np.abs(P[:, 1] / (W / 2)) ** n
+            inner = 1 - np.abs(P[:, 0] / (X / 2)) ** _nx(n) - np.abs(P[:, 1] / (W / 2)) ** n
             over = inner > 0
             if over.any():
                 top = H / 2 + H / 2 * inner[over] ** (1 / n)
@@ -1177,6 +1188,7 @@ def main():
     scene.render.fps = FPS
     size = tuple(recipe["object"]["size"])
     roundness = recipe["object"].get("roundness", 0.3)
+    SHAPE["nx"] = 2.0 / recipe["object"]["roundness_x"] if recipe["object"].get("roundness_x") else None
     FLAT_SKIN["on"] = recipe["object"].get("shape") in objects.MESH_SHAPES
     ROUND_SKIN["on"] = recipe["object"].get("shape") in objects.SMOOTH_MESH_SHAPES
     X, W, H = size

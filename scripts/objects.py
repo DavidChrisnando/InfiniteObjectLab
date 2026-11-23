@@ -13,6 +13,8 @@ Shapes so far:
     sphere       apple, ball, marble
     lime, onion  lying on their side, stem axis along X: an ellipsoid body plus real end
                  details (lime nubs; onion neck and root). Smooth-shaded.
+    cucumber     the cylinder family (24 Nov 2026): a long round body along X with rounded,
+                 tapered ends ("roundness_x"), slightly bowed; smooth-shaded.
     chocolate_slab  a real milk chocolate bar (22 Nov 2026): thin plate with a grid of tapered,
                  bevelled squares, each with a small pressed rectangle, joined by grooves.
                  A modelled shape: shaded with its own flat faces (MESH_SHAPES below).
@@ -178,12 +180,39 @@ def _lying_fruit(bm, spec, kind):
         v.co = (x * X / 2, y * W / 2, z * H / 2)
 
 
+def _cucumber(bm, spec):
+    """A lying cucumber (24 Nov 2026), the first of the cylinder family: a long round body along X
+    whose ends round off and taper. The surface is exactly the knife's model of it (rounds.py
+    SHAPE): |x/a|^nx + |y/b|^2 + |z'/c|^2 = 1, with nx = 2 / roundness_x, so every cross-section is
+    a circle (an ellipse if W != H) that shrinks smoothly toward the tips. "bow_mm" bends it a
+    little, away from the camera (+Y), so the flat blade, which comes in from behind and ends
+    just out of the front, still clears it everywhere. Bumps and stripes are in the material,
+    so the knife's model stays exact."""
+    import math
+    X, W, H = spec["size"]
+    nx = 2.0 / spec.get("roundness_x", 0.3)
+    bow = spec.get("bow_mm", 1.5) / 1000
+    bmesh.ops.create_uvsphere(bm, u_segments=96, v_segments=160, radius=1.0)
+    # poles along X: rings across the cucumber, dense toward the two tips
+    bmesh.ops.rotate(bm, verts=bm.verts, cent=(0, 0, 0),
+                     matrix=__import__("mathutils").Matrix.Rotation(math.radians(90), 3, "Y"))
+    for v in bm.verts:
+        x, y, z = v.co
+        u = max(-1.0, min(1.0, x))                       # -1 .. 1 along the axis
+        r = math.hypot(y, z)
+        rho = max(0.0, 1 - abs(u) ** nx) ** 0.5          # cross-section radius at this x
+        cy, cz = (y / r, z / r) if r > 1e-9 else (0.0, 0.0)
+        X_ = u * X / 2
+        v.co = (X_, cy * rho * W / 2 + bow * (1 - u * u), cz * rho * H / 2)
+
+
 SHAPES = {"rounded_box": _rounded_box, "sphere": _sphere, "chocolate_slab": _chocolate_slab,
+          "cucumber": _cucumber,
           "lime": lambda bm, spec: _lying_fruit(bm, spec, "lime"),
           "onion": lambda bm, spec: _lying_fruit(bm, spec, "onion"),
           "tomato": lambda bm, spec: _lying_fruit(bm, spec, "tomato")}
-MESH_SHAPES = {"chocolate_slab", "lime", "onion", "tomato"}   # modelled shapes, not a formula
-SMOOTH_MESH_SHAPES = {"lime", "onion", "tomato"}   # organic: smooth skin, normals from the whole object
+MESH_SHAPES = {"chocolate_slab", "lime", "onion", "tomato", "cucumber"}   # modelled shapes, not a formula
+SMOOTH_MESH_SHAPES = {"lime", "onion", "tomato", "cucumber"}   # organic: smooth skin, normals from the whole object
 
 
 def build(spec, name="Subject"):
