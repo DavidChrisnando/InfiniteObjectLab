@@ -167,7 +167,7 @@ Every video is made from a short settings file called a **recipe**, run through 
 | `qc.py` | Automatic quality checks |
 | `produce.py` | Runs a whole batch of recipes, for example overnight |
 
-**Folder layout:**
+**Folder layout** (the project lives in `~/InfiniteObjectLab`, never in an iCloud-synced folder such as Documents or Desktop: decided 24 Nov 2026):
 
 ```
 InfiniteObjectLab/

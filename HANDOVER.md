@@ -20,14 +20,13 @@ Every finished video has `<name>_cover.jpg` next to it and captions in POSTING.m
 
 - Full video: `nohup caffeinate -i -s -m scripts/full_render.sh <rec> <name> > /dev/null 2>&1 &` (disk check, render, qc, cleanup, cover; a re-render replaces the old file only after qc PASS). Log: `output/queue.log`, last line `JOB DONE <rec> PASS|FAIL|SKIPPED`.
 - Previews: `nohup caffeinate -i -s -m scripts/previews.sh <rec> > /dev/null 2>&1 &` (never starts a full render). Last line `PREVIEWS DONE <rec>`.
-- Both write frames to `~/IOL_render` because **~/Documents is synced to iCloud** and macOS moves project files to the cloud (ERRORS.md, 23 Nov). `run_queue.sh` is retired (it started the full render without the self-check).
+- **The project is `~/InfiniteObjectLab`** (moved out of iCloud-synced Documents on 24 Nov 2026; DECISIONS.md). Both scripts render straight into the project. `run_queue.sh` and `finish_orange_previews.sh` are retired.
 - Which physics caches recipes use: `scripts/cache_keys.py` (list in `output/cache_keys_23nov.txt`).
 
 ## Pending decisions (the user's)
 
 1. Approve #005 onion and #007 orange before posting.
 2. Tomato: full render as v2, or add a leafy green top first (new physics, about 1 h).
-3. Move the project out of iCloud-synced Documents (recommended: `~/InfiniteObjectLab`, then update the paths in the scripts), or turn off Optimize Mac Storage.
 
 ## Next jobs, in order
 
@@ -38,7 +37,7 @@ Every finished video has `<name>_cover.jpg` next to it and captions in POSTING.m
 
 - For a few frames before each round's first cut, the knife passes through its upright pose and shows its dark face (frame 0 itself is clean).
 - **Disk: 11 GB free** (23 Nov, 23:40) after the user approved a Mac clean-up. A macOS update being prepared in the background (`MSUPrepareUpdate`) takes space now and then.
-- **Project inside iCloud Drive:** files become cloud-only placeholders; reads and Git can stall for minutes (ERRORS.md).
+- The old iCloud copy is `~/Documents/InfiniteObjectLab_OLD_iCloud`: the user deletes it. Never work in it.
 - 8 GB of memory: never run two renders at once.
 
 ## Key rules

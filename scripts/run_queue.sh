@@ -1,4 +1,5 @@
 #!/bin/zsh
+# RETIRED 24 Nov 2026: replaced by scripts/previews.sh and scripts/full_render.sh (kept for the record; do not run).
 # Runs on its own (no Claude needed): #007 orange previews, then the #007 orange full render
 # with qc, cleanup and cover. Everything is logged to output/queue.log.
 #
@@ -10,7 +11,7 @@
 # 3.8 GB of frames + 3 GB spare = 6.8 GB free, otherwise it skips and says so); --resume, so
 # running it again after an interruption keeps the frames already made.
 setopt NULL_GLOB
-P=/Users/davidchrisnando/Documents/InfiniteObjectLab
+P=$HOME/InfiniteObjectLab
 B=/Applications/Blender.app/Contents/MacOS/Blender
 LOG=$P/output/queue.log
 cd $P

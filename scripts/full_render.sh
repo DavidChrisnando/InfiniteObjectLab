@@ -1,32 +1,31 @@
 #!/bin/zsh
-# One full video from a recipe, the same steps as run_queue.sh step 2 (23 Nov 2026):
-# disk check, render (--resume keeps frames already made), qc, cleanup, then the MP4 moved
-# next to the other finished videos and its cover made. Logs to output/queue.log.
+# One full video from a recipe (23 Nov 2026): disk check, render (--resume keeps frames
+# already made), qc, cleanup, then the MP4 moved next to the other finished videos (today's
+# date folder) and its cover made. Logs to output/queue.log.
 #
-#   nohup caffeinate -i -s -m scripts/full_render.sh 007_orange 007_orange_vs_1000_cuts > /dev/null 2>&1 &
+#   nohup caffeinate -i -s -m scripts/full_render.sh 008_tomato 008_tomato_vs_1000_cuts > /dev/null 2>&1 &
 #
-# A re-render of a finished video (e.g. 005_onion) only replaces the old MP4, cover and
-# files folder once the new one passes qc.
+# A re-render of a finished video (its MP4 already in the date folder) renders into
+# <name>_new_files and only replaces the old MP4, cover and files folder once the new one
+# passes qc. The project lives in ~/InfiniteObjectLab (moved out of iCloud 24 Nov 2026), so
+# frames are written inside the project again.
 # Last log line: "JOB DONE <rec> PASS" or "JOB DONE <rec> FAIL ..." or "JOB DONE <rec> SKIPPED ...".
 setopt NULL_GLOB
-P=/Users/davidchrisnando/Documents/InfiniteObjectLab
+P=$HOME/InfiniteObjectLab
 B=/Applications/Blender.app/Contents/MacOS/Blender
 LOG=$P/output/queue.log
 cd $P
 log() { echo "$(date '+%Y-%m-%d %H:%M') $*" >> $LOG; }
 rec=$1; name=$2
-O=$P/output/2026-11-23
 [ -f recipes/queue/$rec.json ] || { log "JOB DONE $rec FAIL: no recipe recipes/queue/$rec.json"; exit 1; }
 
 # one render at a time
 while pgrep -f "Blender.*(produce|rounds)\.py" >/dev/null; do sleep 30; done
 
-replace=0
-[ -f $O/$name.mp4 ] && replace=1
-# Frames are written OUTSIDE the project (23 Nov 2026): ~/Documents is synced to iCloud Drive,
-# so 3.8 GB of frames there would be uploaded and could be moved to the cloud before the
-# encoder reads them back. ~/IOL_render is not synced. Only the finished files come back.
-W=$HOME/IOL_render; V=$W/${name}_files
+# a re-render keeps the date folder of the video it replaces; a new video goes in today's
+old=($P/output/20*/$name.mp4)
+if (( ${#old} )); then replace=1; O=${old[-1]:h}; V=$O/${name}_new_files
+else replace=0; O=$P/output/$(date +%F); V=$O/${name}_files; fi
 mkdir -p $V
 
 # disk rule: peak about 3.8 GB of frames + 3 GB spare (frames already saved by --resume count as used)
@@ -43,11 +42,11 @@ if grep -q ": PASS" $V/qc_report.txt 2>/dev/null && [ -f $V/$rec.mp4 ]; then
   rm -rf $V/soundtrack.wav $V/frames $V/qc_frames $V/scene.blend $V/scene.blend1
   if (( replace )); then
     rm -rf $O/${name}_files $O/$name.mp4 $O/${name}_cover.jpg      # the old version, only now
+    mv $V $O/${name}_files; V=$O/${name}_files
   fi
   mv $V/$rec.mp4 $O/$name.mp4
-  rm -rf $O/${name}_files; mv $V $O/${name}_files
   $B -b --factory-startup --python scripts/covers.py -- $O/$name.mp4 >> $LOG 2>&1
-  log "JOB DONE $rec PASS -> output/2026-11-23/$name.mp4 + cover"
+  log "JOB DONE $rec PASS -> ${O#$P/}/$name.mp4 + cover"
 else
   log "JOB DONE $rec FAIL rc=$rc: see $V/qc_report.txt and $V/run.log"
 fi

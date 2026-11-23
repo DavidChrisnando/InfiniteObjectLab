@@ -1,10 +1,11 @@
 #!/bin/zsh
+# RETIRED 24 Nov 2026: replaced by scripts/previews.sh and scripts/full_render.sh (kept for the record; do not run).
 # One-off (23 Nov 2026): the rest of run_queue.sh's step 1 for the #007 orange, after its
 # wrapper was stopped so the full render would NOT start before Claude checks the previews.
 # Waits for the running stills job, names the stills, renders the round 1 clip, then stops.
 #   Start: nohup caffeinate -i -s -m scripts/finish_orange_previews.sh > /dev/null 2>&1 &
 setopt NULL_GLOB
-P=/Users/davidchrisnando/Documents/InfiniteObjectLab
+P=$HOME/InfiniteObjectLab
 B=/Applications/Blender.app/Contents/MacOS/Blender
 LOG=$P/output/queue.log
 cd $P
