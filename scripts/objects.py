@@ -161,6 +161,22 @@ def _lying_fruit(bm, spec, kind):
                 x -= spec.get("scar_mm", 0.5) / 1000 / (X / 2) * (1 - (rr / 0.14) ** 2)
             if u < 0 and rr < 0.09:                     # blossom end: a tiny raised point
                 x -= spec.get("nub_mm", 0.8) / 1000 / (X / 2) * (1 - (rr / 0.09) ** 2) ** 2
+        elif kind == "avocado":
+            # 25 Nov 2026: a Hass avocado lying on its side, narrow neck at +X. Egg taper (also the
+            # knife's model) plus a pinched neck (inward only), gentle dents, a small stem nub.
+            import rounds_plan
+            f = rounds_plan.egg_taper(max(-1.0, min(1.0, u)), spec.get("egg", -0.3))
+            if u > 0.15:
+                f *= 1 - spec.get("neck", 0.08) * math.sin(math.pi * (u - 0.15) / 0.85)
+            y, z = y * f, z * f
+            dn = spec.get("dent_mm", 0.7) / 1000 / (H / 2)
+            n = (math.sin(2.6 * u + 1.4 * y + 0.9) * math.sin(1.8 * z - 1.3 * u + 0.3)
+                 + 0.7 * math.sin(3.4 * y - 2.1 * z + 1.4) * math.sin(2.2 * u + 1.9))
+            k = 1 - dn * (0.5 + 0.5 * max(-1.0, min(1.0, n / 1.2)))
+            x, y, z = x * k, y * k, z * k
+            rr = (y * y + z * z) ** 0.5
+            if u > 0 and rr < 0.12:                        # stem nub
+                x += spec.get("nub_mm", 1.5) / 1000 / (X / 2) * (1 - (rr / 0.12) ** 2)
         elif kind == "apple":
             # 25 Nov 2026: a Granny Smith lying on its side, stem end at +X. Wider toward the stem
             # end (the egg taper with k > 0, also the knife's model), gentle uneven dents (inward
@@ -287,9 +303,10 @@ SHAPES = {"rounded_box": _rounded_box, "sphere": _sphere, "chocolate_slab": _cho
           "tomato": lambda bm, spec: _lying_fruit(bm, spec, "tomato"),
           "egg": lambda bm, spec: _lying_fruit(bm, spec, "egg"),
           "kiwi": lambda bm, spec: _lying_fruit(bm, spec, "kiwi"),
-          "apple": lambda bm, spec: _lying_fruit(bm, spec, "apple")}
-MESH_SHAPES = {"chocolate_slab", "lime", "onion", "tomato", "cucumber", "egg", "kiwi", "apple", "carrot"}   # modelled shapes, not a formula
-SMOOTH_MESH_SHAPES = {"lime", "onion", "tomato", "cucumber", "egg", "kiwi", "apple", "carrot"}   # organic: smooth skin, normals from the whole object
+          "apple": lambda bm, spec: _lying_fruit(bm, spec, "apple"),
+          "avocado": lambda bm, spec: _lying_fruit(bm, spec, "avocado")}
+MESH_SHAPES = {"chocolate_slab", "lime", "onion", "tomato", "cucumber", "egg", "kiwi", "apple", "carrot", "avocado"}   # modelled shapes, not a formula
+SMOOTH_MESH_SHAPES = {"lime", "onion", "tomato", "cucumber", "egg", "kiwi", "apple", "carrot", "avocado"}   # organic: smooth skin, normals from the whole object
 
 
 def build(spec, name="Subject"):
