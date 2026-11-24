@@ -20,6 +20,7 @@ Nothing was posted by me. One render at a time.
 | Video | qc | Length | File |
 | --- | --- | --- | --- |
 | #011 Hard-boiled egg | **PASS**, all 32 checks | 69.3 s | `output/2026-11-24/011_egg_vs_1000_cuts.mp4` + frame-0 cover |
+| #010 Kiwi (v2.1) | **PASS**, all 32 checks | 69.3 s | `output/2026-11-25/010_kiwi_vs_1000_cuts.mp4` + frame-0 cover |
 | #012 Watermelon | **PASS**, all 32 checks | 69.3 s | `output/2026-11-24/012_watermelon_vs_1000_cuts.mp4` + frame-0 cover |
 | #008 Tomato: back to the standard sound as rendered (object sounds reverted) | **PASS** | 69.3 s | `output/2026-11-24/008_tomato_vs_1000_cuts.mp4` (cover kept) |
 
@@ -29,15 +30,17 @@ Nothing was posted by me. One render at a time.
   - the counter, tag and piles stay in frame
   - the flesh, seeds and rind read clearly
 - **Object sounds are paused** (your call): the watermelon test clips are kept in `output/tests/object_sound/watermelon/`, but nothing is re-mixed with them.
-### Still running (one at a time)
+### Still running (one at a time; the chain starts each step itself)
 
-1. **#010 kiwi** full render (started 01:45, new physics first): done around 04:45. Its frame 0 passed with the coarser fibres, which read as short fuzzy strands at phone size.
-2. **#007 orange v4.1** full render, last. I approved it on your criteria:
-   - no swirls or rings at the stem (a no-texture test showed the mesh there is clean)
-   - the pores read as dents
-   - clearly an orange at phone size
+1. **#007 orange v4.1** full render (started 05:15). I approved it on your criteria. The current 007 MP4 stays until the new one passes qc.
+2. Then, for each new object: previews (physics, stills, clip qc). If the knife checks pass, the full render follows: **#013 green apple**, **#014 carrot**, **#015 lemon**, **#016 avocado**, **#017 Swiss cheese**, as many as fit.
 
-   The current 007 MP4 stays until the new one passes qc. Done around 07:00.
+**Self-check of the new objects** (frame 0 and the cross-section at phone size, 05:10 to 05:25). All five passed within the 2 fixes:
+- **Apple:** fix 1 — saturated Granny Smith green with pale lenticels, a faint blush, a thin stem. Fix 2 — creamier flesh and visible seed pockets. The middle cut shows 5 almond pockets with dark seeds in a faint star.
+- **Carrot:** fix 1 — deeper orange. A tapered, slightly bent carrot with faint rings. The cut shows the lighter outer ring and a yellower core. Modelled at 9.2 cm (the knife handle limit). The caption names no size.
+- **Lemon:** fix 1 — brighter yellow. An oval with pointed nubs, a dimpled matte peel, 9 pale yellow segments with juice sacs, thin white pith and membranes.
+- **Avocado:** fix 1 — the flesh fades smoothly from dark green to creamy yellow-green. Pear-shaped, with pebbly matte near-black skin and a large tan pit with a brown coat.
+- **Swiss cheese:** fix 1 — more yellow, deeper holes. Round holes show on the outer faces and on every cut face. It's the #002 block shape, so its cached physics is reused, but its edges are rounder than a real cut block.
 
 ### Free disk
 
