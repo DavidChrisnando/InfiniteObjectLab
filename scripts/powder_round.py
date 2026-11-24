@@ -417,7 +417,7 @@ class PowderRound:
         n = PER_STROKE * 2
         P = np.stack([rng.uniform(x_lo, x_hi, n), rng.uniform(-W / 2, W / 2, n), rng.uniform(0, H, n)], 1)
         e = 2.0 / self.roundness
-        ft = rounds_plan.egg_taper(np.clip(P[:, 0] / (X / 2), -1, 1), self.egg)
+        ft = rounds_plan.egg_taper(np.clip(P[:, 0] / (X / 2), -1, 1), self.egg, self.ex)
         inside = (np.abs(P[:, 0] / (X / 2)) ** self.ex + np.abs(P[:, 1] / (W / 2 * ft)) ** e
                   + np.abs((P[:, 2] - H / 2) / (H / 2 * ft)) ** e) <= 1
         P = P[inside][:PER_STROKE]

@@ -50,16 +50,34 @@ def _axis_min(a, b, n):
     return min(abs(a), abs(b)) ** n
 
 
-def egg_taper(u, k):
+_EGG_M = {}
+
+
+def egg_m(k, nx=2.0):
+    """The normaliser of egg_taper: the widest (1 + k u) * profile(u), so the widest cross-section is
+    exactly W and H. profile = sqrt(1 - u^2) for round shapes (exact formula, as before) and
+    sqrt(1 - |u|^nx) for the cylinder family (carrot, 25 Nov 2026), found numerically."""
+    if abs(nx - 2.0) < 1e-12:
+        us = (-1 + math.sqrt(1 + 8 * k * k)) / (4 * k)
+        return (1 + k * us) * math.sqrt(1 - us * us)
+    key = (round(k, 9), round(nx, 9))
+    if key not in _EGG_M:
+        best = 0.0
+        for i in range(200001):
+            u = -1 + i / 100000
+            best = max(best, (1 + k * u) * max(0.0, 1 - abs(u) ** nx) ** 0.5)
+        _EGG_M[key] = best
+    return _EGG_M[key]
+
+
+def egg_taper(u, k, nx=2.0):
     """Egg family (24 Nov 2026): the cross-section's size at u (-1..1 along X) as a share of a
     plain ellipsoid's, (1 + k u) / m. k < 0 makes the +X end the narrow one. m is chosen so the
     widest cross-section is exactly the recipe's W and H (the grid and the cube box are unchanged).
     k = 0 (or None): 1 everywhere, every shape before the egg."""
     if not k:
         return 1.0 if not hasattr(u, "shape") else u * 0 + 1.0
-    us = (-1 + math.sqrt(1 + 8 * k * k)) / (4 * k)
-    m = (1 + k * us) * math.sqrt(1 - us * us)
-    return (1 + k * u) / m
+    return (1 + k * u) / egg_m(k, nx)
 
 
 def slab_cell_counts(size, roundness, h, v, c, roundness_x=None, egg=None):
@@ -76,7 +94,7 @@ def slab_cell_counts(size, roundness, h, v, c, roundness_x=None, egg=None):
     for k in range(c + 1):
         x_hi, x_lo = 1 - 2 * k / (c + 1), 1 - 2 * (k + 1) / (c + 1)
         mx = _axis_min(x_lo, x_hi, nx)
-        fs = max(egg_taper(x_lo, egg), egg_taper(x_hi, egg)) ** n   # egg: widest point of the slab
+        fs = max(egg_taper(x_lo, egg, nx), egg_taper(x_hi, egg, nx)) ** n   # egg: widest point of the slab
         counts.append(sum(1 for my, mz in yz if mx + (my + mz) / fs < 1))
     return counts
 

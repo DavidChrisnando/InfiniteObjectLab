@@ -585,7 +585,7 @@ def soap_top(x, y, size, roundness):
     """Height of the soap's (rounded) top surface above the point (x, y); None off the bar."""
     X, W, H = size
     n = 2.0 / roundness
-    f = rounds_plan.egg_taper(max(-1.0, min(1.0, x / (X / 2))), SHAPE["egg"])
+    f = rounds_plan.egg_taper(max(-1.0, min(1.0, x / (X / 2))), SHAPE["egg"], _nx(n))
     inner = 1 - abs(x / (X / 2)) ** _nx(n) - abs(y / (W / 2 * f)) ** n
     if inner <= 0:
         return None
@@ -807,7 +807,7 @@ def flat_pass_gaps(knife, rounds, size, frames=None, roundness=0.3):
         for o, V in local:
             M = np.array(o.matrix_world)
             P = V @ M[:3, :3].T + M[:3, 3]
-            ft = rounds_plan.egg_taper(np.clip(P[:, 0] / (X / 2), -1, 1), SHAPE["egg"])
+            ft = rounds_plan.egg_taper(np.clip(P[:, 0] / (X / 2), -1, 1), SHAPE["egg"], _nx(n))
             inner = 1 - np.abs(P[:, 0] / (X / 2)) ** _nx(n) - np.abs(P[:, 1] / (W / 2 * ft)) ** n
             over = inner > 0
             if over.any():

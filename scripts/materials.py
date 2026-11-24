@@ -527,6 +527,16 @@ def add_stem(mat, g):
         mr.inputs["From Max"].default_value = g["from_x"]
         nt.links.new(sep.outputs["X"], mr.inputs["Value"])
     k = mr.outputs[0]
+    if g.get("axis_r"):
+        # apple (25 Nov 2026): only a thin rod round the fruit's axis (the stem), not the whole end
+        rad = M("SQRT", M("ADD", M("MULTIPLY", sep.outputs["Y"], sep.outputs["Y"]),
+                         M("POWER", M("SUBTRACT", sep.outputs["Z"], g.get("axis_z", 0.0)), 2.0)))
+        rr_ = nt.nodes.new("ShaderNodeMapRange")
+        rr_.interpolation_type = "SMOOTHSTEP"
+        rr_.inputs["From Min"].default_value = g["axis_r"] * 1.25
+        rr_.inputs["From Max"].default_value = g["axis_r"]
+        nt.links.new(rad, rr_.inputs["Value"])
+        k = M("MULTIPLY", k, rr_.outputs[0])
     mix = nt.nodes.new("ShaderNodeMix")
     mix.data_type = "RGBA"
     if b.inputs["Base Color"].is_linked:
@@ -652,6 +662,17 @@ def add_segments(mat, g, depth, centre):
     memb = M("LESS_THAN", edge, g.get("membrane_w", 0.035))
     core = M("LESS_THAN", depth, g.get("core", 0.14))
     pale = M("MULTIPLY", flesh, M("MAXIMUM", memb, core))
+    xm = None
+    if g.get("x_half_m"):
+        # apple (25 Nov 2026): the core star and seed pockets only reach part way along the axis
+        # (a real core is shorter than the fruit), fading out over the last 20%
+        xr = nt.nodes.new("ShaderNodeMapRange")
+        xr.interpolation_type = "SMOOTHSTEP"
+        xr.inputs["From Min"].default_value = g["x_half_m"]
+        xr.inputs["From Max"].default_value = g["x_half_m"] * 0.8
+        nt.links.new(M("ABSOLUTE", M("SUBTRACT", sep.outputs["X"], g.get("x_centre_m", 0.0))), xr.inputs["Value"])
+        xm = xr.outputs[0]
+        pale = M("MULTIPLY", pale, xm)
     # juice vesicles: elongated cells pointing out from the axis, lighter at their edges
     vor = nt.nodes.new("ShaderNodeTexVoronoi")
     vor.feature = "DISTANCE_TO_EDGE"
@@ -713,6 +734,29 @@ def add_segments(mat, g, depth, centre):
     mix2.inputs[7].default_value = (*g.get("membrane", [0.75, 0.8, 0.55]), 1)
     nt.links.new(pale, mix2.inputs["Factor"])
     out = mix2.outputs[2]
+    pk = g.get("pockets")
+    if pk:
+        # seed pockets (apple, 25 Nov 2026): one per wedge, in the middle of it, an almond-shaped
+        # cavity (lighter, a little translucent) holding one dark brown seed.
+        #   "pockets": {"from": 0.12, "to": 0.32, "w": 0.16, "color": [r,g,b],
+        #               "seed_from": 0.15, "seed_to": 0.28, "seed_w": 0.08, "seed_color": [r,g,b]}
+        mid = M("ABSOLUTE", M("SUBTRACT", edge, 0.5))          # 0 mid-wedge
+        def almond(d0, d1, wd):
+            t = M("DIVIDE", M("SUBTRACT", depth, d0), d1 - d0)  # 0..1 across the band
+            inband = M("MULTIPLY", M("GREATER_THAN", t, 0.0), M("LESS_THAN", t, 1.0))
+            half = M("MULTIPLY", wd, M("POWER", M("MAXIMUM", M("MULTIPLY", M("MULTIPLY", t, M("SUBTRACT", 1.0, t)), 4.0), 0.0), 0.6))
+            return M("MULTIPLY", inband, M("LESS_THAN", mid, half))
+        pocket = almond(pk.get("from", 0.12), pk.get("to", 0.32), pk.get("w", 0.16))
+        seed = almond(pk.get("seed_from", 0.15), pk.get("seed_to", 0.28), pk.get("seed_w", 0.08))
+        if xm is not None:
+            pocket, seed = M("MULTIPLY", pocket, xm), M("MULTIPLY", seed, xm)
+        for mask, col in ((pocket, pk.get("color", [0.8, 0.75, 0.55])), (seed, pk.get("seed_color", [0.2, 0.1, 0.04]))):
+            mx = nt.nodes.new("ShaderNodeMix")
+            mx.data_type = "RGBA"
+            nt.links.new(out, mx.inputs[6])
+            mx.inputs[7].default_value = (*col, 1)
+            nt.links.new(mask, mx.inputs["Factor"])
+            out = mx.outputs[2]
     sd = g.get("seeds")
     if sd:
         # seeds in the jelly (tomato, 23 Nov 2026): small pale oval dots scattered through each
@@ -852,12 +896,13 @@ def inside_from_recipe(name, spec, half_size, centre):
         # so the shell stays one even thin ring from the blunt end to the narrow one
         import math as _m
         k = spec["egg"]
-        us = (-1 + _m.sqrt(1 + 8 * k * k)) / (4 * k)
-        m = (1 + k * us) * _m.sqrt(1 - us * us)
+        import rounds_plan
+        m = rounds_plan.egg_m(k, spec.get("egg_nx", 2.0))
         M = lambda *a: _M(nt, *a)
         sp = nt.nodes.new("ShaderNodeSeparateXYZ")
         nt.links.new(div.outputs[0], sp.inputs[0])
-        f = M("DIVIDE", M("ADD", 1.0, M("MULTIPLY", M("MINIMUM", M("MAXIMUM", sp.outputs["X"], -1.0), 1.0), k)), m)
+        ux = M("MULTIPLY", sp.outputs["X"], spec.get("along_x", 3.0))     # back to -1..1 along the object
+        f = M("DIVIDE", M("ADD", 1.0, M("MULTIPLY", M("MINIMUM", M("MAXIMUM", ux, -1.0), 1.0), k)), m)
         cb = nt.nodes.new("ShaderNodeCombineXYZ")
         nt.links.new(sp.outputs["X"], cb.inputs[0])
         nt.links.new(M("DIVIDE", sp.outputs["Y"], f), cb.inputs[1])
