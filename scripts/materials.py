@@ -124,7 +124,9 @@ def add_grain(mat, g):
     bump = nt.nodes.new("ShaderNodeBump")
     bump.inputs["Strength"].default_value = g.get("bump", 0.6)
     bump.inputs["Distance"].default_value = 0.8 / scale
-    bump.invert = True
+    # "dents" (orange v4.1, 24 Nov 2026): each grain cell is a small dent sunk into the surface
+    # (citrus pores) instead of a little dome (sand, goosebumps)
+    bump.invert = not g.get("dents", False)
     nt.links.new(height, bump.inputs["Height"])
     nt.links.new(bump.outputs["Normal"], b.inputs["Normal"])
     # tiny soft sparkle: the odd grain glints (a small glow, so it reads on a phone)
@@ -166,6 +168,10 @@ def outer_from_recipe(name, spec):
         add_stem(mat, spec["stem"])
     if spec.get("mottle"):
         add_mottle(mat, spec["mottle"])
+    if spec.get("fibres"):
+        add_fibres(mat, spec["fibres"])
+    if spec.get("scuffs"):
+        add_scuffs(mat, spec["scuffs"])
     if spec.get("deepen_bottom"):
         add_deepen_bottom(mat, spec["deepen_bottom"])
     if spec.get("navel"):
@@ -222,7 +228,7 @@ def add_navel(mat, g):
     q = M("DIVIDE", d.outputs["Value"], r)
     # a dimple with a slightly raised lip: -exp(-q^2) + 0.25 exp(-(q-1.2)^2 * 4)
     dip = M("MULTIPLY", -1.0, M("EXPONENT", M("MULTIPLY", -1.0, M("MULTIPLY", q, q))))
-    lip = M("MULTIPLY", 0.25, M("EXPONENT", M("MULTIPLY", -4.0, M("POWER", M("SUBTRACT", q, 1.2), 2.0))))
+    lip = M("MULTIPLY", g.get("lip", 0.25), M("EXPONENT", M("MULTIPLY", -4.0, M("POWER", M("SUBTRACT", q, 1.2), 2.0))))
     bump = nt.nodes.new("ShaderNodeBump")
     bump.inputs["Distance"].default_value = g.get("depth_mm", 0.6) / 1000
     nt.links.new(M("ADD", dip, lip), bump.inputs["Height"])
@@ -235,7 +241,21 @@ def add_navel(mat, g):
         mr.interpolation_type = "SMOOTHSTEP"
         mr.inputs["From Min"].default_value = g.get("button_r", 0.45)
         mr.inputs["From Max"].default_value = g.get("button_r", 0.45) * 0.6
-        nt.links.new(q, mr.inputs["Value"])
+        qq = q
+        if g.get("star"):
+            # a star-shaped scar (kiwi v2): the distance is stretched between the points, so the
+            # dark patch reaches out along "star" arms. Arms lie across the axis given by "axis".
+            sp = nt.nodes.new("ShaderNodeSeparateXYZ")
+            dv = nt.nodes.new("ShaderNodeVectorMath")
+            dv.operation = "SUBTRACT"
+            dv.inputs[1].default_value = g["at"]
+            nt.links.new(attr.outputs["Vector"], dv.inputs[0])
+            nt.links.new(dv.outputs[0], sp.inputs[0])
+            a1, a2 = (("Y", "Z") if g.get("axis", "z") == "x" else ("X", "Y"))
+            ang = M("ARCTAN2", sp.outputs[a2], sp.outputs[a1])
+            arm = M("ABSOLUTE", M("COSINE", M("MULTIPLY", ang, g["star"] / 2)))
+            qq = M("DIVIDE", q, M("ADD", 0.55, M("MULTIPLY", arm, 0.9)))
+        nt.links.new(qq, mr.inputs["Value"])
         mix = nt.nodes.new("ShaderNodeMix")
         mix.data_type = "RGBA"
         if b.inputs["Base Color"].is_linked:
@@ -383,6 +403,90 @@ def add_spot(mat, g):
         sm.inputs[3].default_value = g["subsurface"]
         nt.links.new(k, sm.inputs[0])
         nt.links.new(sm.outputs[0], ss)
+    return mat
+
+
+def add_fibres(mat, g):
+    """Short fuzzy fibres (kiwi v2, 24 Nov 2026), drawn in the shading only (no hair particles):
+    a stretched noise, long along the fruit (X) and thin across it, used as a fine bump and a
+    slight light-dark variation.
+        "fibres": {"len_mm": 1.2, "w_mm": 0.12, "bump": 0.4, "var": 0.1}"""
+    nt = mat.node_tree
+    b = _bsdf(mat)
+    M = lambda *a: _M(nt, *a)
+    attr = nt.nodes.new("ShaderNodeAttribute")
+    attr.attribute_name = "rest"
+    mp = nt.nodes.new("ShaderNodeMapping")
+    L, Wd = g.get("len_mm", 1.2) / 1000, g.get("w_mm", 0.12) / 1000
+    mp.inputs["Scale"].default_value = (1 / L, 1 / Wd, 1 / Wd)
+    nt.links.new(attr.outputs["Vector"], mp.inputs["Vector"])
+    noi = nt.nodes.new("ShaderNodeTexNoise")
+    noi.inputs["Scale"].default_value = 1.0
+    noi.inputs["Detail"].default_value = 2.0
+    noi.inputs["Distortion"].default_value = 0.4
+    nt.links.new(mp.outputs["Vector"], noi.inputs["Vector"])
+    var = g.get("var", 0.1)
+    k = M("ADD", 1.0 - var, M("MULTIPLY", noi.outputs["Fac"], 2 * var))
+    mix = nt.nodes.new("ShaderNodeMix")
+    mix.data_type = "RGBA"
+    mix.blend_type = "MULTIPLY"
+    mix.inputs["Factor"].default_value = 1.0
+    if b.inputs["Base Color"].is_linked:
+        nt.links.new(b.inputs["Base Color"].links[0].from_socket, mix.inputs[6])
+    else:
+        mix.inputs[6].default_value = b.inputs["Base Color"].default_value
+    comb = nt.nodes.new("ShaderNodeCombineColor")
+    for i in range(3):
+        nt.links.new(k, comb.inputs[i])
+    nt.links.new(comb.outputs[0], mix.inputs[7])
+    nt.links.new(mix.outputs[2], b.inputs["Base Color"])
+    bump = nt.nodes.new("ShaderNodeBump")
+    bump.inputs["Strength"].default_value = g.get("bump", 0.4)
+    bump.inputs["Distance"].default_value = Wd * 0.5
+    nt.links.new(noi.outputs["Fac"], bump.inputs["Height"])
+    if b.inputs["Normal"].is_linked:
+        nt.links.new(b.inputs["Normal"].links[0].from_socket, bump.inputs["Normal"])
+    nt.links.new(bump.outputs["Normal"], b.inputs["Normal"])
+    return mat
+
+
+def add_scuffs(mat, g):
+    """Scuffed patches where the fuzz has rubbed off (kiwi v2, 24 Nov 2026): irregular patches,
+    a little darker, with much less sheen.
+        "scuffs": {"scale_mm": 10, "level": 0.6, "dark": 0.2, "sheen_cut": 0.8}"""
+    nt = mat.node_tree
+    b = _bsdf(mat)
+    M = lambda *a: _M(nt, *a)
+    attr = nt.nodes.new("ShaderNodeAttribute")
+    attr.attribute_name = "rest"
+    noi = nt.nodes.new("ShaderNodeTexNoise")
+    noi.inputs["Scale"].default_value = 1.0 / (g.get("scale_mm", 10) / 1000)
+    noi.inputs["Detail"].default_value = 5.0
+    noi.inputs["Roughness"].default_value = 0.6
+    nt.links.new(attr.outputs["Vector"], noi.inputs["Vector"])
+    t = g.get("level", 0.6)                    # noise level above which a patch shows (higher = fewer)
+    mr = nt.nodes.new("ShaderNodeMapRange")
+    mr.interpolation_type = "SMOOTHSTEP"
+    mr.inputs["From Min"].default_value = t
+    mr.inputs["From Max"].default_value = t + 0.03
+    nt.links.new(noi.outputs["Fac"], mr.inputs["Value"])
+    m = mr.outputs[0]
+    k = M("SUBTRACT", 1.0, M("MULTIPLY", m, g.get("dark", 0.2)))
+    mix = nt.nodes.new("ShaderNodeMix")
+    mix.data_type = "RGBA"
+    mix.blend_type = "MULTIPLY"
+    mix.inputs["Factor"].default_value = 1.0
+    if b.inputs["Base Color"].is_linked:
+        nt.links.new(b.inputs["Base Color"].links[0].from_socket, mix.inputs[6])
+    else:
+        mix.inputs[6].default_value = b.inputs["Base Color"].default_value
+    comb = nt.nodes.new("ShaderNodeCombineColor")
+    for i in range(3):
+        nt.links.new(k, comb.inputs[i])
+    nt.links.new(comb.outputs[0], mix.inputs[7])
+    nt.links.new(mix.outputs[2], b.inputs["Base Color"])
+    sw = b.inputs["Sheen Weight"].default_value
+    nt.links.new(M("MULTIPLY", sw, M("SUBTRACT", 1.0, M("MULTIPLY", m, g.get("sheen_cut", 0.8)))), b.inputs["Sheen Weight"])
     return mat
 
 

@@ -807,11 +807,11 @@ def flat_pass_gaps(knife, rounds, size, frames=None, roundness=0.3):
         for o, V in local:
             M = np.array(o.matrix_world)
             P = V @ M[:3, :3].T + M[:3, 3]
-            f = rounds_plan.egg_taper(np.clip(P[:, 0] / (X / 2), -1, 1), SHAPE["egg"])
-            inner = 1 - np.abs(P[:, 0] / (X / 2)) ** _nx(n) - np.abs(P[:, 1] / (W / 2 * f)) ** n
+            ft = rounds_plan.egg_taper(np.clip(P[:, 0] / (X / 2), -1, 1), SHAPE["egg"])
+            inner = 1 - np.abs(P[:, 0] / (X / 2)) ** _nx(n) - np.abs(P[:, 1] / (W / 2 * ft)) ** n
             over = inner > 0
             if over.any():
-                top = H / 2 + H / 2 * f[over] * inner[over] ** (1 / n)
+                top = H / 2 + H / 2 * ft[over] * inner[over] ** (1 / n)
                 above = P[over, 2] - top                 # height above the soap's top there
                 rel.append(above)
                 tops.append(top)
@@ -1522,7 +1522,9 @@ def main():
         aim_action = aim.animation_data.action if aim.animation_data else None
         for item in args.stills.split(","):
             close = item.endswith("c")
-            f = int(item.rstrip("c"))
+            top = item.endswith("t")     # "1t": close-up of the top of the object (stem, navel), same view direction
+            end = item.endswith("e")     # "1e": close-up of the +X end (stem end of a lying fruit)
+            f = int(item.rstrip("cte"))
             cam.location, aim.location, cam.data.lens = home[0].copy(), home[1].copy(), home[2]
             if cam.animation_data:                 # a planned pull-back: the close-up holds still
                 cam.animation_data.action = cam_action if not close else None
@@ -1538,9 +1540,18 @@ def main():
                 d, cy, ce = 0.14, math.radians(40), math.radians(30)
                 cam.location = (ax + d * math.cos(ce) * math.sin(cy), -d * math.cos(ce) * math.cos(cy),
                                 az + d * math.sin(ce))
+            if top or end:
+                if cam.animation_data:
+                    cam.animation_data.action = None
+                if aim.animation_data:
+                    aim.animation_data.action = None
+                ax, az = (0.0, H * 0.97) if top else (X / 2, H / 2)
+                aim.location = (ax, 0.0, az)
+                d, cy, ce = (0.075, math.radians(12), math.radians(45)) if top else (0.08, math.radians(60), math.radians(25))
+                cam.location = (ax + d * math.cos(ce) * math.sin(cy), -d * math.cos(ce) * math.cos(cy), az + d * math.sin(ce))
             bpy.context.view_layer.update()
             set_frame(f)
-            r.filepath = os.path.join(out_dir, f"still_{f:04d}{'c' if close else ''}.png")
+            r.filepath = os.path.join(out_dir, f"still_{f:04d}{'c' if close else 't' if top else 'e' if end else ''}.png")
             bpy.ops.render.render(write_still=True)
         cam.location, aim.location, cam.data.lens = home
         if cam.animation_data:

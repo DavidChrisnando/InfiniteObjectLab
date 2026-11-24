@@ -135,8 +135,28 @@ def _lying_fruit(bm, spec, kind):
             import rounds_plan
             f = rounds_plan.egg_taper(max(-1.0, min(1.0, u)), spec.get("egg", -0.12))
             y, z = y * f, z * f
+        elif kind == "kiwi":
+            # 24 Nov 2026 (v2, your notes): a real kiwi, not a plain oval. Lying on its side, stem
+            # end at +X. Cross-section an ellipse (size W x H, e.g. 5.5 x 4.5 cm), a slightly
+            # narrower stem end (the egg taper, which the knife's model also has), gentle uneven
+            # dents (inward only, so nothing pokes outside the cube grid; at most "dent_mm"),
+            # a small sunken scar at the stem end and a tiny raised nub at the blossom end.
+            import rounds_plan
+            f = rounds_plan.egg_taper(max(-1.0, min(1.0, u)), spec.get("egg", -0.06))
+            y, z = y * f, z * f
+            dn = spec.get("dent_mm", 0.45) / 1000 / (H / 2)
+            n = (math.sin(2.1 * u + 1.3 * y + 0.7) * math.sin(1.7 * z - 0.9 * u + 2.1)
+                 + 0.6 * math.sin(3.3 * y + 2.6 * z + 0.4) * math.sin(2.9 * u + 1.1)
+                 + 0.4 * math.sin(4.7 * u - 3.9 * z + 1.9 * y + 0.3))
+            k = 1 - dn * (0.5 + 0.5 * max(-1.0, min(1.0, n / 1.4)))
+            x, y, z = x * k, y * k, z * k
+            rr = (y * y + z * z) ** 0.5
+            if u > 0 and rr < 0.14:                     # stem scar: a small sunken disc
+                x -= spec.get("scar_mm", 0.5) / 1000 / (X / 2) * (1 - (rr / 0.14) ** 2)
+            if u < 0 and rr < 0.09:                     # blossom end: a tiny raised point
+                x -= spec.get("nub_mm", 0.8) / 1000 / (X / 2) * (1 - (rr / 0.09) ** 2) ** 2
         elif kind == "onion":
-            neck = spec.get("neck_mm", 8.0) / 1000 / (X / 2)
+            neck =spec.get("neck_mm", 8.0) / 1000 / (X / 2)
             if u > 0:                            # +X: the neck, tapering to a point
                 t = max(0.0, (u - 0.55) / 0.45)
                 x = u * (1 + neck * t ** 2.2)
@@ -217,9 +237,10 @@ SHAPES = {"rounded_box": _rounded_box, "sphere": _sphere, "chocolate_slab": _cho
           "lime": lambda bm, spec: _lying_fruit(bm, spec, "lime"),
           "onion": lambda bm, spec: _lying_fruit(bm, spec, "onion"),
           "tomato": lambda bm, spec: _lying_fruit(bm, spec, "tomato"),
-          "egg": lambda bm, spec: _lying_fruit(bm, spec, "egg")}
-MESH_SHAPES = {"chocolate_slab", "lime", "onion", "tomato", "cucumber", "egg"}   # modelled shapes, not a formula
-SMOOTH_MESH_SHAPES = {"lime", "onion", "tomato", "cucumber", "egg"}   # organic: smooth skin, normals from the whole object
+          "egg": lambda bm, spec: _lying_fruit(bm, spec, "egg"),
+          "kiwi": lambda bm, spec: _lying_fruit(bm, spec, "kiwi")}
+MESH_SHAPES = {"chocolate_slab", "lime", "onion", "tomato", "cucumber", "egg", "kiwi"}   # modelled shapes, not a formula
+SMOOTH_MESH_SHAPES = {"lime", "onion", "tomato", "cucumber", "egg", "kiwi"}   # organic: smooth skin, normals from the whole object
 
 
 def build(spec, name="Subject"):
