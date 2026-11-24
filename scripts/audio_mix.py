@@ -84,7 +84,9 @@ def library():
     out = {}
     if not os.path.isdir(LIBRARY):
         return out
-    for root, _, files in os.walk(LIBRARY):
+    for root, dirs, files in os.walk(LIBRARY):
+        # object sounds (library/sounds/objects/) are paused (25 Nov 2026): never part of the library
+        dirs[:] = [d for d in dirs if d != "objects"]
         for f in sorted(files):
             if not f.lower().endswith(EXTS) or f.startswith("demo_mix"):
                 continue
