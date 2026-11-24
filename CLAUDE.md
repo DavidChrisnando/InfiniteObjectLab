@@ -262,7 +262,7 @@ Post the same video natively to each platform, with no other platform's watermar
 - **TikTok:** the 70 s video, which qualifies for Creator Rewards.
 - **YouTube Shorts and Instagram Reels:** the same video. Shorts allows up to 3 minutes and Reels up to 3 minutes for most accounts, so 65 s fits; Claude confirms current limits before the first post.
 - **Titles:** one consistent pattern, for example "Golden Apple vs 1,000 Cuts".
-- **Cover:** the first frame already shows the object and the counter, so no separate thumbnail is needed.
+- **Cover (rule, 24 Nov 2026):** frame 0 of every video (CUTS 0, the whole uncut object with the knife above it), saved as `<video>_cover.jpg` by `scripts/covers.py` (its default; `full_render.sh` runs it).
 
 **What we measure, per video:** views, average percentage watched, percentage who watched to the end or replayed, shares, saves and follows gained. These go into a simple tracking sheet.
 

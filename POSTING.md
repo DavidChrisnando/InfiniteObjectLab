@@ -2,7 +2,21 @@
 
 Captions for videos ready to post. **Nothing has been posted.** You (or Claude in Chrome, after your approval) post them natively on each platform.
 
-Lengths: #001 and #002 70.3 s, #003 71.2 s, #005 to #007 68.2 s (no end scrape from #005, 24 Nov 2026), new renders about 69.3 s; all 1080 × 1920, 30 fps, with the @infiniteobjectlab tag burned in. The cover (`*_cover.jpg`, next to each video) is a frame from the 1,000-cut round with the knife, the bar and the pile all in view; `scripts/covers.py` makes it.
+Lengths: #001 and #002 70.3 s, #003 71.2 s, #005 to #007 68.2 s (no end scrape from #005, 24 Nov 2026), new renders about 69.3 s; all 1080 × 1920, 30 fps, with the @infiniteobjectlab tag burned in. The cover (`*_cover.jpg`, next to each video) is **frame 0** (CUTS 0, the whole uncut object with the knife above it); `scripts/covers.py` makes it (rule since 24 Nov 2026; the lime, kinetic sand, orange and cucumber covers were remade from frame 0 that day).
+
+## Posting schedule (decided 24 Nov 2026): one a day
+
+| Date | Video | Notes |
+| --- | --- | --- |
+| Tue 25 Nov | #006 Lime | **Instagram and YouTube:** the 49 s short edit `output/2026-11-23/006_lime_vs_1000_cuts_short49.mp4`. **TikTok:** the full 69 s video `006_lime_vs_1000_cuts.mp4` (over 60 s, so it qualifies for Creator Rewards). Same captions and cover for both. |
+| Wed 26 Nov | #002 Kinetic sand block | full video |
+| Thu 27 Nov | #008 Tomato | full video |
+| Fri 28 Nov | #007 Orange | full video |
+| Sat 29 Nov | #009 Cucumber | full video |
+
+Already posted: #001 soap, #003 chocolate, #005 onion.
+
+---
 
 Format (22 Nov 2026):
 - TikTok and Instagram: `1 [object] vs 1,000 cuts 🔪 wait for the end`, a blank line, then the hashtags
@@ -129,6 +143,7 @@ Cutting one red onion 10, 25, 50, 100, 250, then 1,000 times.
 ## #006 Lime
 
 - Video: `output/2026-11-23/006_lime_vs_1000_cuts.mp4` (**68.2 s**, 71 MB: re-mixed 24 Nov 2026 with the slice_only flat-cut sound and no end scrape, qc PASS; approved, not posted yet)
+- Short edit: `output/2026-11-23/006_lime_vs_1000_cuts_short49.mp4` (49.2 s, qc PASS: rounds 1 to 4 sped up, every chop at its original pitch). **Instagram and YouTube get the 49 s version; TikTok gets the full 69 s version** (Creator Rewards needs over 60 s).
 - Cover: `output/2026-11-23/006_lime_vs_1000_cuts_cover.jpg`
 
 **TikTok and Instagram**
@@ -157,7 +172,7 @@ Cutting one lime 10, 25, 50, 100, 250, then 1,000 times.
 
 ## #007 Orange
 
-- Video: `output/2026-11-23/007_orange_vs_1000_cuts.mp4` (**re-rendered 24 Nov 2026 with the v3.1 materials**: 69.3 s, 49 MB, qc PASS on all 32 checks, new ending, slice_only flat cuts; waiting for your approval)
+- Video: `output/2026-11-23/007_orange_vs_1000_cuts.mp4` (**re-rendered 24 Nov 2026 with the v3.1 materials**: 69.3 s, 49 MB, qc PASS on all 32 checks, new ending, slice_only flat cuts; **approved 24 Nov**, post 28 Nov)
 - Cover: `output/2026-11-23/007_orange_vs_1000_cuts_cover.jpg`
 
 **TikTok and Instagram**
@@ -186,8 +201,8 @@ Cutting one orange 10, 25, 50, 100, 250, then 1,000 times.
 
 ## #008 Tomato
 
-- Video: `output/2026-11-24/008_tomato_vs_1000_cuts.mp4` (69.3 s, 40 MB, qc PASS on all 32 checks, 24 Nov 2026; new ending, slice_only flat cuts; waiting for your approval)
-- Cover: `output/2026-11-24/008_tomato_vs_1000_cuts_cover.jpg` (frame 0, as asked 24 Nov)
+- Video: `output/2026-11-24/008_tomato_vs_1000_cuts.mp4` (69.3 s, 40 MB, qc PASS on all 32 checks, 24 Nov 2026; new ending, slice_only flat cuts; **approved 24 Nov**, post 27 Nov)
+- Cover: `output/2026-11-24/008_tomato_vs_1000_cuts_cover.jpg`
 
 **TikTok and Instagram**
 
@@ -215,7 +230,7 @@ Cutting one tomato 10, 25, 50, 100, 250, then 1,000 times.
 
 ## #009 Cucumber
 
-- Video: `output/2026-11-24/009_cucumber_vs_1000_cuts.mp4` (69.3 s, 37 MB, qc PASS on all 32 checks, 24 Nov 2026; first cylinder-family video; waiting for your approval)
+- Video: `output/2026-11-24/009_cucumber_vs_1000_cuts.mp4` (69.3 s, 37 MB, qc PASS on all 32 checks, 24 Nov 2026; first cylinder-family video, a 9.2 cm snack cucumber (the captions name no size); **approved 24 Nov**, post 29 Nov)
 - Cover: `output/2026-11-24/009_cucumber_vs_1000_cuts_cover.jpg`
 
 **TikTok and Instagram**

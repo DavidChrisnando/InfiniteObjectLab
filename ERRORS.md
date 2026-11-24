@@ -118,3 +118,8 @@ Problems we hit and how we fixed them. Newest at the bottom.
 - **What happened:** `~/InfiniteObjectLab` turned up at `~/Desktop/InfiniteObjectLab` (cause unknown: nothing in this session moved it). The Desktop is synced to iCloud like Documents. The running tomato render kept its open files but wrote new frames to the fixed path `~/InfiniteObjectLab/...`, so Blender re-created an almost empty `~/InfiniteObjectLab/output/...` and the frames were split (1 to 414 on the Desktop, 415 on in the new folder).
 - **Fix:** the empty folder was renamed, the project moved back to `~/InfiniteObjectLab` (same disk: an instant rename), the split frames merged (1 to 479 complete, none missing), the empty folder removed. Git was clean at the last commit and no file had been made cloud-only. The render carried on without stopping.
 - **Rule:** the project stays in `~/InfiniteObjectLab` (DECISIONS.md, 24 Nov). Don't drag it onto the Desktop or into Documents.
+
+## 24 Nov 2026, 13:21: the project folder moved again, to ~/Downloads
+- **What happened:** after the morning report (nothing running), `~/InfiniteObjectLab` turned up at `~/Downloads/InfiniteObjectLab` (cause unknown again; nothing in Claude's session moved it). Downloads isn't iCloud-synced; no file was cloud-only and git was clean.
+- **Fix:** moved back with an instant rename (`mv ~/Downloads/InfiniteObjectLab ~/InfiniteObjectLab`); git status and fsck OK.
+- **Rule:** if a command says the project folder doesn't exist, look in ~/Desktop and ~/Downloads (`mdfind -name InfiniteObjectLab`) and move it back before anything else.

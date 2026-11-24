@@ -1,32 +1,20 @@
 """
-Cover (22 Nov 2026, your rule): one still from the 1,000-cut round with the knife, the bar and
-the pile all in view, saved next to the video as <video>_cover.jpg.
+Cover (24 Nov 2026, your rule): frame 0 of the video (Blender frame 1: CUTS 0, the whole uncut
+object with the knife above it), saved next to the video as <video>_cover.jpg.
+(22 Nov to 24 Nov the cover was a frame from the 1,000-cut round; that rule is retired.)
 
-The frame comes from the video's cut log (<video>_files/cutlog.json): the round 6 cross cut
-about 40% of the way through its cross pass. On a cut frame the knife is down on the board,
-part of the bar is still standing and the pile is already growing behind it.
-
-    /Applications/Blender.app/Contents/MacOS/Blender -b --factory-startup --python scripts/covers.py -- output/2026-11-22/002_kinetic_sand_vs_1000_cuts.mp4 [--frame 1900]
+    /Applications/Blender.app/Contents/MacOS/Blender -b --factory-startup --python scripts/covers.py -- output/2026-11-24/008_tomato_vs_1000_cuts.mp4 [--frame 1]
 """
 import bpy
 import os
 import sys
-import json
 
 args = sys.argv[sys.argv.index("--") + 1:]
 mp4 = os.path.abspath(args[0])
 if not os.path.isfile(mp4):
     sys.exit(f"covers: no video at {mp4}. Give the path of a finished MP4.")
 stem = os.path.splitext(mp4)[0]
-if "--frame" in args:
-    frame = int(args[args.index("--frame") + 1])
-else:
-    log = stem + "_files/cutlog.json"
-    if not os.path.isfile(log):
-        sys.exit(f"covers: no cut log at {log}. Pass --frame <number> to choose the frame by hand.")
-    last = json.load(open(log))["rounds"][-1]
-    xs = [c["frame"] for c in last["cut_list"] if c["kind"] == "X"]
-    frame = xs[int(len(xs) * 0.4)]
+frame = int(args[args.index("--frame") + 1]) if "--frame" in args else 1
 
 sc = bpy.data.scenes.new("Covers")
 sc.render.fps = 30
