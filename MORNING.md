@@ -17,7 +17,7 @@ Nothing was posted by me. One render at a time.
 | --- | --- | --- | --- |
 | #011 Hard-boiled egg | **PASS**, all 32 checks | 69.3 s | `output/2026-11-24/011_egg_vs_1000_cuts.mp4` + frame-0 cover |
 | #012 Watermelon | **PASS**, all 32 checks | 69.3 s | `output/2026-11-24/012_watermelon_vs_1000_cuts.mp4` + frame-0 cover |
-| #008 Tomato, re-mixed with your tomato flat-cut take 4 | **PASS** | 69.3 s | `output/2026-11-24/008_tomato_vs_1000_cuts.mp4` (replaced in place, cover kept) |
+| #008 Tomato, re-mixed with tomato sounds (vertical slice → tock, flat take 4) | **PASS** | 69.3 s | `output/2026-11-24/008_tomato_vs_1000_cuts.mp4` (replaced in place, cover kept) |
 
 - **Watermelon:** the previews passed your checks before the render:
   - it reads as a watermelon
@@ -25,10 +25,11 @@ Nothing was posted by me. One render at a time.
   - the counter, tag and piles stay in frame
   - the flesh, seeds and rind read clearly
 - **Watermelon sound test clips (ready):** `output/tests/object_sound/watermelon/`, 15 clips. `round3_`, `round5_` and `ending_` for `ref` (today's sound, no layer) and takes 01 to 04. The layer sits 7 dB under the chop, varied ±1.5 dB, and fades out across rounds 5 and 6. The final video is not re-mixed.
-- **Tomato flat cuts:** take 4 is on all 244 flat cuts, with no tock:
-  - level 3.2 to 3.3 dB under the chops in rounds 1 to 4, then crossfading into slice_only across rounds 5 and 6
-  - pitch ±3% and level ±1.5 dB per cut
-  - the lengthwise and cross cuts keep the v4 chops
+- **Tomato sounds:** the tomato's own sounds in rounds 1 to 3, crossfading to the standard sounds across round 4, standard in rounds 5 and 6.
+  - Vertical cuts: the slice plays just before the low-passed v4 tock, 1.7 to 1.9 dB under it.
+  - Flat cuts: take 4, with no tock, 3.4 to 3.5 dB under.
+  - No slice lasts longer than 80% of the gap to the next cut on its pass.
+  - In rounds 5 and 6 every hit stands apart: every gap drops by more than 10 dB.
 
 ### Still running (one at a time)
 
