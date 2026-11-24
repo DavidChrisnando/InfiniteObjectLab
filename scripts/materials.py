@@ -980,7 +980,8 @@ def inside_from_recipe(name, spec, half_size, centre):
     nt.links.new(dot.outputs["Value"], root.inputs[0])
     # colour bands: sharp edges between layers
     ramp = nt.nodes.new("ShaderNodeValToRGB")
-    ramp.color_ramp.interpolation = "CONSTANT"
+    # sharp bands between layers; "blend": "linear" (avocado, 25 Nov 2026) fades them smoothly
+    ramp.color_ramp.interpolation = "LINEAR" if spec.get("blend") == "linear" else "CONSTANT"
     els = ramp.color_ramp.elements
     # layers are listed skin-first; a layer with "until": 0.62 starts at depth 0.62 and goes outward
     ordered = list(reversed(layers))          # core first ... shell last

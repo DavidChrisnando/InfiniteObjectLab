@@ -80,9 +80,9 @@
         "_about": "Swiss cheese block v1 (25 Nov 2026): same block as the kinetic sand bar (so its cached physics is reused); pale yellow, satin-matte rind with soft colour variation; round holes of different sizes all through it, shown on the outside and on every cut face; inside the same pale yellow paste.",
         "outer": {
             "color": [
-                0.86,
-                0.68,
-                0.28
+                0.9,
+                0.7,
+                0.24
             ],
             "roughness": 0.55,
             "coat": 0.05,
@@ -109,7 +109,7 @@
                 "r_min": 0.18,
                 "r_max": 0.42,
                 "share": 0.55,
-                "dark": 0.45,
+                "dark": 0.55,
                 "bump": 0.8
             }
         },
@@ -117,9 +117,9 @@
             "layers": [
                 {
                     "color": [
-                        0.92,
-                        0.78,
-                        0.4
+                        0.95,
+                        0.76,
+                        0.32
                     ]
                 }
             ],
@@ -139,25 +139,25 @@
                 "r_min": 0.18,
                 "r_max": 0.42,
                 "share": 0.55,
-                "dark": 0.45,
+                "dark": 0.55,
                 "bump": 0.8
             }
         },
         "powder_colors": [
             [
-                0.92,
-                0.78,
-                0.4
+                0.95,
+                0.76,
+                0.32
             ],
             [
-                0.86,
-                0.68,
-                0.28
-            ],
-            [
+                0.9,
                 0.7,
+                0.24
+            ],
+            [
+                0.72,
                 0.55,
-                0.25
+                0.2
             ]
         ],
         "powder_look": {

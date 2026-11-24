@@ -13,8 +13,8 @@
         "dent_mm": 0.6,
         "cavity_mm": 6.0,
         "cavity_r": 0.42,
-        "stem_mm": 12.0,
-        "stem_r": 0.07,
+        "stem_mm": 14.0,
+        "stem_r": 0.05,
         "calyx_mm": 2.5,
         "calyx_r": 0.26,
         "_about": "Granny Smith lying on its side, stem end at +X: wider toward the stem (egg taper +0.10, also the knife's model), slightly lopsided (dents), deep stem cavity with a thin stem, shallow calyx with five dried sepals at -X"
@@ -106,22 +106,22 @@
         "_about": "Green apple v1 (25 Nov 2026): satin Granny Smith green skin with tiny pale lenticel dots, soft mottling and a faint warm blush; brown stem in its cavity; dark dried star-shaped calyx. Inside: crisp pale cream flesh, slightly translucent, a 5-point core star with 5 almond-shaped seed pockets and dark brown seeds, only along the middle of the fruit like a real core.",
         "outer": {
             "color": [
-                0.2,
-                0.45,
-                0.06
+                0.15,
+                0.46,
+                0.04
             ],
             "roughness": 0.4,
             "coat": 0.12,
             "coat_roughness": 0.35,
             "specular": 0.35,
             "grain": {
-                "scale_mm": 1.3,
+                "scale_mm": 1.0,
                 "coarse_mm": 3.0,
                 "color_var": 0.03,
                 "coarse_var": 0.05,
                 "bump": 0.06,
-                "pits": 0.035,
-                "pit_depth": -0.7,
+                "pits": 0.05,
+                "pit_depth": -1.1,
                 "sparkle": 0.0
             },
             "mottle": {
@@ -132,8 +132,8 @@
             "spot": {
                 "at": [
                     0.004,
-                    -0.028,
-                    0.058
+                    -0.01,
+                    0.07
                 ],
                 "half": [
                     0.03,
@@ -141,11 +141,11 @@
                     0.026
                 ],
                 "color": [
-                    0.36,
-                    0.42,
-                    0.07
+                    0.26,
+                    0.44,
+                    0.05
                 ],
-                "soft": 0.9,
+                "soft": 1.0,
                 "wobble": 0.2
             },
             "stem": {
@@ -157,7 +157,7 @@
                 "from_x": 0.026500000000000003,
                 "soft": 0.001,
                 "roughness": 0.75,
-                "axis_r": 0.003,
+                "axis_r": 0.0022,
                 "axis_z": 0.037
             },
             "navel": {
@@ -191,9 +191,9 @@
                 },
                 {
                     "color": [
-                        0.88,
-                        0.86,
-                        0.66
+                        0.95,
+                        0.89,
+                        0.55
                     ]
                 }
             ],
@@ -205,9 +205,9 @@
             "segments": {
                 "count": 5,
                 "membrane": [
-                    0.78,
                     0.8,
-                    0.56
+                    0.78,
+                    0.45
                 ],
                 "membrane_w": 0.025,
                 "core": 0.06,
@@ -218,11 +218,11 @@
                 "pockets": {
                     "from": 0.1,
                     "to": 0.34,
-                    "w": 0.17,
+                    "w": 0.2,
                     "color": [
-                        0.8,
-                        0.76,
-                        0.55
+                        0.82,
+                        0.74,
+                        0.4
                     ],
                     "seed_from": 0.14,
                     "seed_to": 0.3,
@@ -237,9 +237,9 @@
         },
         "powder_colors": [
             [
-                0.88,
-                0.86,
-                0.66
+                0.95,
+                0.89,
+                0.55
             ],
             [
                 0.2,
