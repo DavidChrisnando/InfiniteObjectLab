@@ -14,7 +14,7 @@ Lengths: #001 and #002 70.3 s, #003 71.2 s, #005 to #007 68.2 s (no end scrape f
 | Fri 28 Nov | #007 Orange | full video |
 | Sat 29 Nov | #009 Cucumber | full video |
 | Sun 30 Nov | #010 Kiwi | full video (being made 24 Nov) |
-| Mon 1 Dec | #011 Hard-boiled egg | full video (being made 24 Nov) |
+| Mon 1 Dec | #011 Hard-boiled egg | full video (done 24 Nov, qc PASS) |
 | Tue 2 Dec | #012 Big watermelon | full video (being made 24 Nov) |
 
 Already posted: #001 soap, #003 chocolate, #005 onion.
@@ -286,6 +286,39 @@ What should we cut next? 👇
 Cutting one cucumber 10, 25, 50, 100, 250, then 1,000 times.
 
 #satisfying #asmr #cucumbercutting #oddlysatisfying #satisfyingvideos #3danimation #asmrsounds
+
+What should we cut next? 👇
+```
+
+---
+
+## #011 Boiled Egg
+
+- Video: `output/2026-11-24/011_egg_vs_1000_cuts.mp4` (69.3 s, 36 MB, qc PASS on all 32 checks, 24 Nov 2026; hard-boiled egg in its shell, new egg-taper shape; pale cream powder accepted as realistic; post 1 Dec)
+- Cover: `output/2026-11-24/011_egg_vs_1000_cuts_cover.jpg` (frame 0)
+
+**TikTok and Instagram**
+
+```
+1 boiled egg vs 1,000 cuts 🔪 wait for the end
+
+#satisfying #asmr #eggcutting #oddlysatisfying #satisfyingvideos #3danimation #asmrsounds
+
+What should we cut next? 👇
+```
+
+**YouTube title**
+
+```
+1 Boiled Egg vs 1,000 Cuts 🔪 #shorts #satisfying
+```
+
+**YouTube description**
+
+```
+Cutting one boiled egg 10, 25, 50, 100, 250, then 1,000 times.
+
+#satisfying #asmr #eggcutting #oddlysatisfying #satisfyingvideos #3danimation #asmrsounds
 
 What should we cut next? 👇
 ```
