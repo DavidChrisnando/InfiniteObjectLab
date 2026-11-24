@@ -32,3 +32,7 @@ All files start exactly on the hit (sample 0) and are peak-normalised.
 4. Peak-normalised, mono, 48 kHz, starting on the hit.
 
 In the mix (`audio_mix.py`, `DEFAULT_FLAT`), every flat (horizontal) stroke in every round uses them: a random file each time (never the same twice in a row), pitch ±4%, volume 88 to 100% of a fixed gain of 0.33. That puts flat cuts about 4 dB under the slow chops after mastering, at the same level in every round. Lengthwise and cross cuts keep the v4 chops.
+
+## Object layers (test, 24 Nov 2026)
+
+`objects/watermelon/take_01..04.mp3`: ElevenLabs sound effects, 0.6 s each, prompt influence 0.6, for a short object layer under each cut (#012 watermelon test only; not used in any video yet). Prompts: 1 crisp rind crunch; 2 juicy squish; 3 rind crack + small squish (quiet, late onset at 88 ms); 4 crunchy juicy cut. To be trimmed to their onset and mixed 6 to 8 dB under the chop, fading out across rounds 5 and 6.
