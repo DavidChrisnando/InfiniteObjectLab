@@ -123,3 +123,8 @@ Problems we hit and how we fixed them. Newest at the bottom.
 - **What happened:** after the morning report (nothing running), `~/InfiniteObjectLab` turned up at `~/Downloads/InfiniteObjectLab` (cause unknown again; nothing in Claude's session moved it). Downloads isn't iCloud-synced; no file was cloud-only and git was clean.
 - **Fix:** moved back with an instant rename (`mv ~/Downloads/InfiniteObjectLab ~/InfiniteObjectLab`); git status and fsck OK.
 - **Rule:** if a command says the project folder doesn't exist, look in ~/Desktop and ~/Downloads (`mdfind -name InfiniteObjectLab`) and move it back before anything else.
+
+## 24 Nov 2026, 21:36 to 25 Nov 01:07: the Mac hibernated on battery during the watermelon render
+- **What happened:** the charger wasn't connected; the battery ran down and macOS hibernated (woken at 01:07 by the trackpad, battery 1%). caffeinate can't prevent this. The render paused at about frame 1,330 and carried on after waking, with no frames lost. MORNING.md was written late because of it.
+- **Rule:** keep the Mac on its charger during renders. Check with `pmset -g batt` ("AC Power").
+- **Also 24 Nov, 13:35:** the project folder turned up in `~/Documents` (iCloud-synced) a third time; moved back to `~/InfiniteObjectLab` before any render.
