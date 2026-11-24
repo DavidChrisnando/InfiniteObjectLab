@@ -13,7 +13,7 @@ Lengths: #001 and #002 70.3 s, #003 71.2 s, #005 to #007 68.2 s (no end scrape f
 | Thu 27 Nov | #008 Tomato | full video |
 | Fri 28 Nov | #007 Orange | full video |
 | Sat 29 Nov | #009 Cucumber | full video |
-| Sun 30 Nov | #010 Kiwi | full video (being made 24 Nov) |
+| Sun 30 Nov | #010 Kiwi | full video (done 25 Nov, qc PASS) |
 | Mon 1 Dec | #011 Hard-boiled egg | full video (done 24 Nov, qc PASS) |
 | Tue 2 Dec | #012 Big watermelon | full video (done 25 Nov, qc PASS) |
 
@@ -352,6 +352,39 @@ What should we cut next? 👇
 Cutting one watermelon 10, 25, 50, 100, 250, then 1,000 times.
 
 #satisfying #asmr #watermeloncutting #oddlysatisfying #satisfyingvideos #3danimation #asmrsounds
+
+What should we cut next? 👇
+```
+
+---
+
+## #010 Kiwi
+
+- Video: `output/2026-11-25/010_kiwi_vs_1000_cuts.mp4` (69.3 s, 42 MB, qc PASS on all 32 checks, 25 Nov 2026; kiwi v2.1 (real kiwi shape, fuzz sheen, coarser fibres); post 30 Nov)
+- Cover: `output/2026-11-25/010_kiwi_vs_1000_cuts_cover.jpg` (frame 0)
+
+**TikTok and Instagram**
+
+```
+1 kiwi vs 1,000 cuts 🔪 wait for the end
+
+#satisfying #asmr #kiwicutting #oddlysatisfying #satisfyingvideos #3danimation #asmrsounds
+
+What should we cut next? 👇
+```
+
+**YouTube title**
+
+```
+1 Kiwi vs 1,000 Cuts 🔪 #shorts #satisfying
+```
+
+**YouTube description**
+
+```
+Cutting one kiwi 10, 25, 50, 100, 250, then 1,000 times.
+
+#satisfying #asmr #kiwicutting #oddlysatisfying #satisfyingvideos #3danimation #asmrsounds
 
 What should we cut next? 👇
 ```

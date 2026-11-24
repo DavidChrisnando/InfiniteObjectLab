@@ -359,3 +359,4 @@ All from Terminal in the project folder (Claude normally runs these):
 - 25 Nov 2026 (01:50): **#008 tomato re-mixed with its own flat-cut sound** (take 4), qc PASS, 69.3 s, replaced in place (old sound log kept as `audio_log_slice_only_24nov.json`). Cover unchanged.
 - 25 Nov 2026 (02:10): **#008 tomato re-mixed again with tomato sounds v2** (vertical slice → tock, flat take 4, standard from round 5), qc PASS, 69.3 s, replaced in place. Earlier logs kept: `audio_log_slice_only_24nov.json`, `audio_log_flat_only_25nov.json`.
 - 25 Nov 2026 (02:20): **#008 tomato reverted to its original standard sound** (identical hits to the render, qc PASS, 69.3 s). Object sounds paused (DECISIONS.md).
+- 25 Nov 2026 (05:09): **#010 kiwi done**: `output/2026-11-25/010_kiwi_vs_1000_cuts.mp4` (69.3 s) + frame-0 cover, qc PASS on all 32 checks. Kiwi v2.1 (elliptic cross-section, narrower stem end, dents, star scar, sheen fuzz, coarse fibres).
