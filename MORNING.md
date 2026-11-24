@@ -7,6 +7,10 @@ Nothing was posted by me. One render at a time.
 - #001 soap, #003 chocolate, #005 onion: all platforms.
 - #006 lime: YouTube only, the full 1:09 version, held back from the Shorts feed so far (4 views).
 
+## Power log (25 Nov, overnight run)
+
+- **03:31: on battery** (100%, discharging): the charger was unplugged or came loose while you slept. Renders carry on; if the battery runs out, the Mac hibernates and the render pauses until it's woken (no frames lost, as on 24 Nov).
+
 ## Tonight
 
 **The Mac slept from 21:36 to 01:07.** It was running on battery, which ran out (1% when the trackpad woke it), so it hibernated. caffeinate can't prevent that. The watermelon render paused and carried on afterwards, with nothing lost. This report is late for the same reason. It's on the charger now. Logged in ERRORS.md.
