@@ -129,6 +129,12 @@ def _lying_fruit(bm, spec, kind):
             nub = spec.get("nub_mm", 3.0) / 1000 / (X / 2)
             t = max(0.0, (abs(u) - 0.82) / 0.18)
             x = u * (1 + nub * t ** 3)           # both ends drawn out into a soft point
+        elif kind == "egg":
+            # 24 Nov 2026: a hen's egg lying on its side, narrow end at +X. The cross-section
+            # shrinks along X by rounds_plan.egg_taper (also the knife's and the plan's model).
+            import rounds_plan
+            f = rounds_plan.egg_taper(max(-1.0, min(1.0, u)), spec.get("egg", -0.12))
+            y, z = y * f, z * f
         elif kind == "onion":
             neck = spec.get("neck_mm", 8.0) / 1000 / (X / 2)
             if u > 0:                            # +X: the neck, tapering to a point
@@ -210,9 +216,10 @@ SHAPES = {"rounded_box": _rounded_box, "sphere": _sphere, "chocolate_slab": _cho
           "cucumber": _cucumber,
           "lime": lambda bm, spec: _lying_fruit(bm, spec, "lime"),
           "onion": lambda bm, spec: _lying_fruit(bm, spec, "onion"),
-          "tomato": lambda bm, spec: _lying_fruit(bm, spec, "tomato")}
-MESH_SHAPES = {"chocolate_slab", "lime", "onion", "tomato", "cucumber"}   # modelled shapes, not a formula
-SMOOTH_MESH_SHAPES = {"lime", "onion", "tomato", "cucumber"}   # organic: smooth skin, normals from the whole object
+          "tomato": lambda bm, spec: _lying_fruit(bm, spec, "tomato"),
+          "egg": lambda bm, spec: _lying_fruit(bm, spec, "egg")}
+MESH_SHAPES = {"chocolate_slab", "lime", "onion", "tomato", "cucumber", "egg"}   # modelled shapes, not a formula
+SMOOTH_MESH_SHAPES = {"lime", "onion", "tomato", "cucumber", "egg"}   # organic: smooth skin, normals from the whole object
 
 
 def build(spec, name="Subject"):

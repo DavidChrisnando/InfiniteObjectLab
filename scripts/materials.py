@@ -156,14 +156,22 @@ def outer_from_recipe(name, spec):
         add_stripes(mat, spec["stripes"])
     if spec.get("sheen"):
         b.inputs["Sheen Weight"].default_value = spec["sheen"]
+        if spec.get("sheen_tint"):        # fuzz colour (kiwi, 24 Nov 2026)
+            b.inputs["Sheen Tint"].default_value = (*spec["sheen_tint"], 1)
+        if "sheen_roughness" in spec:
+            b.inputs["Sheen Roughness"].default_value = spec["sheen_roughness"]
     if "specular" in spec:      # base-layer reflection strength (0.5 = Blender default); lower keeps colours saturated
         b.inputs["Specular IOR Level"].default_value = spec["specular"]
     if spec.get("stem"):
         add_stem(mat, spec["stem"])
+    if spec.get("mottle"):
+        add_mottle(mat, spec["mottle"])
     if spec.get("deepen_bottom"):
         add_deepen_bottom(mat, spec["deepen_bottom"])
     if spec.get("navel"):
         add_navel(mat, spec["navel"])
+    if spec.get("spot"):
+        add_spot(mat, spec["spot"])
     return mat
 
 
@@ -221,6 +229,160 @@ def add_navel(mat, g):
     if b.inputs["Normal"].is_linked:
         nt.links.new(b.inputs["Normal"].links[0].from_socket, bump.inputs["Normal"])
     nt.links.new(bump.outputs["Normal"], b.inputs["Normal"])
+    if g.get("button_color"):
+        # orange v4 (24 Nov 2026): a small dark stem button in the middle of the dimple
+        mr = nt.nodes.new("ShaderNodeMapRange")
+        mr.interpolation_type = "SMOOTHSTEP"
+        mr.inputs["From Min"].default_value = g.get("button_r", 0.45)
+        mr.inputs["From Max"].default_value = g.get("button_r", 0.45) * 0.6
+        nt.links.new(q, mr.inputs["Value"])
+        mix = nt.nodes.new("ShaderNodeMix")
+        mix.data_type = "RGBA"
+        if b.inputs["Base Color"].is_linked:
+            nt.links.new(b.inputs["Base Color"].links[0].from_socket, mix.inputs[6])
+        else:
+            mix.inputs[6].default_value = b.inputs["Base Color"].default_value
+        mix.inputs[7].default_value = (*g["button_color"], 1)
+        nt.links.new(mr.outputs[0], mix.inputs["Factor"])
+        nt.links.new(mix.outputs[2], b.inputs["Base Color"])
+    return mat
+
+
+def add_mottle(mat, g):
+    """Soft colour mottling (orange v4, 24 Nov 2026): large, gentle light-dark blotches over the
+    skin, so it reads as a natural peel and not a plastic ball.
+        "mottle": {"scale_mm": 9.0, "amount": 0.08, "detail": 3}"""
+    nt = mat.node_tree
+    b = _bsdf(mat)
+    M = lambda *a: _M(nt, *a)
+    attr = nt.nodes.new("ShaderNodeAttribute")
+    attr.attribute_name = "rest"
+    noi = nt.nodes.new("ShaderNodeTexNoise")
+    noi.inputs["Scale"].default_value = 1.0 / (g.get("scale_mm", 9.0) / 1000)
+    noi.inputs["Detail"].default_value = g.get("detail", 3)
+    nt.links.new(attr.outputs["Vector"], noi.inputs["Vector"])
+    amt = g.get("amount", 0.08)
+    k = M("ADD", 1.0 - amt, M("MULTIPLY", noi.outputs["Fac"], 2 * amt))
+    mix = nt.nodes.new("ShaderNodeMix")
+    mix.data_type = "RGBA"
+    mix.blend_type = "MULTIPLY"
+    mix.inputs["Factor"].default_value = 1.0
+    if b.inputs["Base Color"].is_linked:
+        nt.links.new(b.inputs["Base Color"].links[0].from_socket, mix.inputs[6])
+    else:
+        mix.inputs[6].default_value = b.inputs["Base Color"].default_value
+    comb = nt.nodes.new("ShaderNodeCombineColor")
+    for i in range(3):
+        nt.links.new(k, comb.inputs[i])
+    nt.links.new(comb.outputs[0], mix.inputs[7])
+    nt.links.new(mix.outputs[2], b.inputs["Base Color"])
+    return mat
+
+
+def add_spot(mat, g):
+    """A soft-edged ellipsoidal patch of another colour (24 Nov 2026), in the object's own rest
+    coordinates (origin on the board under the object's centre, z up):
+      outside: a watermelon's pale ground spot on its underside;
+      inside: an egg's yolk, off-centre, matte and crumbly.
+        "spot": {"at": [x, y, z] (m), "half": [a, b, c] (m), "color": [r, g, b],
+                 "soft": 0.08 (edge width, share of the size), "wobble": 0.15 (uneven edge),
+                 "roughness": 0.85 (optional), "crumb": {"mm": 0.5, "bump": 0.6} (optional)}
+    A list of spots is allowed too."""
+    if isinstance(g, list):
+        for one in g:
+            add_spot(mat, one)
+        return mat
+    nt = mat.node_tree
+    b = _bsdf(mat)
+    M = lambda *a: _M(nt, *a)
+    attr = nt.nodes.new("ShaderNodeAttribute")
+    attr.attribute_name = "rest"
+    sub = nt.nodes.new("ShaderNodeVectorMath")
+    sub.operation = "SUBTRACT"
+    sub.inputs[1].default_value = g["at"]
+    div = nt.nodes.new("ShaderNodeVectorMath")
+    div.operation = "DIVIDE"
+    div.inputs[1].default_value = g["half"]
+    ln = nt.nodes.new("ShaderNodeVectorMath")
+    ln.operation = "LENGTH"
+    nt.links.new(attr.outputs["Vector"], sub.inputs[0])
+    nt.links.new(sub.outputs[0], div.inputs[0])
+    nt.links.new(div.outputs[0], ln.inputs[0])
+    d = ln.outputs["Value"]
+    if g.get("wobble"):
+        noi = nt.nodes.new("ShaderNodeTexNoise")
+        noi.inputs["Scale"].default_value = 1.0 / max(g["half"]) * 1.5
+        noi.inputs["Detail"].default_value = 4
+        nt.links.new(attr.outputs["Vector"], noi.inputs["Vector"])
+        d = M("ADD", d, M("MULTIPLY", M("SUBTRACT", noi.outputs["Fac"], 0.5), 2 * g["wobble"]))
+    soft = g.get("soft", 0.08)
+    mr = nt.nodes.new("ShaderNodeMapRange")
+    mr.interpolation_type = "SMOOTHSTEP"
+    mr.inputs["From Min"].default_value = 1.0 + soft / 2
+    mr.inputs["From Max"].default_value = 1.0 - soft / 2
+    nt.links.new(d, mr.inputs["Value"])
+    k = mr.outputs[0]
+    mix = nt.nodes.new("ShaderNodeMix")
+    mix.data_type = "RGBA"
+    if b.inputs["Base Color"].is_linked:
+        nt.links.new(b.inputs["Base Color"].links[0].from_socket, mix.inputs[6])
+    else:
+        mix.inputs[6].default_value = b.inputs["Base Color"].default_value
+    color = (*g["color"], 1)
+    if g.get("crumb"):
+        # crumbly: small cells, each a little lighter or darker, with shadowed gaps between them
+        cr = g["crumb"]
+        vor = nt.nodes.new("ShaderNodeTexVoronoi")
+        vor.inputs["Scale"].default_value = 1.0 / (cr.get("mm", 0.5) / 1000)
+        nt.links.new(attr.outputs["Vector"], vor.inputs["Vector"])
+        sep = nt.nodes.new("ShaderNodeSeparateColor")
+        nt.links.new(vor.outputs["Color"], sep.inputs[0])
+        shade = M("ADD", 1.0 - cr.get("var", 0.12), M("MULTIPLY", sep.outputs[0], 2 * cr.get("var", 0.12)))
+        mul = nt.nodes.new("ShaderNodeMix")
+        mul.data_type = "RGBA"
+        mul.blend_type = "MULTIPLY"
+        mul.inputs["Factor"].default_value = 1.0
+        mul.inputs[6].default_value = color
+        comb = nt.nodes.new("ShaderNodeCombineColor")
+        for i in range(3):
+            nt.links.new(shade, comb.inputs[i])
+        nt.links.new(comb.outputs[0], mul.inputs[7])
+        nt.links.new(mul.outputs[2], mix.inputs[7])
+        bump = nt.nodes.new("ShaderNodeBump")
+        bump.inputs["Distance"].default_value = cr.get("mm", 0.5) / 1000 * 0.5
+        nt.links.new(M("MULTIPLY", k, vor.outputs["Distance"]), bump.inputs["Height"])
+        nt.links.new(M("MULTIPLY", k, cr.get("bump", 0.6)), bump.inputs["Strength"])
+        if b.inputs["Normal"].is_linked:
+            nt.links.new(b.inputs["Normal"].links[0].from_socket, bump.inputs["Normal"])
+        nt.links.new(bump.outputs["Normal"], b.inputs["Normal"])
+    else:
+        mix.inputs[7].default_value = color
+    nt.links.new(k, mix.inputs["Factor"])
+    nt.links.new(mix.outputs[2], b.inputs["Base Color"])
+    if "roughness" in g:
+        rough = b.inputs["Roughness"]
+        base_r = rough.links[0].from_socket if rough.is_linked else rough.default_value
+        rm = nt.nodes.new("ShaderNodeMix")
+        rm.data_type = "FLOAT"
+        if isinstance(base_r, float):
+            rm.inputs[2].default_value = base_r
+        else:
+            nt.links.new(base_r, rm.inputs[2])
+        rm.inputs[3].default_value = g["roughness"]
+        nt.links.new(k, rm.inputs[0])
+        nt.links.new(rm.outputs[0], rough)
+    if "subsurface" in g:            # e.g. no see-through glow in an opaque yolk
+        ss = b.inputs["Subsurface Weight"]
+        base_s = ss.links[0].from_socket if ss.is_linked else ss.default_value
+        sm = nt.nodes.new("ShaderNodeMix")
+        sm.data_type = "FLOAT"
+        if isinstance(base_s, float):
+            sm.inputs[2].default_value = base_s
+        else:
+            nt.links.new(base_s, sm.inputs[2])
+        sm.inputs[3].default_value = g["subsurface"]
+        nt.links.new(k, sm.inputs[0])
+        nt.links.new(sm.outputs[0], ss)
     return mat
 
 
@@ -581,6 +743,23 @@ def inside_from_recipe(name, spec, half_size, centre):
     nt.links.new(sub.outputs[0], div.inputs[0])
     nt.links.new(div.outputs[0], sq.inputs[0])
     nt.links.new(div.outputs[0], sq.inputs[1])
+    if spec.get("egg"):
+        # egg family (24 Nov 2026): the rings follow the egg's taper (rounds_plan.egg_taper),
+        # so the shell stays one even thin ring from the blunt end to the narrow one
+        import math as _m
+        k = spec["egg"]
+        us = (-1 + _m.sqrt(1 + 8 * k * k)) / (4 * k)
+        m = (1 + k * us) * _m.sqrt(1 - us * us)
+        M = lambda *a: _M(nt, *a)
+        sp = nt.nodes.new("ShaderNodeSeparateXYZ")
+        nt.links.new(div.outputs[0], sp.inputs[0])
+        f = M("DIVIDE", M("ADD", 1.0, M("MULTIPLY", M("MINIMUM", M("MAXIMUM", sp.outputs["X"], -1.0), 1.0), k)), m)
+        cb = nt.nodes.new("ShaderNodeCombineXYZ")
+        nt.links.new(sp.outputs["X"], cb.inputs[0])
+        nt.links.new(M("DIVIDE", sp.outputs["Y"], f), cb.inputs[1])
+        nt.links.new(M("DIVIDE", sp.outputs["Z"], f), cb.inputs[2])
+        nt.links.new(cb.outputs[0], sq.inputs[0])
+        nt.links.new(cb.outputs[0], sq.inputs[1])
     nt.links.new(sq.outputs[0], sq4.inputs[0])
     nt.links.new(sq.outputs[0], sq4.inputs[1])
     if spec.get("ring_power", 4) == 2:
@@ -611,6 +790,8 @@ def inside_from_recipe(name, spec, half_size, centre):
         # grain on top of the layer colours (22 Nov 2026): before, layered insides (chalk,
         # chocolate) silently got no grain and no crumbly edges, so cut faces read as foam
         add_grain(mat, spec["grain"])
+    if spec.get("spot"):
+        add_spot(mat, spec["spot"])       # egg yolk (24 Nov 2026)
     return mat
 
 

@@ -50,7 +50,19 @@ def _axis_min(a, b, n):
     return min(abs(a), abs(b)) ** n
 
 
-def slab_cell_counts(size, roundness, h, v, c, roundness_x=None):
+def egg_taper(u, k):
+    """Egg family (24 Nov 2026): the cross-section's size at u (-1..1 along X) as a share of a
+    plain ellipsoid's, (1 + k u) / m. k < 0 makes the +X end the narrow one. m is chosen so the
+    widest cross-section is exactly the recipe's W and H (the grid and the cube box are unchanged).
+    k = 0 (or None): 1 everywhere, every shape before the egg."""
+    if not k:
+        return 1.0 if not hasattr(u, "shape") else u * 0 + 1.0
+    us = (-1 + math.sqrt(1 + 8 * k * k)) / (4 * k)
+    m = (1 + k * us) * math.sqrt(1 - us * us)
+    return (1 + k * u) / m
+
+
+def slab_cell_counts(size, roundness, h, v, c, roundness_x=None, egg=None):
     """Cells containing soap in each cross slab, slab 0 = right end (+x). roundness_x (cylinder
     family, 24 Nov 2026) gives the long axis its own exponent; without it all axes share n."""
     X, W, H = size
@@ -64,7 +76,8 @@ def slab_cell_counts(size, roundness, h, v, c, roundness_x=None):
     for k in range(c + 1):
         x_hi, x_lo = 1 - 2 * k / (c + 1), 1 - 2 * (k + 1) / (c + 1)
         mx = _axis_min(x_lo, x_hi, nx)
-        counts.append(sum(1 for my, mz in yz if mx + my + mz < 1))
+        fs = max(egg_taper(x_lo, egg), egg_taper(x_hi, egg)) ** n   # egg: widest point of the slab
+        counts.append(sum(1 for my, mz in yz if mx + (my + mz) / fs < 1))
     return counts
 
 
@@ -135,7 +148,7 @@ def plan(recipe, fps=30):
             else:
                 i = k - h - v + 1
                 cuts.append({"frame": f, "kind": "X", "i": i, "pos": round(X / 2 - dx * i, 6)})
-        slabs = slab_cell_counts((X, W, H), obj.get("roundness", 0.3), h, v, C, obj.get("roundness_x"))
+        slabs = slab_cell_counts((X, W, H), obj.get("roundness", 0.3), h, v, C, obj.get("roundness_x"), obj.get("egg"))
         cubes_after = []                               # CUBES after each cross cut
         for i in range(1, C + 1):
             cubes_after.append(sum(slabs[:i]) + (slabs[C] if i == C else 0))

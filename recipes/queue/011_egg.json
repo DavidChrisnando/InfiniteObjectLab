@@ -1,0 +1,212 @@
+{
+    "test_number": 11,
+    "title": "Egg vs 1,000 Cuts",
+    "object": {
+        "shape": "egg",
+        "size": [
+            0.06,
+            0.045,
+            0.044
+        ],
+        "roundness": 1.0,
+        "egg": -0.12,
+        "_about": "hen's egg lying on its side, narrow end at +X (rounds_plan.egg_taper, also the knife's model)"
+    },
+    "rounds": [
+        {
+            "cuts": 10,
+            "seconds": 6,
+            "collapse_s": 1.4,
+            "hold_s": 0.6,
+            "look": "cubes",
+            "tip": "gentle",
+            "friction": 4.0,
+            "angular_damping": 0.97,
+            "substeps": 20
+        },
+        {
+            "cuts": 25,
+            "seconds": 9.5,
+            "collapse_s": 1.5,
+            "hold_s": 0.8,
+            "look": "cubes",
+            "friction": 3.0,
+            "sim_cube_m": 0.25,
+            "angular_damping": 0.95,
+            "substeps": 40
+        },
+        {
+            "cuts": 50,
+            "seconds": 12,
+            "collapse_s": 1.5,
+            "hold_s": 0.8,
+            "look": "small_cubes",
+            "tip": "gentle",
+            "friction": 3.0,
+            "sim_cube_m": 0.25,
+            "angular_damping": 0.95,
+            "substeps": 40
+        },
+        {
+            "cuts": 100,
+            "seconds": 12,
+            "collapse_s": 1.5,
+            "hold_s": 0.8,
+            "look": "tiny_cubes",
+            "tip": "gentle",
+            "friction": 3.0,
+            "sim_cube_m": 0.25,
+            "angular_damping": 0.95,
+            "substeps": 20
+        },
+        {
+            "cuts": 250,
+            "seconds": 13.5,
+            "collapse_s": 1.5,
+            "hold_s": 0.8,
+            "look": "grains"
+        },
+        {
+            "cuts": 1000,
+            "seconds": 17,
+            "collapse_s": 1.6,
+            "hold_s": 2.0,
+            "look": "powder"
+        }
+    ],
+    "camera": {
+        "yaw_deg": 12,
+        "elevation_deg": 45,
+        "width_cm": 9.0,
+        "aim_z_cm": 2.3,
+        "aim_x_cm": 0.0,
+        "pull_back": {
+            "to_width_cm": 16.0,
+            "frames": [
+                30,
+                100
+            ],
+            "to_aim_x_cm": 0.6
+        },
+        "knife_start": {
+            "tilt_deg": -45,
+            "yaw_deg": 40,
+            "lift_cm": 0.8
+        }
+    },
+    "sound_profile": "soft",
+    "material": {
+        "_about": "Hard-boiled egg in its shell v1 (24 Nov 2026): egg-shaped 6 x 4.5 cm lying on its side; matte light-brown shell with faint darker speckles and a very soft sheen; inside a thin hard shell (about 0.4 mm), the thin white membrane, firm white, and a round matte crumbly yellow yolk slightly off-centre; powder yellow and white with brown shell flecks.",
+        "outer": {
+            "color": [
+                0.5,
+                0.28,
+                0.14
+            ],
+            "roughness": 0.55,
+            "coat": 0.05,
+            "coat_roughness": 0.5,
+            "specular": 0.35,
+            "grain": {
+                "scale_mm": 0.7,
+                "coarse_mm": 2.0,
+                "color_var": 0.03,
+                "coarse_var": 0.05,
+                "bump": 0.08,
+                "pits": 0.06,
+                "pit_depth": 0.35,
+                "sparkle": 0.0
+            },
+            "mottle": {
+                "scale_mm": 7.0,
+                "amount": 0.06,
+                "detail": 3
+            }
+        },
+        "inside": {
+            "layers": [
+                {
+                    "color": [
+                        0.55,
+                        0.33,
+                        0.18
+                    ],
+                    "until": 0.982
+                },
+                {
+                    "color": [
+                        0.95,
+                        0.94,
+                        0.9
+                    ],
+                    "until": 0.974
+                },
+                {
+                    "color": [
+                        0.9,
+                        0.9,
+                        0.86
+                    ]
+                }
+            ],
+            "roughness": 0.4,
+            "subsurface": 0.12,
+            "along_x": 1.0,
+            "ring_power": 2,
+            "egg": -0.12,
+            "spot": {
+                "at": [
+                    -0.004,
+                    0.0,
+                    0.021
+                ],
+                "half": [
+                    0.0135,
+                    0.013,
+                    0.013
+                ],
+                "color": [
+                    0.92,
+                    0.56,
+                    0.03
+                ],
+                "soft": 0.04,
+                "wobble": 0.03,
+                "roughness": 0.9,
+                "subsurface": 0.0,
+                "crumb": {
+                    "mm": 0.3,
+                    "bump": 0.5,
+                    "var": 0.08
+                }
+            }
+        },
+        "powder_colors": [
+            [
+                0.9,
+                0.9,
+                0.86
+            ],
+            [
+                0.92,
+                0.56,
+                0.03
+            ],
+            [
+                0.5,
+                0.28,
+                0.14
+            ]
+        ],
+        "powder_look": {
+            "sheen": 0.1,
+            "shares": [
+                0.5,
+                0.42,
+                0.08
+            ],
+            "glint_rough": 0.5
+        }
+    },
+    "recipe_note": "Sphere family with the new egg taper (narrow end at +X). New physics (new shape)."
+}

@@ -574,7 +574,7 @@ BLADE_HALF = 0.001       # half the blade's thickness (it is 2 mm thick at the s
 # with n = 2 / roundness and nx = 2 / roundness_x. Without "roundness_x" nx = n (every shape
 # before the cucumber). A lying cylinder (cucumber): roundness 1.0 = a round cross-section,
 # roundness_x about 0.3 = a long straight body whose ends round off and taper.
-SHAPE = {"nx": None}
+SHAPE = {"nx": None, "egg": None}   # "egg": taper k (rounds_plan.egg_taper), egg family
 
 
 def _nx(n):
@@ -585,10 +585,11 @@ def soap_top(x, y, size, roundness):
     """Height of the soap's (rounded) top surface above the point (x, y); None off the bar."""
     X, W, H = size
     n = 2.0 / roundness
-    inner = 1 - abs(x / (X / 2)) ** _nx(n) - abs(y / (W / 2)) ** n
+    f = rounds_plan.egg_taper(max(-1.0, min(1.0, x / (X / 2))), SHAPE["egg"])
+    inner = 1 - abs(x / (X / 2)) ** _nx(n) - abs(y / (W / 2 * f)) ** n
     if inner <= 0:
         return None
-    return H / 2 + H / 2 * inner ** (1 / n)
+    return H / 2 + H / 2 * f * inner ** (1 / n)
 
 
 # The flat blade is 2 mm thick, so for the planes in the top and bottom few millimetres it
@@ -806,10 +807,11 @@ def flat_pass_gaps(knife, rounds, size, frames=None, roundness=0.3):
         for o, V in local:
             M = np.array(o.matrix_world)
             P = V @ M[:3, :3].T + M[:3, 3]
-            inner = 1 - np.abs(P[:, 0] / (X / 2)) ** _nx(n) - np.abs(P[:, 1] / (W / 2)) ** n
+            f = rounds_plan.egg_taper(np.clip(P[:, 0] / (X / 2), -1, 1), SHAPE["egg"])
+            inner = 1 - np.abs(P[:, 0] / (X / 2)) ** _nx(n) - np.abs(P[:, 1] / (W / 2 * f)) ** n
             over = inner > 0
             if over.any():
-                top = H / 2 + H / 2 * inner[over] ** (1 / n)
+                top = H / 2 + H / 2 * f[over] * inner[over] ** (1 / n)
                 above = P[over, 2] - top                 # height above the soap's top there
                 rel.append(above)
                 tops.append(top)
@@ -1189,6 +1191,7 @@ def main():
     size = tuple(recipe["object"]["size"])
     roundness = recipe["object"].get("roundness", 0.3)
     SHAPE["nx"] = 2.0 / recipe["object"]["roundness_x"] if recipe["object"].get("roundness_x") else None
+    SHAPE["egg"] = recipe["object"].get("egg")
     FLAT_SKIN["on"] = recipe["object"].get("shape") in objects.MESH_SHAPES
     ROUND_SKIN["on"] = recipe["object"].get("shape") in objects.SMOOTH_MESH_SHAPES
     X, W, H = size

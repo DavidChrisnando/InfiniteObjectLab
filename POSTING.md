@@ -13,12 +13,15 @@ Lengths: #001 and #002 70.3 s, #003 71.2 s, #005 to #007 68.2 s (no end scrape f
 | Thu 27 Nov | #008 Tomato | full video |
 | Fri 28 Nov | #007 Orange | full video |
 | Sat 29 Nov | #009 Cucumber | full video |
+| Sun 30 Nov | #010 Kiwi | full video (being made 24 Nov) |
+| Mon 1 Dec | #011 Hard-boiled egg | full video (being made 24 Nov) |
+| Tue 2 Dec | #012 Big watermelon | full video (being made 24 Nov) |
 
 Already posted: #001 soap, #003 chocolate, #005 onion.
 
 ---
 
-Format (22 Nov 2026):
+Format (22 Nov 2026; from 24 Nov every caption ends with `What should we cut next? 👇`):
 - TikTok and Instagram: `1 [object] vs 1,000 cuts 🔪 wait for the end`, a blank line, then the hashtags
 - YouTube title: `1 [Object] vs 1,000 Cuts 🔪 #shorts #satisfying`
 - YouTube description: `Cutting one [object] 10, 25, 50, 100, 250, then 1,000 times.`, a blank line, then the same hashtags
@@ -36,6 +39,8 @@ Format (22 Nov 2026):
 1 kinetic sand block vs 1,000 cuts 🔪 wait for the end
 
 #satisfying #asmr #kineticsandcutting #oddlysatisfying #satisfyingvideos #3danimation #asmrsounds
+
+What should we cut next? 👇
 ```
 
 **YouTube title**
@@ -50,6 +55,8 @@ Format (22 Nov 2026):
 Cutting one kinetic sand block 10, 25, 50, 100, 250, then 1,000 times.
 
 #satisfying #asmr #kineticsandcutting #oddlysatisfying #satisfyingvideos #3danimation #asmrsounds
+
+What should we cut next? 👇
 ```
 
 ---
@@ -65,6 +72,8 @@ Cutting one kinetic sand block 10, 25, 50, 100, 250, then 1,000 times.
 1 chocolate bar vs 1,000 cuts 🔪 wait for the end
 
 #satisfying #asmr #chocolatecutting #oddlysatisfying #satisfyingvideos #3danimation #asmrsounds
+
+What should we cut next? 👇
 ```
 
 **YouTube title**
@@ -79,6 +88,8 @@ Cutting one kinetic sand block 10, 25, 50, 100, 250, then 1,000 times.
 Cutting one chocolate bar 10, 25, 50, 100, 250, then 1,000 times.
 
 #satisfying #asmr #chocolatecutting #oddlysatisfying #satisfyingvideos #3danimation #asmrsounds
+
+What should we cut next? 👇
 ```
 
 ---
@@ -93,6 +104,8 @@ Cutting one chocolate bar 10, 25, 50, 100, 250, then 1,000 times.
 1 chalk block vs 1,000 cuts 🔪 wait for the end
 
 #satisfying #asmr #chalkcutting #oddlysatisfying #satisfyingvideos #3danimation #asmrsounds
+
+What should we cut next? 👇
 ```
 
 **YouTube title**
@@ -107,6 +120,8 @@ Cutting one chocolate bar 10, 25, 50, 100, 250, then 1,000 times.
 Cutting one chalk block 10, 25, 50, 100, 250, then 1,000 times.
 
 #satisfying #asmr #chalkcutting #oddlysatisfying #satisfyingvideos #3danimation #asmrsounds
+
+What should we cut next? 👇
 ```
 
 ---
@@ -122,6 +137,8 @@ Cutting one chalk block 10, 25, 50, 100, 250, then 1,000 times.
 1 red onion vs 1,000 cuts 🔪 wait for the end
 
 #satisfying #asmr #onioncutting #oddlysatisfying #satisfyingvideos #3danimation #asmrsounds
+
+What should we cut next? 👇
 ```
 
 **YouTube title**
@@ -136,6 +153,8 @@ Cutting one chalk block 10, 25, 50, 100, 250, then 1,000 times.
 Cutting one red onion 10, 25, 50, 100, 250, then 1,000 times.
 
 #satisfying #asmr #onioncutting #oddlysatisfying #satisfyingvideos #3danimation #asmrsounds
+
+What should we cut next? 👇
 ```
 
 ---
@@ -152,6 +171,8 @@ Cutting one red onion 10, 25, 50, 100, 250, then 1,000 times.
 1 lime vs 1,000 cuts 🔪 wait for the end
 
 #satisfying #asmr #limecutting #oddlysatisfying #satisfyingvideos #3danimation #asmrsounds
+
+What should we cut next? 👇
 ```
 
 **YouTube title**
@@ -166,6 +187,8 @@ Cutting one red onion 10, 25, 50, 100, 250, then 1,000 times.
 Cutting one lime 10, 25, 50, 100, 250, then 1,000 times.
 
 #satisfying #asmr #limecutting #oddlysatisfying #satisfyingvideos #3danimation #asmrsounds
+
+What should we cut next? 👇
 ```
 
 ---
@@ -181,6 +204,8 @@ Cutting one lime 10, 25, 50, 100, 250, then 1,000 times.
 1 orange vs 1,000 cuts 🔪 wait for the end
 
 #satisfying #asmr #orangecutting #oddlysatisfying #satisfyingvideos #3danimation #asmrsounds
+
+What should we cut next? 👇
 ```
 
 **YouTube title**
@@ -195,6 +220,8 @@ Cutting one lime 10, 25, 50, 100, 250, then 1,000 times.
 Cutting one orange 10, 25, 50, 100, 250, then 1,000 times.
 
 #satisfying #asmr #orangecutting #oddlysatisfying #satisfyingvideos #3danimation #asmrsounds
+
+What should we cut next? 👇
 ```
 
 ---
@@ -210,6 +237,8 @@ Cutting one orange 10, 25, 50, 100, 250, then 1,000 times.
 1 tomato vs 1,000 cuts 🔪 wait for the end
 
 #satisfying #asmr #tomatocutting #oddlysatisfying #satisfyingvideos #3danimation #asmrsounds
+
+What should we cut next? 👇
 ```
 
 **YouTube title**
@@ -224,6 +253,8 @@ Cutting one orange 10, 25, 50, 100, 250, then 1,000 times.
 Cutting one tomato 10, 25, 50, 100, 250, then 1,000 times.
 
 #satisfying #asmr #tomatocutting #oddlysatisfying #satisfyingvideos #3danimation #asmrsounds
+
+What should we cut next? 👇
 ```
 
 ---
@@ -239,6 +270,8 @@ Cutting one tomato 10, 25, 50, 100, 250, then 1,000 times.
 1 cucumber vs 1,000 cuts 🔪 wait for the end
 
 #satisfying #asmr #cucumbercutting #oddlysatisfying #satisfyingvideos #3danimation #asmrsounds
+
+What should we cut next? 👇
 ```
 
 **YouTube title**
@@ -253,4 +286,6 @@ Cutting one tomato 10, 25, 50, 100, 250, then 1,000 times.
 Cutting one cucumber 10, 25, 50, 100, 250, then 1,000 times.
 
 #satisfying #asmr #cucumbercutting #oddlysatisfying #satisfyingvideos #3danimation #asmrsounds
+
+What should we cut next? 👇
 ```

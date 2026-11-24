@@ -95,29 +95,29 @@
     },
     "sound_profile": "soft",
     "material": {
-        "_about": "Orange v3 (24 Nov 2026, your notes): saturated orange peel (target RGB 240,130,0), slightly deeper toward the bottom, waxy clear coat with visible highlights, fine dimpled pores, a small navel dimple on top; inside juicy yellow-orange flesh in 11 segments with radial teardrop juice sacs and a wet translucent sheen (no cell net), thin white membranes, thin white pith (about 2.5 mm), small white core. Materials only: the shape and the cached physics are unchanged (already about 4.5% wider than tall). v3.1 (24 Nov 2026): deeper peel base (AgX limits the bright saturated orange), darker pores, pith about 1.5 mm and creamy, creamy membranes.",
+        "_about": "Orange v3 (24 Nov 2026, your notes): saturated orange peel (target RGB 240,130,0), slightly deeper toward the bottom, waxy clear coat with visible highlights, fine dimpled pores, a small navel dimple on top; inside juicy yellow-orange flesh in 11 segments with radial teardrop juice sacs and a wet translucent sheen (no cell net), thin white membranes, thin white pith (about 2.5 mm), small white core. Materials only: the shape and the cached physics are unchanged (already about 4.5% wider than tall). v3.1 (24 Nov 2026): deeper peel base (AgX limits the bright saturated orange), darker pores, pith about 1.5 mm and creamy, creamy membranes. v4 (24 Nov 2026, your notes: 'glossy egg'): peel material only. Roughness 0.5, coat 0.1 at roughness 0.45, bigger deeper pores (0.8 mm, stronger bump) to break up the highlight, soft mottling, a little darker at the bottom, a small dark stem button in the navel. Shape and physics unchanged (already 72 x 70 x 68 mm: slightly wider than tall).",
         "outer": {
             "color": [
                 0.62,
                 0.105,
                 0.0
             ],
-            "roughness": 0.42,
-            "coat": 0.35,
-            "coat_roughness": 0.15,
+            "roughness": 0.45,
+            "coat": 0.2,
+            "coat_roughness": 0.32,
             "grain": {
-                "scale_mm": 0.5,
-                "coarse_mm": 2.0,
-                "color_var": 0.03,
-                "coarse_var": 0.06,
-                "bump": 0.9,
-                "pits": 0.35,
-                "pit_depth": 0.75,
+                "scale_mm": 0.75,
+                "coarse_mm": 2.4,
+                "color_var": 0.04,
+                "coarse_var": 0.07,
+                "bump": 1.1,
+                "pits": 0.45,
+                "pit_depth": 0.28,
                 "sparkle": 0.0
             },
             "deepen_bottom": {
                 "height": 0.068,
-                "amount": 0.25,
+                "amount": 0.3,
                 "from": 0.6
             },
             "navel": {
@@ -126,10 +126,21 @@
                     0.0,
                     0.068
                 ],
-                "r_mm": 3.0,
-                "depth_mm": 0.6
+                "r_mm": 3.5,
+                "depth_mm": 0.6,
+                "button_color": [
+                    0.07,
+                    0.06,
+                    0.015
+                ],
+                "button_r": 0.6
             },
-            "specular": 0.1
+            "specular": 0.15,
+            "mottle": {
+                "scale_mm": 9.0,
+                "amount": 0.1,
+                "detail": 3
+            }
         },
         "inside": {
             "layers": [
