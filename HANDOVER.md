@@ -9,8 +9,8 @@ Read CLAUDE.md (the brief), then this file, then PROGRESS.md. DECISIONS.md says 
 | 001 | Soap | **posted** (tagged version) | `output/2026-11-21/001_soap_vs_1000_cuts_tag.mp4` |
 | 002 | Kinetic sand block | re-mixed 24 Nov (slice_only flat cuts, ending kept), 70.3 s, qc PASS, approved, **post 26 Nov** | `output/2026-11-22/002_kinetic_sand_vs_1000_cuts.mp4` |
 | 003 | Chocolate bar v4 | **posted** | `output/2026-11-23/003_chocolate_vs_1000_cuts_v4.mp4` |
-| 005 | Red onion | re-mixed 24 Nov (slice_only flat cuts, no end scrape), 68.2 s, qc PASS, **posted** | `output/2026-11-23/005_onion_vs_1000_cuts.mp4` |
-| 006 | Lime | re-mixed 24 Nov, 68.2 s, qc PASS, approved, **post 25 Nov**: 49 s short edit (`006_lime_vs_1000_cuts_short49.mp4`) on Instagram and YouTube, full video on TikTok | `output/2026-11-23/006_lime_vs_1000_cuts.mp4` |
+| 005 | Red onion | re-mixed 24 Nov (slice_only flat cuts, no end scrape), 68.2 s, qc PASS, **posted** (all platforms) | `output/2026-11-23/005_onion_vs_1000_cuts.mp4` |
+| 006 | Lime | re-mixed 24 Nov, 68.2 s, qc PASS; **posted on YouTube** (full 1:09 version, held back from the Shorts feed so far, 4 views on 25 Nov); TikTok and Instagram still to post (plan: 49 s short edit `006_lime_vs_1000_cuts_short49.mp4` on Instagram, full video on TikTok) | `output/2026-11-23/006_lime_vs_1000_cuts.mp4` |
 | 007 | Orange v3.1 | re-rendered 24 Nov, 69.3 s, qc PASS, approved, **post 28 Nov** | `output/2026-11-23/007_orange_vs_1000_cuts.mp4` |
 | 008 | Tomato v3 | done 24 Nov, 69.3 s, qc PASS, approved, **post 27 Nov** | `output/2026-11-24/008_tomato_vs_1000_cuts.mp4` |
 | 009 | Cucumber (cylinder family) | done 24 Nov, 69.3 s, qc PASS, 9.2 cm snack cucumber (weak seed core accepted), approved, **post 29 Nov** | `output/2026-11-24/009_cucumber_vs_1000_cuts.mp4` |

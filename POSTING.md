@@ -17,7 +17,7 @@ Lengths: #001 and #002 70.3 s, #003 71.2 s, #005 to #007 68.2 s (no end scrape f
 | Mon 1 Dec | #011 Hard-boiled egg | full video (done 24 Nov, qc PASS) |
 | Tue 2 Dec | #012 Big watermelon | full video (being made 24 Nov) |
 
-Already posted: #001 soap, #003 chocolate, #005 onion.
+Already posted: #001 soap, #003 chocolate, #005 onion (all platforms); #006 lime on YouTube only (the full 1:09 version, not the short edit; held back from the Shorts feed so far, 4 views as of 25 Nov).
 
 ---
 
