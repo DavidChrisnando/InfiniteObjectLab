@@ -178,6 +178,8 @@ def outer_from_recipe(name, spec):
         add_navel(mat, spec["navel"])
     if spec.get("spot"):
         add_spot(mat, spec["spot"])
+    if spec.get("holes"):
+        add_holes(mat, spec["holes"])
     return mat
 
 
@@ -487,6 +489,62 @@ def add_scuffs(mat, g):
     nt.links.new(mix.outputs[2], b.inputs["Base Color"])
     sw = b.inputs["Sheen Weight"].default_value
     nt.links.new(M("MULTIPLY", sw, M("SUBTRACT", 1.0, M("MULTIPLY", m, g.get("sheen_cut", 0.8)))), b.inputs["Sheen Weight"])
+    return mat
+
+
+def add_holes(mat, g):
+    """Cheese holes (Swiss cheese, 25 Nov 2026), in the shading: round cavities of different sizes
+    scattered through the block in rest space, so every face (outer skin and every cut face) that
+    passes through one shows a round hole: darker inside, shaded like a hollow (lit on the far
+    rim, shadowed on the near one), with a sunken bump so the rim catches the light.
+        "holes": {"spacing_mm": 9, "r_min": 0.18, "r_max": 0.42 (shares of the spacing),
+                  "share": 0.55 (share of cells with a hole), "dark": 0.45}"""
+    nt = mat.node_tree
+    b = _bsdf(mat)
+    M = lambda *a: _M(nt, *a)
+    attr = nt.nodes.new("ShaderNodeAttribute")
+    attr.attribute_name = "rest"
+    sp = g.get("spacing_mm", 9.0) / 1000
+    vor = nt.nodes.new("ShaderNodeTexVoronoi")
+    vor.inputs["Scale"].default_value = 1.0 / sp
+    vor.inputs["Randomness"].default_value = 0.9
+    nt.links.new(attr.outputs["Vector"], vor.inputs["Vector"])
+    sep = nt.nodes.new("ShaderNodeSeparateColor")
+    nt.links.new(vor.outputs["Color"], sep.inputs[0])
+    r0, r1 = g.get("r_min", 0.18), g.get("r_max", 0.42)
+    rad = M("ADD", r0, M("MULTIPLY", M("POWER", sep.outputs[1], 1.6), r1 - r0))     # this cell's hole size
+    keep = M("LESS_THAN", sep.outputs[2], g.get("share", 0.55))
+    d = vor.outputs["Distance"]
+    q = M("DIVIDE", d, rad)                               # 0 at the hole centre, 1 at its rim
+    hole = M("MULTIPLY", keep, M("LESS_THAN", q, 1.0))
+    # inside the hole: darker toward the middle (a hollow), with a soft rim
+    shade = M("SUBTRACT", 1.0, M("MULTIPLY", hole, M("MULTIPLY", g.get("dark", 0.45), M("SUBTRACT", 1.0, M("MULTIPLY", q, q)))))
+    mul = nt.nodes.new("ShaderNodeMix")
+    mul.data_type = "RGBA"
+    mul.blend_type = "MULTIPLY"
+    mul.inputs["Factor"].default_value = 1.0
+    if b.inputs["Base Color"].is_linked:
+        nt.links.new(b.inputs["Base Color"].links[0].from_socket, mul.inputs[6])
+    else:
+        mul.inputs[6].default_value = b.inputs["Base Color"].default_value
+    comb = nt.nodes.new("ShaderNodeCombineColor")
+    for i in range(3):
+        nt.links.new(shade, comb.inputs[i])
+    nt.links.new(comb.outputs[0], mul.inputs[7])
+    nt.links.new(mul.outputs[2], b.inputs["Base Color"])
+    # a bowl-shaped dent: height = -(1 - q^2) inside the hole
+    height = M("MULTIPLY", hole, M("SUBTRACT", M("MULTIPLY", q, q), 1.0))
+    bump = nt.nodes.new("ShaderNodeBump")
+    bump.inputs["Strength"].default_value = g.get("bump", 0.8)
+    bump.inputs["Distance"].default_value = sp * 0.15
+    nt.links.new(height, bump.inputs["Height"])
+    if b.inputs["Normal"].is_linked:
+        nt.links.new(b.inputs["Normal"].links[0].from_socket, bump.inputs["Normal"])
+    nt.links.new(bump.outputs["Normal"], b.inputs["Normal"])
+    # holes are a touch shinier (the cut wall inside is smooth)
+    rough = b.inputs["Roughness"]
+    base_r = rough.links[0].from_socket if rough.is_linked else rough.default_value
+    nt.links.new(M("SUBTRACT", base_r, M("MULTIPLY", hole, 0.12)), rough)
     return mat
 
 
@@ -865,6 +923,8 @@ def inside_from_recipe(name, spec, half_size, centre):
     if len(layers) == 1 or all(tuple(l["color"]) == tuple(layers[-1]["color"]) for l in layers):
         if spec.get("grain"):                # one even colour all through (kinetic sand)
             add_grain(mat, spec["grain"])
+        if spec.get("holes"):                # Swiss cheese (25 Nov 2026)
+            add_holes(mat, spec["holes"])
         return mat
     nt = mat.node_tree
     b = _bsdf(mat)
@@ -941,6 +1001,8 @@ def inside_from_recipe(name, spec, half_size, centre):
         add_grain(mat, spec["grain"])
     if spec.get("spot"):
         add_spot(mat, spec["spot"])       # egg yolk (24 Nov 2026)
+    if spec.get("holes"):
+        add_holes(mat, spec["holes"])
     return mat
 
 
