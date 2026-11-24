@@ -468,7 +468,7 @@ def add_scuffs(mat, g):
     mr = nt.nodes.new("ShaderNodeMapRange")
     mr.interpolation_type = "SMOOTHSTEP"
     mr.inputs["From Min"].default_value = t
-    mr.inputs["From Max"].default_value = t + 0.03
+    mr.inputs["From Max"].default_value = t + g.get("soft", 0.03)
     nt.links.new(noi.outputs["Fac"], mr.inputs["Value"])
     m = mr.outputs[0]
     k = M("SUBTRACT", 1.0, M("MULTIPLY", m, g.get("dark", 0.2)))
