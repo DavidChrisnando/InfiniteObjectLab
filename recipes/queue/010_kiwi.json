@@ -99,7 +99,7 @@
     },
     "sound_profile": "soft",
     "material": {
-        "_about": "Kiwi v1 (24 Nov 2026): slightly elongated oval 7 x 5.5 cm lying on its side; matte brown skin with short fuzz (sheen) and fine grain, a small dark stem scar at the +X end; inside translucent bright green flesh, lighter near the middle, a ring of small black seeds around a creamy-white core, fine pale lines fanning out from the core. v2 outside (24 Nov 2026, your notes: 'coloured default oval'): real kiwi shape (see object), olive-brown unevenly mottled skin, strong golden-brown sheen for fuzz, fine lengthwise fibre texture, tiny dark lenticels, scuffed darker patches with less fuzz, dark star-shaped stem scar, no gloss. Inside unchanged.",
+        "_about": "Kiwi v1 (24 Nov 2026): slightly elongated oval 7 x 5.5 cm lying on its side; matte brown skin with short fuzz (sheen) and fine grain, a small dark stem scar at the +X end; inside translucent bright green flesh, lighter near the middle, a ring of small black seeds around a creamy-white core, fine pale lines fanning out from the core. v2 outside (24 Nov 2026, your notes: 'coloured default oval'): real kiwi shape (see object), olive-brown unevenly mottled skin, strong golden-brown sheen for fuzz, fine lengthwise fibre texture, tiny dark lenticels, scuffed darker patches with less fuzz, dark star-shaped stem scar, no gloss. Inside unchanged. v2.1 (24 Nov, your call): coarser, higher-contrast fibres (2x strand width, stronger normal) so they survive at phone size.",
         "outer": {
             "color": [
                 0.11,
@@ -133,9 +133,9 @@
             },
             "fibres": {
                 "len_mm": 2.2,
-                "w_mm": 0.16,
-                "bump": 0.9,
-                "var": 0.22
+                "w_mm": 0.32,
+                "bump": 1.4,
+                "var": 0.3
             },
             "scuffs": {
                 "scale_mm": 9,
