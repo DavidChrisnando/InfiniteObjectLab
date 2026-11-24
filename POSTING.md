@@ -228,7 +228,7 @@ What should we cut next? 👇
 
 ## #008 Tomato
 
-- Video: `output/2026-11-24/008_tomato_vs_1000_cuts.mp4` (69.3 s, 40 MB, qc PASS on all 32 checks, 24 Nov 2026; new ending, slice_only flat cuts; **approved 24 Nov**, post 27 Nov; **25 Nov: re-mixed with tomato sounds** (rounds 1 to 3: vertical take 1 slice just before a low-passed v4 tock, about 2 dB under it; flat take 4, no tock; crossfade to the standard sounds across round 4; rounds 5 and 6 standard), qc PASS, 69.3 s)
+- Video: `output/2026-11-24/008_tomato_vs_1000_cuts.mp4` (69.3 s, 40 MB, qc PASS on all 32 checks, 24 Nov 2026; new ending, slice_only flat cuts; **approved 24 Nov**, post 27 Nov; 25 Nov: object-sound re-mixes tried and reverted, back to the standard sound as rendered, qc PASS, 69.3 s)
 - Cover: `output/2026-11-24/008_tomato_vs_1000_cuts_cover.jpg`
 
 **TikTok and Instagram**
