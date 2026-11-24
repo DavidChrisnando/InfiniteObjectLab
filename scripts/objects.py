@@ -129,6 +129,12 @@ def _lying_fruit(bm, spec, kind):
             nub = spec.get("nub_mm", 3.0) / 1000 / (X / 2)
             t = max(0.0, (abs(u) - 0.82) / 0.18)
             x = u * (1 + nub * t ** 3)           # both ends drawn out into a soft point
+            if spec.get("dent_mm"):              # lemon (25 Nov 2026): gently uneven, inward only
+                dn = spec["dent_mm"] / 1000 / (H / 2)
+                nn = (math.sin(2.3 * u + 1.1 * y + 0.2) * math.sin(1.5 * z - 0.7 * u + 1.7)
+                      + 0.6 * math.sin(3.1 * y + 2.2 * z + 0.8) * math.sin(2.6 * u + 0.5))
+                kk = 1 - dn * (0.5 + 0.5 * max(-1.0, min(1.0, nn / 1.2)))
+                x, y, z = x * kk, y * kk, z * kk
         elif kind == "egg":
             # 24 Nov 2026: a hen's egg lying on its side, narrow end at +X. The cross-section
             # shrinks along X by rounds_plan.egg_taper (also the knife's and the plan's model).

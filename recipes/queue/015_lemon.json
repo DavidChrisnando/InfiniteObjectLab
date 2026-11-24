@@ -10,7 +10,8 @@
         ],
         "roundness": 1.0,
         "nub_mm": 4.5,
-        "_about": "lemon lying on its side: oval, a pointed nub drawn out at each end (lime shape)"
+        "_about": "lemon lying on its side: oval, a pointed nub drawn out at each end (lime shape)",
+        "dent_mm": 0.5
     },
     "rounds": [
         {
