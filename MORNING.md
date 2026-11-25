@@ -41,6 +41,7 @@ The Mac ran out of battery twice. Each time the render paused and resumed on wak
 - **25 Nov, 13:29:** on battery again. At 14:09 it was at 90%. **Please keep the charger plugged in.**
 - **25 Nov, 15:58:** battery at 21%. It will run out around 16:30, during the carrot previews; the chain then waits until the Mac is plugged in and woken. **Plug in the charger and wake the Mac to continue.**
 - **25 Nov, 16:44:** back on the charger at 2%, just before the battery ran out. The carrot render carries on.
+- **25 Nov, 17:49:** on battery again (70%) during the carrot render.
 
 ## Free disk
 
