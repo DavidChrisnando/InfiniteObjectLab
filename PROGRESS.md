@@ -363,3 +363,4 @@ All from Terminal in the project folder (Claude normally runs these):
 - 25 Nov 2026 (12:33): **#007 orange v4.1 re-rendered**: `output/2026-11-23/007_orange_vs_1000_cuts.mp4` (69.3 s) + frame-0 cover, qc PASS on all 32 checks; replaced the stopgap after qc. (Paused 06:18 to 11:06 while the Mac hibernated on battery.)
 - 25 Nov 2026 (15:58): **#013 green apple done**: `output/2026-11-25/013_green_apple_vs_1000_cuts.mp4` (69.3 s) + frame-0 cover, qc PASS on all 32 checks.
 - 25 Nov 2026 (18:42): **#014 carrot done**: `output/2026-11-25/014_carrot_vs_1000_cuts.mp4` (69.3 s) + frame-0 cover, qc PASS on all 32 checks. Cylinder family with the taper (egg_m for the cylinder profile).
+- 25 Nov 2026 (21:47): **#015 lemon done**: `output/2026-11-25/015_lemon_vs_1000_cuts.mp4` (69.3 s) + frame-0 cover, qc PASS on all 32 checks.

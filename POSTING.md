@@ -18,6 +18,7 @@ Lengths: #001 and #002 70.3 s, #003 71.2 s, #005 to #007 68.2 s (no end scrape f
 | Tue 2 Dec | #012 Big watermelon | full video (done 25 Nov, qc PASS) |
 | Wed 3 Dec | #013 Green apple | full video (done 25 Nov, qc PASS) |
 | Thu 4 Dec | #014 Carrot | full video (done 25 Nov, qc PASS) |
+| Fri 5 Dec | #015 Lemon | full video (done 25 Nov, qc PASS) |
 
 Already posted: #001 soap, #003 chocolate, #005 onion (all platforms); #006 lime on YouTube only (the full 1:09 version, not the short edit; held back from the Shorts feed so far, 4 views as of 25 Nov).
 
@@ -453,6 +454,39 @@ What should we cut next? 👇
 Cutting one carrot 10, 25, 50, 100, 250, then 1,000 times.
 
 #satisfying #asmr #carrotcutting #oddlysatisfying #satisfyingvideos #3danimation #asmrsounds
+
+What should we cut next? 👇
+```
+
+---
+
+## #015 Lemon
+
+- Video: `output/2026-11-25/015_lemon_vs_1000_cuts.mp4` (69.3 s, 39 MB, qc PASS on all 32 checks, 25 Nov 2026; citrus segments, pointed nubs; post 5 Dec)
+- Cover: `output/2026-11-25/015_lemon_vs_1000_cuts_cover.jpg` (frame 0)
+
+**TikTok and Instagram**
+
+```
+1 lemon vs 1,000 cuts 🔪 wait for the end
+
+#satisfying #asmr #lemoncutting #oddlysatisfying #satisfyingvideos #3danimation #asmrsounds
+
+What should we cut next? 👇
+```
+
+**YouTube title**
+
+```
+1 Lemon vs 1,000 Cuts 🔪 #shorts #satisfying
+```
+
+**YouTube description**
+
+```
+Cutting one lemon 10, 25, 50, 100, 250, then 1,000 times.
+
+#satisfying #asmr #lemoncutting #oddlysatisfying #satisfyingvideos #3danimation #asmrsounds
 
 What should we cut next? 👇
 ```

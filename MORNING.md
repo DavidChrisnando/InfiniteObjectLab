@@ -17,14 +17,15 @@ Nothing was posted by me. One render at a time.
 | #007 Orange v4.1 (re-render) | **PASS**, all 32 checks | 69.3 s | `output/2026-11-23/007_orange_vs_1000_cuts.mp4` (replaced the old one after qc) |
 | #013 Green apple | **PASS**, all 32 checks | 69.3 s | `output/2026-11-25/013_green_apple_vs_1000_cuts.mp4` (done 15:58) |
 | #014 Carrot | **PASS**, all 32 checks | 69.3 s | `output/2026-11-25/014_carrot_vs_1000_cuts.mp4` (done 18:42) |
+| #015 Lemon | **PASS**, all 32 checks | 69.3 s | `output/2026-11-25/015_lemon_vs_1000_cuts.mp4` (done 21:47) |
 | #008 Tomato: back to the standard sound as rendered | **PASS** | 69.3 s | `output/2026-11-24/008_tomato_vs_1000_cuts.mp4` |
 
-Every video has the new ending, standard sounds, a frame-0 cover next to it, and a POSTING.md entry with captions ending "What should we cut next? 👇". The schedule in POSTING.md runs to 4 Dec. Object sounds are paused: the watermelon test clips are kept, but nothing is re-mixed with them.
+Every video has the new ending, standard sounds, a frame-0 cover next to it, and a POSTING.md entry with captions ending "What should we cut next? 👇". The schedule in POSTING.md runs to 5 Dec. Object sounds are paused: the watermelon test clips are kept, but nothing is re-mixed with them.
 
 ## Still running (the chain starts each step itself, one at a time)
 
-1. **#015 lemon**: previews started 18:42, then its full render.
-2. Then the previews and full render for each of **#016 avocado** and **#017 Swiss cheese**, about 3¼ hours each (the cheese about 2¼, as its physics is cached). Done around 03:45 tonight if the Mac stays on power.
+1. **#016 avocado**: previews started 21:47, then its full render.
+2. Then the previews and full render for **#017 Swiss cheese**, about 3¼ hours each (the cheese about 2¼, as its physics is cached). Done around 03:45 tonight if the Mac stays on power.
 
 **Self-check of the new objects** (frame 0 and the cross-section at phone size). All five passed within the 2 fixes:
 - **Apple:** fix 1 — saturated Granny Smith green with pale lenticels, a faint blush, a thin stem. Fix 2 — creamier flesh and visible seed pockets. The middle cut shows 5 almond pockets with dark seeds in a faint star.
