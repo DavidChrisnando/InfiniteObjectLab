@@ -34,7 +34,7 @@ import branding_mascot as BM   # noqa: E402
 OUT = os.path.join(BM.PROJECT, "output", "branding", "v2")
 SIZE = 1080
 PINK = BM.PINK_WARM
-JUICE = (1.0, 0.36, 0.52)
+JUICE = (1.0, 0.16, 0.36)      # brighter and more saturated than the body (v2.1)
 BLUSH = (1.0, 0.58, 0.66)
 MINT = (0.10, 0.78, 0.60)
 BG_TOP = (0.60, 0.96, 0.84)        # sRGB: bright mint (the counter's label colour) ...
@@ -42,13 +42,16 @@ BG_BOTTOM = (0.07, 0.62, 0.60)     # ... to teal
 
 VARIANTS = {
     "wink":  {"eyes": ("open", "closed"), "arm_r": "side",  "arm_l": "wave",  "turn": -24, "lean": 0},
-    "cheer": {"eyes": ("open", "open"),   "arm_r": "up",    "arm_l": "up",    "turn": -20, "lean": 0, "mouth": "big"},
+    # cheer v2.1 (your pick): no sliced corner (on the round corner it read as a stain at 110 px)
+    "cheer": {"eyes": ("open", "open"),   "arm_r": "up",    "arm_l": "up",    "turn": -20, "lean": 0, "mouth": "big",
+              "no_cut": True},
     "peek":  {"eyes": ("look", "look"),   "arm_r": "low",   "arm_l": "point", "turn": -34, "lean": 0},
     "proud": {"eyes": ("closed", "closed"), "arm_r": "chest", "arm_l": "hip",  "turn": -18, "lean": -7},
 }
 
-CUT_CO = Vector((0.33, -0.33, 0.33))
+CUT_CO = Vector((0.30, -0.30, 0.30))
 CUT_NO = Vector((1.0, -1.0, 1.0)).normalized()     # takes the top front right corner off
+STEEL_DARK = STEEL_BEVEL = REFLECT = None
 
 
 def mat(name, color, rough=0.4, sss=0.0, coat=0.0, emit=0.0, metal=0.0):
@@ -163,8 +166,8 @@ def face(v, dark, white, blush, tongue):
 def goggles_up(rim, glint, strap, src):
     """Lab goggles pushed up onto the forehead, tilted back on the top front edge."""
     objs = []
-    z, y = 0.345, -0.47
-    for x in (-0.13, 0.13):
+    z, y = 0.32, -0.47
+    for x in (-0.15, 0.10):                 # a touch left, clear of the sliced corner
         bpy.ops.mesh.primitive_torus_add(major_radius=0.085, minor_radius=0.022, location=(x, y, z),
                                          rotation=(math.radians(55), 0, 0), major_segments=48, minor_segments=16)
         r = bpy.context.object
@@ -176,7 +179,7 @@ def goggles_up(rim, glint, strap, src):
         lens = bpy.context.object
         lens.data.materials.append(glint)
         objs.append(lens)
-    objs += BM._capsule("Bridge", (-0.05, y, z), (0.05, y, z), 0.016, rim)
+    objs += BM._capsule("Bridge", (-0.07, y, z), (0.02, y, z), 0.016, rim)
     objs.append(BM.band(src, z - 0.03, z + 0.03, 0.012, strap, "Strap",
                         keep=lambda c: not (c.y < -0.3 and abs(c.x) < 0.22)))
     return objs
@@ -197,9 +200,18 @@ def cleaver(silver, handle, glow, hole, hand, angle):
     objs.append(h)
     blade = [(-0.05, 0.08), (0.2, 0.08), (0.21, 0.12), (0.21, 0.36), (0.19, 0.38), (-0.05, 0.38)]
     objs.append(BM._flat_shape("Blade", [(x0 + a, z0 + b) for a, b in blade], 0.014, silver, y + 0.007))
-    # bright edge streak (reads at small sizes) and the hole near the spine
-    edge = [(0.185, 0.1), (0.205, 0.12), (0.205, 0.35), (0.185, 0.35)]
-    objs.append(BM._flat_shape("Edge", [(x0 + a, z0 + b) for a, b in edge], 0.002, glow, y - 0.008))
+    spine_m, bevel_m = STEEL_DARK, STEEL_BEVEL
+    # the spine (back of the blade, by the handle side): a dark steel band
+    spine = [(-0.05, 0.08), (-0.015, 0.08), (-0.015, 0.38), (-0.05, 0.38)]
+    objs.append(BM._flat_shape("Spine", [(x0 + a, z0 + b) for a, b in spine], 0.003, spine_m, y - 0.008))
+    # the cutting edge: a darker ground bevel with a bright highlight line along it
+    bev = [(0.15, 0.085), (0.205, 0.12), (0.205, 0.36), (0.19, 0.375), (0.15, 0.375)]
+    objs.append(BM._flat_shape("EdgeBevel", [(x0 + a, z0 + b) for a, b in bev], 0.003, bevel_m, y - 0.008))
+    edge = [(0.188, 0.11), (0.2, 0.12), (0.2, 0.355), (0.188, 0.36)]
+    objs.append(BM._flat_shape("Edge", [(x0 + a, z0 + b) for a, b in edge], 0.002, glow, y - 0.012))
+    # a soft diagonal reflection across the flat of the blade
+    refl = [(0.0, 0.3), (0.05, 0.36), (0.12, 0.36), (0.02, 0.24)]
+    objs.append(BM._flat_shape("Reflection", [(x0 + a, z0 + b) for a, b in refl], 0.002, REFLECT, y - 0.01))
     hp = [(x0 - 0.005 + 0.025 * math.cos(math.radians(t)), z0 + 0.33 + 0.025 * math.sin(math.radians(t))) for t in range(0, 360, 20)]
     objs.append(BM._flat_shape("Hole", hp, 0.002, hole, y - 0.008, smooth=True))
     pivot = Vector(hand)
@@ -227,8 +239,10 @@ def character(v):
     body = mat("Jelly", PINK, rough=0.22, sss=0.35, coat=0.55)
     body.node_tree.nodes["Principled BSDF"].inputs["Coat Roughness"].default_value = 0.08
     body.node_tree.nodes["Principled BSDF"].inputs["Subsurface Radius"].default_value = (0.2, 0.06, 0.08)
-    juice = mat("Juice", JUICE, rough=0.12, sss=0.45, coat=0.7, emit=0.12)
+    juice = mat("Juice", (0.95, 0.05, 0.2), rough=0.32, sss=0.0, coat=0.0)
     me, uncut = jelly_body()
+    if v.get("no_cut"):
+        me = uncut.copy()
     me.materials.append(body)
     me.materials.append(juice)
     parts = [BM._link(bpy.data.objects.new("Body", me))]
@@ -258,10 +272,11 @@ def character(v):
     shl, handl = LEFT[v["arm_l"]]
     parts += BM._capsule("ArmL", shl, handl, 0.065, coat_white)
     parts.append(BM._sphere("HandL", handl, 0.08, body))
-    silver = mat("Silver", BM.SILVER, rough=0.18, metal=0.55)
-    sb = silver.node_tree.nodes["Principled BSDF"]
-    sb.inputs["Emission Color"].default_value = (0.92, 0.94, 0.97, 1)
-    sb.inputs["Emission Strength"].default_value = 0.35
+    global STEEL_DARK, STEEL_BEVEL, REFLECT
+    silver = mat("Steel", (0.62, 0.65, 0.69), rough=0.28, metal=0.85)       # brushed steel (v2.1)
+    STEEL_DARK = mat("SteelDark", (0.16, 0.18, 0.21), rough=0.35, metal=0.6)
+    STEEL_BEVEL = mat("SteelBevel", (0.36, 0.39, 0.43), rough=0.2, metal=0.9)
+    REFLECT = mat("Reflect", (0.9, 0.95, 1.0), rough=0.3, emit=0.5)
     parts += cleaver(silver, mat("Handle", BM.HANDLE, rough=0.4, coat=0.3), mat("Glow", (1, 1, 1), emit=2.0),
                      mat("HoleDark", (0.35, 0.38, 0.42), rough=0.4), hand, ang)
     # the sliced-off corner's tiny cubes, floating beside the cut
@@ -363,7 +378,11 @@ if __name__ == "__main__":
     for key in wanted:
         d = 6.4
         rr = render_variant(key, VARIANTS[key], d)
-        if abs(rr - 0.8) > 0.04:              # fill about 80% of the circle: move the camera and render again
-            render_variant(key, VARIANTS[key], d * rr / 0.8)
+        target = 0.87                          # v2.1: fill about 85 to 90% of the circle (sticker inside it)
+        for _ in range(2):
+            if abs(rr - target) <= 0.02:
+                break
+            d = d * rr / target
+            rr = render_variant(key, VARIANTS[key], d)
         BM.preview(os.path.join(OUT, f"mascot_v2_{key}.png"), os.path.join(OUT, f"mascot_v2_{key}_preview110.png"))
     print(f"[mascot v2] saved in {OUT}", flush=True)
