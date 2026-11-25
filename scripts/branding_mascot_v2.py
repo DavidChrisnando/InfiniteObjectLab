@@ -41,17 +41,19 @@ BG_TOP = (0.60, 0.96, 0.84)        # sRGB: bright mint (the counter's label colo
 BG_BOTTOM = (0.07, 0.62, 0.60)     # ... to teal
 
 VARIANTS = {
-    "wink":  {"eyes": ("open", "closed"), "arm_r": "side",  "arm_l": "wave",  "turn": -24, "lean": 0},
+    "wink":  {"eyes": ("open", "closed"), "arm_r": "side",  "arm_l": "wave",  "turn": -24, "lean": 0, "no_cut": True},
     # cheer v2.1 (your pick): no sliced corner (on the round corner it read as a stain at 110 px)
     "cheer": {"eyes": ("open", "open"),   "arm_r": "up",    "arm_l": "up",    "turn": -20, "lean": 0, "mouth": "big",
               "no_cut": True},
-    "peek":  {"eyes": ("look", "look"),   "arm_r": "low",   "arm_l": "point", "turn": -34, "lean": 0},
-    "proud": {"eyes": ("closed", "closed"), "arm_r": "chest", "arm_l": "hip",  "turn": -18, "lean": -7},
+    # peek v2.2: a more compact pose (arms in), so the face comes out bigger in the frame
+    "peek":  {"eyes": ("look", "look"),   "arm_r": "low",   "arm_l": "hip",   "turn": -26, "lean": 0, "no_cut": True},
+    "proud": {"eyes": ("closed", "closed"), "arm_r": "side", "arm_l": "hip",  "turn": -18, "lean": -7, "no_cut": True,
+              "bold_eyes": True},
 }
 
 CUT_CO = Vector((0.30, -0.30, 0.30))
 CUT_NO = Vector((1.0, -1.0, 1.0)).normalized()     # takes the top front right corner off
-STEEL_DARK = STEEL_BEVEL = REFLECT = None
+STEEL_DARK = STEEL_BEVEL = REFLECT = RIM_STEEL = None
 
 
 def mat(name, color, rough=0.4, sss=0.0, coat=0.0, emit=0.0, metal=0.0):
@@ -142,7 +144,9 @@ def face(v, dark, white, blush, tongue):
     for side, x in (("r", -0.175), ("l", 0.175)):        # the character's right is the viewer's left
         kind = v["eyes"][0 if side == "r" else 1]
         if kind == "closed":                           # a happy closed eye: an upside-down U
-            objs.append(arc_curve("EyeClosed", x, ez - 0.03, 0.075, 0.065, 15, 165, -0.505, 0.019, dark))
+            bold = v.get("bold_eyes")              # proud v2.2: thicker, bolder curves (read at 110 px)
+            objs.append(arc_curve("EyeClosed", x, ez - 0.03, 0.085 if bold else 0.075, 0.075 if bold else 0.065,
+                                  15, 165, -0.505, 0.034 if bold else 0.019, dark))
             continue
         e = BM._sphere("Eye", (x, -0.49, ez), 0.1, dark, scale=(0.95, 0.42, 1.2))
         objs.append(e)
@@ -185,39 +189,42 @@ def goggles_up(rim, glint, strap, src):
     return objs
 
 
-def cleaver(silver, handle, glow, hole, hand, angle):
-    """A small cleaver: wide rectangular blade with a hole near the spine, dark handle; built at
-    the hand and turned by angle (degrees, about the camera axis)."""
-    x0, z0, y = hand[0], hand[2], hand[1] - 0.09
+def cleaver(silver, handle, glow, hole, rivet, hand, tilt=20.0):
+    """A classic meat cleaver (v2.2, the same on every pose): a wide rectangular blade in bright
+    polished silver, a small round hole near its top back corner, a dark handle with two rivets
+    below the blade, and a thin bright edge line along the bottom (cutting) edge.
+    Drawn in the blade's own frame (u along the blade, from the handle out; w across it, the
+    cutting edge at w < 0), then stood up in the hand, leaning outward by tilt degrees, so the
+    edge faces away from the body."""
+    x0, z0, y = hand[0], hand[2], hand[1] - 0.10
+    th = math.radians(90 - tilt)                      # the blade points up, leaning out
+    cu, su = math.cos(th), math.sin(th)
+
+    def P(pts):
+        return [(x0 + u * cu + w * su, z0 + u * su - w * cu) for u, w in pts]
+    rect = lambda u0, u1, w0, w1: [(u0, w0), (u1, w0), (u1, w1), (u0, w1)]
     objs = []
-    hb = bmesh.new()
-    bmesh.ops.create_cube(hb, size=1.0)
-    bmesh.ops.scale(hb, vec=(0.06, 0.05, 0.2), verts=hb.verts)
-    bmesh.ops.translate(hb, vec=(x0, y + 0.02, z0 - 0.02), verts=hb.verts)
-    h = BM._mesh_obj("CleaverHandle", hb, handle)
+    # handle: from below the hand up to the blade (held in the middle), rounded ends
+    hp = [(-0.12, -0.03), (0.07, -0.03), (0.08, -0.02), (0.08, 0.02), (0.07, 0.03), (-0.12, 0.03), (-0.135, 0.015), (-0.135, -0.015)]
+    h = BM._flat_shape("CleaverHandle", P(hp), 0.05, handle, y + 0.035)
     bv = h.modifiers.new("soft", "BEVEL")
-    bv.width, bv.segments = 0.02, 4
+    bv.width, bv.segments = 0.012, 4
     objs.append(h)
-    blade = [(-0.05, 0.08), (0.2, 0.08), (0.21, 0.12), (0.21, 0.36), (0.19, 0.38), (-0.05, 0.38)]
-    objs.append(BM._flat_shape("Blade", [(x0 + a, z0 + b) for a, b in blade], 0.014, silver, y + 0.007))
-    spine_m, bevel_m = STEEL_DARK, STEEL_BEVEL
-    # the spine (back of the blade, by the handle side): a dark steel band
-    spine = [(-0.05, 0.08), (-0.015, 0.08), (-0.015, 0.38), (-0.05, 0.38)]
-    objs.append(BM._flat_shape("Spine", [(x0 + a, z0 + b) for a, b in spine], 0.003, spine_m, y - 0.008))
-    # the cutting edge: a darker ground bevel with a bright highlight line along it
-    bev = [(0.15, 0.085), (0.205, 0.12), (0.205, 0.36), (0.19, 0.375), (0.15, 0.375)]
-    objs.append(BM._flat_shape("EdgeBevel", [(x0 + a, z0 + b) for a, b in bev], 0.003, bevel_m, y - 0.008))
-    edge = [(0.188, 0.11), (0.2, 0.12), (0.2, 0.355), (0.188, 0.36)]
-    objs.append(BM._flat_shape("Edge", [(x0 + a, z0 + b) for a, b in edge], 0.002, glow, y - 0.012))
-    # a soft diagonal reflection across the flat of the blade
-    refl = [(0.0, 0.3), (0.05, 0.36), (0.12, 0.36), (0.02, 0.24)]
-    objs.append(BM._flat_shape("Reflection", [(x0 + a, z0 + b) for a, b in refl], 0.002, REFLECT, y - 0.01))
-    hp = [(x0 - 0.005 + 0.025 * math.cos(math.radians(t)), z0 + 0.33 + 0.025 * math.sin(math.radians(t))) for t in range(0, 360, 20)]
-    objs.append(BM._flat_shape("Hole", hp, 0.002, hole, y - 0.008, smooth=True))
-    pivot = Vector(hand)
-    R = Matrix.Translation(pivot) @ Matrix.Rotation(math.radians(angle), 4, "Y") @ Matrix.Translation(-pivot)
-    for o in objs:
-        o.matrix_world = R @ o.matrix_world
+    for u in (-0.07, 0.0):                            # two silver rivets on the handle
+        rv = [(u + 0.012 * math.cos(math.radians(t)), 0.012 * math.sin(math.radians(t))) for t in range(0, 360, 30)]
+        objs.append(BM._flat_shape("Rivet", P(rv), 0.004, rivet, y - 0.016, smooth=True))
+    # the blade: wide and rectangular, its back flush over the end of the handle
+    blade = [(0.07, -0.075), (0.36, -0.075), (0.375, -0.06), (0.375, 0.165), (0.36, 0.18), (0.07, 0.18)]
+    objs.append(BM._flat_shape("Blade", P(blade), 0.014, silver, y + 0.007))
+    # a thin darker steel rim round the blade, so the bright blade stands off the white sticker
+    # outline and the bright edge line shows (v2.2)
+    rim_pts = [(0.06, -0.088), (0.365, -0.088), (0.388, -0.065), (0.388, 0.17), (0.365, 0.193), (0.06, 0.193)]
+    objs.append(BM._flat_shape("BladeRim", P(rim_pts), 0.01, RIM_STEEL, y + 0.012))
+    # the bright edge line along the cutting edge
+    objs.append(BM._flat_shape("Edge", P(rect(0.075, 0.37, -0.075, -0.06)), 0.002, glow, y - 0.009))
+    # the round hole near the top back corner
+    hole_pts = [(0.115 + 0.024 * math.cos(math.radians(t)), 0.13 + 0.024 * math.sin(math.radians(t))) for t in range(0, 360, 20)]
+    objs.append(BM._flat_shape("Hole", P(hole_pts), 0.002, hole, y - 0.009, smooth=True))
     return objs
 
 
@@ -266,23 +273,25 @@ def character(v):
         parts += BM._capsule("Leg", (x, -0.08, -0.4), (x * 1.05, -0.12, -0.56), 0.075, body)
         parts.append(BM._sphere("Foot", (x * 1.05, -0.17, -0.6), 0.095, body, scale=(1.0, 1.35, 0.62)))
     # arms: the right one holds the cleaver, the left one depends on the pose
-    sh, hand, ang = ARMS[v["arm_r"]]
+    sh, hand, _ = ARMS[v["arm_r"]]
     parts += BM._capsule("ArmR", sh, hand, 0.065, coat_white)
     parts.append(BM._sphere("HandR", hand, 0.08, body))
     shl, handl = LEFT[v["arm_l"]]
     parts += BM._capsule("ArmL", shl, handl, 0.065, coat_white)
     parts.append(BM._sphere("HandL", handl, 0.08, body))
-    global STEEL_DARK, STEEL_BEVEL, REFLECT
-    silver = mat("Steel", (0.62, 0.65, 0.69), rough=0.28, metal=0.85)       # brushed steel (v2.1)
-    STEEL_DARK = mat("SteelDark", (0.16, 0.18, 0.21), rough=0.35, metal=0.6)
-    STEEL_BEVEL = mat("SteelBevel", (0.36, 0.39, 0.43), rough=0.2, metal=0.9)
-    REFLECT = mat("Reflect", (0.9, 0.95, 1.0), rough=0.3, emit=0.5)
-    parts += cleaver(silver, mat("Handle", BM.HANDLE, rough=0.4, coat=0.3), mat("Glow", (1, 1, 1), emit=2.0),
-                     mat("HoleDark", (0.35, 0.38, 0.42), rough=0.4), hand, ang)
-    # the sliced-off corner's tiny cubes, floating beside the cut
-    for loc, s, rot in (((0.62, -0.42, 0.62), 0.11, (0.4, 0.7, 0.2)), ((0.78, -0.3, 0.44), 0.08, (1.1, 0.2, 0.9)),
-                        ((0.5, -0.52, 0.8), 0.065, (0.3, 1.2, 0.5))):
-        parts.append(tiny_cube(loc, s, rot, body, juice))
+    # bright polished silver (v2.2): light, a soft glow so it never reads dark grey, little mirror
+    global RIM_STEEL
+    RIM_STEEL = mat("RimSteel", (0.32, 0.35, 0.39), rough=0.25, metal=0.8)
+    silver = mat("Silver", (0.93, 0.94, 0.96), rough=0.14, metal=0.55)
+    sb = silver.node_tree.nodes["Principled BSDF"]
+    sb.inputs["Emission Color"].default_value = (0.9, 0.92, 0.95, 1)
+    sb.inputs["Emission Strength"].default_value = 0.4
+    parts += cleaver(silver, mat("Handle", (0.04, 0.03, 0.025), rough=0.35, coat=0.4), mat("Glow", (1, 1, 1), emit=3.0),
+                     mat("HoleDark", (0.06, 0.25, 0.24), rough=0.5), mat("Rivet", (0.85, 0.86, 0.88), rough=0.2, emit=0.6), hand)
+    # tiny floating cubes: above the head on the other side from the cleaver, clear of the face
+    for loc, sz, rot in (((-0.3, -0.25, 0.8), 0.1, (0.4, 0.7, 0.2)), ((-0.08, -0.2, 0.95), 0.075, (1.1, 0.2, 0.9)),
+                         ((-0.5, -0.3, 0.66), 0.065, (0.3, 1.2, 0.5))):
+        parts.append(tiny_cube(loc, sz, rot, body, juice))
     return parts
 
 
