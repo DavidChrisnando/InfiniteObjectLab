@@ -45,6 +45,7 @@ The Mac ran out of battery twice. Each time the render paused and resumed on wak
 - **25 Nov, 16:44:** back on the charger at 2%, just before the battery ran out. The carrot render carries on.
 - **25 Nov, 17:49:** on battery again (70%) during the carrot render.
 - **25 Nov, 18:43:** back on the charger (36%).
+- **25 Nov, 23:26:** on battery again (100%) during the avocado render. That lasts about 2.5 hours, so it should get through the avocado but not the cheese.
 
 ## Free disk
 
