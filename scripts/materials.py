@@ -106,6 +106,7 @@ def add_grain(mat, g):
     pits = extra.outputs[0]
     shade = M("MULTIPLY", mrange(sf.outputs[0], 0, 1, 1 - var, 1 + var), mrange(sc.outputs[0], 0, 1, 1 - cvar, 1 + cvar))
     shade = M("MULTIPLY", shade, M("SUBTRACT", 1.0, M("MULTIPLY", pits, g.get("pit_depth", 0.6))))
+    pit_col = g.get("pit_color")      # strawberry (26 Nov 2026): the pits hold coloured seeds
     mul = nt.nodes.new("ShaderNodeMix")
     mul.data_type = "RGBA"
     mul.blend_type = "MULTIPLY"
@@ -117,7 +118,15 @@ def add_grain(mat, g):
     for i in range(3):
         nt.links.new(shade, comb.inputs[i])
     nt.links.new(comb.outputs[0], mul.inputs[7])
-    nt.links.new(mul.outputs[2], b.inputs["Base Color"])
+    if pit_col:
+        sm = nt.nodes.new("ShaderNodeMix")
+        sm.data_type = "RGBA"
+        nt.links.new(mul.outputs[2], sm.inputs[6])
+        sm.inputs[7].default_value = (*pit_col, 1)
+        nt.links.new(M("MINIMUM", 1.0, M("MULTIPLY", pits, 1.6)), sm.inputs["Factor"])
+        nt.links.new(sm.outputs[2], b.inputs["Base Color"])
+    else:
+        nt.links.new(mul.outputs[2], b.inputs["Base Color"])
     # feel: little domes at both sizes, holes sunk in
     height = M("SUBTRACT", M("ADD", M("MULTIPLY", vf.outputs["Distance"], 0.6), M("MULTIPLY", vc.outputs["Distance"], 0.5)),
                M("MULTIPLY", pits, 0.9))
@@ -180,6 +189,8 @@ def outer_from_recipe(name, spec):
         add_spot(mat, spec["spot"])
     if spec.get("holes"):
         add_holes(mat, spec["holes"])
+    if spec.get("calyx_x"):
+        add_calyx_x(mat, spec["calyx_x"])
     return mat
 
 
@@ -545,6 +556,50 @@ def add_holes(mat, g):
     rough = b.inputs["Roughness"]
     base_r = rough.links[0].from_socket if rough.is_linked else rough.default_value
     nt.links.new(M("SUBTRACT", base_r, M("MULTIPLY", hole, 0.12)), rough)
+    return mat
+
+
+def add_calyx_x(mat, g):
+    """A leafy green calyx round the -X end of a lying fruit (strawberry, 26 Nov 2026), drawn with
+    the same leaf pattern objects.py raises out of the skin: n pointed leaves reaching "reach"
+    along the axis (in -1..1 units from the end), plus the whole end disc.
+        "calyx_x": {"half_x": X/2, "centre_z": H/2, "n": 7, "reach": 0.38, "twist": 0.3,
+                    "color": [r, g, b], "roughness": 0.6}"""
+    import math as _m
+    nt = mat.node_tree
+    b = _bsdf(mat)
+    M = lambda *a: _M(nt, *a)
+    attr = nt.nodes.new("ShaderNodeAttribute")
+    attr.attribute_name = "rest"
+    sep = nt.nodes.new("ShaderNodeSeparateXYZ")
+    nt.links.new(attr.outputs["Vector"], sep.inputs[0])
+    u1 = M("ADD", 1.0, M("DIVIDE", sep.outputs["X"], g["half_x"]))       # 0 at the -X end
+    phi = M("ARCTAN2", M("SUBTRACT", sep.outputs["Z"], g["centre_z"]), sep.outputs["Y"])
+    lobe = M("POWER", M("ADD", 0.5, M("MULTIPLY", 0.5, M("COSINE", M("ADD", M("MULTIPLY", phi, g.get("n", 7)), g.get("twist", 0.3))))), 3.0)
+    tip = M("MULTIPLY", g.get("reach", 0.38), M("POWER", lobe, 0.5))
+    leaf = M("MAXIMUM", M("LESS_THAN", u1, tip), M("LESS_THAN", u1, g.get("disc", 0.07)))
+    mix = nt.nodes.new("ShaderNodeMix")
+    mix.data_type = "RGBA"
+    if b.inputs["Base Color"].is_linked:
+        nt.links.new(b.inputs["Base Color"].links[0].from_socket, mix.inputs[6])
+    else:
+        mix.inputs[6].default_value = b.inputs["Base Color"].default_value
+    mix.inputs[7].default_value = (*g["color"], 1)
+    nt.links.new(leaf, mix.inputs["Factor"])
+    nt.links.new(mix.outputs[2], b.inputs["Base Color"])
+    rough = b.inputs["Roughness"]
+    base_r = rough.links[0].from_socket if rough.is_linked else rough.default_value
+    rm = nt.nodes.new("ShaderNodeMix")
+    rm.data_type = "FLOAT"
+    if isinstance(base_r, float):
+        rm.inputs[2].default_value = base_r
+    else:
+        nt.links.new(base_r, rm.inputs[2])
+    rm.inputs[3].default_value = g.get("roughness", 0.6)
+    nt.links.new(leaf, rm.inputs[0])
+    nt.links.new(rm.outputs[0], rough)
+    cw = b.inputs["Coat Weight"]
+    nt.links.new(M("MULTIPLY", cw.default_value, M("SUBTRACT", 1.0, leaf)), cw)    # leaves are matte
     return mat
 
 

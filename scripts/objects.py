@@ -161,6 +161,50 @@ def _lying_fruit(bm, spec, kind):
                 x -= spec.get("scar_mm", 0.5) / 1000 / (X / 2) * (1 - (rr / 0.14) ** 2)
             if u < 0 and rr < 0.09:                     # blossom end: a tiny raised point
                 x -= spec.get("nub_mm", 0.8) / 1000 / (X / 2) * (1 - (rr / 0.09) ** 2) ** 2
+        elif kind == "strawberry":
+            # 26 Nov 2026: a strawberry lying on its side, calyx (wide shoulders) at -X, tip at +X.
+            # Heart-shaped: the egg taper (also the knife's model) narrows it to the tip; the
+            # tip is drawn in a little more (inward only); n leaves raised out of the skin round
+            # the -X end (the calyx), plus a short stem.
+            import rounds_plan
+            f = rounds_plan.egg_taper(max(-1.0, min(1.0, u)), spec.get("egg", -0.4))
+            if u > 0.55:
+                f *= 1 - 0.18 * ((u - 0.55) / 0.45) ** 2
+            y, z = y * f, z * f
+            dn = spec.get("dent_mm", 0.4) / 1000 / (H / 2)
+            n = math.sin(2.4 * u + 1.2 * y + 0.5) * math.sin(1.9 * z - 0.8 * u + 1.1)
+            k = 1 - dn * (0.5 + 0.5 * max(-1.0, min(1.0, n)))
+            x, y, z = x * k, y * k, z * k
+            cx = spec.get("calyx", {})
+            phi = math.atan2(z, y)
+            lobe = (0.5 + 0.5 * math.cos(cx.get("leaves", 7) * phi + cx.get("twist", 0.3))) ** 3
+            tip = cx.get("reach", 0.38) * lobe ** 0.5
+            u1 = 1 + u
+            if u1 < tip or u1 < 0.07:
+                edge = min(1.0, (max(tip, 0.07) - u1) / 0.03)
+                lift = cx.get("leaf_mm", 0.6) / 1000 / (H / 2) * edge
+                y, z = y * (1 + lift), z * (1 + lift)
+            rr = (y * y + z * z) ** 0.5
+            if u < 0 and rr < 0.06:                                   # the stem
+                x -= spec.get("stem_mm", 5.0) / 1000 / (X / 2) * (1 - (rr / 0.06) ** 4) ** 0.5
+        elif kind == "peach":
+            # 26 Nov 2026: a peach lying on its side, stem at +X: round with gentle dents, a
+            # seam groove running end to end on the front (facing the camera, so it shows and the
+            # knife's top line stays true), a small stem dimple and a tiny point at -X.
+            dn = spec.get("dent_mm", 0.5) / 1000 / (H / 2)
+            n = (math.sin(2.2 * u + 1.5 * y + 0.3) * math.sin(1.4 * z - 1.0 * u + 0.8)
+                 + 0.6 * math.sin(3.0 * y - 2.4 * z + 1.1) * math.sin(2.0 * u + 0.2))
+            k = 1 - dn * (0.5 + 0.5 * max(-1.0, min(1.0, n / 1.2)))
+            phi = math.atan2(z, y)
+            d = (phi - spec.get("seam_phi", -1.9) + math.pi) % (2 * math.pi) - math.pi
+            groove = math.exp(-(d / spec.get("seam_w", 0.13)) ** 2) * (1 - abs(u) ** 6)
+            k -= spec.get("seam_mm", 1.4) / 1000 / (H / 2) * groove
+            x, y, z = x * k, y * k, z * k
+            rr = (y * y + z * z) ** 0.5
+            if u > 0 and rr < 0.25:
+                x -= spec.get("cavity_mm", 2.0) / 1000 / (X / 2) * (1 - (rr / 0.25) ** 2) ** 2
+            if u < 0 and rr < 0.06:
+                x -= 0.8 / 1000 / (X / 2) * (1 - (rr / 0.06) ** 2)
         elif kind == "avocado":
             # 25 Nov 2026: a Hass avocado lying on its side, narrow neck at +X. Egg taper (also the
             # knife's model) plus a pinched neck (inward only), gentle dents, a small stem nub.
@@ -285,6 +329,12 @@ def _cucumber(bm, spec):
             # the cylinder profile, also the knife's model)
             import rounds_plan
             rho *= rounds_plan.egg_taper(u, spec["egg"], nx)
+        if spec.get("faces_mm"):
+            # banana (26 Nov 2026): a few flat-ish faces round it with ridges between them,
+            # pressed in (inward only) between the ridges
+            phi = math.atan2(cz, cy)
+            facet = 0.5 + 0.5 * math.cos(spec.get("faces", 5) * phi + 0.4)
+            rho *= 1 - spec["faces_mm"] / 1000 / (W / 2) * facet
         if spec.get("ridge_mm"):
             # faint growth rings round the carrot: narrow grooves at uneven spacing, inward only
             phi = math.atan2(cz, cy)
@@ -304,9 +354,12 @@ SHAPES = {"rounded_box": _rounded_box, "sphere": _sphere, "chocolate_slab": _cho
           "egg": lambda bm, spec: _lying_fruit(bm, spec, "egg"),
           "kiwi": lambda bm, spec: _lying_fruit(bm, spec, "kiwi"),
           "apple": lambda bm, spec: _lying_fruit(bm, spec, "apple"),
-          "avocado": lambda bm, spec: _lying_fruit(bm, spec, "avocado")}
-MESH_SHAPES = {"chocolate_slab", "lime", "onion", "tomato", "cucumber", "egg", "kiwi", "apple", "carrot", "avocado"}   # modelled shapes, not a formula
-SMOOTH_MESH_SHAPES = {"lime", "onion", "tomato", "cucumber", "egg", "kiwi", "apple", "carrot", "avocado"}   # organic: smooth skin, normals from the whole object
+          "avocado": lambda bm, spec: _lying_fruit(bm, spec, "avocado"),
+          "strawberry": lambda bm, spec: _lying_fruit(bm, spec, "strawberry"),
+          "peach": lambda bm, spec: _lying_fruit(bm, spec, "peach"),
+          "banana": _cucumber}
+MESH_SHAPES = {"chocolate_slab", "lime", "onion", "tomato", "cucumber", "egg", "kiwi", "apple", "carrot", "avocado", "strawberry", "peach", "banana"}   # modelled shapes, not a formula
+SMOOTH_MESH_SHAPES = {"lime", "onion", "tomato", "cucumber", "egg", "kiwi", "apple", "carrot", "avocado", "strawberry", "peach", "banana"}   # organic: smooth skin, normals from the whole object
 
 
 def build(spec, name="Subject"):
