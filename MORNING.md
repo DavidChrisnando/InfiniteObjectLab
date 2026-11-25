@@ -19,13 +19,20 @@ Nothing was posted by me. One render at a time.
 | #014 Carrot | **PASS**, all 32 checks | 69.3 s | `output/2026-11-25/014_carrot_vs_1000_cuts.mp4` (done 18:42) |
 | #015 Lemon | **PASS**, all 32 checks | 69.3 s | `output/2026-11-25/015_lemon_vs_1000_cuts.mp4` (done 21:47) |
 | #016 Avocado | **PASS**, all 32 checks | 69.3 s | `output/2026-11-25/016_avocado_vs_1000_cuts.mp4` (done 26 Nov 00:27) |
+| #017 Swiss cheese | **PASS**, all 32 checks | 69.3 s | `output/2026-11-26/017_swiss_cheese_vs_1000_cuts.mp4` (done 26 Nov 03:04) |
 | #008 Tomato: back to the standard sound as rendered | **PASS** | 69.3 s | `output/2026-11-24/008_tomato_vs_1000_cuts.mp4` |
 
 Every video has the new ending, standard sounds, a frame-0 cover next to it, and a POSTING.md entry with captions ending "What should we cut next? 👇". The schedule in POSTING.md runs to 6 Dec. Object sounds are paused: the watermelon test clips are kept, but nothing is re-mixed with them.
 
 ## Still running (the chain starts each step itself, one at a time)
 
-1. **#017 Swiss cheese**: previews started 00:27 (the physics should come from the cache), full render started 00:37, the last in the queue; done around 02:50 if the Mac has power.
+New objects, each previews then full render: **#018 strawberry** (previews started 03:08), **#019 peach**, **#020 butter** (cached block physics), **#021 banana**. About 3¼ hours each (butter about 2¼). Done around 15:00 if the Mac stays on power.
+
+Self-check of these four (frame 0 and the cross-section at phone size):
+- **Strawberry:** fix 1 — a bigger leafy calyx, softer dimples, finer streaks. Fix 2 — softer bump, pinker streaks; checked in the previews. Heart-shaped, glossy red, with yellow seeds in dimples.
+- **Peach:** passed first time. Fuzzy skin with a red blush over yellow-orange, a seam groove, juicy flesh round a rough brown stone.
+- **Butter:** fix 1 — warmer butter-yellow with a satin sheen. Reuses the #002 block (cached physics).
+- **Banana:** fix 1 — slimmer, tapered ends, brighter yellow, a small dark tip, a greener stem end, and a visible seed-speck core. The curve is gentle: the knife's model of the object only allows a small bend, away from the camera. Modelled at 9.2 cm (knife handle limit).
 
 **Self-check of the new objects** (frame 0 and the cross-section at phone size). All five passed within the 2 fixes:
 - **Apple:** fix 1 — saturated Granny Smith green with pale lenticels, a faint blush, a thin stem. Fix 2 — creamier flesh and visible seed pockets. The middle cut shows 5 almond pockets with dark seeds in a faint star.
