@@ -18,7 +18,7 @@ Nothing was posted by me. One render at a time.
 | #013 Green apple | **PASS**, all 32 checks | 69.3 s | `output/2026-11-25/013_green_apple_vs_1000_cuts.mp4` (done 15:58) |
 | #008 Tomato: back to the standard sound as rendered | **PASS** | 69.3 s | `output/2026-11-24/008_tomato_vs_1000_cuts.mp4` |
 
-Every video has the new ending, standard sounds, a frame-0 cover next to it, and a POSTING.md entry with captions ending "What should we cut next? 👇". The schedule in POSTING.md runs to 2 Dec. Object sounds are paused: the watermelon test clips are kept, but nothing is re-mixed with them.
+Every video has the new ending, standard sounds, a frame-0 cover next to it, and a POSTING.md entry with captions ending "What should we cut next? 👇". The schedule in POSTING.md runs to 3 Dec. Object sounds are paused: the watermelon test clips are kept, but nothing is re-mixed with them.
 
 ## Still running (the chain starts each step itself, one at a time)
 
@@ -39,6 +39,7 @@ The Mac ran out of battery twice. Each time the render paused and resumed on wak
 - **25 Nov, 03:31:** on battery again.
 - **25 Nov, 06:18 to 11:06:** hibernated (orange render), so 4.8 hours lost.
 - **25 Nov, 13:29:** on battery again. At 14:09 it was at 90%. **Please keep the charger plugged in.**
+- **25 Nov, 15:58:** battery at 21%. It will run out around 16:30, during the carrot previews; the chain then waits until the Mac is plugged in and woken. **Plug in the charger and wake the Mac to continue.**
 
 ## Free disk
 
