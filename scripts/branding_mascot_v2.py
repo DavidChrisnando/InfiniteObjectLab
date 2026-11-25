@@ -126,6 +126,13 @@ def arc_curve(name, cx, cz, rx, rz, a0, a1, y, r, m):
     return BM._link(bpy.data.objects.new(name, cu))
 
 
+def front_y(z):
+    """Where the jelly body's front surface is at height z (it bulges forward a little toward the
+    bottom, see jelly_body), so the face sits on it, not inside it."""
+    z0 = z / 0.93
+    return -0.5 * (1 + 0.05 * (0.5 - z0))
+
+
 def face(v, dark, white, blush, tongue):
     objs = []
     ez = 0.03
@@ -141,15 +148,15 @@ def face(v, dark, white, blush, tongue):
         objs.append(BM._sphere("Hi1", (x - 0.032 + dx, -0.535, ez + 0.045 + dz), 0.034, white, scale=(1, 0.3, 1)))
         objs.append(BM._sphere("Hi2", (x + 0.035 + dx, -0.532, ez - 0.045 + dz), 0.016, white, scale=(1, 0.3, 1)))
     for x in (-0.3, 0.3):                              # rosy blush
-        objs.append(BM._sphere("Blush", (x, -0.488, -0.075), 0.065, blush, scale=(1.25, 0.25, 0.72)))
+        objs.append(BM._sphere("Blush", (x, front_y(-0.075) + 0.008, -0.075), 0.065, blush, scale=(1.25, 0.25, 0.72)))
     # a tiny happy open smile with a little tongue
     big = v.get("mouth") == "big"
     rx, rz = (0.085, 0.085) if big else (0.06, 0.055)
     pts = [(rx * math.cos(math.radians(a)), -0.1 + rz * math.sin(math.radians(a))) for a in range(180, 361, 10)]
-    objs.append(BM._flat_shape("Mouth", pts, 0.008, dark, -0.497))
+    objs.append(BM._flat_shape("Mouth", pts, 0.008, dark, front_y(-0.1) + 0.002))
     tp = [(rx * 0.55 * math.cos(math.radians(a)), -0.1 - rz * 0.62 + rz * 0.3 * math.sin(math.radians(a)))
           for a in range(0, 361, 15)][:-1]
-    objs.append(BM._flat_shape("Tongue", tp, 0.004, tongue, -0.5065, smooth=True))
+    objs.append(BM._flat_shape("Tongue", tp, 0.004, tongue, front_y(-0.1) - 0.0075, smooth=True))
     return objs
 
 
