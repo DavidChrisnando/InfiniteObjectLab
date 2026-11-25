@@ -19,6 +19,7 @@ Lengths: #001 and #002 70.3 s, #003 71.2 s, #005 to #007 68.2 s (no end scrape f
 | Wed 3 Dec | #013 Green apple | full video (done 25 Nov, qc PASS) |
 | Thu 4 Dec | #014 Carrot | full video (done 25 Nov, qc PASS) |
 | Fri 5 Dec | #015 Lemon | full video (done 25 Nov, qc PASS) |
+| Sat 6 Dec | #016 Avocado | full video (done 26 Nov, qc PASS) |
 
 Already posted: #001 soap, #003 chocolate, #005 onion (all platforms); #006 lime on YouTube only (the full 1:09 version, not the short edit; held back from the Shorts feed so far, 4 views as of 25 Nov).
 
@@ -487,6 +488,39 @@ What should we cut next? 👇
 Cutting one lemon 10, 25, 50, 100, 250, then 1,000 times.
 
 #satisfying #asmr #lemoncutting #oddlysatisfying #satisfyingvideos #3danimation #asmrsounds
+
+What should we cut next? 👇
+```
+
+---
+
+## #016 Avocado
+
+- Video: `output/2026-11-25/016_avocado_vs_1000_cuts.mp4` (69.3 s, 42 MB, qc PASS on all 32 checks, 26 Nov 2026; Hass avocado with its pit; post 6 Dec)
+- Cover: `output/2026-11-25/016_avocado_vs_1000_cuts_cover.jpg` (frame 0)
+
+**TikTok and Instagram**
+
+```
+1 avocado vs 1,000 cuts 🔪 wait for the end
+
+#satisfying #asmr #avocadocutting #oddlysatisfying #satisfyingvideos #3danimation #asmrsounds
+
+What should we cut next? 👇
+```
+
+**YouTube title**
+
+```
+1 Avocado vs 1,000 Cuts 🔪 #shorts #satisfying
+```
+
+**YouTube description**
+
+```
+Cutting one avocado 10, 25, 50, 100, 250, then 1,000 times.
+
+#satisfying #asmr #avocadocutting #oddlysatisfying #satisfyingvideos #3danimation #asmrsounds
 
 What should we cut next? 👇
 ```

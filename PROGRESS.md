@@ -364,3 +364,4 @@ All from Terminal in the project folder (Claude normally runs these):
 - 25 Nov 2026 (15:58): **#013 green apple done**: `output/2026-11-25/013_green_apple_vs_1000_cuts.mp4` (69.3 s) + frame-0 cover, qc PASS on all 32 checks.
 - 25 Nov 2026 (18:42): **#014 carrot done**: `output/2026-11-25/014_carrot_vs_1000_cuts.mp4` (69.3 s) + frame-0 cover, qc PASS on all 32 checks. Cylinder family with the taper (egg_m for the cylinder profile).
 - 25 Nov 2026 (21:47): **#015 lemon done**: `output/2026-11-25/015_lemon_vs_1000_cuts.mp4` (69.3 s) + frame-0 cover, qc PASS on all 32 checks.
+- 26 Nov 2026 (00:27): **#016 avocado done**: `output/2026-11-25/016_avocado_vs_1000_cuts.mp4` (69.3 s) + frame-0 cover, qc PASS on all 32 checks.
