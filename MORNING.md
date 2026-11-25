@@ -40,6 +40,7 @@ Done earlier and scheduled: #010 kiwi, #011 egg, #012 watermelon, #013 green app
 ## Power log
 
 - 26 Nov, 02:03: back on the charger at 5%, just before the battery ran out. It hasn't slept since and has been on AC power all morning.
+- 26 Nov, 10:46: on battery again (100%) near the end of the butter render. That's enough for the butter, but not for the banana after it (about 3.5 hours).
 - The cheese render was paused three times on request (frames 498, 604 and 682) for the mascot renders, and resumed each time.
 
 ## Free disk
