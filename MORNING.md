@@ -25,7 +25,7 @@ Every video has the new ending, standard sounds, a frame-0 cover next to it, and
 
 ## Still running (the chain starts each step itself, one at a time)
 
-1. **#017 Swiss cheese**: previews started 00:27 (the physics should come from the cache), then its full render, done around 03:00 if the Mac stays on power.
+1. **#017 Swiss cheese**: previews started 00:27 (the physics should come from the cache), full render started 00:37, the last in the queue; done around 02:50 if the Mac has power.
 
 **Self-check of the new objects** (frame 0 and the cross-section at phone size). All five passed within the 2 fixes:
 - **Apple:** fix 1 — saturated Granny Smith green with pale lenticels, a faint blush, a thin stem. Fix 2 — creamier flesh and visible seed pockets. The middle cut shows 5 almond pockets with dark seeds in a faint star.
@@ -46,6 +46,7 @@ The Mac ran out of battery twice. Each time the render paused and resumed on wak
 - **25 Nov, 17:49:** on battery again (70%) during the carrot render.
 - **25 Nov, 18:43:** back on the charger (36%).
 - **25 Nov, 23:26:** on battery again (100%) during the avocado render. That lasts about 2.5 hours, so it should get through the avocado but not the cheese.
+- **26 Nov, 00:37:** the cheese render started on battery (about 65%). It will likely run out around 02:15, before the render ends (about 02:50). The render then waits until the Mac is plugged in and woken, and finishes by itself.
 
 ## Free disk
 
