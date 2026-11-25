@@ -1,13 +1,32 @@
 # Posting
 
-Captions for videos ready to post. **Nothing has been posted.** You (or Claude in Chrome, after your approval) post them natively on each platform.
+Captions for videos ready to post. Claude never posts; you (or Claude in Chrome, after your approval) post them natively on each platform.
 
 Lengths: #001 and #002 70.3 s, #003 71.2 s, #005 to #007 68.2 s (no end scrape from #005, 24 Nov 2026), new renders about 69.3 s; all 1080 × 1920, 30 fps, with the @infiniteobjectlab tag burned in. The cover (`*_cover.jpg`, next to each video) is **frame 0** (CUTS 0, the whole uncut object with the knife above it); `scripts/covers.py` makes it (rule since 24 Nov 2026; the lime, kinetic sand, orange and cucumber covers were remade from frame 0 that day).
 
-## Posting schedule (decided 24 Nov 2026): one a day
+## Posting schedule (updated 26 Nov 2026): one a day from 27 Nov
 
 | Date | Video | Notes |
 | --- | --- | --- |
+| Thu 27 Nov | #010 Kiwi | full video, qc PASS |
+| Fri 28 Nov | #011 Hard-boiled egg | full video, qc PASS |
+| Sat 29 Nov | #012 Big watermelon | full video, qc PASS |
+| Sun 30 Nov | #013 Green apple | full video, qc PASS |
+| Mon 1 Dec | #014 Carrot | full video, qc PASS |
+| Tue 2 Dec | #015 Lemon | full video, qc PASS |
+| Wed 3 Dec | #016 Avocado | full video, qc PASS |
+| Thu 4 Dec | #017 Swiss cheese | full video (rendering 26 Nov) |
+
+**Dropped (26 Nov, your call): #002 kinetic sand is not posted on any platform.** Its video and captions stay below, unused.
+
+**Posted so far:**
+- #001 soap, #003 chocolate, #005 onion: all platforms.
+- #006 lime: YouTube (the full 1:09 version, held back from the Shorts feed at first; 4 views on 25 Nov).
+- #009 cucumber: Instagram and TikTok on 25 Nov, YouTube on 26 Nov.
+
+Not in the new schedule: #007 orange and #008 tomato (both done, qc PASS), and #006 lime on Instagram and TikTok.
+
+--- | --- | --- |
 | Tue 25 Nov | #006 Lime | **Instagram and YouTube:** the 49 s short edit `output/2026-11-23/006_lime_vs_1000_cuts_short49.mp4`. **TikTok:** the full 69 s video `006_lime_vs_1000_cuts.mp4` (over 60 s, so it qualifies for Creator Rewards). Same captions and cover for both. |
 | Wed 26 Nov | #002 Kinetic sand block | full video |
 | Thu 27 Nov | #008 Tomato | full video |
@@ -33,6 +52,8 @@ Format (22 Nov 2026; from 24 Nov every caption ends with `What should we cut nex
 ---
 
 ## #002 Kinetic Sand Block
+
+**Dropped 26 Nov 2026: not posted on any platform** (file kept).
 
 - Video: `output/2026-11-22/002_kinetic_sand_vs_1000_cuts.mp4` (70.3 s, 52 MB: re-mixed 24 Nov 2026 with the slice_only flat-cut sound, original ending kept; qc PASS)
 - Cover: `output/2026-11-22/002_kinetic_sand_vs_1000_cuts_cover.jpg`
@@ -266,6 +287,7 @@ What should we cut next? 👇
 ## #009 Cucumber
 
 - Video: `output/2026-11-24/009_cucumber_vs_1000_cuts.mp4` (69.3 s, 37 MB, qc PASS on all 32 checks, 24 Nov 2026; first cylinder-family video, a 9.2 cm snack cucumber (the captions name no size); **approved 24 Nov**, post 29 Nov)
+- **Posted:** Instagram and TikTok 25 Nov 2026, YouTube 26 Nov 2026.
 - Cover: `output/2026-11-24/009_cucumber_vs_1000_cuts_cover.jpg`
 
 **TikTok and Instagram**
