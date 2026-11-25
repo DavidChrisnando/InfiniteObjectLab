@@ -361,3 +361,4 @@ All from Terminal in the project folder (Claude normally runs these):
 - 25 Nov 2026 (02:20): **#008 tomato reverted to its original standard sound** (identical hits to the render, qc PASS, 69.3 s). Object sounds paused (DECISIONS.md).
 - 25 Nov 2026 (05:09): **#010 kiwi done**: `output/2026-11-25/010_kiwi_vs_1000_cuts.mp4` (69.3 s) + frame-0 cover, qc PASS on all 32 checks. Kiwi v2.1 (elliptic cross-section, narrower stem end, dents, star scar, sheen fuzz, coarse fibres).
 - 25 Nov 2026 (12:33): **#007 orange v4.1 re-rendered**: `output/2026-11-23/007_orange_vs_1000_cuts.mp4` (69.3 s) + frame-0 cover, qc PASS on all 32 checks; replaced the stopgap after qc. (Paused 06:18 to 11:06 while the Mac hibernated on battery.)
+- 25 Nov 2026 (15:58): **#013 green apple done**: `output/2026-11-25/013_green_apple_vs_1000_cuts.mp4` (69.3 s) + frame-0 cover, qc PASS on all 32 checks.

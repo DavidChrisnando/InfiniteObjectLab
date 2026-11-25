@@ -16,6 +16,7 @@ Lengths: #001 and #002 70.3 s, #003 71.2 s, #005 to #007 68.2 s (no end scrape f
 | Sun 30 Nov | #010 Kiwi | full video (done 25 Nov, qc PASS) |
 | Mon 1 Dec | #011 Hard-boiled egg | full video (done 24 Nov, qc PASS) |
 | Tue 2 Dec | #012 Big watermelon | full video (done 25 Nov, qc PASS) |
+| Wed 3 Dec | #013 Green apple | full video (done 25 Nov, qc PASS) |
 
 Already posted: #001 soap, #003 chocolate, #005 onion (all platforms); #006 lime on YouTube only (the full 1:09 version, not the short edit; held back from the Shorts feed so far, 4 views as of 25 Nov).
 
@@ -385,6 +386,39 @@ What should we cut next? 👇
 Cutting one kiwi 10, 25, 50, 100, 250, then 1,000 times.
 
 #satisfying #asmr #kiwicutting #oddlysatisfying #satisfyingvideos #3danimation #asmrsounds
+
+What should we cut next? 👇
+```
+
+---
+
+## #013 Green Apple
+
+- Video: `output/2026-11-25/013_green_apple_vs_1000_cuts.mp4` (69.3 s, 36 MB, qc PASS on all 32 checks, 25 Nov 2026; Granny Smith, real core with 5 seed pockets; post 3 Dec)
+- Cover: `output/2026-11-25/013_green_apple_vs_1000_cuts_cover.jpg` (frame 0)
+
+**TikTok and Instagram**
+
+```
+1 green apple vs 1,000 cuts 🔪 wait for the end
+
+#satisfying #asmr #applecutting #oddlysatisfying #satisfyingvideos #3danimation #asmrsounds
+
+What should we cut next? 👇
+```
+
+**YouTube title**
+
+```
+1 Green Apple vs 1,000 Cuts 🔪 #shorts #satisfying
+```
+
+**YouTube description**
+
+```
+Cutting one green apple 10, 25, 50, 100, 250, then 1,000 times.
+
+#satisfying #asmr #applecutting #oddlysatisfying #satisfyingvideos #3danimation #asmrsounds
 
 What should we cut next? 👇
 ```
