@@ -14,9 +14,9 @@
         "stem_mm": 5.0,
         "calyx": {
             "leaves": 7,
-            "reach": 0.38,
+            "reach": 0.55,
             "twist": 0.3,
-            "leaf_mm": 0.6
+            "leaf_mm": 0.8
         },
         "_about": "strawberry lying on its side: wide calyx shoulders at -X, heart-shaped down to the tip at +X (egg taper -0.4, also the knife's model; tip drawn in a little more, inward only), leafy calyx raised out of the skin, short stem"
     },
@@ -116,12 +116,12 @@
             "coat_roughness": 0.12,
             "specular": 0.5,
             "grain": {
-                "scale_mm": 1.8,
-                "coarse_mm": 4.0,
+                "scale_mm": 1.5,
+                "coarse_mm": 6.0,
                 "color_var": 0.04,
-                "coarse_var": 0.06,
-                "bump": 1.0,
-                "pits": 0.22,
+                "coarse_var": 0.02,
+                "bump": 0.22,
+                "pits": 0.2,
                 "pit_depth": 0.0,
                 "pit_color": [
                     0.9,
@@ -140,7 +140,7 @@
                 "half_x": 0.026,
                 "centre_z": 0.022,
                 "n": 7,
-                "reach": 0.38,
+                "reach": 0.55,
                 "twist": 0.3,
                 "color": [
                     0.1,
@@ -199,13 +199,13 @@
             "ring_power": 2,
             "egg": -0.4,
             "segments": {
-                "count": 22,
+                "count": 16,
                 "membrane": [
                     0.98,
-                    0.9,
-                    0.88
+                    0.68,
+                    0.68
                 ],
-                "membrane_w": 0.035,
+                "membrane_w": 0.015,
                 "core": 0.0,
                 "until": 0.82,
                 "vesicle_mm": 1.0,

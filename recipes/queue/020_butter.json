@@ -80,13 +80,13 @@
         "_about": "Butter block v1 (26 Nov 2026): the #002 block (cached physics); pale yellow, slightly soft (soft edges), satin-matte with faint smears; smooth creamy cut faces.",
         "outer": {
             "color": [
-                0.95,
-                0.8,
-                0.38
+                0.98,
+                0.74,
+                0.2
             ],
-            "roughness": 0.42,
-            "coat": 0.15,
-            "coat_roughness": 0.4,
+            "roughness": 0.34,
+            "coat": 0.25,
+            "coat_roughness": 0.3,
             "specular": 0.35,
             "subsurface": 0.15,
             "grain": {
@@ -100,18 +100,18 @@
                 "sparkle": 0.0
             },
             "mottle": {
-                "scale_mm": 15.0,
-                "amount": 0.03,
-                "detail": 2
+                "scale_mm": 10.0,
+                "amount": 0.05,
+                "detail": 3
             }
         },
         "inside": {
             "layers": [
                 {
                     "color": [
-                        0.97,
-                        0.84,
-                        0.44
+                        0.99,
+                        0.8,
+                        0.28
                     ]
                 }
             ],
@@ -129,19 +129,19 @@
         },
         "powder_colors": [
             [
-                0.97,
-                0.84,
-                0.44
-            ],
-            [
-                0.95,
+                0.99,
                 0.8,
-                0.38
+                0.28
             ],
             [
-                0.9,
+                0.98,
                 0.74,
-                0.34
+                0.2
+            ],
+            [
+                0.92,
+                0.68,
+                0.2
             ]
         ],
         "powder_look": {

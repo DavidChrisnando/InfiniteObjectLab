@@ -5,12 +5,12 @@
         "shape": "banana",
         "size": [
             0.092,
-            0.032,
-            0.03
+            0.027,
+            0.026
         ],
         "roundness": 1.0,
-        "roundness_x": 0.45,
-        "bow_mm": 4.0,
+        "roundness_x": 0.6,
+        "bow_mm": 6.0,
         "faces_mm": 0.45,
         "faces": 5,
         "_about": "banana lying along X (cylinder family): rounded tapering ends, a gentle curve away from the camera (the knife's model can't follow a stronger bend), five faint flat faces with ridges between them (inward only). Modelled at 9.2 cm (knife handle limit)."
@@ -90,9 +90,9 @@
         "_about": "Banana v1 (26 Nov 2026): satin yellow peel with brown freckles and soft mottling, faint ridges, a dark tip and a green-brown stem end; inside a yellow peel, a pale inner peel, cream flesh, and a faint three-part core with tiny dark seed specks.",
         "outer": {
             "color": [
-                0.86,
-                0.62,
-                0.04
+                0.93,
+                0.7,
+                0.02
             ],
             "roughness": 0.5,
             "coat": 0.1,
@@ -124,19 +124,19 @@
                 "dark": 0.12,
                 "light": 0.0,
                 "wave": 0.2,
-                "centre_z": 0.015
+                "centre_z": 0.013
             },
             "spot": [
                 {
                     "at": [
                         0.046,
                         0.0,
-                        0.015
+                        0.013
                     ],
                     "half": [
-                        0.0045,
-                        0.006,
-                        0.006
+                        0.0028,
+                        0.0042,
+                        0.0042
                     ],
                     "color": [
                         0.06,
@@ -150,19 +150,19 @@
                     "at": [
                         -0.046,
                         0.0,
-                        0.015
+                        0.013
                     ],
                     "half": [
-                        0.008,
-                        0.009,
-                        0.009
+                        0.007,
+                        0.0075,
+                        0.0075
                     ],
                     "color": [
-                        0.28,
-                        0.3,
-                        0.1
+                        0.32,
+                        0.38,
+                        0.08
                     ],
-                    "soft": 0.3,
+                    "soft": 0.4,
                     "roughness": 0.6
                 }
             ]
@@ -171,11 +171,11 @@
             "layers": [
                 {
                     "color": [
-                        0.86,
-                        0.62,
-                        0.04
+                        0.93,
+                        0.7,
+                        0.02
                     ],
-                    "until": 0.97
+                    "until": 0.96
                 },
                 {
                     "color": [
@@ -183,13 +183,21 @@
                         0.92,
                         0.78
                     ],
-                    "until": 0.88
+                    "until": 0.86
                 },
                 {
                     "color": [
                         0.96,
                         0.89,
                         0.66
+                    ],
+                    "until": 0.32
+                },
+                {
+                    "color": [
+                        0.93,
+                        0.83,
+                        0.55
                     ]
                 }
             ],
@@ -201,26 +209,26 @@
                 "count": 3,
                 "axis": "x",
                 "membrane": [
-                    0.9,
-                    0.82,
-                    0.58
+                    0.86,
+                    0.76,
+                    0.5
                 ],
-                "membrane_w": 0.04,
+                "membrane_w": 0.06,
                 "core": 0.04,
-                "until": 0.28,
+                "until": 0.32,
                 "vesicle_mm": 1.0,
                 "vesicle_light": 0.0,
                 "seeds": {
-                    "mm": 0.9,
-                    "size": 0.3,
-                    "share": 0.45,
+                    "mm": 1.4,
+                    "size": 0.35,
+                    "share": 0.55,
                     "color": [
-                        0.25,
-                        0.17,
-                        0.07
+                        0.18,
+                        0.12,
+                        0.05
                     ],
-                    "from": 0.05,
-                    "to": 0.22
+                    "from": 0.06,
+                    "to": 0.26
                 }
             }
         },
