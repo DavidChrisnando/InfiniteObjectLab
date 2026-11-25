@@ -15,7 +15,7 @@ Lengths: #001 and #002 70.3 s, #003 71.2 s, #005 to #007 68.2 s (no end scrape f
 | Mon 1 Dec | #014 Carrot | full video, qc PASS |
 | Tue 2 Dec | #015 Lemon | full video, qc PASS |
 | Wed 3 Dec | #016 Avocado | full video, qc PASS |
-| Thu 4 Dec | #017 Swiss cheese | full video (rendering 26 Nov) |
+| Thu 4 Dec | #017 Swiss cheese | full video, qc PASS |
 
 **Dropped (26 Nov, your call): #002 kinetic sand is not posted on any platform.** Its video and captions stay below, unused.
 
@@ -543,6 +543,39 @@ What should we cut next? 👇
 Cutting one avocado 10, 25, 50, 100, 250, then 1,000 times.
 
 #satisfying #asmr #avocadocutting #oddlysatisfying #satisfyingvideos #3danimation #asmrsounds
+
+What should we cut next? 👇
+```
+
+---
+
+## #017 Swiss Cheese Block
+
+- Video: `output/2026-11-26/017_swiss_cheese_vs_1000_cuts.mp4` (69.2 s, 36 MB, qc PASS on all checks, 26 Nov 2026; holes on every cut face; post 4 Dec)
+- Cover: `output/2026-11-26/017_swiss_cheese_vs_1000_cuts_cover.jpg` (frame 0)
+
+**TikTok and Instagram**
+
+```
+1 swiss cheese block vs 1,000 cuts 🔪 wait for the end
+
+#satisfying #asmr #cheesecutting #oddlysatisfying #satisfyingvideos #3danimation #asmrsounds
+
+What should we cut next? 👇
+```
+
+**YouTube title**
+
+```
+1 Swiss Cheese Block vs 1,000 Cuts 🔪 #shorts #satisfying
+```
+
+**YouTube description**
+
+```
+Cutting one swiss cheese block 10, 25, 50, 100, 250, then 1,000 times.
+
+#satisfying #asmr #cheesecutting #oddlysatisfying #satisfyingvideos #3danimation #asmrsounds
 
 What should we cut next? 👇
 ```
