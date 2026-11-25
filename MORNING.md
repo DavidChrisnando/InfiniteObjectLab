@@ -21,13 +21,14 @@ Nothing was posted by me. One render at a time.
 | #016 Avocado | **PASS**, all 32 checks | 69.3 s | `output/2026-11-25/016_avocado_vs_1000_cuts.mp4` (done 26 Nov 00:27) |
 | #017 Swiss cheese | **PASS**, all 32 checks | 69.3 s | `output/2026-11-26/017_swiss_cheese_vs_1000_cuts.mp4` (done 26 Nov 03:04) |
 | #018 Strawberry | **PASS**, all 32 checks | 69.3 s | `output/2026-11-26/018_strawberry_vs_1000_cuts.mp4` (done 06:10) |
+| #019 Peach | **PASS**, all 32 checks | 69.3 s | `output/2026-11-26/019_peach_vs_1000_cuts.mp4` (done 09:00) |
 | #008 Tomato: back to the standard sound as rendered | **PASS** | 69.3 s | `output/2026-11-24/008_tomato_vs_1000_cuts.mp4` |
 
 Every video has the new ending, standard sounds, a frame-0 cover next to it, and a POSTING.md entry with captions ending "What should we cut next? 👇". The schedule in POSTING.md runs to 6 Dec. Object sounds are paused: the watermelon test clips are kept, but nothing is re-mixed with them.
 
 ## Still running (the chain starts each step itself, one at a time)
 
-New objects, each previews then full render: **#019 peach** (previews started 06:10), **#020 butter** (cached block physics), **#021 banana**. About 3¼ hours each (butter about 2¼). Done around 15:00 if the Mac stays on power.
+New objects, each previews then full render: **#020 butter** (previews started 09:00, cached block physics), **#021 banana**. About 3¼ hours each (butter about 2¼). Done around 15:00 if the Mac stays on power.
 
 Self-check of these four (frame 0 and the cross-section at phone size):
 - **Strawberry:** fix 1 — a bigger leafy calyx, softer dimples, finer streaks. Fix 2 — softer bump, pinker streaks; checked in the previews. Heart-shaped, glossy red, with yellow seeds in dimples.
