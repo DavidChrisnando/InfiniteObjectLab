@@ -16,6 +16,7 @@ Lengths: #001 and #002 70.3 s, #003 71.2 s, #005 to #007 68.2 s (no end scrape f
 | Tue 2 Dec | #015 Lemon | full video, qc PASS |
 | Wed 3 Dec | #016 Avocado | full video, qc PASS |
 | Thu 4 Dec | #017 Swiss cheese | full video, qc PASS |
+| Fri 5 Dec | #018 Strawberry | full video, qc PASS (added after your list, one a day) |
 
 **Dropped (26 Nov, your call): #002 kinetic sand is not posted on any platform.** Its video and captions stay below, unused.
 
@@ -576,6 +577,39 @@ What should we cut next? 👇
 Cutting one swiss cheese block 10, 25, 50, 100, 250, then 1,000 times.
 
 #satisfying #asmr #cheesecutting #oddlysatisfying #satisfyingvideos #3danimation #asmrsounds
+
+What should we cut next? 👇
+```
+
+---
+
+## #018 Strawberry
+
+- Video: `output/2026-11-26/018_strawberry_vs_1000_cuts.mp4` (69.3 s, 38 MB, qc PASS on all 32 checks, 26 Nov 2026; post 5 Dec)
+- Cover: `output/2026-11-26/018_strawberry_vs_1000_cuts_cover.jpg` (frame 0)
+
+**TikTok and Instagram**
+
+```
+1 strawberry vs 1,000 cuts 🔪 wait for the end
+
+#satisfying #asmr #strawberrycutting #oddlysatisfying #satisfyingvideos #3danimation #asmrsounds
+
+What should we cut next? 👇
+```
+
+**YouTube title**
+
+```
+1 Strawberry vs 1,000 Cuts 🔪 #shorts #satisfying
+```
+
+**YouTube description**
+
+```
+Cutting one strawberry 10, 25, 50, 100, 250, then 1,000 times.
+
+#satisfying #asmr #strawberrycutting #oddlysatisfying #satisfyingvideos #3danimation #asmrsounds
 
 What should we cut next? 👇
 ```
