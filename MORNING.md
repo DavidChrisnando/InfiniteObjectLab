@@ -47,6 +47,7 @@ The Mac ran out of battery twice. Each time the render paused and resumed on wak
 - **25 Nov, 18:43:** back on the charger (36%).
 - **25 Nov, 23:26:** on battery again (100%) during the avocado render. That lasts about 2.5 hours, so it should get through the avocado but not the cheese.
 - **26 Nov, 00:37:** the cheese render started on battery (about 65%). It will likely run out around 02:15, before the render ends (about 02:50). The render then waits until the Mac is plugged in and woken, and finishes by itself.
+- **26 Nov, 02:03:** back on the charger at 5%, just before the battery ran out (no sleep). The cheese render paused three times on request (frames 498, 604 and 682) for the mascot renders and resumed each time.
 
 ## Free disk
 
