@@ -12,6 +12,7 @@ Nothing was posted by me. One render at a time.
 - **03:31: on battery** (100%, discharging): the charger was unplugged or came loose while you slept. Renders carry on; if the battery runs out, the Mac hibernates and the render pauses until it's woken (no frames lost, as on 24 Nov).
 - **05:46: battery at 20%** (about 30 min left). The Mac will most likely hibernate around 06:15, partway through the orange render (about frame 900 of 2,080). Everything after that waits until the Mac is woken and plugged in; the render resumes by itself, with no frames lost. **If you read this and the Mac is asleep: plug in the charger and wake it.**
 - **06:18 to 11:06: hibernated** (battery empty). Woken at 11:06 and on the charger again. The orange render resumed by itself at about frame 1,000, with no frames lost. Nothing was rendered for those 4.8 hours, so fewer of the new objects will fit before 14:00.
+- **13:29: on battery again** (100%): the charger was unplugged during the apple render. At full load the battery lasts about 2.5 hours.
 
 ## Tonight
 
