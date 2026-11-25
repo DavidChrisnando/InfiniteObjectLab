@@ -195,7 +195,7 @@ What should we cut next? 👇
 
 ## #007 Orange
 
-- Video: `output/2026-11-23/007_orange_vs_1000_cuts.mp4` (**re-rendered 24 Nov 2026 with the v3.1 materials**: 69.3 s, 49 MB, qc PASS on all 32 checks, new ending, slice_only flat cuts; **approved 24 Nov**, post 28 Nov)
+- Video: `output/2026-11-23/007_orange_vs_1000_cuts.mp4` (**re-rendered 25 Nov 2026 with the v4.1 peel**: pores as dents, matte broken highlight, stem button; 69.3 s, 49 MB, qc PASS on all 32 checks, new ending, standard sounds; approved, post 28 Nov)
 - Cover: `output/2026-11-23/007_orange_vs_1000_cuts_cover.jpg`
 
 **TikTok and Instagram**

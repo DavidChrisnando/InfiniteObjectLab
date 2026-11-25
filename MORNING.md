@@ -23,6 +23,7 @@ Nothing was posted by me. One render at a time.
 | --- | --- | --- | --- |
 | #011 Hard-boiled egg | **PASS**, all 32 checks | 69.3 s | `output/2026-11-24/011_egg_vs_1000_cuts.mp4` + frame-0 cover |
 | #010 Kiwi (v2.1) | **PASS**, all 32 checks | 69.3 s | `output/2026-11-25/010_kiwi_vs_1000_cuts.mp4` + frame-0 cover |
+| #007 Orange v4.1 (re-render) | **PASS**, all 32 checks | 69.3 s | `output/2026-11-23/007_orange_vs_1000_cuts.mp4` + frame-0 cover (replaced the old one after qc) |
 | #012 Watermelon | **PASS**, all 32 checks | 69.3 s | `output/2026-11-24/012_watermelon_vs_1000_cuts.mp4` + frame-0 cover |
 | #008 Tomato: back to the standard sound as rendered (object sounds reverted) | **PASS** | 69.3 s | `output/2026-11-24/008_tomato_vs_1000_cuts.mp4` (cover kept) |
 
@@ -34,8 +35,7 @@ Nothing was posted by me. One render at a time.
 - **Object sounds are paused** (your call): the watermelon test clips are kept in `output/tests/object_sound/watermelon/`, but nothing is re-mixed with them.
 ### Still running (one at a time; the chain starts each step itself)
 
-1. **#007 orange v4.1** full render (started 05:15). I approved it on your criteria. The current 007 MP4 stays until the new one passes qc.
-2. Then, for each new object: previews (physics, stills, clip qc). If the knife checks pass, the full render follows: **#013 green apple**, **#014 carrot**, **#015 lemon**, **#016 avocado**, **#017 Swiss cheese**, as many as fit.
+1. For each new object, in order (now on #013 apple previews, started 12:33): previews (physics, stills, clip qc). If the knife checks pass, the full render follows: **#013 green apple**, **#014 carrot**, **#015 lemon**, **#016 avocado**, **#017 Swiss cheese**, as many as fit.
 
 **Self-check of the new objects** (frame 0 and the cross-section at phone size, 05:10 to 05:25). All five passed within the 2 fixes:
 - **Apple:** fix 1 — saturated Granny Smith green with pale lenticels, a faint blush, a thin stem. Fix 2 — creamier flesh and visible seed pockets. The middle cut shows 5 almond pockets with dark seeds in a faint star.
