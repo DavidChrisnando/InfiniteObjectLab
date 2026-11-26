@@ -121,6 +121,8 @@ class PowderRound:
         rx = recipe["object"].get("roundness_x")
         self.ex = 2.0 / rx if rx else 2.0 / self.roundness     # long-axis exponent (cylinder family)
         self.egg = recipe["object"].get("egg")                 # egg family taper (rounds_plan.egg_taper)
+        rz = recipe["object"].get("roundness_z")
+        self.ez = 2.0 / rz if rz else None                     # height-axis exponent (layer-stack family)
         self.skin_normals = skin_normals
         self.set_cut_lines = set_cut_lines
         C = rd["cross"]
@@ -419,7 +421,7 @@ class PowderRound:
         e = 2.0 / self.roundness
         ft = rounds_plan.egg_taper(np.clip(P[:, 0] / (X / 2), -1, 1), self.egg, self.ex)
         inside = (np.abs(P[:, 0] / (X / 2)) ** self.ex + np.abs(P[:, 1] / (W / 2 * ft)) ** e
-                  + np.abs((P[:, 2] - H / 2) / (H / 2 * ft)) ** e) <= 1
+                  + np.abs((P[:, 2] - H / 2) / (H / 2 * ft)) ** (self.ez or e)) <= 1
         P = P[inside][:PER_STROKE]
         m = len(P)
         tip = P[:, 2] / H

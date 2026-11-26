@@ -159,6 +159,8 @@ def outer_from_recipe(name, spec):
         b.inputs["Subsurface Weight"].default_value = spec["subsurface"]
         b.inputs["Subsurface Radius"].default_value = (0.01, 0.006, 0.004)
         b.inputs["Subsurface Scale"].default_value = 0.2
+    if spec.get("z_bands"):
+        add_zbands(mat, spec["z_bands"])     # layer cake: bands first, the grain goes on top
     if spec.get("grain"):
         add_grain(mat, spec["grain"])
     if spec.get("pressed_squares"):
@@ -603,6 +605,50 @@ def add_calyx_x(mat, g):
     return mat
 
 
+def add_zbands(mat, g):
+    """Horizontal colour bands by height (layer-stack family, 26 Nov 2026): a layer cake's sponge,
+    cream and ganache layers, the same on its sides and on every cut face.
+        "z_bands": [{"until_z": 0.012, "color": [r, g, b], "roughness": 0.6}, ..., {"color": ...}]
+    Bands run from the bottom up; each "until_z" (m above the board) is that band's top; the last
+    band has none and runs to the top."""
+    nt = mat.node_tree
+    b = _bsdf(mat)
+    attr = nt.nodes.new("ShaderNodeAttribute")
+    attr.attribute_name = "rest"
+    sep = nt.nodes.new("ShaderNodeSeparateXYZ")
+    nt.links.new(attr.outputs["Vector"], sep.inputs[0])
+    top = g[-2]["until_z"] * 1.5 if len(g) > 1 else 1.0      # the ramp's span (m), past the last edge
+    span = nt.nodes.new("ShaderNodeMath")
+    span.operation = "DIVIDE"
+    span.inputs[1].default_value = top
+    nt.links.new(sep.outputs["Z"], span.inputs[0])
+    for key in ("color", "roughness"):
+        if key == "roughness" and not all("roughness" in band for band in g):
+            continue
+        ramp = nt.nodes.new("ShaderNodeValToRGB")
+        ramp.color_ramp.interpolation = "CONSTANT"
+        els = ramp.color_ramp.elements
+        z0 = 0.0
+        for i, band in enumerate(g):
+            val = (*band["color"], 1) if key == "color" else (band["roughness"],) * 3 + (1,)
+            if i == 0:
+                els[0].position, els[0].color = 0.0, val
+            elif i == 1:
+                els[1].position, els[1].color = z0 / top, val
+            else:
+                e = els.new(z0 / top)
+                e.color = val
+            z0 = band.get("until_z", z0)
+        nt.links.new(span.outputs[0], ramp.inputs["Fac"])
+        if key == "color":
+            nt.links.new(ramp.outputs["Color"], b.inputs["Base Color"])
+        else:
+            sepc = nt.nodes.new("ShaderNodeSeparateColor")
+            nt.links.new(ramp.outputs["Color"], sepc.inputs[0])
+            nt.links.new(sepc.outputs[0], b.inputs["Roughness"])
+    return mat
+
+
 def add_stem(mat, g):
     """A green stem patch at the +X end of a lying fruit (tomato, 23 Nov 2026): the skin turns
     to the stem colour, matte, from "from_x" (m, along the axis) outwards, with a soft edge.
@@ -976,6 +1022,8 @@ def inside_from_recipe(name, spec, half_size, centre):
         bb.inputs["Subsurface Radius"].default_value = (0.004, 0.006, 0.003)
         bb.inputs["Subsurface Scale"].default_value = 0.4
     if len(layers) == 1 or all(tuple(l["color"]) == tuple(layers[-1]["color"]) for l in layers):
+        if spec.get("z_bands"):              # layer cake (26 Nov 2026)
+            add_zbands(mat, spec["z_bands"])
         if spec.get("grain"):                # one even colour all through (kinetic sand)
             add_grain(mat, spec["grain"])
         if spec.get("holes"):                # Swiss cheese (25 Nov 2026)

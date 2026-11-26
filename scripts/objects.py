@@ -372,6 +372,28 @@ def _cucumber(bm, spec):
         v.co = (X_, cy * rho * W / 2 + bow * (1 - u * u), cz * rho * H / 2)
 
 
+
+def _cake(bm, spec):
+    """A round layer cake standing up (layer-stack family, 26 Nov 2026): exactly the knife's model
+    |x/a|^nx + |y/b|^n + |z'/c|^nz = 1 with nx = 2 / roundness_x, n = 2 / roundness (1.0: round
+    from above) and nz = 2 / roundness_z (small: a flat top and bottom with softly rounded edges).
+    Each point of a UV sphere (poles up) is pushed out along its ray to that surface."""
+    X, W, H = spec["size"]
+    n = 2.0 / spec.get("roundness", 1.0)
+    nx = 2.0 / spec.get("roundness_x", spec.get("roundness", 1.0))
+    nz = 2.0 / spec.get("roundness_z", 0.15)
+    bmesh.ops.create_uvsphere(bm, u_segments=128, v_segments=96, radius=1.0)
+    for v in bm.verts:
+        dx, dy, dz = v.co
+        lo, hi = 0.0, 2.0
+        for _ in range(40):                       # the ray's length to the surface (bisection)
+            mid = (lo + hi) / 2
+            val = abs(dx * mid) ** nx + abs(dy * mid) ** n + abs(dz * mid) ** nz
+            lo, hi = (mid, hi) if val < 1 else (lo, mid)
+        s = (lo + hi) / 2
+        v.co = (dx * s * X / 2, dy * s * W / 2, dz * s * H / 2)
+
+
 SHAPES = {"rounded_box": _rounded_box, "sphere": _sphere, "chocolate_slab": _chocolate_slab,
           "cucumber": _cucumber,
           "carrot": _cucumber,
@@ -388,9 +410,10 @@ SHAPES = {"rounded_box": _rounded_box, "sphere": _sphere, "chocolate_slab": _cho
           "sushi": _cucumber,
           "dragonfruit": lambda bm, spec: _lying_fruit(bm, spec, "dragonfruit"),
           "coconut": lambda bm, spec: _lying_fruit(bm, spec, "coconut"),
-          "mango": lambda bm, spec: _lying_fruit(bm, spec, "mango")}
-MESH_SHAPES = {"chocolate_slab", "lime", "onion", "tomato", "cucumber", "egg", "kiwi", "apple", "carrot", "avocado", "strawberry", "peach", "banana", "sushi", "dragonfruit", "coconut", "mango"}   # modelled shapes, not a formula
-SMOOTH_MESH_SHAPES = {"lime", "onion", "tomato", "cucumber", "egg", "kiwi", "apple", "carrot", "avocado", "strawberry", "peach", "banana", "sushi", "dragonfruit", "coconut", "mango"}   # organic: smooth skin, normals from the whole object
+          "mango": lambda bm, spec: _lying_fruit(bm, spec, "mango"),
+          "cake": _cake}
+MESH_SHAPES = {"chocolate_slab", "lime", "onion", "tomato", "cucumber", "egg", "kiwi", "apple", "carrot", "avocado", "strawberry", "peach", "banana", "sushi", "dragonfruit", "coconut", "mango", "cake"}   # modelled shapes, not a formula
+SMOOTH_MESH_SHAPES = {"lime", "onion", "tomato", "cucumber", "egg", "kiwi", "apple", "carrot", "avocado", "strawberry", "peach", "banana", "sushi", "dragonfruit", "coconut", "mango", "cake"}   # organic: smooth skin, normals from the whole object
 
 
 def build(spec, name="Subject"):

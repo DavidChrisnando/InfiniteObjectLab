@@ -563,7 +563,7 @@ def bar_half_width(z, size, roundness):
     X, W, H = size
     n = 2.0 / roundness
     u = min(1.0, abs(z - H / 2) / (H / 2))
-    return W / 2 * max(0.0, 1 - u ** n) ** (1 / n)
+    return W / 2 * max(0.0, 1 - u ** _nz(n)) ** (1 / n)
 
 
 BLADE_BODY = 0.036       # the flat blade's width behind its edge (34 mm) plus a little
@@ -574,11 +574,17 @@ BLADE_HALF = 0.001       # half the blade's thickness (it is 2 mm thick at the s
 # with n = 2 / roundness and nx = 2 / roundness_x. Without "roundness_x" nx = n (every shape
 # before the cucumber). A lying cylinder (cucumber): roundness 1.0 = a round cross-section,
 # roundness_x about 0.3 = a long straight body whose ends round off and taper.
-SHAPE = {"nx": None, "egg": None}   # "egg": taper k (rounds_plan.egg_taper), egg family
+SHAPE = {"nx": None, "egg": None, "nz": None}   # "nz": the height axis's own exponent (layer-stack family)   # "egg": taper k (rounds_plan.egg_taper), egg family
 
 
 def _nx(n):
     return SHAPE["nx"] or n
+
+
+def _nz(n):
+    """The height axis's exponent: its own for the layer-stack family (a round cake with a flat
+    top and bottom, 26 Nov 2026), otherwise the same n as the width axis (every shape before)."""
+    return SHAPE["nz"] or n
 
 
 def soap_top(x, y, size, roundness):
@@ -589,7 +595,7 @@ def soap_top(x, y, size, roundness):
     inner = 1 - abs(x / (X / 2)) ** _nx(n) - abs(y / (W / 2 * f)) ** n
     if inner <= 0:
         return None
-    return H / 2 + H / 2 * f * inner ** (1 / n)
+    return H / 2 + H / 2 * f * inner ** (1 / _nz(n))
 
 
 # The flat blade is 2 mm thick, so for the planes in the top and bottom few millimetres it
@@ -811,7 +817,7 @@ def flat_pass_gaps(knife, rounds, size, frames=None, roundness=0.3):
             inner = 1 - np.abs(P[:, 0] / (X / 2)) ** _nx(n) - np.abs(P[:, 1] / (W / 2 * ft)) ** n
             over = inner > 0
             if over.any():
-                top = H / 2 + H / 2 * ft[over] * inner[over] ** (1 / n)
+                top = H / 2 + H / 2 * ft[over] * inner[over] ** (1 / _nz(n))
                 above = P[over, 2] - top                 # height above the soap's top there
                 rel.append(above)
                 tops.append(top)
@@ -1192,6 +1198,7 @@ def main():
     roundness = recipe["object"].get("roundness", 0.3)
     SHAPE["nx"] = 2.0 / recipe["object"]["roundness_x"] if recipe["object"].get("roundness_x") else None
     SHAPE["egg"] = recipe["object"].get("egg")
+    SHAPE["nz"] = 2.0 / recipe["object"]["roundness_z"] if recipe["object"].get("roundness_z") else None
     FLAT_SKIN["on"] = recipe["object"].get("shape") in objects.MESH_SHAPES
     ROUND_SKIN["on"] = recipe["object"].get("shape") in objects.SMOOTH_MESH_SHAPES
     X, W, H = size

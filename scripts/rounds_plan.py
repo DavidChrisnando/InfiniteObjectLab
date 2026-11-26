@@ -80,7 +80,7 @@ def egg_taper(u, k, nx=2.0):
     return (1 + k * u) / egg_m(k, nx)
 
 
-def slab_cell_counts(size, roundness, h, v, c, roundness_x=None, egg=None):
+def slab_cell_counts(size, roundness, h, v, c, roundness_x=None, egg=None, roundness_z=None):
     """Cells containing soap in each cross slab, slab 0 = right end (+x). roundness_x (cylinder
     family, 24 Nov 2026) gives the long axis its own exponent; without it all axes share n."""
     X, W, H = size
@@ -88,7 +88,8 @@ def slab_cell_counts(size, roundness, h, v, c, roundness_x=None, egg=None):
     nx = 2.0 / roundness_x if roundness_x else n
     ys = [-1 + 2 * i / (v + 1) for i in range(v + 2)]          # in units of the half-size
     zs = [-1 + 2 * j / (h + 1) for j in range(h + 2)]
-    yz = [(_axis_min(ys[i], ys[i + 1], n), _axis_min(zs[j], zs[j + 1], n))
+    nz = 2.0 / roundness_z if roundness_z else n               # layer-stack family: flat top and bottom
+    yz = [(_axis_min(ys[i], ys[i + 1], n), _axis_min(zs[j], zs[j + 1], nz))
           for i in range(v + 1) for j in range(h + 1)]
     counts = []
     for k in range(c + 1):
@@ -166,7 +167,8 @@ def plan(recipe, fps=30):
             else:
                 i = k - h - v + 1
                 cuts.append({"frame": f, "kind": "X", "i": i, "pos": round(X / 2 - dx * i, 6)})
-        slabs = slab_cell_counts((X, W, H), obj.get("roundness", 0.3), h, v, C, obj.get("roundness_x"), obj.get("egg"))
+        slabs = slab_cell_counts((X, W, H), obj.get("roundness", 0.3), h, v, C, obj.get("roundness_x"), obj.get("egg"),
+                                    obj.get("roundness_z"))
         cubes_after = []                               # CUBES after each cross cut
         for i in range(1, C + 1):
             cubes_after.append(sum(slabs[:i]) + (slabs[C] if i == C else 0))
