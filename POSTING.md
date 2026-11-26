@@ -23,6 +23,7 @@ Lengths: #001 and #002 70.3 s, #003 71.2 s, #005 to #007 68.2 s (no end scrape f
 | Tue 9 Dec | #007 Orange v4.1 | full video, qc PASS (re-rendered 25 Nov) |
 | Wed 10 Dec | #022 Dragon fruit | full video, qc PASS |
 | Thu 11 Dec | #023 Coconut | full video, qc PASS (new lighting) |
+| Fri 12 Dec | #024 Mango | full video, qc PASS (new lighting) |
 
 **Dropped (26 Nov, your call): #002 kinetic sand is not posted on any platform.** Its video and captions stay below, unused.
 
@@ -784,6 +785,39 @@ What should we cut next? 👇
 Cutting one coconut 10, 25, 50, 100, 250, then 1,000 times.
 
 #satisfying #asmr #coconutcutting #oddlysatisfying #satisfyingvideos #3danimation #asmrsounds
+
+What should we cut next? 👇
+```
+
+---
+
+## #024 Mango
+
+- Video: `output/2026-11-27/024_mango_vs_1000_cuts.mp4` (69.3 s, 39 MB, qc PASS on all 32 checks, 27 Nov 2026; new standard lighting; post 12 Dec)
+- Cover: `output/2026-11-27/024_mango_vs_1000_cuts_cover.jpg` (frame 0)
+
+**TikTok and Instagram**
+
+```
+1 mango vs 1,000 cuts 🔪 wait for the end
+
+#satisfying #asmr #mangocutting #oddlysatisfying #satisfyingvideos #3danimation #asmrsounds
+
+What should we cut next? 👇
+```
+
+**YouTube title**
+
+```
+1 Mango vs 1,000 Cuts 🔪 #shorts #satisfying
+```
+
+**YouTube description**
+
+```
+Cutting one mango 10, 25, 50, 100, 250, then 1,000 times.
+
+#satisfying #asmr #mangocutting #oddlysatisfying #satisfyingvideos #3danimation #asmrsounds
 
 What should we cut next? 👇
 ```

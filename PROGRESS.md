@@ -388,3 +388,4 @@ All from short test clips of the real scene (counters and tag burned in, exactly
 **My pick for a phone screen:** B, with the frame-0 knife shadow fixed. Current lighting is the most readable but the least striking; realism v2 is the most photographic.
 - 26 Nov 2026 (23:05): **#012 watermelon re-rendered with the new standard lighting**: `output/2026-11-24/012_watermelon_vs_1000_cuts.mp4` (69.3 s, over 60 s) + new frame-0 cover, qc PASS on all 32 checks; replaced the old one after qc. Check frames: `output/previews/012_watermelon/final_frame0.png`, `final_mid.png`.
 - 27 Nov 2026 (00:47): **#023 coconut done** with the new standard lighting: `output/2026-11-26/023_coconut_vs_1000_cuts.mp4` (69.3 s) + frame-0 cover, qc PASS on all 32 checks.
+- 27 Nov 2026 (03:41): **#024 mango done** with the new standard lighting (screen-sized pool): `output/2026-11-27/024_mango_vs_1000_cuts.mp4` (69.3 s) + frame-0 cover, qc PASS on all 32 checks.
