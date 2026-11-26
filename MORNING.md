@@ -18,6 +18,7 @@ Claude never posts. One render at a time.
 | #019 Peach | **PASS**, 32 checks | `output/2026-11-26/019_peach_vs_1000_cuts.mp4` |
 | #020 Butter block | **PASS**, 32 checks | `output/2026-11-26/020_butter_vs_1000_cuts.mp4` (done 11:16) |
 | #021 Banana | **PASS**, 32 checks | `output/2026-11-26/021_banana_vs_1000_cuts.mp4` (done 13:57) |
+| #022 Dragon fruit | **PASS**, 32 checks | `output/2026-11-26/022_dragon_fruit_vs_1000_cuts.mp4` (done 20:04) |
 
 Done earlier and scheduled: #010 kiwi, #011 egg, #012 watermelon, #013 green apple, #014 carrot, #015 lemon, #016 avocado (all qc PASS, 69.3 s).
 

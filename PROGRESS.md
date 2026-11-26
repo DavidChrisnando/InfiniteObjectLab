@@ -370,3 +370,4 @@ All from Terminal in the project folder (Claude normally runs these):
 - 26 Nov 2026 (09:00): **#019 peach done**: `output/2026-11-26/019_peach_vs_1000_cuts.mp4` (69.3 s) + frame-0 cover, qc PASS on all 32 checks.
 - 26 Nov 2026 (11:16): **#020 butter done**: `output/2026-11-26/020_butter_vs_1000_cuts.mp4` (69.3 s) + frame-0 cover, qc PASS on all 32 checks (cached #002 block physics).
 - 26 Nov 2026 (13:57): **#021 banana done**: `output/2026-11-26/021_banana_vs_1000_cuts.mp4` (69.3 s) + frame-0 cover, qc PASS on all 32 checks. The queue is done.
+- 26 Nov 2026 (20:04): **#022 dragon fruit done**: `output/2026-11-26/022_dragon_fruit_vs_1000_cuts.mp4` (69.3 s) + frame-0 cover, qc PASS on all 32 checks. (The first frame took 37 minutes of setup: 18 scale-tip spots in six round materials make the shader slow to compile; then 3.6 s a frame.)
