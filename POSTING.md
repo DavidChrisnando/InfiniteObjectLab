@@ -19,6 +19,7 @@ Lengths: #001 and #002 70.3 s, #003 71.2 s, #005 to #007 68.2 s (no end scrape f
 | Fri 5 Dec | #018 Strawberry | full video, qc PASS (added after your list, one a day) |
 | Sat 6 Dec | #019 Peach | full video, qc PASS |
 | Sun 7 Dec | #020 Butter block | full video, qc PASS |
+| Mon 8 Dec | #021 Banana | full video, qc PASS |
 
 **Dropped (26 Nov, your call): #002 kinetic sand is not posted on any platform.** Its video and captions stay below, unused.
 
@@ -678,6 +679,39 @@ What should we cut next? 👇
 Cutting one butter block 10, 25, 50, 100, 250, then 1,000 times.
 
 #satisfying #asmr #buttercutting #oddlysatisfying #satisfyingvideos #3danimation #asmrsounds
+
+What should we cut next? 👇
+```
+
+---
+
+## #021 Banana
+
+- Video: `output/2026-11-26/021_banana_vs_1000_cuts.mp4` (69.3 s, 32 MB, qc PASS on all 32 checks, 26 Nov 2026; gentle curve (the captions name no size); post 8 Dec)
+- Cover: `output/2026-11-26/021_banana_vs_1000_cuts_cover.jpg` (frame 0)
+
+**TikTok and Instagram**
+
+```
+1 banana vs 1,000 cuts 🔪 wait for the end
+
+#satisfying #asmr #bananacutting #oddlysatisfying #satisfyingvideos #3danimation #asmrsounds
+
+What should we cut next? 👇
+```
+
+**YouTube title**
+
+```
+1 Banana vs 1,000 Cuts 🔪 #shorts #satisfying
+```
+
+**YouTube description**
+
+```
+Cutting one banana 10, 25, 50, 100, 250, then 1,000 times.
+
+#satisfying #asmr #bananacutting #oddlysatisfying #satisfyingvideos #3danimation #asmrsounds
 
 What should we cut next? 👇
 ```

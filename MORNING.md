@@ -1,4 +1,4 @@
-# Report: 26 Nov 2026, 10:00 (I'll update it after each video)
+# Report: 26 Nov 2026 (10:00, updated 14:00: the whole queue is done)
 
 Claude never posts. One render at a time.
 
@@ -17,6 +17,7 @@ Claude never posts. One render at a time.
 | #018 Strawberry | **PASS**, 32 checks | `output/2026-11-26/018_strawberry_vs_1000_cuts.mp4` |
 | #019 Peach | **PASS**, 32 checks | `output/2026-11-26/019_peach_vs_1000_cuts.mp4` |
 | #020 Butter block | **PASS**, 32 checks | `output/2026-11-26/020_butter_vs_1000_cuts.mp4` (done 11:16) |
+| #021 Banana | **PASS**, 32 checks | `output/2026-11-26/021_banana_vs_1000_cuts.mp4` (done 13:57) |
 
 Done earlier and scheduled: #010 kiwi, #011 egg, #012 watermelon, #013 green apple, #014 carrot, #015 lemon, #016 avocado (all qc PASS, 69.3 s).
 
@@ -24,11 +25,11 @@ Done earlier and scheduled: #010 kiwi, #011 egg, #012 watermelon, #013 green app
 
 ## Posting schedule (POSTING.md), one a day
 
-27 Nov kiwi, 28 Nov egg, 29 Nov watermelon, 30 Nov apple, 1 Dec carrot, 2 Dec lemon, 3 Dec avocado, 4 Dec cheese. Then I added the new ones the same way: 5 Dec strawberry, 6 Dec peach, then butter and banana as they finish.
+27 Nov kiwi, 28 Nov egg, 29 Nov watermelon, 30 Nov apple, 1 Dec carrot, 2 Dec lemon, 3 Dec avocado, 4 Dec cheese. Then I added the new ones the same way: 5 Dec strawberry, 6 Dec peach, 7 Dec butter, 8 Dec banana.
 
-## Still running (the chain starts each step itself)
+## Still running
 
-1. **#021 banana**: previews started 11:16, then its full render, done around 14:45 if the Mac has power.
+Nothing. The queue is done (strawberry, peach, butter, banana). No more objects are queued.
 
 ## Self-check of the new objects (frame 0 and the cross-section at phone size)
 
@@ -47,7 +48,7 @@ Done earlier and scheduled: #010 kiwi, #011 egg, #012 watermelon, #013 green app
 
 ## Free disk
 
-18 GB.
+19 GB.
 
 ## Skipped
 
