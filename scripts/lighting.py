@@ -110,7 +110,27 @@ def _dim_knife(k):
                         es.default_value *= k
 
 
-def apply(sc, spec, size):
+def knife_shadow_after(frame):
+    """The knife casts no shadow until the given frame (26 Nov 2026, your call): with the light
+    straight above, the knife waiting over the fruit before the first cut threw a hard shadow
+    across it on frame 0 (the cover). From that frame on (the blade reaching the fruit on the
+    first cut) its shadow is on again, for every cut."""
+    for o in bpy.data.objects:
+        if not o.name.startswith("Knife"):
+            continue
+        o.visible_shadow = False
+        o.keyframe_insert("visible_shadow", frame=1)
+        o.visible_shadow = True
+        o.keyframe_insert("visible_shadow", frame=max(2, int(frame)))
+        ad = o.animation_data
+        if ad and ad.action:
+            for fc in getattr(ad.action, "fcurves", []):
+                if fc.data_path == "visible_shadow":
+                    for kp in fc.keyframe_points:
+                        kp.interpolation = "CONSTANT"
+
+
+def apply(sc, spec, size, first_cut=None):
     X, W, H = size
     centre = Vector((0.0, 0.0, H / 2))
     for name in TEMPLATE_LIGHTS:
@@ -146,6 +166,8 @@ def apply(sc, spec, size):
         sc.view_settings.exposure = spec["exposure"]
     if spec.get("knife_dim"):              # the blade is never brighter than the fruit
         _dim_knife(spec["knife_dim"])
+    if spec.get("no_knife_shadow_before_first_cut", True) and first_cut:
+        knife_shadow_after(first_cut - 1)
     if spec.get("haze", 0.0) > 0 and w and w.use_nodes:
         nt = w.node_tree
         out = next(n for n in nt.nodes if n.type == "OUTPUT_WORLD")

@@ -1367,7 +1367,7 @@ def main():
     knife_keys(knife, rounds, size, roundness)
     if recipe.get("lighting"):            # lighting test variants only (26 Nov 2026, lighting.py)
         import lighting
-        lighting.apply(scene, recipe["lighting"], size)
+        lighting.apply(scene, recipe["lighting"], size, first_cut=rounds[0]["cut_list"][0]["frame"])
     hits = knife_contacts(knife, rounds, size, roundness)
 
     # cut log + what the counter shows on every frame
