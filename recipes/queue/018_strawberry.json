@@ -9,16 +9,19 @@
             0.044
         ],
         "roundness": 1.0,
-        "egg": -0.4,
+        "egg": -0.55,
         "dent_mm": 0.4,
         "stem_mm": 5.0,
         "calyx": {
-            "leaves": 7,
-            "reach": 0.55,
-            "twist": 0.3,
-            "leaf_mm": 0.8
+            "leaves": 8,
+            "reach": 0.7,
+            "twist": 0.2,
+            "leaf_mm": 1.0
         },
-        "_about": "strawberry lying on its side: wide calyx shoulders at -X, heart-shaped down to the tip at +X (egg taper -0.4, also the knife's model; tip drawn in a little more, inward only), leafy calyx raised out of the skin, short stem"
+        "_about": "strawberry v2 (26 Nov 2026, your notes): wider shoulders and a pointed tip (egg taper -0.55, also the knife's model; tip pinched in, inward only), 8 long calyx leaves spreading onto the shoulders, short stem",
+        "tip_start": 0.3,
+        "tip_pinch": 0.38,
+        "tip_pow": 1.5
     },
     "rounds": [
         {
@@ -104,23 +107,23 @@
     },
     "sound_profile": "soft",
     "material": {
-        "_about": "Strawberry v1 (26 Nov 2026): glossy red skin with tiny yellow seeds sunk into dimples, a green leafy calyx; inside a pale-pink-to-red gradient with a white core and fine white streaks, juicy.",
+        "_about": "Strawberry v1 (26 Nov 2026): glossy red skin with tiny yellow seeds sunk into dimples, a green leafy calyx; inside a pale-pink-to-red gradient with a white core and fine white streaks, juicy. v2 (26 Nov 2026): no dimple bump (the faceted glassy highlight came from it), softer coat, bigger calyx.",
         "outer": {
             "color": [
                 0.72,
                 0.02,
                 0.03
             ],
-            "roughness": 0.25,
-            "coat": 0.55,
-            "coat_roughness": 0.12,
+            "roughness": 0.3,
+            "coat": 0.5,
+            "coat_roughness": 0.22,
             "specular": 0.5,
             "grain": {
                 "scale_mm": 1.5,
                 "coarse_mm": 6.0,
                 "color_var": 0.04,
                 "coarse_var": 0.02,
-                "bump": 0.22,
+                "bump": 0.06,
                 "pits": 0.2,
                 "pit_depth": 0.0,
                 "pit_color": [
@@ -128,7 +131,7 @@
                     0.7,
                     0.12
                 ],
-                "dents": true,
+                "dents": false,
                 "sparkle": 0.0
             },
             "mottle": {
@@ -139,9 +142,9 @@
             "calyx_x": {
                 "half_x": 0.026,
                 "centre_z": 0.022,
-                "n": 7,
-                "reach": 0.55,
-                "twist": 0.3,
+                "n": 8,
+                "reach": 0.7,
+                "twist": 0.2,
                 "color": [
                     0.1,
                     0.3,
@@ -197,7 +200,7 @@
             "subsurface": 0.25,
             "along_x": 1.0,
             "ring_power": 2,
-            "egg": -0.4,
+            "egg": -0.55,
             "segments": {
                 "count": 16,
                 "membrane": [

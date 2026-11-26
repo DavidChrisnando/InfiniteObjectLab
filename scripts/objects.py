@@ -195,8 +195,9 @@ def _lying_fruit(bm, spec, kind):
             # the -X end (the calyx), plus a short stem.
             import rounds_plan
             f = rounds_plan.egg_taper(max(-1.0, min(1.0, u)), spec.get("egg", -0.4))
-            if u > 0.55:
-                f *= 1 - 0.18 * ((u - 0.55) / 0.45) ** 2
+            t0 = spec.get("tip_start", 0.55)               # v2 (26 Nov): a pointed tip, inward only
+            if u > t0:
+                f *= 1 - spec.get("tip_pinch", 0.18) * ((u - t0) / (1 - t0)) ** spec.get("tip_pow", 2.0)
             y, z = y * f, z * f
             dn = spec.get("dent_mm", 0.4) / 1000 / (H / 2)
             n = math.sin(2.4 * u + 1.2 * y + 0.5) * math.sin(1.9 * z - 0.8 * u + 1.1)

@@ -79,6 +79,37 @@ def _darken(names, k):
                         bc.default_value = (c[0] * k, c[1] * k, c[2] * k, 1)
 
 
+def _dim_knife(k):
+    """Darken the knife's materials (base colour of its metal and edge) by k, so its reflections are
+    dimmer and the fruit is the brightest thing on screen."""
+    done = set()
+    for o in bpy.data.objects:
+        if not o.name.startswith("Knife"):
+            continue
+        for slot in o.material_slots:
+            m = slot.material
+            if not m or m.name in done or not m.use_nodes:
+                continue
+            done.add(m.name)
+            for n in m.node_tree.nodes:
+                if n.type == "BSDF_PRINCIPLED":
+                    bc = n.inputs["Base Color"]
+                    if bc.is_linked:
+                        mix = m.node_tree.nodes.new("ShaderNodeMix")
+                        mix.data_type = "RGBA"
+                        mix.blend_type = "MULTIPLY"
+                        mix.inputs["Factor"].default_value = 1.0
+                        m.node_tree.links.new(bc.links[0].from_socket, mix.inputs[6])
+                        mix.inputs[7].default_value = (k, k, k, 1)
+                        m.node_tree.links.new(mix.outputs[2], bc)
+                    else:
+                        c = bc.default_value
+                        bc.default_value = (c[0] * k, c[1] * k, c[2] * k, 1)
+                    es = n.inputs.get("Emission Strength")
+                    if es is not None and not es.is_linked:
+                        es.default_value *= k
+
+
 def apply(sc, spec, size):
     X, W, H = size
     centre = Vector((0.0, 0.0, H / 2))
@@ -110,6 +141,10 @@ def apply(sc, spec, size):
                size=0.3, color=_kelvin(spec.get("kelvin", 6000)))
     w = _world(sc, spec.get("world", 0.01))
     _darken(("Board", "Backdrop"), spec.get("darken", 0.45))
+    if "exposure" in spec:                 # standard spot (26 Nov 2026): +0.3 EV so the pool keeps detail
+        sc.view_settings.exposure = spec["exposure"]
+    if spec.get("knife_dim"):              # the blade is never brighter than the fruit
+        _dim_knife(spec["knife_dim"])
     if spec.get("haze", 0.0) > 0 and w and w.use_nodes:
         nt = w.node_tree
         out = next(n for n in nt.nodes if n.type == "OUTPUT_WORLD")
