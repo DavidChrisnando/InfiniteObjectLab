@@ -1,0 +1,323 @@
+{
+    "test_number": 18,
+    "title": "Strawberry vs 1,000 Cuts (v2c, standard lighting test)",
+    "object": {
+        "shape": "strawberry",
+        "size": [
+            0.052,
+            0.046,
+            0.044
+        ],
+        "roundness": 1.0,
+        "egg": 0.45,
+        "dent_mm": 0.4,
+        "stem_mm": 5.0,
+        "calyx": {
+            "leaves": 8,
+            "reach": 0.55,
+            "twist": 0.2,
+            "leaf_mm": 1.0,
+            "geo": true,
+            "width": 0.36,
+            "curl_mm": 1.8,
+            "base_mm": 0.12,
+            "thick_mm": 0.3
+        },
+        "_about": "strawberry v2 (26 Nov 2026, your notes): wider shoulders and a pointed tip (egg taper -0.55, also the knife's model; tip pinched in, inward only), 8 long calyx leaves spreading onto the shoulders, short stem; v2b: turned round (flip) so the calyx is at +X, facing the camera; v2c: rounder shoulders, softer tip (egg 0.45, tip pinch 0.25), calyx as 8 real leaf solids curling off the skin",
+        "tip_start": 0.4,
+        "tip_pinch": 0.25,
+        "tip_pow": 2.0,
+        "flip": true
+    },
+    "rounds": [
+        {
+            "cuts": 10,
+            "seconds": 6,
+            "collapse_s": 1.4,
+            "hold_s": 0.6,
+            "look": "cubes",
+            "tip": "gentle",
+            "friction": 4.0,
+            "angular_damping": 0.97,
+            "substeps": 20
+        },
+        {
+            "cuts": 25,
+            "seconds": 9.5,
+            "collapse_s": 1.5,
+            "hold_s": 0.8,
+            "look": "cubes",
+            "friction": 3.0,
+            "sim_cube_m": 0.25,
+            "angular_damping": 0.95,
+            "substeps": 40
+        },
+        {
+            "cuts": 50,
+            "seconds": 12,
+            "collapse_s": 1.5,
+            "hold_s": 0.8,
+            "look": "small_cubes",
+            "tip": "gentle",
+            "friction": 3.0,
+            "sim_cube_m": 0.25,
+            "angular_damping": 0.95,
+            "substeps": 40
+        },
+        {
+            "cuts": 100,
+            "seconds": 12,
+            "collapse_s": 1.5,
+            "hold_s": 0.8,
+            "look": "tiny_cubes",
+            "tip": "gentle",
+            "friction": 3.0,
+            "sim_cube_m": 0.25,
+            "angular_damping": 0.95,
+            "substeps": 20
+        },
+        {
+            "cuts": 250,
+            "seconds": 13.5,
+            "collapse_s": 1.5,
+            "hold_s": 0.8,
+            "look": "grains"
+        },
+        {
+            "cuts": 1000,
+            "seconds": 17,
+            "collapse_s": 1.6,
+            "hold_s": 2.0,
+            "look": "powder"
+        }
+    ],
+    "camera": {
+        "yaw_deg": 12,
+        "elevation_deg": 45,
+        "width_cm": 8.5,
+        "aim_z_cm": 2.1,
+        "aim_x_cm": 0.0,
+        "pull_back": {
+            "to_width_cm": 15.0,
+            "frames": [
+                30,
+                100
+            ],
+            "to_aim_x_cm": 0.7
+        },
+        "knife_start": {
+            "tilt_deg": -45,
+            "yaw_deg": 40,
+            "lift_cm": 0.8
+        }
+    },
+    "sound_profile": "soft",
+    "material": {
+        "_about": "Strawberry v1 (26 Nov 2026): glossy red skin with tiny yellow seeds sunk into dimples, a green leafy calyx; inside a pale-pink-to-red gradient with a white core and fine white streaks, juicy. v2 (26 Nov 2026): no dimple bump (the faceted glassy highlight came from it), softer coat, bigger calyx. v2c (26 Nov 2026): roughness 0.35, deeper red with a pale pink flush at the calyx and darker toward the tip, seeds as small sunken pits with a tiny yellow seed in each, real 3D calyx leaves.",
+        "outer": {
+            "color": [
+                0.6,
+                0.015,
+                0.025
+            ],
+            "roughness": 0.35,
+            "coat": 0.3,
+            "coat_roughness": 0.3,
+            "specular": 0.4,
+            "grain": {
+                "scale_mm": 1.6,
+                "coarse_mm": 6.0,
+                "color_var": 0.03,
+                "coarse_var": 0.02,
+                "bump": 0.7,
+                "pits": 0.28,
+                "pit_depth": 0.0,
+                "pit_color": [
+                    0.92,
+                    0.72,
+                    0.15
+                ],
+                "dents": false,
+                "sparkle": 0.0,
+                "pit_bump_only": true,
+                "seed_core": true,
+                "pit_shadow": 0.4
+            },
+            "mottle": {
+                "scale_mm": 8.0,
+                "amount": 0.08,
+                "detail": 3
+            },
+            "calyx_x": {
+                "half_x": 0.026,
+                "half_y": 0.023,
+                "half_z": 0.022,
+                "centre_z": 0.022,
+                "egg": 0.45,
+                "geo": true,
+                "thr": 1.004,
+                "end": 1,
+                "n": 8,
+                "reach": 0.55,
+                "twist": 0.2,
+                "disc": 0.05,
+                "color": [
+                    0.12,
+                    0.32,
+                    0.05
+                ],
+                "roughness": 0.55
+            },
+            "spot": [
+                {
+                    "at": [
+                        0.026,
+                        0.0,
+                        0.022
+                    ],
+                    "half": [
+                        0.014,
+                        0.03,
+                        0.03
+                    ],
+                    "color": [
+                        0.85,
+                        0.32,
+                        0.33
+                    ],
+                    "soft": 0.9,
+                    "wobble": 0.1
+                },
+                {
+                    "at": [
+                        -0.026,
+                        0.0,
+                        0.022
+                    ],
+                    "half": [
+                        0.016,
+                        0.03,
+                        0.03
+                    ],
+                    "color": [
+                        0.4,
+                        0.008,
+                        0.015
+                    ],
+                    "soft": 0.9,
+                    "wobble": 0.1
+                }
+            ]
+        },
+        "inside": {
+            "layers": [
+                {
+                    "color": [
+                        0.7,
+                        0.02,
+                        0.03
+                    ],
+                    "until": 0.985
+                },
+                {
+                    "color": [
+                        0.82,
+                        0.06,
+                        0.07
+                    ],
+                    "until": 0.85
+                },
+                {
+                    "color": [
+                        0.95,
+                        0.42,
+                        0.42
+                    ],
+                    "until": 0.55
+                },
+                {
+                    "color": [
+                        0.98,
+                        0.78,
+                        0.76
+                    ],
+                    "until": 0.28
+                },
+                {
+                    "color": [
+                        0.98,
+                        0.94,
+                        0.9
+                    ]
+                }
+            ],
+            "blend": "linear",
+            "roughness": 0.3,
+            "subsurface": 0.25,
+            "along_x": 1.0,
+            "ring_power": 2,
+            "egg": 0.45,
+            "segments": {
+                "count": 16,
+                "membrane": [
+                    0.98,
+                    0.68,
+                    0.68
+                ],
+                "membrane_w": 0.015,
+                "core": 0.0,
+                "until": 0.82,
+                "vesicle_mm": 1.0,
+                "vesicle_light": 0.0,
+                "jelly": {
+                    "subsurface": 0.35,
+                    "gloss": 0.1
+                }
+            }
+        },
+        "powder_colors": [
+            [
+                0.85,
+                0.12,
+                0.14
+            ],
+            [
+                0.98,
+                0.72,
+                0.7
+            ],
+            [
+                0.95,
+                0.82,
+                0.25
+            ]
+        ],
+        "powder_look": {
+            "sheen": 0.1,
+            "shares": [
+                0.65,
+                0.3,
+                0.05
+            ],
+            "glint_rough": 0.5
+        }
+    },
+    "recipe_note": "Sphere family: strawberry. New physics (new shape).",
+    "lighting": {
+        "style": "spot",
+        "tilt_deg": 0,
+        "energy": 30.0,
+        "pool": 2.03,
+        "blend": 0.4,
+        "kelvin": 6000,
+        "world": 0.012,
+        "darken": 0.45,
+        "rim": 0.12,
+        "exposure": 0.3,
+        "knife_dim": 0.65,
+        "_about": "standard lighting from 26 Nov 2026 (your pick: A + B's rim, 35% wider softer pool, +0.3 EV, knife 35% dimmer, no haze); pool sized to the screen (radius = 0.731 x the frame-0 camera width), matched to the approved 012 watermelon frame 0",
+        "darken_backdrop": 0.22,
+        "no_knife_shadow_before_first_cut": true,
+        "pool_screen": 0.7312
+    }
+}

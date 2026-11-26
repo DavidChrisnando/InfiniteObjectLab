@@ -107,6 +107,9 @@ def add_grain(mat, g):
     shade = M("MULTIPLY", mrange(sf.outputs[0], 0, 1, 1 - var, 1 + var), mrange(sc.outputs[0], 0, 1, 1 - cvar, 1 + cvar))
     shade = M("MULTIPLY", shade, M("SUBTRACT", 1.0, M("MULTIPLY", pits, g.get("pit_depth", 0.6))))
     pit_col = g.get("pit_color")      # strawberry (26 Nov 2026): the pits hold coloured seeds
+    if g.get("seed_core"):
+        # v2c: a dark sunken ring round a tiny seed in the middle of each pit
+        shade = M("MULTIPLY", shade, M("SUBTRACT", 1.0, M("MULTIPLY", pits, g.get("pit_shadow", 0.35))))
     mul = nt.nodes.new("ShaderNodeMix")
     mul.data_type = "RGBA"
     mul.blend_type = "MULTIPLY"
@@ -123,13 +126,17 @@ def add_grain(mat, g):
         sm.data_type = "RGBA"
         nt.links.new(mul.outputs[2], sm.inputs[6])
         sm.inputs[7].default_value = (*pit_col, 1)
-        nt.links.new(M("MINIMUM", 1.0, M("MULTIPLY", pits, 1.6)), sm.inputs["Factor"])
+        fac = (M("MINIMUM", 1.0, M("MAXIMUM", 0.0, M("MULTIPLY", M("SUBTRACT", pits, 0.55), 4.0)))
+               if g.get("seed_core") else M("MINIMUM", 1.0, M("MULTIPLY", pits, 1.6)))
+        nt.links.new(fac, sm.inputs["Factor"])
         nt.links.new(sm.outputs[2], b.inputs["Base Color"])
     else:
         nt.links.new(mul.outputs[2], b.inputs["Base Color"])
     # feel: little domes at both sizes, holes sunk in
     height = M("SUBTRACT", M("ADD", M("MULTIPLY", vf.outputs["Distance"], 0.6), M("MULTIPLY", vc.outputs["Distance"], 0.5)),
                M("MULTIPLY", pits, 0.9))
+    if g.get("pit_bump_only"):         # v2c: only the pits are sunk; the skin between them stays smooth
+        height = M("MULTIPLY", -1.0, M("MINIMUM", 1.0, M("MULTIPLY", pits, 1.5)))
     bump = nt.nodes.new("ShaderNodeBump")
     bump.inputs["Strength"].default_value = g.get("bump", 0.6)
     bump.inputs["Distance"].default_value = 0.8 / scale
@@ -582,6 +589,18 @@ def add_calyx_x(mat, g):
     # (mirroring x keeps phi: the leaf pattern is the same round the axis)
     tip = M("MULTIPLY", g.get("reach", 0.38), M("POWER", lobe, 0.5))
     leaf = M("MAXIMUM", M("LESS_THAN", u1, tip), M("LESS_THAN", u1, g.get("disc", 0.07)))
+    if g.get("geo"):
+        # v2c: the leaves are real geometry standing off the skin, so a point is leaf where it lies
+        # outside the body's model (the egg taper), plus the small end disc and the stem
+        import rounds_plan
+        k = g["egg"]
+        m = rounds_plan.egg_m(k)
+        u = M("DIVIDE", sep.outputs["X"], g["half_x"])
+        f = M("DIVIDE", M("ADD", 1.0, M("MULTIPLY", M("MINIMUM", M("MAXIMUM", u, -1.0), 1.0), k)), m)
+        yy = M("DIVIDE", sep.outputs["Y"], M("MULTIPLY", f, g["half_y"]))
+        zz = M("DIVIDE", M("SUBTRACT", sep.outputs["Z"], g["centre_z"]), M("MULTIPLY", f, g["half_z"]))
+        rho = M("SQRT", M("ADD", M("ADD", M("MULTIPLY", u, u), M("MULTIPLY", yy, yy)), M("MULTIPLY", zz, zz)))
+        leaf = M("MAXIMUM", M("GREATER_THAN", rho, g.get("thr", 1.004)), M("LESS_THAN", u1, g.get("disc", 0.07)))
     mix = nt.nodes.new("ShaderNodeMix")
     mix.data_type = "RGBA"
     if b.inputs["Base Color"].is_linked:

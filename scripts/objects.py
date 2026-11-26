@@ -211,7 +211,7 @@ def _lying_fruit(bm, spec, kind):
             lobe = (0.5 + 0.5 * math.cos(cx.get("leaves", 7) * phi + cx.get("twist", 0.3))) ** 3
             tip = cx.get("reach", 0.38) * lobe ** 0.5
             u1 = 1 + u
-            if u1 < tip or u1 < 0.07:
+            if (u1 < tip or u1 < 0.07) and not cx.get("geo"):
                 edge = min(1.0, (max(tip, 0.07) - u1) / 0.03)
                 lift = cx.get("leaf_mm", 0.6) / 1000 / (H / 2) * edge
                 y, z = y * (1 + lift), z * (1 + lift)
@@ -331,10 +331,69 @@ def _lying_fruit(bm, spec, kind):
                 x = x + stem * (1 - (r / sr) ** 2) ** 0.5
         v.co = (x * X / 2, y * W / 2, z * H / 2)
         v.co = (x * X / 2, y * W / 2, z * H / 2)
+    if kind == "strawberry" and spec.get("calyx", {}).get("geo"):
+        _strawberry_leaves(bm, spec)
     if kind == "strawberry" and spec.get("flip"):
         for v in bm.verts:
             v.co.x = -v.co.x
         bmesh.ops.reverse_faces(bm, faces=list(bm.faces))
+
+
+def _strawberry_leaves(bm, spec):
+    """Strawberry v2c (26 Nov 2026, your notes): the calyx as real leaves, each a thin closed solid
+    (a top and a bottom sheet joined round the edge), lying on the shoulders round the calyx end
+    (-X before the flip) and curling up off the skin toward its pointed tip."""
+    import math
+    import rounds_plan
+    X, W, H = spec["size"]
+    cx = spec.get("calyx", {})
+    k_build = -spec.get("egg", -0.4) if spec.get("flip") else spec.get("egg", -0.4)
+    n_leaves = cx.get("leaves", 8)
+    reach = cx.get("reach", 0.6)                   # leaf length along the axis (in -1..1 units)
+    wmax = cx.get("width", 0.38)                   # half-width at its widest (radians round the axis)
+    curl = cx.get("curl_mm", 1.6) / 1000
+    base = cx.get("base_mm", 0.12) / 1000
+    thick = cx.get("thick_mm", 0.25) / 1000
+    NS, NW = 16, 7
+
+    def surf(u, phi):
+        f = rounds_plan.egg_taper(max(-1.0, min(1.0, u)), k_build)
+        r = math.sqrt(max(1e-6, 1 - u * u)) * f
+        p = (u * X / 2, r * math.cos(phi) * W / 2, r * math.sin(phi) * H / 2)
+        nrm = (p[0] / (X / 2) ** 2, p[1] / (W / 2 * f) ** 2, p[2] / (H / 2 * f) ** 2)
+        ln = math.sqrt(sum(c * c for c in nrm)) or 1.0
+        return p, tuple(c / ln for c in nrm)
+    for i in range(n_leaves):
+        phi0 = 2 * math.pi * i / n_leaves + cx.get("twist", 0.2)
+        grid = []
+        for a in range(NS + 1):
+            s = a / NS
+            u = -1 + 0.04 + reach * s
+            half = wmax * (math.sin(math.pi * min(1.0, 0.15 + 0.85 * s)) ** 0.7) * (1 - s ** 3) + 0.01
+            row = []
+            for b in range(NW + 1):
+                t = -1 + 2 * b / NW
+                phi = phi0 + half * t + 0.06 * math.sin(3 * s + i)          # a slight sideways wave
+                p, nrm = surf(u, phi)
+                lift = base + curl * s ** 2.2 * (1 - 0.3 * t * t)        # tips (and the middle) curl up
+                bot = tuple(p[j] + nrm[j] * lift for j in range(3))
+                top = tuple(p[j] + nrm[j] * (lift + thick * (1 - 0.7 * abs(t)) * (1 - 0.6 * s)) for j in range(3))
+                row.append((bm.verts.new(bot), bm.verts.new(top)))
+            grid.append(row)
+        faces = []
+        for a in range(NS):
+            for b in range(NW):
+                v00, v01, v11, v10 = grid[a][b], grid[a][b + 1], grid[a + 1][b + 1], grid[a + 1][b]
+                faces.append(bm.faces.new((v00[1], v10[1], v11[1], v01[1])))        # top
+                faces.append(bm.faces.new((v00[0], v01[0], v11[0], v10[0])))        # bottom
+        edges = ([grid[0][b] for b in range(NW + 1)] + [grid[a][NW] for a in range(1, NS + 1)] +
+                 [grid[NS][b] for b in range(NW - 1, -1, -1)] + [grid[a][0] for a in range(NS - 1, 0, -1)])
+        for j in range(len(edges)):
+            (b0, t0), (b1, t1) = edges[j], edges[(j + 1) % len(edges)]
+            faces.append(bm.faces.new((b0, b1, t1, t0)))
+        for fc in faces:
+            fc.smooth = True
+        bmesh.ops.recalc_face_normals(bm, faces=faces)
 
 
 def _cucumber(bm, spec):

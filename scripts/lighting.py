@@ -130,7 +130,7 @@ def knife_shadow_after(frame):
                         kp.interpolation = "CONSTANT"
 
 
-def apply(sc, spec, size, first_cut=None):
+def apply(sc, spec, size, first_cut=None, cam_width_cm=None):
     X, W, H = size
     centre = Vector((0.0, 0.0, H / 2))
     for name in TEMPLATE_LIGHTS:
@@ -151,7 +151,12 @@ def apply(sc, spec, size, first_cut=None):
     ground = Vector((0.0, 0.0, 0.0))
     d = Vector((-math.sin(tilt) * 0.7071, -math.sin(tilt) * 0.7071, math.cos(tilt)))   # from upper left
     loc = ground + d * h
-    pool_r = spec.get("pool", 1.5) * max(X, W) / 2                # the pool's radius on the board
+    if spec.get("pool_screen") and cam_width_cm:
+        # v2c (26 Nov 2026): the pool's radius as a share of the frame-0 camera width, so it looks
+        # the same size on screen for every object (matched to the approved 012 watermelon)
+        pool_r = spec["pool_screen"] * cam_width_cm / 100
+    else:
+        pool_r = spec.get("pool", 1.5) * max(X, W) / 2            # the pool's radius on the board
     half = math.atan(pool_r / h)
     _light(sc, "Spot", "SPOT", tuple(loc), (0.0, 0.0, 0.0), spec.get("energy", 60.0),
            spot_size=2 * half / (1 - 0.5 * spec.get("blend", 0.3)), spot_blend=spec.get("blend", 0.3),
