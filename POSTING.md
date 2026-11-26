@@ -25,6 +25,7 @@ Lengths: #001 and #002 70.3 s, #003 71.2 s, #005 to #007 68.2 s (no end scrape f
 | Thu 11 Dec | #023 Coconut | full video, qc PASS (new lighting) |
 | Fri 12 Dec | #024 Mango | full video, qc PASS (new lighting) |
 | Sat 13 Dec | #025 Sushi roll | full video, qc PASS (new lighting) |
+| Sun 14 Dec | #026 Bread loaf | full video, qc PASS (new lighting) |
 
 **Dropped (26 Nov, your call): #002 kinetic sand is not posted on any platform.** Its video and captions stay below, unused.
 
@@ -852,6 +853,39 @@ What should we cut next? 👇
 Cutting one sushi roll 10, 25, 50, 100, 250, then 1,000 times.
 
 #satisfying #asmr #sushicutting #oddlysatisfying #satisfyingvideos #3danimation #asmrsounds
+
+What should we cut next? 👇
+```
+
+---
+
+## #026 Bread Loaf
+
+- Video: `output/2026-11-27/026_bread_loaf_vs_1000_cuts.mp4` (69.3 s, 47 MB, qc PASS on all 32 checks, 27 Nov 2026; new standard lighting; post 14 Dec)
+- Cover: `output/2026-11-27/026_bread_loaf_vs_1000_cuts_cover.jpg` (frame 0)
+
+**TikTok and Instagram**
+
+```
+1 bread loaf vs 1,000 cuts 🔪 wait for the end
+
+#satisfying #asmr #breadcutting #oddlysatisfying #satisfyingvideos #3danimation #asmrsounds
+
+What should we cut next? 👇
+```
+
+**YouTube title**
+
+```
+1 Bread Loaf vs 1,000 Cuts 🔪 #shorts #satisfying
+```
+
+**YouTube description**
+
+```
+Cutting one bread loaf 10, 25, 50, 100, 250, then 1,000 times.
+
+#satisfying #asmr #breadcutting #oddlysatisfying #satisfyingvideos #3danimation #asmrsounds
 
 What should we cut next? 👇
 ```

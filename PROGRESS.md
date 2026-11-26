@@ -390,3 +390,4 @@ All from short test clips of the real scene (counters and tag burned in, exactly
 - 27 Nov 2026 (00:47): **#023 coconut done** with the new standard lighting: `output/2026-11-26/023_coconut_vs_1000_cuts.mp4` (69.3 s) + frame-0 cover, qc PASS on all 32 checks.
 - 27 Nov 2026 (03:41): **#024 mango done** with the new standard lighting (screen-sized pool): `output/2026-11-27/024_mango_vs_1000_cuts.mp4` (69.3 s) + frame-0 cover, qc PASS on all 32 checks.
 - 27 Nov 2026 (06:16): **#025 sushi roll done** with the new standard lighting: `output/2026-11-27/025_sushi_roll_vs_1000_cuts.mp4` (69.3 s) + frame-0 cover, qc PASS on all 32 checks.
+- 27 Nov 2026 (09:40): **#026 bread loaf done** with the new standard lighting: `output/2026-11-27/026_bread_loaf_vs_1000_cuts.mp4` (69.3 s) + frame-0 cover, qc PASS on all 32 checks.
