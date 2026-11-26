@@ -601,6 +601,11 @@ def add_calyx_x(mat, g):
         zz = M("DIVIDE", M("SUBTRACT", sep.outputs["Z"], g["centre_z"]), M("MULTIPLY", f, g["half_z"]))
         rho = M("SQRT", M("ADD", M("ADD", M("MULTIPLY", u, u), M("MULTIPLY", yy, yy)), M("MULTIPLY", zz, zz)))
         leaf = M("MAXIMUM", M("GREATER_THAN", rho, g.get("thr", 1.004)), M("LESS_THAN", u1, g.get("disc", 0.07)))
+        # no seed pits on the leaves: the skin's bump (grain) is faded out where it is leaf
+        for n in list(nt.nodes):
+            if n.type == "BUMP" and not n.inputs["Strength"].is_linked:
+                st = n.inputs["Strength"].default_value
+                nt.links.new(M("MULTIPLY", st, M("SUBTRACT", 1.0, leaf)), n.inputs["Strength"])
     mix = nt.nodes.new("ShaderNodeMix")
     mix.data_type = "RGBA"
     if b.inputs["Base Color"].is_linked:
