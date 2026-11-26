@@ -16,6 +16,7 @@ Claude never posts. One render at a time.
 | #017 Swiss cheese | **PASS**, 32 checks | `output/2026-11-26/017_swiss_cheese_vs_1000_cuts.mp4` |
 | #018 Strawberry | **PASS**, 32 checks | `output/2026-11-26/018_strawberry_vs_1000_cuts.mp4` |
 | #019 Peach | **PASS**, 32 checks | `output/2026-11-26/019_peach_vs_1000_cuts.mp4` |
+| #020 Butter block | **PASS**, 32 checks | `output/2026-11-26/020_butter_vs_1000_cuts.mp4` (done 11:16) |
 
 Done earlier and scheduled: #010 kiwi, #011 egg, #012 watermelon, #013 green apple, #014 carrot, #015 lemon, #016 avocado (all qc PASS, 69.3 s).
 
@@ -27,8 +28,7 @@ Done earlier and scheduled: #010 kiwi, #011 egg, #012 watermelon, #013 green app
 
 ## Still running (the chain starts each step itself)
 
-1. **#020 butter**: full render, started 09:09, at frame 1,101 of 2,078 at 10:12, done around 11:25. The previews passed the self-check: physics from the cache, knife checks pass, piles in frame.
-2. **#021 banana**: previews, then its full render, done around 14:45.
+1. **#021 banana**: previews started 11:16, then its full render, done around 14:45 if the Mac has power.
 
 ## Self-check of the new objects (frame 0 and the cross-section at phone size)
 

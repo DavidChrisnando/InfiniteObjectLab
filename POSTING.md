@@ -18,6 +18,7 @@ Lengths: #001 and #002 70.3 s, #003 71.2 s, #005 to #007 68.2 s (no end scrape f
 | Thu 4 Dec | #017 Swiss cheese | full video, qc PASS |
 | Fri 5 Dec | #018 Strawberry | full video, qc PASS (added after your list, one a day) |
 | Sat 6 Dec | #019 Peach | full video, qc PASS |
+| Sun 7 Dec | #020 Butter block | full video, qc PASS |
 
 **Dropped (26 Nov, your call): #002 kinetic sand is not posted on any platform.** Its video and captions stay below, unused.
 
@@ -644,6 +645,39 @@ What should we cut next? 👇
 Cutting one peach 10, 25, 50, 100, 250, then 1,000 times.
 
 #satisfying #asmr #peachcutting #oddlysatisfying #satisfyingvideos #3danimation #asmrsounds
+
+What should we cut next? 👇
+```
+
+---
+
+## #020 Butter Block
+
+- Video: `output/2026-11-26/020_butter_vs_1000_cuts.mp4` (69.3 s, 35 MB, qc PASS on all 32 checks, 26 Nov 2026; post 7 Dec)
+- Cover: `output/2026-11-26/020_butter_vs_1000_cuts_cover.jpg` (frame 0)
+
+**TikTok and Instagram**
+
+```
+1 butter block vs 1,000 cuts 🔪 wait for the end
+
+#satisfying #asmr #buttercutting #oddlysatisfying #satisfyingvideos #3danimation #asmrsounds
+
+What should we cut next? 👇
+```
+
+**YouTube title**
+
+```
+1 Butter Block vs 1,000 Cuts 🔪 #shorts #satisfying
+```
+
+**YouTube description**
+
+```
+Cutting one butter block 10, 25, 50, 100, 250, then 1,000 times.
+
+#satisfying #asmr #buttercutting #oddlysatisfying #satisfyingvideos #3danimation #asmrsounds
 
 What should we cut next? 👇
 ```
