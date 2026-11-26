@@ -161,6 +161,33 @@ def _lying_fruit(bm, spec, kind):
                 x -= spec.get("scar_mm", 0.5) / 1000 / (X / 2) * (1 - (rr / 0.14) ** 2)
             if u < 0 and rr < 0.09:                     # blossom end: a tiny raised point
                 x -= spec.get("nub_mm", 0.8) / 1000 / (X / 2) * (1 - (rr / 0.09) ** 2) ** 2
+        elif kind in ("dragonfruit", "coconut", "mango"):
+            # 26 Nov 2026: round fruit lying on its side, stem end at +X, with the egg taper (also the
+            # knife's model) and gentle inward dents. The dragon fruit also gets leafy scales raised
+            # out of the skin, at the centres listed in the recipe ("scales": [[u, phi], ...]), each
+            # a pointed flap rising toward its tip (pointing to +X, the stem end).
+            import rounds_plan
+            f = rounds_plan.egg_taper(max(-1.0, min(1.0, u)), spec.get("egg", 0.0) or None)
+            y, z = y * f, z * f
+            dn = spec.get("dent_mm", 0.5) / 1000 / (H / 2)
+            n = (math.sin(2.0 * u + 1.6 * y + 0.6) * math.sin(1.5 * z - 1.2 * u + 0.4)
+                 + 0.6 * math.sin(3.2 * y - 2.0 * z + 0.7) * math.sin(2.4 * u + 1.3))
+            k = 1 - dn * (0.5 + 0.5 * max(-1.0, min(1.0, n / 1.2)))
+            x, y, z = x * k, y * k, z * k
+            if kind == "dragonfruit":
+                phi = math.atan2(z, y)
+                rr = (y * y + z * z) ** 0.5
+                lift = 0.0
+                for uc, pc in spec.get("scales", []):
+                    a = u - uc                                    # along the scale, toward its tip
+                    if -0.06 < a < 0.3:
+                        dp = (phi - pc + math.pi) % (2 * math.pi) - math.pi
+                        across = abs(dp) * max(rr, 0.2)
+                        w = 0.16 * (1 - (a + 0.06) / 0.36) ** 0.7 + 0.01   # wide at the base, pointed at the tip
+                        if across < w:
+                            t = (a + 0.06) / 0.36
+                            lift = max(lift, spec.get("scale_mm", 2.0) / 1000 / (H / 2) * t ** 1.3 * (1 - (across / w) ** 2))
+                y, z = y * (1 + lift / max(rr, 0.05)), z * (1 + lift / max(rr, 0.05))
         elif kind == "strawberry":
             # 26 Nov 2026: a strawberry lying on its side, calyx (wide shoulders) at -X, tip at +X.
             # Heart-shaped: the egg taper (also the knife's model) narrows it to the tip; the
@@ -357,9 +384,13 @@ SHAPES = {"rounded_box": _rounded_box, "sphere": _sphere, "chocolate_slab": _cho
           "avocado": lambda bm, spec: _lying_fruit(bm, spec, "avocado"),
           "strawberry": lambda bm, spec: _lying_fruit(bm, spec, "strawberry"),
           "peach": lambda bm, spec: _lying_fruit(bm, spec, "peach"),
-          "banana": _cucumber}
-MESH_SHAPES = {"chocolate_slab", "lime", "onion", "tomato", "cucumber", "egg", "kiwi", "apple", "carrot", "avocado", "strawberry", "peach", "banana"}   # modelled shapes, not a formula
-SMOOTH_MESH_SHAPES = {"lime", "onion", "tomato", "cucumber", "egg", "kiwi", "apple", "carrot", "avocado", "strawberry", "peach", "banana"}   # organic: smooth skin, normals from the whole object
+          "banana": _cucumber,
+          "sushi": _cucumber,
+          "dragonfruit": lambda bm, spec: _lying_fruit(bm, spec, "dragonfruit"),
+          "coconut": lambda bm, spec: _lying_fruit(bm, spec, "coconut"),
+          "mango": lambda bm, spec: _lying_fruit(bm, spec, "mango")}
+MESH_SHAPES = {"chocolate_slab", "lime", "onion", "tomato", "cucumber", "egg", "kiwi", "apple", "carrot", "avocado", "strawberry", "peach", "banana", "sushi", "dragonfruit", "coconut", "mango"}   # modelled shapes, not a formula
+SMOOTH_MESH_SHAPES = {"lime", "onion", "tomato", "cucumber", "egg", "kiwi", "apple", "carrot", "avocado", "strawberry", "peach", "banana", "sushi", "dragonfruit", "coconut", "mango"}   # organic: smooth skin, normals from the whole object
 
 
 def build(spec, name="Subject"):

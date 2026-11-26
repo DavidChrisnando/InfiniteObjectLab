@@ -1,0 +1,218 @@
+{
+    "test_number": 26,
+    "title": "Bread Loaf vs 1,000 Cuts",
+    "object": {
+        "shape": "rounded_box",
+        "size": [
+            0.09,
+            0.058,
+            0.045
+        ],
+        "roundness": 0.45
+    },
+    "rounds": [
+        {
+            "cuts": 10,
+            "seconds": 6,
+            "collapse_s": 1.4,
+            "hold_s": 0.6,
+            "look": "cubes"
+        },
+        {
+            "cuts": 25,
+            "seconds": 9.5,
+            "collapse_s": 1.5,
+            "hold_s": 0.8,
+            "look": "cubes",
+            "friction": 3.0,
+            "sim_cube_m": 0.25,
+            "angular_damping": 0.95,
+            "substeps": 40
+        },
+        {
+            "cuts": 50,
+            "seconds": 12,
+            "collapse_s": 1.5,
+            "hold_s": 0.8,
+            "look": "small_cubes",
+            "tip": "gentle",
+            "friction": 3.0,
+            "sim_cube_m": 0.25,
+            "angular_damping": 0.95,
+            "substeps": 40
+        },
+        {
+            "cuts": 100,
+            "seconds": 12,
+            "collapse_s": 1.5,
+            "hold_s": 0.8,
+            "look": "tiny_cubes",
+            "tip": "gentle",
+            "friction": 3.0,
+            "sim_cube_m": 0.25,
+            "angular_damping": 0.95,
+            "substeps": 20
+        },
+        {
+            "cuts": 250,
+            "seconds": 13.5,
+            "collapse_s": 1.5,
+            "hold_s": 0.8,
+            "look": "grains"
+        },
+        {
+            "cuts": 1000,
+            "seconds": 17,
+            "collapse_s": 1.6,
+            "hold_s": 2.0,
+            "look": "powder"
+        }
+    ],
+    "camera": {
+        "yaw_deg": 12,
+        "elevation_deg": 45,
+        "width_cm": 20,
+        "aim_z_cm": 1.2,
+        "aim_x_cm": 1.5
+    },
+    "sound_profile": "soft",
+    "material": {
+        "_about": "Bread loaf v1 (26 Nov 2026): a soft domed block, golden-brown crust, darker on top, with a pale scored slash along the top; inside a thin crust and a soft cream crumb with irregular air holes.",
+        "outer": {
+            "color": [
+                0.62,
+                0.34,
+                0.1
+            ],
+            "roughness": 0.62,
+            "coat": 0.0,
+            "specular": 0.3,
+            "grain": {
+                "scale_mm": 1.0,
+                "coarse_mm": 3.0,
+                "color_var": 0.08,
+                "coarse_var": 0.1,
+                "bump": 0.6,
+                "pits": 0.05,
+                "pit_depth": 0.4,
+                "sparkle": 0.0
+            },
+            "mottle": {
+                "scale_mm": 10.0,
+                "amount": 0.15,
+                "detail": 4
+            },
+            "spot": [
+                {
+                    "at": [
+                        0.0,
+                        0.0,
+                        0.045
+                    ],
+                    "half": [
+                        0.05,
+                        0.032,
+                        0.016
+                    ],
+                    "color": [
+                        0.42,
+                        0.2,
+                        0.06
+                    ],
+                    "soft": 0.8,
+                    "wobble": 0.2
+                },
+                {
+                    "at": [
+                        0.0,
+                        0.0,
+                        0.045
+                    ],
+                    "half": [
+                        0.04,
+                        0.0045,
+                        0.006
+                    ],
+                    "color": [
+                        0.86,
+                        0.68,
+                        0.42
+                    ],
+                    "soft": 0.4,
+                    "wobble": 0.15,
+                    "roughness": 0.8,
+                    "crumb": {
+                        "mm": 0.8,
+                        "bump": 0.6,
+                        "var": 0.1
+                    }
+                }
+            ]
+        },
+        "inside": {
+            "layers": [
+                {
+                    "color": [
+                        0.5,
+                        0.26,
+                        0.07
+                    ],
+                    "until": 0.94
+                },
+                {
+                    "color": [
+                        0.93,
+                        0.84,
+                        0.62
+                    ]
+                }
+            ],
+            "roughness": 0.75,
+            "ring_power": 4,
+            "grain": {
+                "scale_mm": 0.6,
+                "coarse_mm": 1.5,
+                "color_var": 0.05,
+                "coarse_var": 0.05,
+                "bump": 0.4,
+                "pits": 0.05,
+                "pit_depth": 0.3
+            },
+            "holes": {
+                "spacing_mm": 4.0,
+                "r_min": 0.12,
+                "r_max": 0.42,
+                "share": 0.6,
+                "dark": 0.35,
+                "bump": 0.6
+            }
+        },
+        "powder_colors": [
+            [
+                0.93,
+                0.84,
+                0.62
+            ],
+            [
+                0.62,
+                0.34,
+                0.1
+            ],
+            [
+                0.42,
+                0.2,
+                0.06
+            ]
+        ],
+        "powder_look": {
+            "sheen": 0.05,
+            "shares": [
+                0.75,
+                0.18,
+                0.07
+            ],
+            "glint_rough": 0.5
+        }
+    },
+    "recipe_note": "Slab family: bread loaf, a domed rounded box. New physics (new shape)."
+}
