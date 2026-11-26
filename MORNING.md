@@ -1,4 +1,4 @@
-# Report: 26 Nov 2026 (10:00, updated 14:00: the whole queue is done)
+# Report: 26 Nov 2026 (updated 15:53)
 
 Claude never posts. One render at a time.
 
@@ -27,9 +27,16 @@ Done earlier and scheduled: #010 kiwi, #011 egg, #012 watermelon, #013 green app
 
 27 Nov kiwi, 28 Nov egg, 29 Nov watermelon, 30 Nov apple, 1 Dec carrot, 2 Dec lemon, 3 Dec avocado, 4 Dec cheese. Then I added the new ones the same way: 5 Dec strawberry, 6 Dec peach, 7 Dec butter, 8 Dec banana.
 
-## Still running
+## Still running (the chain starts each step itself, one at a time)
 
-Nothing. The queue is done (strawberry, peach, butter, banana). No more objects are queued.
+New queue, one a day after the orange on 9 Dec: **#022 dragon fruit** (previews started 15:52), **#023 coconut**, **#024 mango**, **#025 sushi roll**, **#026 bread loaf**, **#027 layer cake** (new layer-stack family, being built). About 3¼ hours each, so roughly 20 hours in all.
+
+Self-check of #022 to #026 (frame 0 and the cross-section at phone size):
+- **Dragon fruit:** 2 fixes (big raised scales with long green tips instead of dots; denser fine seeds). The cut shows white flesh packed with tiny black seeds.
+- **Coconut:** 2 fixes (a dark brown, hairy fibrous shell instead of tan). The cut shows a thin dark shell, thick white flesh and a hollow-looking centre.
+- **Mango:** passed first time. A green, red and yellow satin blush; deep orange translucent flesh; a big flat pale seed.
+- **Sushi roll:** 1 fix (near-black papery nori; rice and fillings show on the ends). The cut shows rice grains, salmon, cucumber and avocado.
+- **Bread loaf:** 2 fixes (warm cream crumb, clearer scored slash). A golden-brown crust, with air holes in the crumb.
 
 ## Self-check of the new objects (frame 0 and the cross-section at phone size)
 
@@ -43,7 +50,7 @@ Nothing. The queue is done (strawberry, peach, butter, banana). No more objects 
 - 26 Nov, 02:03: back on the charger at 5%, just before the battery ran out. It hasn't slept since and has been on AC power all morning.
 - 26 Nov, 10:46: on battery again (100%) near the end of the butter render. That's enough for the butter, but not for the banana after it (about 3.5 hours).
 - 26 Nov, 11:40: back on the charger (81%).
-- 26 Nov, 13:34: on battery again (100%) during the banana render. That's enough to finish it.
+- 26 Nov, 13:34: on battery again (100%) during the banana render. **Still on battery at 15:52, when the new chain started: please plug in the charger.**
 - The cheese render was paused three times on request (frames 498, 604 and 682) for the mascot renders, and resumed each time.
 
 ## Free disk
@@ -56,6 +63,4 @@ Nothing.
 
 ## What I need you to decide
 
-1. **#007 orange and #008 tomato** are done (qc PASS) but not in the new schedule. Post them, schedule them later, or drop them?
-2. **#006 lime on Instagram and TikTok:** still to post, or done with it?
-3. **Banana curve:** keep the gentle curve, or try a stronger bend? A stronger bend needs work on the knife's model of the object first.
+1. Nothing right now. Please keep the Mac on the charger.
