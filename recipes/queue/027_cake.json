@@ -100,66 +100,66 @@
         "_about": "Layer cake v1 (26 Nov 2026): a round chocolate cake, three sponge layers with cream between them (the bands show on the bare sides and on every cut face) and a smooth glossy ganache top; the sponge has a fine crumb.",
         "outer": {
             "color": [
-                0.2,
-                0.09,
-                0.04
+                0.11,
+                0.045,
+                0.02
             ],
             "roughness": 0.7,
             "coat": 0.0,
-            "specular": 0.35,
+            "specular": 0.5,
             "z_bands": [
                 {
-                    "until_z": 0.012,
+                    "until_z": 0.0115,
                     "color": [
-                        0.2,
-                        0.09,
-                        0.04
+                        0.11,
+                        0.045,
+                        0.02
                     ],
-                    "roughness": 0.75
+                    "roughness": 0.78
                 },
                 {
-                    "until_z": 0.016,
+                    "until_z": 0.017,
                     "color": [
-                        0.95,
-                        0.88,
-                        0.72
-                    ],
-                    "roughness": 0.45
-                },
-                {
-                    "until_z": 0.028,
-                    "color": [
-                        0.2,
-                        0.09,
-                        0.04
-                    ],
-                    "roughness": 0.75
-                },
-                {
-                    "until_z": 0.032,
-                    "color": [
-                        0.95,
-                        0.88,
-                        0.72
+                        0.96,
+                        0.9,
+                        0.74
                     ],
                     "roughness": 0.45
                 },
                 {
-                    "until_z": 0.044,
+                    "until_z": 0.0275,
                     "color": [
-                        0.2,
-                        0.09,
-                        0.04
+                        0.11,
+                        0.045,
+                        0.02
                     ],
-                    "roughness": 0.75
+                    "roughness": 0.78
+                },
+                {
+                    "until_z": 0.033,
+                    "color": [
+                        0.96,
+                        0.9,
+                        0.74
+                    ],
+                    "roughness": 0.45
+                },
+                {
+                    "until_z": 0.0435,
+                    "color": [
+                        0.11,
+                        0.045,
+                        0.02
+                    ],
+                    "roughness": 0.78
                 },
                 {
                     "color": [
-                        0.05,
                         0.022,
-                        0.01
+                        0.009,
+                        0.005
                     ],
-                    "roughness": 0.12
+                    "roughness": 0.18
                 }
             ],
             "grain": {
@@ -177,66 +177,66 @@
             "layers": [
                 {
                     "color": [
-                        0.2,
-                        0.09,
-                        0.04
+                        0.11,
+                        0.045,
+                        0.02
                     ]
                 }
             ],
             "roughness": 0.7,
             "z_bands": [
                 {
-                    "until_z": 0.012,
+                    "until_z": 0.0115,
                     "color": [
-                        0.2,
-                        0.09,
-                        0.04
+                        0.11,
+                        0.045,
+                        0.02
                     ],
-                    "roughness": 0.75
+                    "roughness": 0.78
                 },
                 {
-                    "until_z": 0.016,
+                    "until_z": 0.017,
                     "color": [
-                        0.95,
-                        0.88,
-                        0.72
-                    ],
-                    "roughness": 0.45
-                },
-                {
-                    "until_z": 0.028,
-                    "color": [
-                        0.2,
-                        0.09,
-                        0.04
-                    ],
-                    "roughness": 0.75
-                },
-                {
-                    "until_z": 0.032,
-                    "color": [
-                        0.95,
-                        0.88,
-                        0.72
+                        0.96,
+                        0.9,
+                        0.74
                     ],
                     "roughness": 0.45
                 },
                 {
-                    "until_z": 0.044,
+                    "until_z": 0.0275,
                     "color": [
-                        0.2,
-                        0.09,
-                        0.04
+                        0.11,
+                        0.045,
+                        0.02
                     ],
-                    "roughness": 0.75
+                    "roughness": 0.78
+                },
+                {
+                    "until_z": 0.033,
+                    "color": [
+                        0.96,
+                        0.9,
+                        0.74
+                    ],
+                    "roughness": 0.45
+                },
+                {
+                    "until_z": 0.0435,
+                    "color": [
+                        0.11,
+                        0.045,
+                        0.02
+                    ],
+                    "roughness": 0.78
                 },
                 {
                     "color": [
-                        0.05,
                         0.022,
-                        0.01
+                        0.009,
+                        0.005
                     ],
-                    "roughness": 0.12
+                    "roughness": 0.18
                 }
             ],
             "grain": {
@@ -251,19 +251,19 @@
         },
         "powder_colors": [
             [
-                0.2,
-                0.09,
-                0.04
+                0.11,
+                0.045,
+                0.02
             ],
             [
-                0.95,
-                0.88,
-                0.72
+                0.96,
+                0.9,
+                0.74
             ],
             [
-                0.05,
                 0.022,
-                0.01
+                0.009,
+                0.005
             ]
         ],
         "powder_look": {
