@@ -575,9 +575,11 @@ def add_calyx_x(mat, g):
     attr.attribute_name = "rest"
     sep = nt.nodes.new("ShaderNodeSeparateXYZ")
     nt.links.new(attr.outputs["Vector"], sep.inputs[0])
-    u1 = M("ADD", 1.0, M("DIVIDE", sep.outputs["X"], g["half_x"]))       # 0 at the -X end
+    sgn = -1.0 if g.get("end", -1) > 0 else 1.0                          # "end": +1 = the calyx is at +X
+    u1 = M("ADD", 1.0, M("MULTIPLY", sgn, M("DIVIDE", sep.outputs["X"], g["half_x"])))   # 0 at the calyx end
     phi = M("ARCTAN2", M("SUBTRACT", sep.outputs["Z"], g["centre_z"]), sep.outputs["Y"])
     lobe = M("POWER", M("ADD", 0.5, M("MULTIPLY", 0.5, M("COSINE", M("ADD", M("MULTIPLY", phi, g.get("n", 7)), g.get("twist", 0.3))))), 3.0)
+    # (mirroring x keeps phi: the leaf pattern is the same round the axis)
     tip = M("MULTIPLY", g.get("reach", 0.38), M("POWER", lobe, 0.5))
     leaf = M("MAXIMUM", M("LESS_THAN", u1, tip), M("LESS_THAN", u1, g.get("disc", 0.07)))
     mix = nt.nodes.new("ShaderNodeMix")

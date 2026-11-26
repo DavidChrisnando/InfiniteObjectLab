@@ -194,7 +194,10 @@ def _lying_fruit(bm, spec, kind):
             # tip is drawn in a little more (inward only); n leaves raised out of the skin round
             # the -X end (the calyx), plus a short stem.
             import rounds_plan
-            f = rounds_plan.egg_taper(max(-1.0, min(1.0, u)), spec.get("egg", -0.4))
+            # "flip" (v2b): built calyx-at--X as before, then mirrored so the calyx faces the camera
+            # at +X; the recipe's "egg" is then the mirrored (knife model) taper, so build with -egg
+            k_build = -spec.get("egg", -0.4) if spec.get("flip") else spec.get("egg", -0.4)
+            f = rounds_plan.egg_taper(max(-1.0, min(1.0, u)), k_build)
             t0 = spec.get("tip_start", 0.55)               # v2 (26 Nov): a pointed tip, inward only
             if u > t0:
                 f *= 1 - spec.get("tip_pinch", 0.18) * ((u - t0) / (1 - t0)) ** spec.get("tip_pow", 2.0)
@@ -328,6 +331,10 @@ def _lying_fruit(bm, spec, kind):
                 x = x + stem * (1 - (r / sr) ** 2) ** 0.5
         v.co = (x * X / 2, y * W / 2, z * H / 2)
         v.co = (x * X / 2, y * W / 2, z * H / 2)
+    if kind == "strawberry" and spec.get("flip"):
+        for v in bm.verts:
+            v.co.x = -v.co.x
+        bmesh.ops.reverse_faces(bm, faces=list(bm.faces))
 
 
 def _cucumber(bm, spec):

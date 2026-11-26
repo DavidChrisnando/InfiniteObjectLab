@@ -9,7 +9,7 @@
             0.044
         ],
         "roundness": 1.0,
-        "egg": -0.55,
+        "egg": 0.55,
         "dent_mm": 0.4,
         "stem_mm": 5.0,
         "calyx": {
@@ -18,10 +18,11 @@
             "twist": 0.2,
             "leaf_mm": 1.0
         },
-        "_about": "strawberry v2 (26 Nov 2026, your notes): wider shoulders and a pointed tip (egg taper -0.55, also the knife's model; tip pinched in, inward only), 8 long calyx leaves spreading onto the shoulders, short stem",
+        "_about": "strawberry v2 (26 Nov 2026, your notes): wider shoulders and a pointed tip (egg taper -0.55, also the knife's model; tip pinched in, inward only), 8 long calyx leaves spreading onto the shoulders, short stem; v2b: turned round (flip) so the calyx is at +X, facing the camera",
         "tip_start": 0.3,
         "tip_pinch": 0.38,
-        "tip_pow": 1.5
+        "tip_pow": 1.5,
+        "flip": true
     },
     "rounds": [
         {
@@ -150,7 +151,8 @@
                     0.3,
                     0.04
                 ],
-                "roughness": 0.6
+                "roughness": 0.6,
+                "end": 1
             }
         },
         "inside": {
@@ -200,7 +202,7 @@
             "subsurface": 0.25,
             "along_x": 1.0,
             "ring_power": 2,
-            "egg": -0.55,
+            "egg": 0.55,
             "segments": {
                 "count": 16,
                 "membrane": [

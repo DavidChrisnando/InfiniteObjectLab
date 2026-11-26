@@ -140,7 +140,8 @@ def apply(sc, spec, size):
         _light(sc, "TestRim", "AREA", (0.05, 0.4, 0.22), centre, spec.get("energy", 60.0) * spec["rim"] * 0.15,
                size=0.3, color=_kelvin(spec.get("kelvin", 6000)))
     w = _world(sc, spec.get("world", 0.01))
-    _darken(("Board", "Backdrop"), spec.get("darken", 0.45))
+    _darken(("Board",), spec.get("darken", 0.45))
+    _darken(("Backdrop",), spec.get("darken_backdrop", spec.get("darken", 0.45)))   # the wall: just off black
     if "exposure" in spec:                 # standard spot (26 Nov 2026): +0.3 EV so the pool keeps detail
         sc.view_settings.exposure = spec["exposure"]
     if spec.get("knife_dim"):              # the blade is never brighter than the fruit
