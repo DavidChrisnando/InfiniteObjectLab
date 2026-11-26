@@ -20,15 +20,16 @@ Lengths: #001 and #002 70.3 s, #003 71.2 s, #005 to #007 68.2 s (no end scrape f
 | Sat 6 Dec | #019 Peach | full video, qc PASS |
 | Sun 7 Dec | #020 Butter block | full video, qc PASS |
 | Mon 8 Dec | #021 Banana | full video, qc PASS |
+| Tue 9 Dec | #007 Orange v4.1 | full video, qc PASS (re-rendered 25 Nov) |
 
 **Dropped (26 Nov, your call): #002 kinetic sand is not posted on any platform.** Its video and captions stay below, unused.
 
 **Posted so far:**
 - #001 soap, #003 chocolate, #005 onion: all platforms.
-- #006 lime: YouTube (the full 1:09 version, held back from the Shorts feed at first; 4 views on 25 Nov).
+- #006 lime: all platforms (YouTube 24 Nov, the full 1:09 version; Instagram and TikTok by you).
+- #008 tomato: all platforms (YouTube and Instagram 25 Nov; TikTok by you).
 - #009 cucumber: Instagram and TikTok on 25 Nov, YouTube on 26 Nov.
 
-Not in the new schedule: #007 orange and #008 tomato (both done, qc PASS), and #006 lime on Instagram and TikTok.
 
 --- | --- | --- |
 | Tue 25 Nov | #006 Lime | **Instagram and YouTube:** the 49 s short edit `output/2026-11-23/006_lime_vs_1000_cuts_short49.mp4`. **TikTok:** the full 69 s video `006_lime_vs_1000_cuts.mp4` (over 60 s, so it qualifies for Creator Rewards). Same captions and cover for both. |
@@ -191,6 +192,7 @@ What should we cut next? 👇
 ## #006 Lime
 
 - Video: `output/2026-11-23/006_lime_vs_1000_cuts.mp4` (**68.2 s**, 71 MB: re-mixed 24 Nov 2026 with the slice_only flat-cut sound and no end scrape, qc PASS; approved, not posted yet)
+- **Posted:** all platforms (YouTube 24 Nov 2026, Instagram and TikTok by you).
 - Short edit: `output/2026-11-23/006_lime_vs_1000_cuts_short49.mp4` (49.2 s, qc PASS: rounds 1 to 4 sped up, every chop at its original pitch). **Instagram and YouTube get the 49 s version; TikTok gets the full 69 s version** (Creator Rewards needs over 60 s).
 - Cover: `output/2026-11-23/006_lime_vs_1000_cuts_cover.jpg`
 
@@ -258,6 +260,7 @@ What should we cut next? 👇
 ## #008 Tomato
 
 - Video: `output/2026-11-24/008_tomato_vs_1000_cuts.mp4` (69.3 s, 40 MB, qc PASS on all 32 checks, 24 Nov 2026; new ending, slice_only flat cuts; **approved 24 Nov**, post 27 Nov; 25 Nov: object-sound re-mixes tried and reverted, back to the standard sound as rendered, qc PASS, 69.3 s)
+- **Posted:** all platforms (YouTube and Instagram 25 Nov 2026, TikTok by you).
 - Cover: `output/2026-11-24/008_tomato_vs_1000_cuts_cover.jpg`
 
 **TikTok and Instagram**
