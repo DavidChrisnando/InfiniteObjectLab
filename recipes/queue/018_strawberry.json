@@ -21,7 +21,8 @@
             "width": 0.36,
             "curl_mm": 1.8,
             "base_mm": 0.12,
-            "thick_mm": 0.3
+            "thick_mm": 0.3,
+            "skip_below": 0.15
         },
         "_about": "strawberry v2 (26 Nov 2026, your notes): wider shoulders and a pointed tip (egg taper -0.55, also the knife's model; tip pinched in, inward only), 8 long calyx leaves spreading onto the shoulders, short stem; v2b: turned round (flip) so the calyx is at +X, facing the camera; v2c: rounder shoulders, softer tip (egg 0.45, tip pinch 0.25), calyx as 8 real leaf solids curling off the skin",
         "tip_start": 0.4,

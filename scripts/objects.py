@@ -365,6 +365,10 @@ def _strawberry_leaves(bm, spec):
         return p, tuple(c / ln for c in nrm)
     for i in range(n_leaves):
         phi0 = 2 * math.pi * i / n_leaves + cx.get("twist", 0.2)
+        # leaves under the fruit would curl down below it and become its lowest point (the build
+        # grounds an object on its lowest point, so the whole strawberry floated): they are left out
+        if math.sin(phi0) < cx.get("skip_below", -0.25):
+            continue
         grid = []
         for a in range(NS + 1):
             s = a / NS
