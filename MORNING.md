@@ -51,6 +51,7 @@ Self-check of #022 to #026 (frame 0 and the cross-section at phone size):
 - 26 Nov, 10:46: on battery again (100%) near the end of the butter render. That's enough for the butter, but not for the banana after it (about 3.5 hours).
 - 26 Nov, 11:40: back on the charger (81%).
 - 26 Nov, 13:34: on battery again (100%) during the banana render. **Still on battery at 15:52, when the new chain started: please plug in the charger.**
+- 26 Nov, 17:58: battery at 18% during the dragon fruit render (frame 517 of 2,079). The Mac will likely hibernate around 18:25. The render resumes by itself once it's plugged in and woken. **Please plug in the charger and wake the Mac.**
 - The cheese render was paused three times on request (frames 498, 604 and 682) for the mascot renders, and resumed each time.
 
 ## Free disk
