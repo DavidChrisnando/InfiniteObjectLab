@@ -371,3 +371,18 @@ All from Terminal in the project folder (Claude normally runs these):
 - 26 Nov 2026 (11:16): **#020 butter done**: `output/2026-11-26/020_butter_vs_1000_cuts.mp4` (69.3 s) + frame-0 cover, qc PASS on all 32 checks (cached #002 block physics).
 - 26 Nov 2026 (13:57): **#021 banana done**: `output/2026-11-26/021_banana_vs_1000_cuts.mp4` (69.3 s) + frame-0 cover, qc PASS on all 32 checks. The queue is done.
 - 26 Nov 2026 (20:04): **#022 dragon fruit done**: `output/2026-11-26/022_dragon_fruit_vs_1000_cuts.mp4` (69.3 s) + frame-0 cover, qc PASS on all 32 checks. (The first frame took 37 minutes of setup: 18 scale-tip spots in six round materials make the shader slow to compile; then 3.6 s a frame.)
+
+### Lighting and realism tests (26 Nov 2026, 20:05 to 20:08; stills only, no video re-rendered)
+
+All from short test clips of the real scene (counters and tag burned in, exactly as in a video): frame 0 and the round 1 mid-cut frame 110. Test recipes are in `recipes/tests/`; the real recipes are untouched. `scripts/lighting.py` holds the variants (a recipe "lighting" block switches it on).
+
+**Realism v2, strawberry** (`output/previews/realism_v2/strawberry_current_vs_realism_v2.png`): a strong small key light from the upper left, a 20% fill, and a clear coat and specular boost on the skin. **It looks more like a real photo than the current lighting:** directional light with a hard contact shadow gives the strawberry real weight on the board, where the current studio light is flat and toy-like. Drawbacks: the knife's shadow darkens the top of the strawberry in frame 0, and the glossier skin shows its highlight less than hoped. There is no CC0 photoscan or photo texture of a strawberry (none on Poly Haven or ambientCG; Sketchfab CC0 models need an account to download), so the skin is still our own material. Poly Haven does have CC0 scans of an apple, avocado, kiwi, lime, lemon, bananas, pomegranate, croissant, carrot cake and onion; using one needs the knife's shape model fitted to the scan first.
+
+**Spotlight A, B and C** (`output/previews/lighting_spot/watermelon_contact_sheet.png` and `strawberry_contact_sheet.png`; columns: current, A, B, C; top row frame 0, bottom row mid-cut):
+- **A (surgery lamp):** the most dramatic. A cool pool of light on near-black, and the fruit pops. The red flesh stays rich, not crushed.
+- **B (15° angle + rim):** the best on a phone. The angle gives the fruit shape and a highlight on one side, and the faint rim and lifted background separate the silhouette from the black.
+- **C (B + haze):** at this low density the haze barely shows, so it looks the same as B. To make the beam visible it needs a stronger haze; that's a quick test if you want it.
+- **All three:** CUTS and CUBES read clearly; white with mint labels reads even better on dark than on the bright board. Pieces that fly out of the pool go dark, as intended.
+- **The catch for all three:** in frame 0 the knife hovers between the overhead light and the fruit and throws a hard shadow across it, about half the watermelon. Frame 0 is also the cover, so with a spot style I'd move the knife's start pose (or the light) so its shadow misses the fruit. That's a small change.
+
+**My pick for a phone screen:** B, with the frame-0 knife shadow fixed. Current lighting is the most readable but the least striking; realism v2 is the most photographic.
