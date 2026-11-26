@@ -362,6 +362,7 @@ What should we cut next? 👇
 ## #012 Watermelon
 
 - Video: `output/2026-11-24/012_watermelon_vs_1000_cuts.mp4` (69.3 s, 46 MB, qc PASS on all 32 checks, 25 Nov 2026; full-size watermelon (modelled at 1:3.33 with the knife, board and camera); object-sound layer test pending your pick; post 2 Dec)
+- **Re-rendered 26 Nov 2026 with the new standard lighting** (overhead spot on black, rim light, no knife shadow before the first cut): 69.3 s, qc PASS on all 32 checks; the cover is the new frame 0.
 - Cover: `output/2026-11-24/012_watermelon_vs_1000_cuts_cover.jpg` (frame 0)
 
 **TikTok and Instagram**

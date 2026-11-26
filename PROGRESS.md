@@ -386,3 +386,4 @@ All from short test clips of the real scene (counters and tag burned in, exactly
 - **The catch for all three:** in frame 0 the knife hovers between the overhead light and the fruit and throws a hard shadow across it, about half the watermelon. Frame 0 is also the cover, so with a spot style I'd move the knife's start pose (or the light) so its shadow misses the fruit. That's a small change.
 
 **My pick for a phone screen:** B, with the frame-0 knife shadow fixed. Current lighting is the most readable but the least striking; realism v2 is the most photographic.
+- 26 Nov 2026 (23:05): **#012 watermelon re-rendered with the new standard lighting**: `output/2026-11-24/012_watermelon_vs_1000_cuts.mp4` (69.3 s, over 60 s) + new frame-0 cover, qc PASS on all 32 checks; replaced the old one after qc. Check frames: `output/previews/012_watermelon/final_frame0.png`, `final_mid.png`.
