@@ -149,3 +149,31 @@ New grain options: randomness, seed_from, seed_sharp, seed_raise. The full rende
    - First tries: squashing it flat let the mound poke through its skin.
 3. **Overlay:** CUTS, CUBES and the round tracker are composited in the preview video and checked frame by frame.
 4. **Board:** the wood grain is stretched 7× instead of 30×, and the fibres are short and grey (they were 5 cm streaks of coloured noise). It's set per recipe ("board"), so each video can have its own board.
+
+## 28 Nov 2026: v5 strawberry review 3 (your final fix list), then the full render
+
+1. The "requested by" overlay and the requested_by field are gone.
+2. **Cut marks:** the plan has all three directions (lengthwise V, flat H, cross X) from the 10 round on. Horizontal marks on the sides were tested (recipe "flat_cut_marks"). In the 50 round they bunch into contour lines near the bottom, which is busier, so we're keeping vertical-only (your call too). The comparison is in output/previews/018_strawberry_v5/final/.
+3. **Round 1:** 1.5 s. The halves fall over in 7 frames, bounce back up about 14% and wobble out. You hear a chunk collapse, then a settle rattle up to round 2's first cut.
+4. **Activity:**
+   - Flecks of flesh and juice drops fly off the blade with every stroke (14 + 5 per slow stroke, 5 + 2 per fast one).
+   - The strawberry squashes and springs back 1.2% per stroke (0.5% in the fast rounds).
+   - The camera eases 8% closer through each round's cutting, then back out before the last cuts. The first 16% lost the blade at the far end on 20 cut frames.
+5. **250 round:** real cube physics, like the 50 round.
+   - The knife makes 250 cuts, and CUBES counts the 250-cut plan (≈290,000).
+   - On screen are 11,296 cubes of about 1.7 mm, cut on an 80-cut grid.
+   - The top layers go first, with a little bounce (restitution 0.12) and high friction for a mound.
+6. **10K finale:** no slump.
+   - The strawberry stays whole through the cutting (13.7 s), then explodes into 26,000 red dust grains, with 0.5 s of slow motion at the burst.
+   - The grains arc out and rain down onto the mound, weighted so they build its shape.
+   - The hold lasts 2.5 s, and CUBES lands on ≈17.1 BILLION with an 18% scale-bounce.
+   - The knife's stroke flash is off in this round. One stroke cuts up to about 80 planes there, so the flash was a solid white band (seen at the tip in the hold).
+7. **Loop:** the same flight plays backwards in 1.7 s, the dust snaps back into the whole strawberry, and the last 10 frames show round 1's object.
+8. **Timing:** 1.5 / 9 / 18 / 16 / 19.5 s plus a 2 s rewind, 66.0 s in total.
+9. **Sound:**
+   - Each collapse plays its full take and is its round's loudest moment.
+   - The settle rattle runs until the next round's first cut.
+   - The finale has a whoomp, sand falling through the hold, and a reverse whoosh that ends on the seam.
+   - True peak is −1.29 dBTP (limit −1.0).
+   - The only silences left are the pauses between knife passes inside a round, which qc requires.
+- **The preview passed every point and qc**, so the full render started without waiting, as you said: 02:50 on 28 Nov.
