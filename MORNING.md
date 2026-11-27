@@ -1,4 +1,4 @@
-# Report: 26 Nov 2026 (updated 15:53)
+# Report: 26 to 27 Nov 2026 (updated 27 Nov 12:32: the queue is done)
 
 Claude never posts. One render at a time.
 
@@ -28,16 +28,37 @@ Done earlier and scheduled: #010 kiwi, #011 egg, #012 watermelon, #013 green app
 
 27 Nov kiwi, 28 Nov egg, 29 Nov watermelon, 30 Nov apple, 1 Dec carrot, 2 Dec lemon, 3 Dec avocado, 4 Dec cheese. Then I added the new ones the same way: 5 Dec strawberry, 6 Dec peach, 7 Dec butter, 8 Dec banana.
 
-## Still running (the chain starts each step itself, one at a time)
+## Done since the new queue (all qc PASS on all 32 checks, 69.3 s, frame-0 cover, POSTING.md entry)
 
-New queue, one a day after the orange on 9 Dec: **#022 dragon fruit** (previews started 15:52), **#023 coconut**, **#024 mango**, **#025 sushi roll**, **#026 bread loaf**, **#027 layer cake** (new layer-stack family, being built). About 3¼ hours each, so roughly 20 hours in all.
+| Video | Lighting | Path | Posts |
+| --- | --- | --- | --- |
+| #022 Dragon fruit | old studio | `output/2026-11-26/022_dragon_fruit_vs_1000_cuts.mp4` | 10 Dec |
+| #012 Watermelon (re-render) | **new standard** | `output/2026-11-24/012_watermelon_vs_1000_cuts.mp4` | 29 Nov |
+| #023 Coconut | **new standard** | `output/2026-11-26/023_coconut_vs_1000_cuts.mp4` | 11 Dec |
+| #024 Mango | **new standard** | `output/2026-11-27/024_mango_vs_1000_cuts.mp4` | 12 Dec |
+| #025 Sushi roll | **new standard** | `output/2026-11-27/025_sushi_roll_vs_1000_cuts.mp4` | 13 Dec |
+| #026 Bread loaf | **new standard** | `output/2026-11-27/026_bread_loaf_vs_1000_cuts.mp4` | 14 Dec |
+| #027 Layer cake (new layer-stack family) | **new standard** | `output/2026-11-27/027_layer_cake_vs_1000_cuts.mp4` | 15 Dec |
 
-Self-check of #022 to #026 (frame 0 and the cross-section at phone size):
-- **Dragon fruit:** 2 fixes (big raised scales with long green tips instead of dots; denser fine seeds). The cut shows white flesh packed with tiny black seeds.
-- **Coconut:** 2 fixes (a dark brown, hairy fibrous shell instead of tan). The cut shows a thin dark shell, thick white flesh and a hollow-looking centre.
-- **Mango:** passed first time. A green, red and yellow satin blush; deep orange translucent flesh; a big flat pale seed.
-- **Sushi roll:** 1 fix (near-black papery nori; rice and fillings show on the ends). The cut shows rice grains, salmon, cucumber and avocado.
-- **Bread loaf:** 2 fixes (warm cream crumb, clearer scored slash). A golden-brown crust, with air holes in the crumb.
+**New standard lighting:**
+- the overhead spot on black, with a faint rim light
+- a pool sized to the screen
+- +0.3 EV exposure
+- the knife 35% dimmer
+- no knife shadow before the first cut
+
+## Still running
+
+Nothing. The queue is done.
+
+## Waiting for you
+
+- **Strawberry v2c frame 0:** `output/previews/018_strawberry/v2c_newlight_frame0.png`
+  - real 3D calyx leaves, roughness 0.35, a deeper red with a pink flush and a darker tip
+  - seeds as sunken pits, rounder shoulders, a softer tip
+  - since this render, the seed pits no longer show on the leaves (a code fix; it shows in the next render)
+
+  No full re-render until you approve.
 
 ## Self-check of the new objects (frame 0 and the cross-section at phone size)
 
