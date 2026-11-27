@@ -89,7 +89,7 @@
         "pool_screen": 0.7312
     },
     "sound_profile": "soft",
-    "camera_note": "camera: copy from the object's v4 recipe; pull_back frames [55, 100]",
+    "camera_note": "camera: copy from the object's v4 recipe; pull_back frames [28, 100]",
     "requested_by": "",
     "_about": "Template v5 (STRATEGY.md, 28 Nov 2026): 1 / 10 / 50 / 250 / 10,000 cuts, 66 s. Copy this, add object, material and camera."
 }

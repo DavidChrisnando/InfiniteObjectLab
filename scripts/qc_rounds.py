@@ -41,6 +41,8 @@ def _tag_checks(movie, frames_dir, first, last, full):
     strips = fin and fin.sequence_editor and (fin.sequence_editor.strips if hasattr(fin.sequence_editor, "strips")
                                               else fin.sequence_editor.sequences)
     t = strips.get("username_tag") if strips else None
+    import finish as _f
+    V5_TAG_TOP = _f.V5["tag_top_px"]         # v5 moves the tag down under the round tracker
     if t is None:
         out.append(("TAG settings", fin is None,
                     "not checked: the picture was reused (remix)" if fin is None else "no tag in the video"))
@@ -52,7 +54,8 @@ def _tag_checks(movie, frames_dir, first, last, full):
             ("font", os.path.basename(t.font.filepath) == os.path.basename(T["font"])),
             ("size", abs(t.font_size - T["size_px"] * k) < 0.01),
             ("opacity", abs(t.color[3] - T["alpha"]) < 0.01 and tuple(t.color[:3]) == (1, 1, 1)),
-            ("position", abs(t.location[0] - 0.5) < 1e-6 and abs(t.location[1] - (1 - (T["top_px"] - gap) / 1920)) < 1e-6),
+            ("position", abs(t.location[0] - 0.5) < 1e-6 and any(abs(t.location[1] - (1 - (top - gap) / 1920)) < 1e-6
+                                                                for top in (T["top_px"], V5_TAG_TOP))),
             ("shadow", t.use_shadow and abs(t.shadow_color[3] - T["shadow_alpha"]) < 0.01
              and abs(getattr(t, "shadow_angle", math.radians(90)) - math.radians(90)) < 0.01),
             ("whole video", t.frame_final_start == 1 and t.frame_final_end >= last - first + 2),
@@ -152,6 +155,8 @@ def check(out_dir, rounds, rows, hits, frames_dir, first, last, mp4, full, audio
     for row in rows[first - 1:last]:
         rd = next(r for r in rounds if r["round"] == row["round"])
         kc = sum(1 for h in hits if rd["start"] <= h <= row["frame"])
+        if rd.get("loop_start") and row["frame"] >= rd["loop_start"]:
+            kc = 0                      # v5 loop: the object reassembles, CUTS is back to 0 (as on frame 1)
         _, cubes = rounds_plan.counts_at(rd, row["frame"])
         if (row["cuts"], row["cubes"]) != (kc, cubes) or row["cubes_text"] != rounds_plan.cubes_text(cubes):
             wrong.append(row["frame"])

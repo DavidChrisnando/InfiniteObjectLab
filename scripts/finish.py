@@ -233,7 +233,7 @@ def _shadow(t, k):
 # optional "requested by @handle" line under @infiniteobjectlab. Same font (Inter bold) and colours.
 V5 = {
     "tracker_y": 398,          # centre of the tracker row, px from the top
-    "tracker_gap_px": 118,     # between label centres
+    "tracker_gap_px": 134,     # between label centres (118 put "250 · 10K" too close)
     "tracker_size": 40, "tracker_on_size": 48,
     "tracker_off_alpha": 0.55,
     "tag_top_px": 440,         # v5 moves @infiniteobjectlab down under the tracker
@@ -320,8 +320,9 @@ def make_video_counter(frames_dir, first, last, fps, width, height, rows, mp4_pa
         return out
     for key, y, ch in (("cuts_text", L["cuts_y"], 4), ("cubes_text", L["cubes_y"], 6)):
         for n, (a, b, text) in enumerate(runs(key)):
+            size = L["number_size"] * (0.8 if len(text) > 10 else 1.0)    # "≈17.1 BILLION" stays clear of the edges
             t = _text(strips, f"{key}_{n}", text, ch + (n % 2), a, b, 0.5, y,
-                      L["number_size"] * k, WHITE, inter, bold=True)   # Inter: DejaVu's dotted 0 read as "θ"
+                      size * k, WHITE, inter, bold=True)   # Inter: DejaVu's dotted 0 read as "θ"
             _shadow(t, k)
     if overlay:                                       # v5: tracker, requested-by, tag moved down
         _v5_overlay(strips, shown, length, k, overlay)

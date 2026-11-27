@@ -102,7 +102,7 @@
         "pull_back": {
             "to_width_cm": 15.0,
             "frames": [
-                55,
+                28,
                 100
             ],
             "to_aim_x_cm": 0.7
