@@ -56,6 +56,7 @@ Self-check of #022 to #026 (frame 0 and the cross-section at phone size):
 - 26 Nov, 18:10: back on the charger at 11%, before it ran out (no sleep).
 - The cheese render was paused three times on request (frames 498, 604 and 682) for the mascot renders, and resumed each time.
 - 27 Nov, 00:58: on battery again (100%) during the mango previews. Back on the charger by 03:16 (43%, charging).
+- 27 Nov, 11:40: on battery again (100%) during the cake render, the last in the queue.
 
 ## Free disk
 
