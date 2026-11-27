@@ -169,5 +169,6 @@
             "glint_rough": 0.5
         }
     },
-    "recipe_note": "Sphere family (sphere_base.json): lime lying on its side, nubs at both ends."
+    "recipe_note": "Sphere family (sphere_base.json): lime lying on its side, nubs at both ends.",
+    "variant": "v4"
 }

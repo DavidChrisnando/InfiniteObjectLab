@@ -180,5 +180,6 @@
             "glint_rough": 0.8
         }
     },
-    "recipe_note": "Video #003 v4: the v3 chocolate bar (same recipe), rendered with the powder fix (ridge in place, ending scrape into the cone). Physics is the v3 cache."
+    "recipe_note": "Video #003 v4: the v3 chocolate bar (same recipe), rendered with the powder fix (ridge in place, ending scrape into the cone). Physics is the v3 cache.",
+    "variant": "v4"
 }

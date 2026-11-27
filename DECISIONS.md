@@ -109,3 +109,28 @@ v2c approved with two fixes:
 - seeds small, clearly yellow and sitting up in shallow dimples (bump 0.28, seed_raise 0.5); the dark ring is down from 0.4 to 0.1; 22% of cells instead of 28%, spaced more evenly (Voronoi randomness 0.55)
 
 New grain options: randomness, seed_from, seed_sharp, seed_raise. The full render uses the standard lighting.
+
+## 28 Nov 2026: channel strategy v5 (STRATEGY.md)
+
+**Why:** our Shorts stall at about 1k views. Stayed-to-watch is 63–67% and average viewed about 30%, and retention halves in the first 15 s. Past about 100–150 cuts, the rounds all look like the same dust.
+
+**Decided (your brief):**
+- **Template v5:** v4 keeps working, and every v4 plan was checked as unchanged.
+  - The cut happens in frame 0.
+  - Hold, then collapse: CUBES is 0 until the collapse.
+  - Rounds of 1 · 10 · 50 · 250 · 10K over 66 s.
+  - A loop ending that reassembles into frame 0.
+  - A round tracker, an optional "requested by" line and one collapse sound per round.
+- **v5_cubes test variant:** 1 · 5 · 20 · 50 · 100, cubes only, for one video.
+- **Strawberry:** the first v5 pilot with the v2d model, requested by a viewer (handle TBC). The old-template render was stopped at 23:59 on 27 Nov, during its previews. The old 018 MP4 is kept.
+- **Backlog re-cuts:** v4_recut versions of 14 unposted videos, made with ffmpeg, plus a rebuilt soundtrack.
+- **New objects:** v5 only, after the pilot is approved. Food with a surprise inside, Christmas food and viewer requests come first. Each video has one element of its own.
+- **Testing:** every recipe has a "variant" field, and ANALYTICS.md holds the numbers. The decision rule is in STRATEGY.md.
+
+**How v5 is built (my choices):**
+- **The halves (1 cut):** they're animated, not simulated. In the first physics test the round halves rolled out of the pool. Now they part 2.5 mm and lean back 38°, so both cut faces show.
+- **10 and 50 cuts:** every cube is released at once and moves out from the middle, then gravity collapses the heap. The first test spread the cubes into a flat carpet, so the push is now about half as strong.
+- **250 cuts:** the drawn crumble runs in one fast wave from right to left (0.8 s). Every grain is a real tiny cube at the cell size (look "fine_cubes", about 0.56 mm, 4 px).
+- **10,000 cuts:** the object holds its shape while scored, then slumps like kinetic sand (squashed and spread at its foot) into the heap over 2.4 s. CUBES climbs on a log scale to ≈17.1 billion, counted exactly from 3,239 × 3,099 × 3,662 cuts per axis.
+- **The loop:** it plays the slump backwards. The camera eases back in, the last 10 frames show round 1's own object, and the knife drops back in at its frame-1 speed.
+- **Collapse sounds:** ElevenLabs takes in library/sounds/v5 (scripts/gen_sfx.py). The reverse crunch is the slump take played backwards.

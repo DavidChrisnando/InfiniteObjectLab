@@ -269,5 +269,6 @@
         "_about": "standard lighting from 26 Nov 2026 (your pick: A + B's rim, 35% wider softer pool, +0.3 EV, knife 35% dimmer, no haze)",
         "darken_backdrop": 0.22,
         "no_knife_shadow_before_first_cut": true
-    }
+    },
+    "variant": "v4"
 }

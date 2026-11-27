@@ -31,6 +31,12 @@ import sys
 def choose_split(N, X, W, H):
     """Split N cuts into (v, h, c) so the cells are as close to cubes as possible.
     Every pass gets at least one cut."""
+    if N > 2000:
+        # v5's 10,000-cut finale (28 Nov 2026): the search below is N^2; for big N the best split
+        # is simply proportional to the sides (cell = (X + W + H) / (N + 3) on every axis)
+        k = (N + 3) / (X + W + H)
+        c, v = max(1, round(k * X) - 1), max(1, round(k * W) - 1)
+        return v, N - v - c, c
     best = None
     for v in range(1, N - 1):
         for h in range(1, N - v):
@@ -89,6 +95,8 @@ def slab_cell_counts(size, roundness, h, v, c, roundness_x=None, egg=None, round
     ys = [-1 + 2 * i / (v + 1) for i in range(v + 2)]          # in units of the half-size
     zs = [-1 + 2 * j / (h + 1) for j in range(h + 2)]
     nz = 2.0 / roundness_z if roundness_z else n               # layer-stack family: flat top and bottom
+    if (v + 1) * (h + 1) > 2_000_000:
+        return _slab_counts_np(n, nx, nz, ys, zs, c, egg)
     yz = [(_axis_min(ys[i], ys[i + 1], n), _axis_min(zs[j], zs[j + 1], nz))
           for i in range(v + 1) for j in range(h + 1)]
     counts = []
@@ -97,6 +105,30 @@ def slab_cell_counts(size, roundness, h, v, c, roundness_x=None, egg=None, round
         mx = _axis_min(x_lo, x_hi, nx)
         fs = max(egg_taper(x_lo, egg, nx), egg_taper(x_hi, egg, nx)) ** n   # egg: widest point of the slab
         counts.append(sum(1 for my, mz in yz if mx + (my + mz) / fs < 1))
+    return counts
+
+
+def _slab_counts_np(n, nx, nz, ys, zs, c, egg):
+    """slab_cell_counts for very fine grids (v5's 10,000 cuts: about 3,000 x 3,000 cells per slab),
+    exact and the same rule, vectorised: a cell counts when mx + (my + mz) / fs < 1, so per slab it
+    is the number of (my + mz) values below (1 - mx) * fs, found in one sorted array."""
+    import numpy as np
+    ys, zs = np.array(ys), np.array(zs)
+
+    def amin(a, b, e):
+        out = np.minimum(np.abs(a), np.abs(b)) ** e
+        out[(a <= 0) & (b >= 0)] = 0.0
+        return out
+    my = amin(ys[:-1], ys[1:], n)
+    mz = amin(zs[:-1], zs[1:], nz)
+    T = np.sort((my[:, None] + mz[None, :]).ravel())
+    counts = []
+    for k in range(c + 1):
+        x_hi, x_lo = 1 - 2 * k / (c + 1), 1 - 2 * (k + 1) / (c + 1)
+        mx = _axis_min(x_lo, x_hi, nx)
+        fs = max(egg_taper(x_lo, egg, nx), egg_taper(x_hi, egg, nx)) ** n
+        lim = (1 - mx) * fs
+        counts.append(int(np.searchsorted(T, lim, side="left")) if lim > 0 else 0)
     return counts
 
 
@@ -117,6 +149,7 @@ def plan(recipe, fps=30):
     obj = recipe["object"]
     X, W, H = obj["size"]
     rounds_spec = recipe["rounds"]
+    v5 = str(recipe.get("template", "v4")).startswith("v5")
     out, frame = [], 1
     for r, rs in enumerate(rounds_spec, start=1):
         N, D = rs["cuts"], rs["seconds"]
@@ -136,6 +169,8 @@ def plan(recipe, fps=30):
         window = total - collapse - hold - 2 * pause
         mean = window / (N - 1 + 1.35 + 0.35)        # lead-in before the first cut ~1.35 x mean
         lead = max(6, round(1.35 * mean))
+        if rs.get("cut_in_frame0"):            # v5 (28 Nov 2026): the first cut is already happening on frame 1
+            lead = 2
         frames = cut_frames(N, mean, frame + lead, {v: pause, v + h: pause})
         # The knife needs 2 frames per stroke (down, then up and over to the next plane).
         # Cuts closer than that are done in the same stroke as the one before: the fast
@@ -190,18 +225,34 @@ def plan(recipe, fps=30):
             push = round(scrape_s * fps)
             scrape = {"pre": SCRAPE_PRE, "push": push, "post": SCRAPE_POST}
             end = max(end, last + SCRAPE_PRE + push + SCRAPE_POST + hold)
-        elif r == len(rounds_spec):
+        elif r == len(rounds_spec) and not v5:
             end = last + collapse + round(rs.get("end_hold_s", 1.0) * fps)
+        v5_keys = {}
+        if v5:
+            # v5 "hold, then collapse" (STRATEGY.md, 28 Nov 2026): the object keeps its shape through
+            # every cut of the round; one burst a few frames after the last cut (the knife lifting
+            # away) collapses it all at once. CUBES stays 0 until then and counts up over the burst.
+            burst = last + rs.get("burst_delay", 6)
+            nb = max(1, round(rs.get("burst_s", 0.3) * fps))
+            end = max(frame + total - 1, burst + nb + hold)
+            v5_keys = {"burst": burst, "burst_frames": nb, "release": rs.get("release", "burst")}
+            if rs.get("loop_s"):
+                # the loop (62-66 s): the heap reassembles into the whole object and the knife comes
+                # back down into its frame-1 pose, so the last frame leads straight into frame 1
+                v5_keys["loop_start"] = end + 1
+                v5_keys["loop_frames"] = round(rs["loop_s"] * fps)
+                end += v5_keys["loop_frames"]
         out.append({"round": r, "cuts": N, "lengthwise": L, "cross": C, "h": h, "v": v,
                     "cell_mm": [round(dx * 1000, 3), round(dy * 1000, 3), round(dz * 1000, 3)],
                     "start": frame, "end": end, "cut_list": cuts,
                     "collapse_start": last + 2, "collapse_frames": collapse,
-                    "fall_start": frames[L],                 # first cross cut: rows start falling
+                    "fall_start": v5_keys["burst"] if v5 else frames[L],   # rows (v5: everything) start falling
                     "slab_cubes": slabs, "cubes_after_cross": cubes_after,
                     "cubes_final": cubes_after[-1], "mean_interval": round(mean, 2), "pause": pause,
-                    "look": rs.get("look", "cubes"), "scrape": scrape,
+                    "look": rs.get("look", "cubes"), "scrape": scrape, **v5_keys,
                     # falling settings, if the recipe sets any (see rounds.simulate_fall)
-                    **{k: rs[k] for k in ("friction", "tip", "sim_cube_m", "substeps", "angular_damping", "slide_cells") if k in rs}})
+                    **{k: rs[k] for k in ("friction", "tip", "sim_cube_m", "substeps", "angular_damping", "slide_cells",
+                                          "cut_in_frame0") if k in rs}})
         frame = end + 1
     return out
 
@@ -230,9 +281,32 @@ def scrape_ease(u):
     return (1 - math.cos(math.pi * u)) / 2
 
 
+def burst_share(rd, f):
+    """v5: how far the collapse is at frame f (0 before the burst, 1 once it is over)."""
+    if f < rd["burst"]:
+        return 0.0
+    return min(1.0, (f - rd["burst"] + 1) / rd["burst_frames"])
+
+
 def counts_at(rd, f):
     """(CUTS, CUBES) shown at frame f of round rd."""
     cuts = sum(1 for c in rd["cut_list"] if c["frame"] <= f)
+    if "burst" in rd:
+        # v5: CUBES stays 0 while the object holds its shape, then counts up over the collapse
+        # (an exact jump for a few big pieces; a fast climb, on a log scale, for millions/billions)
+        u = burst_share(rd, f)
+        n = rd["cubes_final"]
+        ls = rd.get("loop_start")
+        if ls and f >= ls:
+            # the loop: the heap reassembles, CUTS is back to 0 and CUBES counts back down to 0
+            k = min(1.0, (f - ls + 1) / max(1, rd["loop_frames"] - 10))
+            cuts = 0
+            u = 1 - k
+        if u <= 0:
+            return cuts, 0
+        if u >= 1 or n < 1000:
+            return cuts, n
+        return cuts, int(round(10 ** (u * math.log10(n))))
     crosses = cuts - rd["lengthwise"]
     cubes = rd["cubes_after_cross"][crosses - 1] if crosses > 0 else 0
     return cuts, cubes
@@ -242,6 +316,9 @@ def cubes_text(n):
     """CUBES is exact while small, then shown with the approximately sign."""
     if n < 10000:
         return f"{n:,}"
+    if n >= 1_000_000_000:                 # v5 finale: "≈12.4 BILLION" fits the frame, 12 digits don't
+        b = n / 1e9
+        return f"≈{b:.1f} BILLION" if b < 100 else f"≈{b:,.0f} BILLION"
     digits = int(math.floor(math.log10(n))) + 1
     rounded = int(round(n, -(digits - 2)))         # two significant figures
     return f"≈{rounded:,}"

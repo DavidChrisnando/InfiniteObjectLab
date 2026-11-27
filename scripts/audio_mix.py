@@ -380,6 +380,8 @@ def build(rounds, fps, first_frame, n_frames, seed=4, flat_family=None):
                                 "family": fam, "file": os.path.basename(path), "pitch": round(pitch, 4),
                                 "volume": round(vol, 3), "kind": kind, "chops_per_s": round(cps, 1),
                                 "cuts_per_s": round(cut_cps, 1), "short": m == short, "round": rd["round"]})
+        if "burst" in rd:
+            _v5_collapse(x, rd, lib, rnd, fps, first_frame, n_frames, log)
         sf = rounds_plan.scrape_frames(rd) if SCRAPE in lib else None
         if sf:                                           # the ending scrape: one soft push
             down, done, _ = sf
@@ -395,6 +397,43 @@ def build(rounds, fps, first_frame, n_frames, seed=4, flat_family=None):
                 log["scrape"] = {"frame": down, "time_s": round(s0 / SR, 5), "length_s": round(len(seg) / SR, 3),
                                  "file": os.path.basename(lib[SCRAPE][0]), "round": rd["round"]}
     return x[:int(round(n_frames / fps * SR))], log
+
+
+# v5 (28 Nov 2026): one collapse sound per round, at its burst (library/sounds/v5, scripts/gen_sfx.py),
+# and a quiet reverse crunch as the heap reassembles in the loop. Each take is levelled to the same
+# peak first, then set under the chops.
+V5_GAIN = {"collapse_chunks": 0.55, "collapse_cubes": 0.55, "collapse_fine": 0.50, "slump_sand": 0.60,
+           "reverse_crunch": 0.35}
+
+
+def _v5_family(rd):
+    if rd.get("look") == "powder":
+        return "slump_sand"
+    if rd.get("look") in ("grains", "fine", "fine_cubes"):
+        return "collapse_fine"
+    return "collapse_chunks" if rd["cuts"] <= 10 else "collapse_cubes"
+
+
+def _v5_collapse(x, rd, lib, rnd, fps, first_frame, n_frames, log):
+    events = [(_v5_family(rd), rd["burst"], rd["burst_frames"])]
+    if rd.get("loop_start"):
+        events.append(("reverse_crunch", rd["loop_start"], rd["loop_frames"] - 10))
+    for fam, frame, span in events:
+        if fam not in lib or not (first_frame <= frame < first_frame + n_frames):
+            continue
+        path = rnd.choice(lib[fam])
+        src = load(path)
+        src = src / (np.abs(src).max() or 1.0) * V5_GAIN[fam]
+        n = min(len(src), int((span / fps + 0.8) * SR))
+        seg = src[:n].copy()
+        fo = min(n, int(0.25 * SR))
+        seg[-fo:] *= np.linspace(1, 0, fo) ** 2
+        s0 = round((frame - first_frame) / fps * SR)
+        seg = seg[:len(x) - s0]
+        x[s0:s0 + len(seg)] += seg
+        log.setdefault("v5_sounds", []).append({"family": fam, "frame": frame, "file": os.path.basename(path),
+                                                 "time_s": round(s0 / SR, 4), "length_s": round(len(seg) / SR, 3),
+                                                 "round": rd["round"]})
 
 
 def place(scene, strips, rounds, fps, profile_name, first_frame=1, out_dir=None, n_frames=None, seed=4,

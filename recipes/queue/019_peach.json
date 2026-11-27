@@ -247,5 +247,6 @@
             "glint_rough": 0.5
         }
     },
-    "recipe_note": "Sphere family: peach. New physics (new shape)."
+    "recipe_note": "Sphere family: peach. New physics (new shape).",
+    "variant": "v4"
 }

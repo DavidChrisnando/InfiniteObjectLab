@@ -229,7 +229,62 @@ def _shadow(t, k):
             pass
 
 
-def make_video_counter(frames_dir, first, last, fps, width, height, rows, mp4_path, audio=None):
+# v5 (28 Nov 2026, STRATEGY.md part 1.4 and 1.6): the round tracker under the CUTS number, and an
+# optional "requested by @handle" line under @infiniteobjectlab. Same font (Inter bold) and colours.
+V5 = {
+    "tracker_y": 398,          # centre of the tracker row, px from the top
+    "tracker_gap_px": 118,     # between label centres
+    "tracker_size": 40, "tracker_on_size": 48,
+    "tracker_off_alpha": 0.55,
+    "tag_top_px": 440,         # v5 moves @infiniteobjectlab down under the tracker
+    "requested_top_px": 486, "requested_size_px": 30, "requested_alpha": 0.65,
+}
+
+
+def _v5_overlay(strips, shown, length, k, overlay):
+    inter, _ = _fonts()
+    labels = overlay.get("tracker") or []
+    n = len(labels)
+    if n:
+        y = V5["tracker_y"]
+        xs = [0.5 + (i - (n - 1) / 2) * V5["tracker_gap_px"] / 1080 for i in range(n)]
+        dim = (1.0, 1.0, 1.0, V5["tracker_off_alpha"])
+        ch = 40
+        for i in range(n - 1):                       # the dots between labels never change
+            t = _text(strips, f"trk_dot{i}", "·", ch, 1, length + 1, (xs[i] + xs[i + 1]) / 2, y,
+                      V5["tracker_size"] * k, dim, inter, bold=True)
+            _shadow(t, k)
+        ch += 1
+        runs, start = [], 0
+        for j in range(1, len(shown) + 1):
+            if j == len(shown) or shown[j]["tracker"] != shown[start]["tracker"]:
+                runs.append((start + 1, j + 1, shown[start]["tracker"]))
+                start = j
+        for r, (a, b, cur) in enumerate(runs):
+            for i, lab in enumerate(labels):
+                on = i == cur
+                t = _text(strips, f"trk_{r}_{i}", lab, ch + i + (r % 2) * n, a, b, xs[i], y,
+                          (V5["tracker_on_size"] if on else V5["tracker_size"]) * k, MINT if on else dim, inter,
+                          bold=True)
+                _shadow(t, k)
+    who = (overlay.get("requested_by") or "").strip().lstrip("@")
+    if who:
+        font = bpy.data.fonts.load(TAG["font"], check_existing=True)
+        t = strips.new_effect(name="requested_by", type="TEXT", channel=60, frame_start=1, length=length)
+        t.text = f"requested by @{who}"
+        t.font = font
+        t.font_size = V5["requested_size_px"] * k
+        t.color = (1.0, 1.0, 1.0, V5["requested_alpha"])
+        gap = 13 / 34 * V5["requested_size_px"]
+        t.location = (0.5, 1 - (V5["requested_top_px"] - gap) / 1920)
+        t.alignment_x = t.anchor_x = "CENTER"
+        t.anchor_y = "TOP"
+        t.blend_type = "ALPHA_OVER"
+        t.use_shadow = True
+        t.shadow_color = (0, 0, 0, TAG["shadow_alpha"])
+
+
+def make_video_counter(frames_dir, first, last, fps, width, height, rows, mp4_path, audio=None, overlay=None):
     """Joins the PNG frames and lays the counter over them: CUTS at the top, CUBES at the
     bottom, two big white numbers with mint labels, no box. rows[i] is what frame i+1 shows
     (from the cut log, see rounds.py)."""
@@ -268,7 +323,14 @@ def make_video_counter(frames_dir, first, last, fps, width, height, rows, mp4_pa
             t = _text(strips, f"{key}_{n}", text, ch + (n % 2), a, b, 0.5, y,
                       L["number_size"] * k, WHITE, inter, bold=True)   # Inter: DejaVu's dotted 0 read as "θ"
             _shadow(t, k)
-    _tag(strips, length, k)
+    if overlay:                                       # v5: tracker, requested-by, tag moved down
+        _v5_overlay(strips, shown, length, k, overlay)
+        TAG_TOP = TAG["top_px"]
+        TAG["top_px"] = V5["tag_top_px"]
+        _tag(strips, length, k)
+        TAG["top_px"] = TAG_TOP
+    else:
+        _tag(strips, length, k)
     # sounds from the cut log (audio_mix.py); audio = (rounds, sound profile)
     audio_log = None
     if audio:

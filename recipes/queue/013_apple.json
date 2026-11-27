@@ -262,5 +262,6 @@
             "glint_rough": 0.5
         }
     },
-    "recipe_note": "Sphere family: green apple lying on its side. New physics (new shape)."
+    "recipe_note": "Sphere family: green apple lying on its side. New physics (new shape).",
+    "variant": "v4"
 }

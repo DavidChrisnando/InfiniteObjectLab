@@ -293,5 +293,6 @@
         "darken_backdrop": 0.22,
         "no_knife_shadow_before_first_cut": true,
         "pool_screen": 0.7312
-    }
+    },
+    "variant": "v4"
 }

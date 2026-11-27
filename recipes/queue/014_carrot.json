@@ -198,5 +198,6 @@
             "glint_rough": 0.5
         }
     },
-    "recipe_note": "Cylinder family: carrot. New physics (new shape)."
+    "recipe_note": "Cylinder family: carrot. New physics (new shape).",
+    "variant": "v4"
 }

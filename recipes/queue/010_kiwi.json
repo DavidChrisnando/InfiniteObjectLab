@@ -250,5 +250,6 @@
             "glint_rough": 0.5
         }
     },
-    "recipe_note": "Sphere family: kiwi lying on its side (lime shape with tiny blunt ends). New physics (new shape)."
+    "recipe_note": "Sphere family: kiwi lying on its side (lime shape with tiny blunt ends). New physics (new shape).",
+    "variant": "v4"
 }

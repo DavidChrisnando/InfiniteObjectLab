@@ -180,5 +180,6 @@
             "glint_rough": 0.8
         }
     },
-    "recipe_note": "Video #003 v3: real chocolate bar (slab_base.json, 4 x 8 squares); only object details and material differ from the slab base."
+    "recipe_note": "Video #003 v3: real chocolate bar (slab_base.json, 4 x 8 squares); only object details and material differ from the slab base.",
+    "variant": "v4"
 }

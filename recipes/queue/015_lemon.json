@@ -224,5 +224,6 @@
             ]
         ]
     },
-    "recipe_note": "Sphere family (citrus segment code from the orange): lemon. New physics (new shape)."
+    "recipe_note": "Sphere family (citrus segment code from the orange): lemon. New physics (new shape).",
+    "variant": "v4"
 }

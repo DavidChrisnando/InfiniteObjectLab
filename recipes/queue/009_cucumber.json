@@ -194,5 +194,6 @@
             ],
             "glint_rough": 0.5
         }
-    }
+    },
+    "variant": "v4"
 }

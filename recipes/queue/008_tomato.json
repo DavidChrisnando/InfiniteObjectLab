@@ -217,5 +217,6 @@
             "glint_rough": 0.5
         }
     },
-    "recipe_note": "Sphere family (sphere_base.json): tomato lying on its side, stem at +X. Needs new physics (new shape)."
+    "recipe_note": "Sphere family (sphere_base.json): tomato lying on its side, stem at +X. Needs new physics (new shape).",
+    "variant": "v4"
 }

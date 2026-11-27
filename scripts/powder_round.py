@@ -130,6 +130,19 @@ class PowderRound:
         EPS = 2e-6
         self.xs = [X / 2 - X * k / (C + 1) + EPS for k in range(C + 2)]
         self.cross = [c["frame"] for c in rd["cut_list"] if c["kind"] == "X"]
+        # v5 (28 Nov 2026): "hold, then collapse". The bar keeps its shape (and every cut line)
+        # until the burst; then the freed slabs crumble in one quick wave from right to left
+        # ("wave", the 250 round) or the whole object slumps like kinetic sand ("slump", the finale).
+        self.v5 = "burst" in rd
+        self.slump = self.v5 and rd.get("look") == "powder"
+        if self.v5 and not self.slump:
+            b, nb = rd["burst"], rd["burst_frames"]
+            self.rel = [b + round(nb * (k / max(1, C - 1))) for k in range(C)]
+        elif self.slump:
+            self.rel = [rd["burst"] + rd["burst_frames"]] * C       # (ridge timing; see lam())
+        else:
+            self.rel = self.cross
+        self.loop = (rd["loop_start"], rd["end"]) if rd.get("loop_start") else None
         self.last = rd["cut_list"][-1]["frame"]
         self.look = powder.look_for(rd, recipe)
         self.seed = seed + self.r
@@ -161,6 +174,10 @@ class PowderRound:
         # at most about a third of the object's height, crumbs splayed out to the sides
         self.Wr = W / 2 + 0.35 * max(W, H)
         self.peak = RIDGE_HEIGHT * H
+        if "burst" in rd:
+            # v5: a heap, not a low ridge (the ridge read as a flat speckled sheet in the first test)
+            self.Wr = W / 2 + 0.12 * max(W, H)
+            self.peak = 0.45 * H
         self.kern = min(max(0.003, 0.25 * H), 0.006)       # and spill a little to the right (at most 6 mm:
                                                             # the onion's 1.7 cm ran the ridge out of frame)
         self.sf = rounds_plan.scrape_frames(rd)
@@ -236,7 +253,7 @@ class PowderRound:
         iy = np.clip(np.round((rng.uniform(-0.9, 0.9, n) * self.Wr - self.gy[0]) / step).astype(int), 0, ny - 1)
         xy = np.stack([self.gx[ix], self.gy[iy]], 1)
         gm = powder.powder_material(f"Grains{self.r}", recipe, self.grain, self.look, use_instancer=True)
-        obj = _points_object(f"RidgeGrains{self.r}", g, gm, coll, shape="grain")
+        obj = _points_object(f"RidgeGrains{self.r}", g, gm, coll, shape=self.look.get("grain_shape", "grain"))
         self.surf = (obj, ix, iy, xy, rng.uniform(0, 2 * math.pi, (n, 3)), rng.uniform(0.6, 1.3, n),
                      self._colour(xy, rng), g)
         # loose bits on the board along the ridge's sides, each appearing as its slab lands
@@ -250,10 +267,11 @@ class PowderRound:
         faces = np.array([self.face_x(k) for k in range(1, C + 1)])
         slab = np.array([int(np.argmax(faces <= x)) + 1 if (faces <= x).any() else C for x in lx])
         self.side = {"p": np.stack([lx, ly, np.full(n, lg * 0.45)], 1),
-                     "appear": np.array([self.cross[k - 1] for k in slab]) + LAND,
+                     "appear": np.array([self.rel[k - 1] for k in slab]) + LAND,
                      "rot": rng.uniform(0, 2 * math.pi, (n, 3)), "sc": rng.uniform(0.6, 1.2, n),
                      "gcol": self._colour(lx, rng)}
-        self.side_obj = _points_object(f"RidgeLoose{self.r}", lg, self.loose_mat, coll, shape="grain")
+        self.side_obj = _points_object(f"RidgeLoose{self.r}", lg, self.loose_mat, coll,
+                                       shape=self.look.get("grain_shape", "grain"))
         # the finished cone's own loose grains around its foot: they settle in as the cone forms
         self.around = None
         if self.sf:
@@ -281,8 +299,20 @@ class PowderRound:
 
     # ------------------------------------------------------------ timing helpers
     def k_at(self, f):
-        """Cross cuts done by frame f."""
-        return sum(1 for c in self.cross if c <= f)
+        """Slabs freed by frame f (v4: cross cuts done; v5: released by the burst wave)."""
+        if self.slump:
+            return 0
+        return sum(1 for c in self.rel if c <= f)
+
+    def slump_share(self, f):
+        """v5 finale: 0 = the whole object, 1 = slumped flat into the heap; the loop plays it back."""
+        if not self.slump:
+            return 0.0
+        u = rounds_plan.burst_share(self.rd, f)
+        if self.loop and f >= self.loop[0]:
+            n = max(1, self.loop[1] - self.loop[0] + 1 - 10)
+            u = 1 - min(1.0, (f - self.loop[0] + 1) / n)
+        return u * u * (3 - 2 * u)
 
     def face_x(self, k):
         """x of the bar's cut end after k cross cuts (the last cut frees the last two slabs)."""
@@ -292,7 +322,13 @@ class PowderRound:
     def lam(self, f):
         """Ridge volume per metre along x at frame f: each cut's share settles over LAND frames."""
         if f not in self._lam_cache:
-            j = np.clip((f - np.array(self.cross) - 1) / LAND, 0, 1)
+            if self.slump:
+                # the heap rises as the object sinks into it (a little behind, so the object
+                # visibly flows down into it); the loop plays it back
+                s = self.slump_share(f)
+                self._lam_cache[f] = min(1.0, max(0.0, (s - 0.15) / 0.85)) ** 0.8 * self.lam_final
+                return self._lam_cache[f]
+            j = np.clip((f - np.array(self.rel) - 1) / LAND, 0, 1)
             self._lam_cache[f] = (j * j * (3 - 2 * j)) @ self.K
         return self._lam_cache[f]
 
@@ -370,6 +406,11 @@ class PowderRound:
         sd = self.side
         vis = sd["appear"] <= f
         P = sd["p"].copy()
+        if self.loop and f >= self.loop[0]:
+            # the loop: loose grains go back into the heap, a few at a time
+            keep = self.slump_share(f) if self.slump else 0.0
+            order = np.random.default_rng(self.seed + 77).random(len(P))
+            vis &= order < keep
         if self.sf and f >= self.sf[0]:
             # grains the blade has passed went into the wave (hidden under the blade as it passes)
             vis &= P[:, 0] >= self.xb(min(f, self.sf[1]))
@@ -384,7 +425,8 @@ class PowderRound:
         during the push anything may move; after it nothing changes at all.
         Returns the frames that break this."""
         bad, prev, prev_g = [], None, None
-        for f in range(self.cross[0], self.rd["end"] + 1):
+        last = self.rd["end"] if not self.slump else self.rd["burst"] - 1
+        for f in range(self.rel[0], last + 1):
             Hf = self.field(f)
             Hs = Hf[::3, ::3]
             gi, gp = self.side_grains(f, Hf)
@@ -452,7 +494,9 @@ class PowderRound:
 
     def _falling(self, f):
         out = []
-        strokes = sorted(set(self.cross))
+        if self.slump:
+            return out
+        strokes = sorted(set(self.rel))
         for fc in strokes:
             j = f - fc
             if j < 0 or j > FALL_LIFE:
@@ -473,7 +517,9 @@ class PowderRound:
         """A round that ends as a ridge (no scrape): after its last cut a few crumbs keep rolling
         off the ridge's edges and come to rest just beside it, so the end of the round is never
         a frozen picture (23 Nov 2026: #003 v4 held still for 48 frames and failed qc)."""
-        start = self.cross[-1] + LAND + 2
+        start = self.rel[-1] + LAND + 2
+        if self.loop and f >= self.loop[0]:
+            return []
         if f < start:
             return []
         out_P, out_r, out_s, out_c = [], [], [], []
@@ -568,16 +614,57 @@ class PowderRound:
         mesh.polygons.foreach_get("material_index", mats)
         self.skin_normals(mesh, V.reshape(-1, 3), mats, self.size, self.roundness)
         mesh.update()
+        if self.slump:
+            # the slump moves the whole object's points every frame: keep its rest shape and its
+            # smooth shading (per corner) so both can be squashed together
+            self.V0 = V.reshape(-1, 3).copy()
+            nl = len(mesh.loops)
+            N0 = np.zeros(nl * 3)
+            mesh.corner_normals.foreach_get("vector", N0)
+            self.N0 = N0.reshape(-1, 3)
+            LV = np.zeros(nl, dtype=np.int64)
+            mesh.loops.foreach_get("vertex_index", LV)
+            self.LV = LV
+            self._s_prev = None
+
+    def _slump_bar(self, s):
+        """Squash the object toward the board and spread it outward, more at its foot: kinetic
+        sand slumping into a heap. s = 0 is the untouched shape (exactly the rest mesh)."""
+        if s == self._s_prev:
+            return
+        self._s_prev = s
+        X, W, H = self.size
+        V0 = self.V0
+        h = np.clip(V0[:, 2] / H, 0, 1)
+        sz = 1 - 0.80 * s
+        sy = 1 + s * (0.35 + 0.55 * (1 - h))
+        sx = 1 + s * (0.15 + 0.30 * (1 - h))
+        # a soft ripple as it flows, fixed to the object, so the slump never looks like a plain scale
+        wob = 1 + 0.06 * s * np.sin(V0[:, 0] * 260 + V0[:, 1] * 190)
+        V = np.column_stack([V0[:, 0] * sx * wob, V0[:, 1] * sy * wob, V0[:, 2] * sz])
+        mesh = self.bar.data
+        mesh.vertices.foreach_set("co", V.astype(np.float32).ravel())
+        S = np.column_stack([sx * wob, sy * wob, np.full_like(sx, sz)])[self.LV]
+        N = self.N0 / S
+        N /= np.linalg.norm(N, axis=1, keepdims=True) + 1e-12
+        mesh.normals_split_custom_set(N.tolist())
+        mesh.update()
 
     def set(self, f):
         rd = self.rd
         self.hide(False)
-        self.set_cut_lines(self.bar.data.materials[0].node_tree.nodes, rd, f)   # lines and stroke flash
+        in_loop = bool(self.loop and f >= self.loop[0])
+        # the loop: the object comes back whole and uncut (its cut lines go while it is under the heap)
+        self.set_cut_lines(self.bar.data.materials[0].node_tree.nodes, rd, rd["start"] if in_loop else f)
         k = self.k_at(f)
         if k != self.bar_k:
             self._rebuild_bar(k)
             self.bar_k = k
         self.bar.hide_render = self.bar.hide_viewport = k >= self.C     # all freed: the bar is gone
+        if self.slump:
+            sl = self.slump_share(f)
+            self._slump_bar(round(sl, 4))
+            self.bar.hide_render = self.bar.hide_viewport = sl >= 0.97
         Hf = self.field(f)
         shown = self._set_ridge(Hf)
         self.ridge.hide_render = self.ridge.hide_viewport = not shown

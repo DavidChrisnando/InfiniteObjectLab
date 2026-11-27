@@ -29,6 +29,12 @@ import numpy as np
 SHARES = (0.55, 0.20, 0.25)
 LOOKS = {   # grain size on screen, how many loose grains, mound bulk, texture softness
     "grains": {"loose_per_mm2": 1.6, "bulk": 1.25, "bump": 0.65, "sheen": 0.25, "lumps": 0.06, "around": 1400},
+    # v5's 250-cut round (28 Nov 2026): "fine cubes", not sand. The same drawn crumble, but every
+    # grain on and around the heap is a tiny cube at the real cell size (about 0.56 mm, 4 px)
+    # (first test: 3.2 per mm2 in the old pink-cream-mint mix read as pink sand, too like the finale)
+    # A dense skin of cubes over the heap, mostly the object's outer colour
+    "fine_cubes": {"loose_per_mm2": 14.0, "bulk": 1.25, "bump": 0.65, "sheen": 0.2, "lumps": 0.06, "around": 6000,
+                   "grain_shape": "cube", "shares": (0.62, 0.23, 0.15)},
     "fine": {"loose_per_mm2": 1.2, "bulk": 1.30, "bump": 0.50, "sheen": 0.35, "lumps": 0.05, "around": 2200},
     "powder": {"loose_per_mm2": 0.0, "bulk": 1.35, "bump": 0.35, "sheen": 0.40, "lumps": 0.04, "around": 1800,
         # the powder round's grains are far below a pixel, so the mix blends to one tone: with 55%

@@ -77,6 +77,9 @@ SCRAPE = {"tilt_deg": 60.0, "lift": 0.0}
 # catches the top light, then eases into position for the first cut. Recipe:
 # camera "knife_start": {"tilt_deg": -40, "yaw_deg": 15, "lift_cm": 2}. Off when not set.
 KNIFE_START = {}
+V5_KNIFE_Z1 = 0.8        # v5: the blade's edge on frame 1, as a share of the object's height
+LOOP_KNIFE = {}          # v5: the frame the knife starts dropping back in, at the loop's end
+V5_SPOT = {"on": False}  # v5 with the standard spotlight: the powder rounds keep the spot only
 
 
 def scrape_tilt(knife):
@@ -179,16 +182,31 @@ def build_pieces(bar_mesh, rd, size):
                     # a cell can hold separate bits (e.g. two chocolate squares' tops with a
                     # groove of air between them): each becomes its own piece, or the bits
                     # would fall as one lump joined by an invisible bridge (22 Nov 2026)
+                    cell = []
                     for part in _islands(cb):
                         part.verts.index_update()
-                        if part.calc_volume() > 1e-12:
-                            pieces.append({
+                        vol = part.calc_volume()
+                        if vol > 1e-12:
+                            cell.append({
                                 "verts": np.array([vv.co[:] for vv in part.verts]),
                                 "faces": [[vv.index for vv in f.verts] for f in part.faces],
                                 "mats": [f.material_index for f in part.faces],
-                                "slab": k, "iy": iy, "iz": iz})
+                                "slab": k, "iy": iy, "iz": iz, "vol": vol})
                         if part is not cb:
                             part.free()
+                    if "burst" in rd and len(cell) > 1:
+                        # v5: small bits in the same cell as a big piece (the strawberry's calyx leaves
+                        # on its half) stay on that piece: one half, not a half plus loose leaves
+                        cell.sort(key=lambda q: -q["vol"])
+                        big = [q for q in cell if q["vol"] >= 0.2 * cell[0]["vol"]]
+                        for q in cell[len(big):]:
+                            tgt = min(big, key=lambda b: np.linalg.norm(b["verts"].mean(0) - q["verts"].mean(0)))
+                            off = len(tgt["verts"])
+                            tgt["verts"] = np.vstack([tgt["verts"], q["verts"]])
+                            tgt["faces"] = tgt["faces"] + [[i + off for i in f] for f in q["faces"]]
+                            tgt["mats"] = tgt["mats"] + q["mats"]
+                        cell = big
+                    pieces += cell
                 cb.free()
             st.free()
     base.free()
@@ -456,6 +474,17 @@ def lines_material(name, outer_spec, rd, size):
         nt.links.new(base_src, col.inputs[6])
     col.inputs[7].default_value = (outer_spec["color"][0] * 0.35, outer_spec["color"][1] * 0.3,
                                    outer_spec["color"][2] * 0.32, 1)
+    v5 = "burst" in rd
+    if v5 and base_src is not None:
+        # v5: the scored area darkens whatever colour is there (the strawberry's leaves stay green;
+        # the fixed dark red of v4 turned them red-brown)
+        dk = nt.nodes.new("ShaderNodeMix")
+        dk.data_type = "RGBA"
+        dk.blend_type = "MULTIPLY"
+        dk.inputs["Factor"].default_value = 1.0
+        nt.links.new(base_src, dk.inputs[6])
+        dk.inputs[7].default_value = (0.4, 0.38, 0.38, 1)
+        nt.links.new(dk.outputs[2], col.inputs[7])
     nt.links.new(mask, col.inputs["Factor"])
     light = lights[0] if len(lights) == 1 else M("MAXIMUM", lights[0], lights[1])
     col2 = nt.nodes.new("ShaderNodeMix")
@@ -464,10 +493,48 @@ def lines_material(name, outer_spec, rd, size):
     c0 = outer_spec["color"]
     col2.inputs[7].default_value = (c0[0] * 0.55 + 0.45, c0[1] * 0.55 + 0.45, c0[2] * 0.55 + 0.45, 1)
     nt.links.new(M("MULTIPLY", M("MINIMUM", light, 1.0), 0.6), col2.inputs["Factor"])
-    nt.links.new(col2.outputs[2], b.inputs["Base Color"])
+    final_col = col2.outputs[2]
+    sand = None
+    if v5 and rd.get("look") == "powder":
+        # v5 finale (28 Nov 2026): "holds its shape like kinetic sand while it's sliced". As the
+        # 10,000 cuts add up, the whole skin turns into packed sand of itself: matte, speckled with
+        # lighter and darker grains at the real cell size, so the slump that follows reads as sand
+        sk = nt.nodes.new("ShaderNodeValue")
+        sk.name = "SandK"
+        sk.outputs[0].default_value = 0.0
+        stex = nt.nodes.new("ShaderNodeTexNoise")
+        stex.inputs["Scale"].default_value = 1.0 / 0.00035
+        stex.inputs["Detail"].default_value = 1.0
+        nt.links.new(attr.outputs["Vector"], stex.inputs["Vector"])
+        ctex = nt.nodes.new("ShaderNodeTexNoise")            # the soft clumps of packed sand
+        ctex.inputs["Scale"].default_value = 1.0 / 0.003
+        ctex.inputs["Detail"].default_value = 2.0
+        nt.links.new(attr.outputs["Vector"], ctex.inputs["Vector"])
+        speck = M("ADD", M("MULTIPLY", M("SUBTRACT", stex.outputs["Fac"], 0.5), 1.6),
+                  M("MULTIPLY", M("SUBTRACT", ctex.outputs["Fac"], 0.5), 0.6))
+        light = M("ADD", 1.12, speck)                        # about 0.6 to 1.6 x the skin's colour
+        sc_ = nt.nodes.new("ShaderNodeMix")
+        sc_.data_type = "RGBA"
+        sc_.blend_type = "MULTIPLY"
+        sc_.inputs["Factor"].default_value = 1.0
+        nt.links.new(col2.outputs[2], sc_.inputs[6])
+        cc = nt.nodes.new("ShaderNodeCombineColor")
+        for i in range(3):
+            nt.links.new(light, cc.inputs[i])
+        nt.links.new(cc.outputs[0], sc_.inputs[7])
+        sand = M("MINIMUM", 1.0, M("MULTIPLY", sk.outputs[0], M("ADD", 0.85, M("MULTIPLY", ctex.outputs["Fac"], 0.3))))
+        smix = nt.nodes.new("ShaderNodeMix")
+        smix.data_type = "RGBA"
+        nt.links.new(col2.outputs[2], smix.inputs[6])
+        nt.links.new(sc_.outputs[2], smix.inputs[7])
+        nt.links.new(sand, smix.inputs["Factor"])
+        final_col = smix.outputs[2]
+    nt.links.new(final_col, b.inputs["Base Color"])
     # scored soap is matte: the grooves break up the gloss, so the cut area reads even
     # where the light reflects off the top
     base_rough = b.inputs["Roughness"].default_value
+    if sand is not None:
+        mask = M("MAXIMUM", mask, sand)                      # sand is matte, with no coat
     nt.links.new(M("ADD", M("MULTIPLY", mask, 0.9 - base_rough), base_rough), b.inputs["Roughness"])
     base_coat = b.inputs["Coat Weight"].default_value
     nt.links.new(M("MULTIPLY", M("SUBTRACT", 1.0, mask), base_coat), b.inputs["Coat Weight"])
@@ -544,6 +611,9 @@ def set_cut_lines(nodes, rd, f):
     """Per frame: how many planes of each kind are cut (the lines), and the fading flash
     on the plane(s) of the latest knife stroke."""
     past = [c for c in rd["cut_list"] if c["frame"] <= f]
+    if "SandK" in nodes:                     # v5 finale: how sandy the skin is (cuts done, eased)
+        u = len(past) / max(1, len(rd["cut_list"]))
+        nodes["SandK"].outputs[0].default_value = min(1.0, u * 1.4) ** 0.8
     for kind, key in KIND_KEY.items():
         nodes[key].outputs[0].default_value = sum(1 for c in past if c["kind"] == kind)
         nodes[f"{key}_flash"].outputs[0].default_value = 0.0
@@ -695,7 +765,12 @@ def knife_keys(knife, rounds, size, roundness=0.3):
             return (loc[0], loc[1], z_up), q
 
         loc, q = ready(cuts[0])
-        if KNIFE_START.get("tilt_deg"):
+        if rd.get("cut_in_frame0"):
+            # v5 (28 Nov 2026): no static opening. On frame 1 the blade is already coming down
+            # into the object, fast (motion-blurred), and the first cut lands on frame 3
+            cl, cq = contact(cuts[0])
+            add(rd["start"], (cl[0], cl[1], V5_KNIFE_Z1 * H), cq, "QUAD", "EASE_OUT")
+        elif KNIFE_START.get("tilt_deg"):
             ks = KNIFE_START
             hq = (Quaternion((0, 0, 1), math.radians(ks.get("yaw_deg", 0)))
                   @ Quaternion((1, 0, 0), math.radians(ks["tilt_deg"])) @ q)
@@ -763,6 +838,18 @@ def knife_keys(knife, rounds, size, roundness=0.3):
         add(last["frame"] + 5, (loc[0] - 0.02, loc[1], H + 0.015), q, "SINE", "EASE_IN_OUT")
         add(last["frame"] + 20, (loc[0] - 0.32, loc[1], H + 0.03), q, "SINE", "EASE_IN")
         add(last["frame"] + 21, (loc[0] - 0.32, loc[1], 0.35), q, "CONSTANT")   # out of shot until the next round
+        if rd.get("loop_start") and rounds[0].get("cut_in_frame0"):
+            # the loop's last frames: the knife drops back in from above, at the same speed it has
+            # on frame 1, so the last frame runs straight into frame 1 (STRATEGY.md part 1.3)
+            c0 = rounds[0]["cut_list"][0]
+            z1 = V5_KNIFE_Z1 * H
+            v = z1 / 1.0                     # QUAD ease-out over 2 frames starts at z1 per frame
+            E = rd["end"]
+            n_in = int(math.ceil((0.35 - z1) / v))
+            add(E - n_in - 1, (loc[0] - 0.32, loc[1], 0.35), q, "CONSTANT")
+            add(E - n_in, (c0["pos"], 0.0, z1 + v * (n_in + 1)), Q_CROSS, "LINEAR")
+            add(E, (c0["pos"], 0.0, z1 + v), Q_CROSS, "LINEAR")
+            LOOP_KNIFE["from"] = E - n_in
 
     knife.rotation_mode = "QUATERNION"
     knife.animation_data_clear()
@@ -972,6 +1059,10 @@ def _release_plan(rd, pieces):
     cross = [c for c in rd["cut_list"] if c["kind"] == "X"]
     C = rd["cross"]
     out = []
+    if rd.get("release") in ("halves", "burst"):
+        # v5 (28 Nov 2026): nothing falls during the cutting; everything goes at the burst,
+        # each piece tipping away from the middle (the right half to the right, the left to the left)
+        return [(rd["burst"], 1 if p["verts"][:, 0].mean() >= 0 else -1) for p in pieces]
     for p in pieces:
         k = p["slab"]
         if k < C:
@@ -998,6 +1089,8 @@ def fall_cache_key(pieces, rd, size, seed=7, with_shape=True):
     extra = {k: rd[k] for k in SIM_KEYS if k in rd and k != "friction"}
     if extra:
         rel_plan["extra"] = extra
+    if rd.get("release") in ("halves", "burst"):
+        rel_plan["release"] = [rd["release"], rd["burst"] - F0, V5_BURST_VERSION]
     if with_shape:
         geo = hashlib.sha1()
         for p in pieces:
@@ -1007,6 +1100,73 @@ def fall_cache_key(pieces, rd, size, seed=7, with_shape=True):
             geo.update(v[np.lexsort(v.T[::-1])].astype(np.float64).tobytes())
         rel_plan["shape"] = geo.hexdigest()
     return hashlib.sha1(json.dumps(rel_plan, sort_keys=True).encode()).hexdigest()[:16]
+
+
+V5_BURST_VERSION = 3
+
+
+def _v5_release_keys(o, p, c, rd, sf, side, rng, S, size):
+    """v5 (28 Nov 2026) kinematic start of the fall, then gravity. Every piece is held in place
+    until the burst frame sf (simulation frames), then moved for a few frames and let go:
+      "halves" (the 1-cut round): each half slides a little away from the cut and tips outward,
+               so its cut face turns up toward the camera, then falls over onto its back.
+      "burst"  (10 and 50 cuts): the whole cut object loosens in one go: every cube moves out
+               from the middle (more at the top), with a small random tumble, and the heap
+               collapses under gravity. Never through the board: each pose is lifted just enough."""
+    X, W, H = size
+    V = p["verts"] - c
+    if rd["release"] == "halves":
+        # (first test: let go after the tip, the round halves rolled 3 cm and out of the pool.)
+        # The halves are moved all the way, never let go: they part 2.5 mm and lean back 38
+        # degrees (a small overshoot, then settle), so both cut faces turn up to the camera
+        T = 9
+        lean = math.radians(38 + 3 * rng.random())
+        push = np.array([side * 0.0025, 0.0, 0.0])
+        pivot = np.array([c[0], c[1], 0.0])
+        axis, kick = (0, 1, 0), side
+    else:
+        T = 4
+        top = c[2] / H
+        # (first test, 0.20 + 0.16 x height: the cubes skated out into a flat carpet across the
+        # pool. Half that keeps a heap where the object stood)
+        e = 0.07 + 0.09 * top + 0.03 * rng.random()
+        push = np.array([c[0] * e, c[1] * e * 1.15, 0.004 * top])
+        pivot = c.copy()
+        ang = math.radians(4 + 10 * rng.random())
+        a = rng.normal(0, 1, 3)
+        a[2] *= 0.3
+        axis, kick = tuple(a / (np.linalg.norm(a) or 1)), 1
+        lean = ang
+    rb = o.rigid_body
+    rb.kinematic = True
+    o.location = c * S
+    o.rotation_quaternion = Quaternion()
+    o.keyframe_insert("location", frame=1)
+    o.keyframe_insert("rotation_quaternion", frame=1)
+    o.keyframe_insert("rigid_body.kinematic", frame=1)
+    if sf > 1:
+        o.keyframe_insert("location", frame=sf)
+        o.keyframe_insert("rotation_quaternion", frame=sf)
+    for j in range(1, T + 1):
+        u = (j / T) ** 1.5
+        if rd["release"] == "halves":           # eases out, overshoots 8%, settles back
+            t = j / T
+            u = 1 - (1 - t) ** 3 + 0.08 * math.sin(math.pi * min(1.0, t * 1.25)) * t
+            u = u if j < T else 1.0
+        q = Quaternion(axis, kick * lean * u)
+        R = np.array(q.to_matrix())
+        cc = pivot + R @ (c - pivot) + push * u
+        zmin = (V @ R.T + cc)[:, 2].min()
+        if zmin < 0.0002:                       # never into the board
+            cc = cc + np.array([0, 0, 0.0002 - zmin])
+        o.location = cc * S
+        o.rotation_quaternion = q
+        o.keyframe_insert("location", frame=sf + j)
+        o.keyframe_insert("rotation_quaternion", frame=sf + j)
+    if rd["release"] == "halves":               # held in that pose to the end of the round
+        return
+    rb.kinematic = False
+    o.keyframe_insert("rigid_body.kinematic", frame=sf + T + 1)
 
 
 def simulate_fall(pieces, centres, rd, size, cache_dir, seed=7):
@@ -1100,6 +1260,9 @@ def simulate_fall(pieces, centres, rd, size, cache_dir, seed=7):
             lean = tip_base + math.radians(2.5 + 2 * rng.random() + 1.5 * top)
         else:
             lean = tip_base + math.radians(5 + 4 * rng.random() + 5 * top)
+        if rd.get("release") in ("halves", "burst"):
+            _v5_release_keys(o, p, c, rd, fr - F0 + 1, side, rng, S, size)
+            continue
         wob = (math.radians(rng.normal(0, 3)), math.radians(rng.normal(0, 3)))
         fan = (p["iy"] - rd["v"] / 2) * (0.25 if rd.get("tip") == "slide" else 0.05) * (W / (rd["v"] + 1))
         rb.kinematic = True
@@ -1262,6 +1425,9 @@ def main():
         rd["end"] -= d
         rd["collapse_start"] -= d
         rd["fall_start"] -= d
+        for key in ("burst", "loop_start"):          # v5
+            if key in rd:
+                rd[key] -= d
         prev_end = rd["end"]
     total_frames = rounds[-1]["end"]
     scene.frame_start, scene.frame_end = 1, total_frames
@@ -1365,10 +1531,41 @@ def main():
     KNIFE_START.clear()
     KNIFE_START.update(recipe.get("camera", {}).get("knife_start", {}))
     knife_keys(knife, rounds, size, roundness)
+    V5_SPOT["on"] = (str(recipe.get("template", "v4")).startswith("v5")
+                     and recipe.get("lighting", {}).get("style") == "spot")
     if recipe.get("lighting"):            # lighting test variants only (26 Nov 2026, lighting.py)
         import lighting
         lighting.apply(scene, recipe["lighting"], size, first_cut=rounds[0]["cut_list"][0]["frame"],
                        cam_width_cm=recipe.get("camera", {}).get("width_cm"))
+    loop_rd = rounds[-1] if rounds[-1].get("loop_start") and rounds[0].get("cut_in_frame0") else None
+    if loop_rd:
+        # v5 loop: the camera eases back in to its frame-1 framing as the object reassembles, and the
+        # knife's shadow goes off again as it drops back in (frame 1 has none), so the seam matches
+        E, ls = loop_rd["end"], loop_rd["loop_start"]
+        for ob in (cam, aim):
+            ad = ob.animation_data
+            if not (ad and ad.action):
+                continue
+            scene.frame_set(ls + 8)
+            ob.keyframe_insert("location", frame=ls + 8)
+            scene.frame_set(1)
+            ob.keyframe_insert("location", frame=E - 12)
+            import animate
+            for fc in animate._fcurves(ad.action):
+                for kp in fc.keyframe_points:
+                    kp.interpolation = "SINE"
+                    kp.easing = "EASE_IN_OUT"
+        scene.frame_set(1)
+        if LOOP_KNIFE.get("from"):
+            import animate
+            for o in bpy.data.objects:
+                if o.name.startswith("Knife") and o.animation_data and o.animation_data.action:
+                    o.visible_shadow = False
+                    o.keyframe_insert("visible_shadow", frame=LOOP_KNIFE["from"])
+                    for fc in animate._fcurves(o.animation_data.action):
+                        if fc.data_path == "visible_shadow":
+                            for kp in fc.keyframe_points:
+                                kp.interpolation = "CONSTANT"
     hits = knife_contacts(knife, rounds, size, roundness)
 
     # cut log + what the counter shows on every frame
@@ -1376,7 +1573,10 @@ def main():
     for f in range(1, total_frames + 1):
         rd = next(r for r in rounds if r["start"] <= f <= r["end"])
         cuts, cubes = rounds_plan.counts_at(rd, f)
-        rows.append({"frame": f, "round": rd["round"], "cuts": cuts, "cubes": cubes,
+        tr = rd["round"] - 1
+        if loop_rd and f >= loop_rd["loop_start"] + loop_rd["loop_frames"] - 10:
+            tr = 0                                   # the loop's last frames: back to round 1, as on frame 1
+        rows.append({"frame": f, "round": rd["round"], "tracker": tr, "cuts": cuts, "cubes": cubes,
                      "cuts_text": f"{cuts:,}", "cubes_text": rounds_plan.cubes_text(cubes)})
     log = {"recipe": name, "fps": FPS, "rounds": rounds, "knife_hits": hits}
     json.dump(log, open(os.path.join(out_dir, "cutlog.json"), "w"))
@@ -1392,15 +1592,23 @@ def main():
         # very fast rounds (250 and 1,000): a short shutter, so every frame shows a crisp
         # knife in a new place instead of a pale smear (feedback on video #1)
         scene.render.motion_blur_shutter = 0.5 if cur["mean_interval"] >= 2 else 0.1
+        if loop_rd and (f <= 3 or f >= LOOP_KNIFE.get("from", total_frames + 1)):
+            scene.render.use_motion_blur = True         # v5: the knife is moving fast at the seam
+            scene.render.motion_blur_shutter = 0.5
+        seam = bool(loop_rd and f >= loop_rd["loop_start"] + loop_rd["loop_frames"] - 10)
         for rn, pr in powder_rounds.items():
             rd = next(r for r in rounds if r["round"] == rn)
-            if rd["start"] <= f <= rd["end"]:
+            if rd["start"] <= f <= rd["end"] and not seam:
                 pr.set(f)
             else:
                 pr.hide(True)
         # lighting: the low side light only in the powder rounds. At the very end of the
         # video it eases back to round 1's lighting, so the loop to the start is seamless.
-        if cur["round"] in powder_rounds:
+        if cur["round"] in powder_rounds and V5_SPOT["on"]:
+            # v5 under the standard spotlight: no low side light on the heap (it lit the whole
+            # board outside the pool); the spot alone, the same in every round
+            powder.heap_lighting(scene, (0, 0, 0), False)
+        elif cur["round"] in powder_rounds:
             t = 1.0
             if cur["round"] == last_round:
                 u = min(1.0, (cur["end"] - f) / 30)
@@ -1412,6 +1620,10 @@ def main():
         for rn, b in built.items():
             rd = next(r for r in rounds if r["round"] == rn)
             on = rd["start"] <= f <= rd["end"]
+            ff = f
+            if seam and rn == rounds[0]["round"]:
+                # the loop's last frames show round 1's own object, whole, exactly as on frame 1
+                on, ff = True, rd["start"]
             b["obj"].hide_render = b["obj"].hide_viewport = not on
             if "crumbs" in b:
                 cobj, P, F, crot, csc, ccol = b["crumbs"]
@@ -1419,9 +1631,18 @@ def main():
                 powder_round._set_points(cobj, P[vis], crot[vis], csc[vis], ccol[vis])
             if not on:
                 continue
-            set_cut_lines(b["obj"].data.materials[0].node_tree.nodes, rd, f)
             rel = b["rest"] - b["centres"][b["pid"]]
-            if f < rd["fall_start"]:
+            ls = rd.get("loop_start")
+            if ls and ls <= ff and not seam:
+                # v5_cubes loop: the cubes' fall plays backwards, so the heap flies back together
+                # into the whole object (eased, ending exactly at the rest shape)
+                k = min(1.0, (ff - ls + 1) / max(1, rd["loop_frames"] - 10))
+                k = k * k * (3 - 2 * k)
+                i = int(round((1 - k) * (ls - 1 - rd["fall_start"])))
+                R = b["rot"][:, i][b["pid"]]
+                co = b["rest"] if i <= 0 else np.einsum("nij,nj->ni", R, rel) + b["pos"][:, i][b["pid"]]
+                ff = rd["start"]                                 # and the cut lines are gone
+            elif ff < rd["fall_start"]:
                 co = b["rest"]
             else:
                 i = f - rd["fall_start"]
@@ -1431,6 +1652,7 @@ def main():
                     k = np.clip((f - land[b["pid"]]) / 6.0, 0, 1)
                     rel = rel + jit * k[:, None]
                 co = np.einsum("nij,nj->ni", R, rel) + b["pos"][:, i][b["pid"]]
+            set_cut_lines(b["obj"].data.materials[0].node_tree.nodes, rd, ff)
             b["obj"].data.vertices.foreach_set("co", co.ravel())
             b["obj"].data.update()
 
@@ -1597,7 +1819,10 @@ def main():
     h_px = round(1920 * r.resolution_percentage / 100)
     audio_log = finish.make_video_counter(frames_dir, a, b, FPS, w_px, h_px, rows, mp4,
                                           audio=(rounds, recipe.get("sound_profile", "soft"),
-                                                 recipe.get("flat_cut_sound")))
+                                                 recipe.get("flat_cut_sound")),
+                                          overlay=({"tracker": recipe.get("tracker"),
+                                                    "requested_by": recipe.get("requested_by")}
+                                                   if str(recipe.get("template", "v4")).startswith("v5") else None))
     json.dump(audio_log, open(os.path.join(out_dir, "audio_log.json"), "w"), indent=1)
 
     # ---- qc for this test (frames must be checked before they are deleted)

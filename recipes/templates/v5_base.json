@@ -1,0 +1,95 @@
+{
+    "template": "v5",
+    "variant": "v5",
+    "tracker": [
+        "1",
+        "10",
+        "50",
+        "250",
+        "10K"
+    ],
+    "rounds": [
+        {
+            "cuts": 1,
+            "seconds": 3,
+            "split": [
+                0,
+                0,
+                1
+            ],
+            "cut_in_frame0": true,
+            "release": "halves",
+            "burst_delay": 0,
+            "burst_s": 0.1,
+            "collapse_s": 2.4,
+            "hold_s": 0.4,
+            "look": "cubes",
+            "friction": 4.0,
+            "angular_damping": 0.9,
+            "substeps": 20,
+            "sim_cube_m": 0.25
+        },
+        {
+            "cuts": 10,
+            "seconds": 7,
+            "collapse_s": 1.7,
+            "hold_s": 0.6,
+            "burst_s": 0.2,
+            "look": "cubes",
+            "friction": 4.0,
+            "sim_cube_m": 0.25,
+            "angular_damping": 0.95,
+            "substeps": 20
+        },
+        {
+            "cuts": 50,
+            "seconds": 14,
+            "collapse_s": 1.9,
+            "hold_s": 0.9,
+            "burst_s": 0.3,
+            "look": "small_cubes",
+            "friction": 3.0,
+            "sim_cube_m": 0.25,
+            "angular_damping": 0.95,
+            "substeps": 40
+        },
+        {
+            "cuts": 250,
+            "seconds": 14,
+            "collapse_s": 1.7,
+            "hold_s": 0.9,
+            "burst_s": 0.8,
+            "look": "fine_cubes"
+        },
+        {
+            "cuts": 10000,
+            "seconds": 24,
+            "collapse_s": 3.0,
+            "hold_s": 0.7,
+            "burst_s": 2.4,
+            "look": "powder",
+            "loop_s": 4
+        }
+    ],
+    "lighting": {
+        "style": "spot",
+        "tilt_deg": 0,
+        "energy": 30.0,
+        "pool": 2.03,
+        "blend": 0.4,
+        "kelvin": 6000,
+        "world": 0.012,
+        "darken": 0.45,
+        "rim": 0.12,
+        "exposure": 0.3,
+        "knife_dim": 0.65,
+        "_about": "standard lighting from 26 Nov 2026 (your pick: A + B's rim, 35% wider softer pool, +0.3 EV, knife 35% dimmer, no haze); pool sized to the screen (radius = 0.731 x the frame-0 camera width), matched to the approved 012 watermelon frame 0",
+        "darken_backdrop": 0.22,
+        "no_knife_shadow_before_first_cut": true,
+        "pool_screen": 0.7312
+    },
+    "sound_profile": "soft",
+    "camera_note": "camera: copy from the object's v4 recipe; pull_back frames [55, 100]",
+    "requested_by": "",
+    "_about": "Template v5 (STRATEGY.md, 28 Nov 2026): 1 / 10 / 50 / 250 / 10,000 cuts, 66 s. Copy this, add object, material and camera."
+}

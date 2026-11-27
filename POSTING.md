@@ -923,3 +923,61 @@ Cutting one layer cake 10, 25, 50, 100, 250, then 1,000 times.
 
 What should we cut next? 👇
 ```
+
+## Re-cuts (v4_recut)
+
+Made 28 Nov 2026 from the finished MP4s with `scripts/recut.py` (no re-render; the originals are unchanged):
+- the first cut lands on frame 2
+- the 10- and 25-cut rounds play 1.5× faster
+- the idle time between rounds is cut, keeping a 0.3 s settle
+
+The sound is rebuilt from the re-timed cut log (v4 chops, slice_only on flat cuts). qc: `scripts/qc_recut.py`, PASS on every one (33 checks; the knife, powder and tag checks are skipped because the picture is reused). Each re-cut has a frame-0 cover next to it (`<name>_recut_cover.jpg`).
+
+| Video | Re-cut | Length |
+| --- | --- | --- |
+| #011 Egg | `output/2026-11-24/011_egg_vs_1000_cuts_recut.mp4` | 61.7 s |
+| #013 Green Apple | `output/2026-11-25/013_green_apple_vs_1000_cuts_recut.mp4` | 61.8 s |
+| #014 Carrot | `output/2026-11-25/014_carrot_vs_1000_cuts_recut.mp4` | 61.8 s |
+| #015 Lemon | `output/2026-11-25/015_lemon_vs_1000_cuts_recut.mp4` | 61.7 s |
+| #016 Avocado | `output/2026-11-25/016_avocado_vs_1000_cuts_recut.mp4` | 61.8 s |
+| #017 Swiss Cheese | `output/2026-11-26/017_swiss_cheese_vs_1000_cuts_recut.mp4` | 61.7 s |
+| #019 Peach | `output/2026-11-26/019_peach_vs_1000_cuts_recut.mp4` | 61.8 s |
+| #020 Butter Block | `output/2026-11-26/020_butter_vs_1000_cuts_recut.mp4` | 61.7 s |
+| #021 Banana | `output/2026-11-26/021_banana_vs_1000_cuts_recut.mp4` | 61.7 s |
+| #022 Dragon Fruit | `output/2026-11-26/022_dragon_fruit_vs_1000_cuts_recut.mp4` | 61.8 s |
+| #023 Coconut | `output/2026-11-26/023_coconut_vs_1000_cuts_recut.mp4` | 61.8 s |
+| #025 Sushi Roll | `output/2026-11-27/025_sushi_roll_vs_1000_cuts_recut.mp4` | 61.7 s |
+| #026 Bread Loaf | `output/2026-11-27/026_bread_loaf_vs_1000_cuts_recut.mp4` | 61.8 s |
+| #027 Layer Cake | `output/2026-11-27/027_layer_cake_vs_1000_cuts_recut.mp4` | 61.7 s |
+
+## #018 Strawberry, v5 pilot (not rendered yet: waiting for your preview approval)
+
+- Variant: **v5** (1 · 10 · 50 · 250 · 10K, the cut in frame 0, hold then collapse, a loop ending, 66 s)
+- Requested by: @TBC (the "requested by" line shows once you give me the handle)
+- The old v4 strawberry (`output/2026-11-26/018_strawberry_vs_1000_cuts.mp4`) is kept. Its 5 Dec slot stays until you choose.
+
+**Title (TikTok, Instagram, YouTube)**
+
+```
+1 Cut vs 10,000 Cuts: Strawberry 🍓
+```
+
+**Caption (TikTok and Instagram)**
+
+```
+1 cut. Then 10. Then 50. Then 250. Then 10,000 🍓 wait for the sand
+
+#satisfying #oddlysatisfying #asmr
+
+What should we cut next? 👇
+```
+
+**YouTube description**
+
+```
+One strawberry, cut 1, 10, 50, 250, then 10,000 times. 10,000 cuts makes about 17 billion cubes.
+
+#satisfying #oddlysatisfying #asmr
+
+What should we cut next? 👇
+```

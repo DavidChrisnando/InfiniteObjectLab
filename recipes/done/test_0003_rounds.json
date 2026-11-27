@@ -1,115 +1,116 @@
 {
-  "test_number": 3,
-  "title": "Soap vs 1,000 Cuts (six escalating rounds)",
-  "object": {
-    "shape": "rounded_box",
-    "size": [
-      0.09,
-      0.058,
-      0.032
-    ],
-    "roundness": 0.28
-  },
-  "material": {
-    "outer": {
-      "color": [
-        0.92,
-        0.25,
-        0.48
-      ],
-      "roughness": 0.2,
-      "coat": 0.6,
-      "subsurface": 0.12
+    "test_number": 3,
+    "title": "Soap vs 1,000 Cuts (six escalating rounds)",
+    "object": {
+        "shape": "rounded_box",
+        "size": [
+            0.09,
+            0.058,
+            0.032
+        ],
+        "roundness": 0.28
     },
-    "inside": {
-      "layers": [
-        {
-          "color": [
-            0.9,
-            0.24,
-            0.46
-          ],
-          "until": 0.87
+    "material": {
+        "outer": {
+            "color": [
+                0.92,
+                0.25,
+                0.48
+            ],
+            "roughness": 0.2,
+            "coat": 0.6,
+            "subsurface": 0.12
         },
-        {
-          "color": [
-            1.0,
-            0.94,
-            0.84
-          ],
-          "until": 0.7
-        },
-        {
-          "color": [
-            0.05,
-            0.62,
-            0.52
-          ]
+        "inside": {
+            "layers": [
+                {
+                    "color": [
+                        0.9,
+                        0.24,
+                        0.46
+                    ],
+                    "until": 0.87
+                },
+                {
+                    "color": [
+                        1.0,
+                        0.94,
+                        0.84
+                    ],
+                    "until": 0.7
+                },
+                {
+                    "color": [
+                        0.05,
+                        0.62,
+                        0.52
+                    ]
+                }
+            ],
+            "roughness": 0.4
         }
-      ],
-      "roughness": 0.4
-    }
-  },
-  "rounds": [
-    {
-      "cuts": 10,
-      "seconds": 6,
-      "collapse_s": 1.4,
-      "hold_s": 0.6,
-      "look": "cubes"
     },
-    {
-      "cuts": 50,
-      "seconds": 12,
-      "collapse_s": 1.5,
-      "hold_s": 0.8,
-      "look": "cubes",
-      "tip": "gentle",
-      "friction": 3.0,
-      "sim_cube_m": 0.25,
-      "angular_damping": 0.95,
-      "substeps": 40
+    "rounds": [
+        {
+            "cuts": 10,
+            "seconds": 6,
+            "collapse_s": 1.4,
+            "hold_s": 0.6,
+            "look": "cubes"
+        },
+        {
+            "cuts": 50,
+            "seconds": 12,
+            "collapse_s": 1.5,
+            "hold_s": 0.8,
+            "look": "cubes",
+            "tip": "gentle",
+            "friction": 3.0,
+            "sim_cube_m": 0.25,
+            "angular_damping": 0.95,
+            "substeps": 40
+        },
+        {
+            "cuts": 100,
+            "seconds": 12,
+            "collapse_s": 1.5,
+            "hold_s": 0.8,
+            "look": "small_cubes",
+            "tip": "gentle",
+            "friction": 3.0,
+            "sim_cube_m": 0.25,
+            "angular_damping": 0.95,
+            "substeps": 20
+        },
+        {
+            "cuts": 250,
+            "seconds": 12,
+            "collapse_s": 1.5,
+            "hold_s": 0.8,
+            "look": "grains"
+        },
+        {
+            "cuts": 500,
+            "seconds": 15,
+            "collapse_s": 1.5,
+            "hold_s": 0.8,
+            "look": "fine"
+        },
+        {
+            "cuts": 1000,
+            "seconds": 16,
+            "collapse_s": 1.6,
+            "hold_s": 2.5,
+            "look": "powder"
+        }
+    ],
+    "camera": {
+        "yaw_deg": 12,
+        "elevation_deg": 45,
+        "width_cm": 20,
+        "aim_z_cm": 1.2,
+        "aim_x_cm": 1.5
     },
-    {
-      "cuts": 100,
-      "seconds": 12,
-      "collapse_s": 1.5,
-      "hold_s": 0.8,
-      "look": "small_cubes",
-      "tip": "gentle",
-      "friction": 3.0,
-      "sim_cube_m": 0.25,
-      "angular_damping": 0.95,
-      "substeps": 20
-    },
-    {
-      "cuts": 250,
-      "seconds": 12,
-      "collapse_s": 1.5,
-      "hold_s": 0.8,
-      "look": "grains"
-    },
-    {
-      "cuts": 500,
-      "seconds": 15,
-      "collapse_s": 1.5,
-      "hold_s": 0.8,
-      "look": "fine"
-    },
-    {
-      "cuts": 1000,
-      "seconds": 16,
-      "collapse_s": 1.6,
-      "hold_s": 2.5,
-      "look": "powder"
-    }
-  ],
-  "camera": {
-    "yaw_deg": 12,
-    "elevation_deg": 45,
-    "width_cm": 20,
-    "aim_z_cm": 1.2,
-    "aim_x_cm": 1.5
-  },
-  "sound_profile": "soft"
+    "sound_profile": "soft",
+    "variant": "v4"
 }
