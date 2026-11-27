@@ -26,6 +26,7 @@ Lengths: #001 and #002 70.3 s, #003 71.2 s, #005 to #007 68.2 s (no end scrape f
 | Fri 12 Dec | #024 Mango | full video, qc PASS (new lighting) |
 | Sat 13 Dec | #025 Sushi roll | full video, qc PASS (new lighting) |
 | Sun 14 Dec | #026 Bread loaf | full video, qc PASS (new lighting) |
+| Mon 15 Dec | #027 Layer cake | full video, qc PASS (new lighting) |
 
 **Dropped (26 Nov, your call): #002 kinetic sand is not posted on any platform.** Its video and captions stay below, unused.
 
@@ -886,6 +887,39 @@ What should we cut next? 👇
 Cutting one bread loaf 10, 25, 50, 100, 250, then 1,000 times.
 
 #satisfying #asmr #breadcutting #oddlysatisfying #satisfyingvideos #3danimation #asmrsounds
+
+What should we cut next? 👇
+```
+
+---
+
+## #027 Layer Cake
+
+- Video: `output/2026-11-27/027_layer_cake_vs_1000_cuts.mp4` (69.3 s, 48 MB, qc PASS on all 32 checks, 27 Nov 2026; new layer-stack family, new standard lighting; post 15 Dec)
+- Cover: `output/2026-11-27/027_layer_cake_vs_1000_cuts_cover.jpg` (frame 0)
+
+**TikTok and Instagram**
+
+```
+1 layer cake vs 1,000 cuts 🔪 wait for the end
+
+#satisfying #asmr #cakecutting #oddlysatisfying #satisfyingvideos #3danimation #asmrsounds
+
+What should we cut next? 👇
+```
+
+**YouTube title**
+
+```
+1 Layer Cake vs 1,000 Cuts 🔪 #shorts #satisfying
+```
+
+**YouTube description**
+
+```
+Cutting one layer cake 10, 25, 50, 100, 250, then 1,000 times.
+
+#satisfying #asmr #cakecutting #oddlysatisfying #satisfyingvideos #3danimation #asmrsounds
 
 What should we cut next? 👇
 ```
