@@ -49,16 +49,9 @@ Done earlier and scheduled: #010 kiwi, #011 egg, #012 watermelon, #013 green app
 
 ## Still running
 
-Nothing. The queue is done.
-
-## Waiting for you
-
-- **Strawberry v2c frame 0:** `output/previews/018_strawberry/v2c_newlight_frame0.png`
-  - real 3D calyx leaves, roughness 0.35, a deeper red with a pink flush and a darker tip
-  - seeds as sunken pits, rounder shoulders, a softer tip
-  - since this render, the seed pits no longer show on the leaves (a code fix; it shows in the next render)
-
-  No full re-render until you approve.
+- **#018 Strawberry v2d** (started 27 Nov 23:31): previews and knife checks, then the full render with the new lighting. It replaces the old 018 only once the new one passes qc. ETA about 02:45 on 28 Nov.
+  - Approved v2c, with your two fixes: smooth leaves with no seed pits (roughness 0.5); small clear-yellow seeds in shallow dimples, a much fainter ring, slightly fewer and more evenly spaced.
+  - Frame 0 self-check: 2 tweaks (the first fix, then shallower dimples with slightly bigger seeds). `output/previews/018_strawberry/v2d_newlight_frame0.png`
 
 ## Self-check of the new objects (frame 0 and the cross-section at phone size)
 
@@ -78,6 +71,7 @@ Nothing. The queue is done.
 - The cheese render was paused three times on request (frames 498, 604 and 682) for the mascot renders, and resumed each time.
 - 27 Nov, 00:58: on battery again (100%) during the mango previews. Back on the charger by 03:16 (43%, charging).
 - 27 Nov, 11:40: on battery again (100%) during the cake render, the last in the queue.
+- 27 Nov, 23:31: **still on battery (100%) as the strawberry render starts.** It needs about 3¼ hours, so please plug in the charger.
 
 ## Free disk
 

@@ -89,6 +89,8 @@ def add_grain(mat, g):
     for mm in (fine_mm, g.get("coarse_mm", fine_mm * 2.5)):
         v = nt.nodes.new("ShaderNodeTexVoronoi")
         v.inputs["Scale"].default_value = 1.0 / (mm / 1000)
+        if mm == fine_mm and "randomness" in g:      # strawberry v2d: seeds more evenly spaced
+            v.inputs["Randomness"].default_value = g["randomness"]
         nt.links.new(attr.outputs["Vector"], v.inputs["Vector"])
         sep = nt.nodes.new("ShaderNodeSeparateColor")
         nt.links.new(v.outputs["Color"], sep.inputs[0])
@@ -126,7 +128,7 @@ def add_grain(mat, g):
         sm.data_type = "RGBA"
         nt.links.new(mul.outputs[2], sm.inputs[6])
         sm.inputs[7].default_value = (*pit_col, 1)
-        fac = (M("MINIMUM", 1.0, M("MAXIMUM", 0.0, M("MULTIPLY", M("SUBTRACT", pits, 0.55), 4.0)))
+        fac = (M("MINIMUM", 1.0, M("MAXIMUM", 0.0, M("MULTIPLY", M("SUBTRACT", pits, g.get("seed_from", 0.55)), g.get("seed_sharp", 4.0))))
                if g.get("seed_core") else M("MINIMUM", 1.0, M("MULTIPLY", pits, 1.6)))
         nt.links.new(fac, sm.inputs["Factor"])
         nt.links.new(sm.outputs[2], b.inputs["Base Color"])
@@ -137,6 +139,9 @@ def add_grain(mat, g):
                M("MULTIPLY", pits, 0.9))
     if g.get("pit_bump_only"):         # v2c: only the pits are sunk; the skin between them stays smooth
         height = M("MULTIPLY", -1.0, M("MINIMUM", 1.0, M("MULTIPLY", pits, 1.5)))
+        if g.get("seed_raise"):        # v2d: the seed sits up in a shallow dimple, not a hole
+            seed = M("MINIMUM", 1.0, M("MAXIMUM", 0.0, M("MULTIPLY", M("SUBTRACT", pits, g.get("seed_from", 0.55)), g.get("seed_sharp", 4.0))))
+            height = M("ADD", height, M("MULTIPLY", seed, g["seed_raise"]))
     bump = nt.nodes.new("ShaderNodeBump")
     bump.inputs["Strength"].default_value = g.get("bump", 0.6)
     bump.inputs["Distance"].default_value = 0.8 / scale

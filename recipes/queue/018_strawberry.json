@@ -114,7 +114,7 @@
     },
     "sound_profile": "soft",
     "material": {
-        "_about": "Strawberry v1 (26 Nov 2026): glossy red skin with tiny yellow seeds sunk into dimples, a green leafy calyx; inside a pale-pink-to-red gradient with a white core and fine white streaks, juicy. v2 (26 Nov 2026): no dimple bump (the faceted glassy highlight came from it), softer coat, bigger calyx. v2c (26 Nov 2026): roughness 0.35, deeper red with a pale pink flush at the calyx and darker toward the tip, seeds as small sunken pits with a tiny yellow seed in each, real 3D calyx leaves.",
+        "_about": "Strawberry v1 (26 Nov 2026): glossy red skin with tiny yellow seeds sunk into dimples, a green leafy calyx; inside a pale-pink-to-red gradient with a white core and fine white streaks, juicy. v2 (26 Nov 2026): no dimple bump (the faceted glassy highlight came from it), softer coat, bigger calyx. v2c (26 Nov 2026): roughness 0.35, deeper red with a pale pink flush at the calyx and darker toward the tip, seeds as small sunken pits with a tiny yellow seed in each, real 3D calyx leaves. v2d (27 Nov 2026, approved with two fixes): smooth leaves with no seed pits, roughness 0.5; each seed a small clear-yellow seed sitting up in a shallow dimple, a much fainter ring, slightly fewer and more evenly spaced seeds.",
         "outer": {
             "color": [
                 0.6,
@@ -130,19 +130,23 @@
                 "coarse_mm": 6.0,
                 "color_var": 0.03,
                 "coarse_var": 0.02,
-                "bump": 0.7,
-                "pits": 0.28,
+                "bump": 0.28,
+                "pits": 0.22,
                 "pit_depth": 0.0,
                 "pit_color": [
-                    0.92,
-                    0.72,
-                    0.15
+                    0.95,
+                    0.8,
+                    0.12
                 ],
                 "dents": false,
                 "sparkle": 0.0,
                 "pit_bump_only": true,
                 "seed_core": true,
-                "pit_shadow": 0.4
+                "pit_shadow": 0.1,
+                "randomness": 0.55,
+                "seed_from": 0.3,
+                "seed_sharp": 5.0,
+                "seed_raise": 0.5
             },
             "mottle": {
                 "scale_mm": 8.0,
@@ -167,7 +171,7 @@
                     0.32,
                     0.05
                 ],
-                "roughness": 0.55
+                "roughness": 0.5
             },
             "spot": [
                 {
@@ -303,5 +307,22 @@
             "glint_rough": 0.5
         }
     },
-    "recipe_note": "Sphere family: strawberry. New physics (new shape)."
+    "recipe_note": "Sphere family: strawberry. New physics (new shape).",
+    "lighting": {
+        "style": "spot",
+        "tilt_deg": 0,
+        "energy": 30.0,
+        "pool": 2.03,
+        "blend": 0.4,
+        "kelvin": 6000,
+        "world": 0.012,
+        "darken": 0.45,
+        "rim": 0.12,
+        "exposure": 0.3,
+        "knife_dim": 0.65,
+        "_about": "standard lighting from 26 Nov 2026 (your pick: A + B's rim, 35% wider softer pool, +0.3 EV, knife 35% dimmer, no haze); pool sized to the screen (radius = 0.731 x the frame-0 camera width), matched to the approved 012 watermelon frame 0",
+        "darken_backdrop": 0.22,
+        "no_knife_shadow_before_first_cut": true,
+        "pool_screen": 0.7312
+    }
 }

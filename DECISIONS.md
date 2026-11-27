@@ -100,3 +100,12 @@ What we chose and why, so we don't re-argue it later. Newest at the bottom.
 | 2026-11-26 | **New standard lighting** (your pick: A, the surgery lamp on black, plus B's faint rim at 12%, a pool 35% wider with a softer edge, +0.3 EV, the knife blade 35% dimmer, no haze). The wall stays just off black (about 3%). `recipes/templates/lighting_standard.json`, applied by `scripts/lighting.py` from a recipe's "lighting" block. Used for the #012 watermelon re-render and every new render in the queue (#023 to #027); other finished videos stay as they are until you ask. **Strawberry v2:** wider shoulders, a pointed tip, no faceted highlight, 8 long calyx leaves, turned round so the calyx faces the camera; not re-rendered until you approve its frame 0. | Your calls. |
 | 2026-11-26 | **No knife shadow before the first cut** (your call): with the standard overhead light the waiting knife shadowed the fruit on frame 0 (the cover). The knife (blade and handle) casts no shadow until the frame before its first cut, then casts it as normal for every cut (`lighting.knife_shadow_after`, on by default in the standard lighting). Applied to the #012 watermelon re-render (restarted 21:2x, the first 100 frames discarded), the strawberry v2b test and every future render. | Your call. |
 | 2026-11-26 | **The light pool is the same size on screen for every object** (your call): its radius is 0.731 x the frame-0 camera width (`pool_screen` in `recipes/templates/lighting_standard.json`), matched to the approved #012 watermelon frame 0. Small objects no longer get a smaller pool. Standard from now on (#024 onwards; the #023 coconut already rendering measured the same pool area on screen). **Strawberry v2c** (frame-0 test only): calyx as 8 real leaf solids curling off the skin, roughness 0.35, deeper red with a pale pink flush at the calyx and darker toward the tip, seeds as small sunken pits with a tiny yellow seed, rounder shoulders and a softer tip. | Your calls. |
+
+
+## 27 Nov 2026: strawberry v2d
+
+v2c approved with two fixes:
+- calyx leaves smooth, with no seed pits, roughness 0.5
+- seeds small, clearly yellow and sitting up in shallow dimples (bump 0.28, seed_raise 0.5); the dark ring is down from 0.4 to 0.1; 22% of cells instead of 28%, spaced more evenly (Voronoi randomness 0.55)
+
+New grain options: randomness, seed_from, seed_sharp, seed_raise. The full render uses the standard lighting.
