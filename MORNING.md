@@ -1,4 +1,4 @@
-# Report: 26 to 27 Nov 2026 (updated 27 Nov 12:32: the queue is done)
+# Report: 27 to 28 Nov 2026 (updated 28 Nov: strategy v5)
 
 Claude never posts. One render at a time.
 
@@ -47,11 +47,18 @@ Done earlier and scheduled: #010 kiwi, #011 egg, #012 watermelon, #013 green app
 - the knife 35% dimmer
 - no knife shadow before the first cut
 
+## Strategy v5 (your brief, 28 Nov): STRATEGY.md
+
+- **The old-template strawberry render:** stopped at 23:59 during its previews, as you asked. The old 018 MP4 is kept.
+- **Template v5:** built. The strawberry pilot previews are in `output/previews/018_strawberry_v5/` (v5_1 to v5_6 PNGs), plus a half-size preview video of the whole 66 s (rendering).
+  - **No full render until you approve.**
+  - I still need the "requested by" handle.
+- **Re-cuts:** all 14 done, 61.7 to 61.8 s, qc PASS. Paths are in POSTING.md under "Re-cuts (v4_recut)".
+- **ANALYTICS.md:** ready for your numbers.
+
 ## Still running
 
-- **#018 Strawberry v2d** (started 27 Nov 23:31): previews and knife checks, then the full render with the new lighting. It replaces the old 018 only once the new one passes qc. ETA about 02:45 on 28 Nov.
-  - Approved v2c, with your two fixes: smooth leaves with no seed pits (roughness 0.5); small clear-yellow seeds in shallow dimples, a much fainter ring, slightly fewer and more evenly spaced.
-  - Frame 0 self-check: 2 tweaks (the first fix, then shallower dimples with slightly bigger seeds). `output/previews/018_strawberry/v2d_newlight_frame0.png`
+The v5 strawberry preview video (half size, about an hour).
 
 ## Self-check of the new objects (frame 0 and the cross-section at phone size)
 

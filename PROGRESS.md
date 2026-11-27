@@ -3,6 +3,17 @@
 Current phase: **Phase 1: Template and slicing prototype** (started 20 Nov 2026).
 Gate: one full video (72 to 75 s, six rounds) passes every check and I would post it.
 
+## Now: strategy v5 (28 Nov 2026, STRATEGY.md)
+
+- **Part 1, template v5:** built and working. v4 still works: all 28 v4 plans were checked and are unchanged.
+  - The strawberry v5 pilot previews are in `output/previews/018_strawberry_v5/`: stills, plus a half-size preview video rendering now.
+  - **No full render until you approve.** The "requested by" handle is still TBC.
+  - The v5_cubes template is ready (`recipes/templates/v5_cubes_base.json`, 1 · 5 · 20 · 50 · 100, 66 s).
+  - The macro push-in is a feasibility note only; it isn't built.
+- **Part 2, re-cuts:** done. 14 v4_recut videos, about 61.7 s each, all qc PASS (POSTING.md, "Re-cuts").
+- **Part 3, new objects:** waiting for the strawberry pilot approval.
+- **Part 4, testing:** every recipe has a "variant" field, ANALYTICS.md is set up, and the v5 strawberry title and caption are in POSTING.md.
+
 ## Done
 
 ### Phase 0 (gate passed 20 Nov 2026)

@@ -134,3 +134,18 @@ New grain options: randomness, seed_from, seed_sharp, seed_raise. The full rende
 - **10,000 cuts:** the object holds its shape while scored, then slumps like kinetic sand (squashed and spread at its foot) into the heap over 2.4 s. CUBES climbs on a log scale to ≈17.1 billion, counted exactly from 3,239 × 3,099 × 3,662 cuts per axis.
 - **The loop:** it plays the slump backwards. The camera eases back in, the last 10 frames show round 1's own object, and the knife drops back in at its frame-1 speed.
 - **Collapse sounds:** ElevenLabs takes in library/sounds/v5 (scripts/gen_sfx.py). The reverse crunch is the slump take played backwards.
+
+## 28 Nov 2026: v5 strawberry review fixes (your notes)
+
+1. **Flesh:**
+   - Deep red at the rim, fading to lighter red-pink, with a small white-pink core and thin pale streaks.
+   - The old colours were linear light values, so the "pink" showed as near-white. They're now set as linear values that read red.
+   - Roughness is 0.6, specular 0.2 and subsurface 0.08, so there's no glowing hotspot under the spot.
+2. **10K finale:**
+   - The heap colours are strong strawberry reds.
+   - The finale ends as a tall, full mound (about 3 cm high) where the object stood, instead of the low ridge.
+   - The camera eases in for the slump.
+   - The object slumps into the mound's own shape: the top sinks first, the foot flows out, and grains run down the sides. Its leaves sink under the surface.
+   - First tries: squashing it flat let the mound poke through its skin.
+3. **Overlay:** CUTS, CUBES and the round tracker are composited in the preview video and checked frame by frame.
+4. **Board:** the wood grain is stretched 7× instead of 30×, and the fibres are short and grey (they were 5 cm streaks of coloured noise). It's set per recipe ("board"), so each video can have its own board.

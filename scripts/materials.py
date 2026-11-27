@@ -1046,6 +1046,8 @@ def inside_from_recipe(name, spec, half_size, centre):
     """Inside material. With "layers", draws rounded rings that follow the object's shape."""
     layers = spec.get("layers") or [{"color": spec["color"]}]
     mat = simple(name, layers[-1]["color"], spec.get("roughness", 0.45))
+    if "specular" in spec:                   # v5 strawberry (28 Nov 2026): no glinting hotspot under the spot
+        _bsdf(mat).inputs["Specular IOR Level"].default_value = spec["specular"]
     if spec.get("subsurface"):
         # translucent flesh all through (cucumber, 24 Nov 2026): light scatters inside it
         bb = _bsdf(mat)

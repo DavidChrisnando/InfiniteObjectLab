@@ -224,6 +224,16 @@ class PowderRound:
         self.ridge_full = self._ridge(self.lam_final)
         self.cone = (powder.mound_heights(GX - self.xc, GY / self.sy, a, b, H0, self.seed, self.look["lumps"])
                      if self.sf else None)
+        if self.slump:
+            # v5 review (28 Nov 2026): the finale ends as a tall, full mound right where the object
+            # stood (not the low ridge): the object's own bulk, a little taller than a loose heap
+            a, b, H0 = powder.mound_size(bar_volume * self.look["bulk"])
+            k = min(1.0, 0.55 * X / a)
+            a, b, H0 = a * k * 0.95, b * k * 0.95, max(H0 * k * 1.25, 0.62 * H)
+            self.a, self.b, self.H0, self.xc, self.sy = a, b, H0, 0.0, 1.0
+            self.cone = powder.mound_heights(GX, GY, a, b, H0, self.seed, self.look["lumps"])
+            self.ridge_full = self.cone                 # grains on the heap ride on the mound
+            self.light_x = 0.0
         nx, ny = len(self.gx), len(self.gy)
         self.ridge_xy = np.stack([GX.ravel(), GY.ravel()], 1)
         idx = np.arange(nx * ny).reshape(nx, ny)
@@ -247,7 +257,7 @@ class PowderRound:
         # with the ridge under them and never move sideways
         # (powder rounds too: little clumps of at least 0.5 mm, so the ridge reads as loose powder)
         area_mm2 = (ridge_right - ridge_left) * 2 * self.Wr * 1e6 * 0.6
-        n = int(max(self.look["loose_per_mm2"], 1.2) * area_mm2 / 4)
+        n = int(max(self.look["loose_per_mm2"], 8.0 if "burst" in rd and rd.get("look") == "powder" else 1.2) * area_mm2 / 4)
         g = cell[1] / 1000 if self.look["loose_per_mm2"] > 0 else max(cell[1] / 1000, 0.0005)
         ix = rng.choice(nx, n, p=pick)
         iy = np.clip(np.round((rng.uniform(-0.9, 0.9, n) * self.Wr - self.gy[0]) / step).astype(int), 0, ny - 1)
@@ -360,11 +370,21 @@ class PowderRound:
         sc = max(w, 1e-6) ** (1 / 3)
         return xb + self.a * sc, sc, w
 
+    def _slump_field(self, f):
+        """The mound rises as the object sinks into it: it grows from the middle out (scaled, so its
+        foot spreads as it fills), always a little behind the sinking object."""
+        s = self.slump_share(f)
+        if s < 0.93:
+            return np.zeros_like(self.GX)
+        return self.cone
+
     def field(self, f):
         """Powder heights on the grid (x by y) at frame f.
         Cutting: the ridge, growing in place. The push: the ridge behind the blade is gone, the
         pile pressed against the blade grows into the cone over the whole push, and the ridge
         still ahead lies under and around it. After the push: the cone."""
+        if self.slump:
+            return self._slump_field(f)
         if not self.sf or f < self.sf[0]:
             return self._ridge(self.lam(f))
         u = self._gather(f)
@@ -542,18 +562,25 @@ class PowderRound:
         return [(np.concatenate(out_P), np.concatenate(out_r), np.concatenate(out_s), np.concatenate(out_c))]
 
     def _trickle(self, f):
-        """After the scrape: a few grains roll down the cone's slopes and come to rest at the foot."""
+        """After the scrape: a few grains roll down the cone's slopes and come to rest at the foot.
+        v5 slump: a steady flow of grains running down the rising mound while it slumps."""
+        if self.slump:
+            if f < self.rd["burst"] + 6 or (self.loop and f >= self.loop[0]):
+                return []
+            return self._cone_trickle(f, self.rd["burst"] + 6, 14)
         if not self.sf:
             return self._ridge_trickle(f)
-        start = self.sf[1] + 4
+        return self._cone_trickle(f, self.sf[1] + 4, TRICKLE_PER_FRAME)
+
+    def _cone_trickle(self, f, start, per_frame):
         if f < start:
             return []
-        xc, s = self.pile_at(f)
+        xc, s = (self.xc, 1.0) if self.slump else self.pile_at(f)
         sy = self.sy
         out_P, out_r, out_s, out_c = [], [], [], []
-        for fe in range(start, f + 1):
+        for fe in range(max(start, f - 45) if self.slump else start, f + 1):
             rng = np.random.default_rng(self.seed * 7919 + fe)
-            n = TRICKLE_PER_FRAME
+            n = per_frame
             th = rng.uniform(-math.pi, 0, n)                     # down the slopes the camera sees
             r0 = rng.uniform(0.15, 0.55, n)
             acc = rng.uniform(1.5, 3.0, n)                       # radius units per second^2
@@ -561,7 +588,7 @@ class PowderRound:
             r = np.minimum(r0 + 0.5 * acc * t * t, rng.uniform(1.0, 1.12, n))
             x = xc + self.a * s * r * np.cos(th)
             y = self.b * s * sy * r * np.sin(th)
-            zz = self.pile_height(f, x, y) + self.fall_grain * 0.5
+            zz = (self._lookup(self.field(f), x, y) if self.slump else self.pile_height(f, x, y)) + self.fall_grain * 0.5
             out_P.append(np.stack([x, y, zz], 1))
             out_r.append(rng.uniform(0, 2 * math.pi, (n, 3)) + (r - r0)[:, None] * 12)
             out_s.append(rng.uniform(0.7, 1.15, n))
@@ -635,16 +662,47 @@ class PowderRound:
         self._s_prev = s
         X, W, H = self.size
         V0 = self.V0
-        h = np.clip(V0[:, 2] / H, 0, 1)
-        sz = 1 - 0.80 * s
-        sy = 1 + s * (0.35 + 0.55 * (1 - h))
-        sx = 1 + s * (0.15 + 0.30 * (1 - h))
-        # a soft ripple as it flows, fixed to the object, so the slump never looks like a plain scale
-        wob = 1 + 0.06 * s * np.sin(V0[:, 0] * 260 + V0[:, 1] * 190)
-        V = np.column_stack([V0[:, 0] * sx * wob, V0[:, 1] * sy * wob, V0[:, 2] * sz])
+        if getattr(self, "V1", None) is None:
+            # (review: squashing it flat made the mound poke up through its skin) the object slumps
+            # INTO the final mound: every point keeps its place in the shape (its height as a share of
+            # the object's, spread out to the mound's footprint), so at the end the object is the mound
+            h = np.clip(V0[:, 2] / H, 0, 1)
+            x1 = V0[:, 0] / (X / 2) * self.a * 0.97
+            y1 = V0[:, 1] / (W / 2) * self.b * 0.97
+            top = powder.mound_heights(x1, y1, self.a, self.b, self.H0, self.seed, self.look["lumps"])
+            # leaves and stem (points outside the body's own shape) sink into the mound first, under
+            # the flowing surface, so no green is smeared over the heap
+            ft = rounds_plan.egg_taper(np.clip(V0[:, 0] / (X / 2), -1, 1), self.egg, self.ex)
+            e = 2.0 / self.roundness
+            rho = (np.abs(V0[:, 0] / (X / 2)) ** self.ex + np.abs(V0[:, 1] / (W / 2 * ft)) ** e
+                   + np.abs((V0[:, 2] - H / 2) / (H / 2 * ft)) ** (self.ez or e))
+            self.leaf = rho > 1.01
+            z1 = np.maximum(top * h, 0.0)
+            z1[self.leaf] *= 0.45
+            self.V1 = np.column_stack([x1, y1, z1])
+            self.h0 = h
+        h = self.h0
+        # the top goes first (it sinks), the foot follows (it flows out): each point on its own clock,
+        # with ripples running down the sides while it moves
+        lag = np.where(self.leaf, -0.4, 0.35 * (1 - h))
+        u = np.clip((s - lag * (1 - s)) / 1.0, 0, 1)
+        u = u * u * (3 - 2 * u)
+        V = V0 + (self.V1 - V0) * u[:, None]
+        rip = 0.0007 * np.sin(V0[:, 0] * 260 + V0[:, 1] * 190 + V0[:, 2] * 400 - s * 14) * 4 * s * (1 - s)
+        V[:, 0] += rip * np.sign(V0[:, 0])
+        V[:, 1] += rip * np.sign(V0[:, 1])
+        sx = np.ones(len(V0))
+        sy = np.ones(len(V0))
+        sz = np.ones(len(V0))
         mesh = self.bar.data
         mesh.vertices.foreach_set("co", V.astype(np.float32).ravel())
-        S = np.column_stack([sx * wob, sy * wob, np.full_like(sx, sz)])[self.LV]
+        if s > 0:
+            # shading of the moving shape: recomputed from the surface itself (smooth)
+            mesh.update()
+            mesh.normals_split_custom_set([(0.0, 0.0, 0.0)] * len(mesh.loops))
+            mesh.update()
+            return
+        S = np.column_stack([sx, sy, sz])[self.LV]
         N = self.N0 / S
         N /= np.linalg.norm(N, axis=1, keepdims=True) + 1e-12
         mesh.normals_split_custom_set(N.tolist())

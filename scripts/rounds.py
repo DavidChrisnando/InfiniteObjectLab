@@ -144,6 +144,37 @@ def _islands(bm):
     return parts
 
 
+def _board_look(g):
+    """v5 review (28 Nov 2026): a crisper board. The template's wood stretches its grain 30x along
+    the board, which read as motion blur in still frames; "grain_stretch" sets that, "fibre_mix"
+    how much the fine fibres show, "bump" their relief."""
+    o = bpy.data.objects.get("Board")
+    if not o:
+        return
+    for slot in o.material_slots:
+        m = slot.material
+        if not m or not m.use_nodes:
+            continue
+        for n in m.node_tree.nodes:
+            if n.type == "MAPPING" and abs(n.inputs["Scale"].default_value[1] - 30.0) < 1e-3:
+                n.inputs["Scale"].default_value[1] = g.get("grain_stretch", 30.0)
+            if n.type == "MIX" and n.blend_type == "MULTIPLY" and abs(n.inputs["Factor"].default_value - 0.25) < 1e-3 \
+                    and n.data_type == "RGBA" and n.inputs[7].is_linked:
+                n.inputs["Factor"].default_value = g.get("fibre_mix", 0.25)
+            if n.type == "BUMP" and abs(n.inputs["Strength"].default_value - 0.08) < 1e-3:
+                n.inputs["Strength"].default_value = g.get("bump", 0.08)
+            if n.type == "MAPPING" and abs(n.inputs["Scale"].default_value[0] - 0.05) < 1e-4:
+                # the fibres: 5 cm long streaks read as a smear; short ones read as wood
+                n.inputs["Scale"].default_value[0] = g.get("fibre_stretch", 0.05)
+        nt = m.node_tree
+        for n in nt.nodes:
+            # the fibres were coloured noise (pink/green tints in the wood): grey from now on
+            if n.type == "MIX" and n.data_type == "RGBA" and n.inputs[7].is_linked:
+                src = n.inputs[7].links[0].from_node
+                if src.type == "TEX_NOISE" and g.get("grey_fibres", True):
+                    nt.links.new(src.outputs["Fac"], n.inputs[7])
+
+
 def build_pieces(bar_mesh, rd, size):
     """Every cube of the round as arrays. Returns a list of dicts: verts (n,3), faces, mats, slab, iy, iz."""
     X, W, H = size
@@ -1537,6 +1568,36 @@ def main():
         import lighting
         lighting.apply(scene, recipe["lighting"], size, first_cut=rounds[0]["cut_list"][0]["frame"],
                        cam_width_cm=recipe.get("camera", {}).get("width_cm"))
+    if recipe.get("board"):
+        _board_look(recipe["board"])
+    fc_cam = recipe.get("finale_camera")
+    fin = next((r for r in rounds if r.get("look") == "powder" and "burst" in r), None)
+    if fc_cam and fin and cam.animation_data and cam.animation_data.action:
+        # v5 review (28 Nov 2026): the camera eases in closer for the slump, along the same line of
+        # sight, then the loop (below) takes it back out to the frame-1 framing
+        import animate
+        b0 = fin["burst"]
+        f_in0, f_in1 = b0 - 12, b0 - 12 + round(fc_cam.get("in_s", 1.0) * FPS)
+        for ob in (cam, aim):
+            scene.frame_set(f_in0)
+            ob.keyframe_insert("location", frame=f_in0)
+        scene.frame_set(f_in0)
+        d_now = (cam.location - aim.location).length
+        d_new = fc_cam["width_cm"] / 100 / (36 * (1080 / 1920) / cam.data.lens)
+        a_new = aim.location.copy()
+        a_new.z = fc_cam.get("aim_z_cm", a_new.z * 100) / 100
+        a_new.x = fc_cam.get("aim_x_cm", 0.0) / 100
+        dirv = (cam.location - aim.location).normalized()
+        aim.location = a_new
+        cam.location = a_new + dirv * d_new
+        cam.keyframe_insert("location", frame=f_in1)
+        aim.keyframe_insert("location", frame=f_in1)
+        for ob in (cam, aim):
+            for fcv in animate._fcurves(ob.animation_data.action):
+                for kp in fcv.keyframe_points:
+                    kp.interpolation = "SINE"
+                    kp.easing = "EASE_IN_OUT"
+        scene.frame_set(1)
     loop_rd = rounds[-1] if rounds[-1].get("loop_start") and rounds[0].get("cut_in_frame0") else None
     if loop_rd:
         # v5 loop: the camera eases back in to its frame-1 framing as the object reassembles, and the
