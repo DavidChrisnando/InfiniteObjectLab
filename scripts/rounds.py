@@ -167,12 +167,92 @@ def _board_look(g):
                 # the fibres: 5 cm long streaks read as a smear; short ones read as wood
                 n.inputs["Scale"].default_value[0] = g.get("fibre_stretch", 0.05)
         nt = m.node_tree
+        if g.get("crisp", True):
+            _crisp_wood(nt, g)
         for n in nt.nodes:
             # the fibres were coloured noise (pink/green tints in the wood): grey from now on
             if n.type == "MIX" and n.data_type == "RGBA" and n.inputs[7].is_linked:
                 src = n.inputs[7].links[0].from_node
                 if src.type == "TEX_NOISE" and g.get("grey_fibres", True):
                     nt.links.new(src.outputs["Fac"], n.inputs[7])
+
+
+def _crisp_wood(nt, g):
+    """Review 2 (28 Nov 2026): the template's wood is only soft, broad noise, so the board read as
+    blurred in still frames. This adds what a real board has at close range: thin, sharp, slightly
+    wavy grain lines (about 1.5 mm apart) and a fine pore speckle, on the colour and the bump."""
+    b = next(n for n in nt.nodes if n.type == "BSDF_PRINCIPLED")
+    tc = nt.nodes.new("ShaderNodeTexCoord")
+    warp = nt.nodes.new("ShaderNodeTexNoise")
+    warp.inputs["Scale"].default_value = 18.0
+    warp.inputs["Detail"].default_value = 3.0
+    nt.links.new(tc.outputs["Object"], warp.inputs["Vector"])
+    wave = nt.nodes.new("ShaderNodeTexWave")
+    wave.wave_type = "BANDS"
+    wave.bands_direction = "Y"                       # lines run along the board's length (X)
+    wave.wave_profile = "SAW"
+    wave.inputs["Scale"].default_value = g.get("line_scale", 180.0)
+    wave.inputs["Distortion"].default_value = 1.5
+    wave.inputs["Detail"].default_value = 2.0
+    mp = nt.nodes.new("ShaderNodeMapping")
+    nt.links.new(tc.outputs["Object"], mp.inputs["Vector"])
+    add = nt.nodes.new("ShaderNodeVectorMath")
+    add.operation = "ADD"
+    nt.links.new(mp.outputs["Vector"], add.inputs[0])
+    sc = nt.nodes.new("ShaderNodeVectorMath")
+    sc.operation = "SCALE"
+    sc.inputs["Scale"].default_value = 0.0015
+    nt.links.new(warp.outputs["Color"], sc.inputs[0])
+    nt.links.new(sc.outputs[0], add.inputs[1])
+    nt.links.new(add.outputs[0], wave.inputs["Vector"])
+    line = nt.nodes.new("ShaderNodeMapRange")            # a thin dark line at the end of each band
+    line.inputs["From Min"].default_value, line.inputs["From Max"].default_value = 0.82, 1.0
+    line.inputs["To Min"].default_value, line.inputs["To Max"].default_value = 0.0, 1.0
+    nt.links.new(wave.outputs["Fac"], line.inputs["Value"])
+    pore = nt.nodes.new("ShaderNodeTexNoise")
+    pore.inputs["Scale"].default_value = 2600.0
+    pore.inputs["Detail"].default_value = 0.0
+    nt.links.new(tc.outputs["Object"], pore.inputs["Vector"])
+    shade = nt.nodes.new("ShaderNodeMath")
+    shade.operation = "MULTIPLY_ADD"                     # 1 - 0.35 x line
+    shade.inputs[1].default_value = -g.get("line_dark", 0.35)
+    shade.inputs[2].default_value = 1.0
+    nt.links.new(line.outputs[0], shade.inputs[0])
+    pz = nt.nodes.new("ShaderNodeMapRange")
+    pz.inputs["To Min"].default_value, pz.inputs["To Max"].default_value = 0.94, 1.04
+    nt.links.new(pore.outputs["Fac"], pz.inputs["Value"])
+    tot = nt.nodes.new("ShaderNodeMath")
+    tot.operation = "MULTIPLY"
+    nt.links.new(shade.outputs[0], tot.inputs[0])
+    nt.links.new(pz.outputs[0], tot.inputs[1])
+    bc = b.inputs["Base Color"]
+    mix = nt.nodes.new("ShaderNodeMix")
+    mix.data_type = "RGBA"
+    mix.blend_type = "MULTIPLY"
+    mix.inputs["Factor"].default_value = 1.0
+    if bc.is_linked:
+        nt.links.new(bc.links[0].from_socket, mix.inputs[6])
+    else:
+        mix.inputs[6].default_value = bc.default_value[:]
+    nt.links.new(tot.outputs[0], mix.inputs[7])
+    nt.links.new(mix.outputs[2], bc)
+    bump = nt.nodes.new("ShaderNodeBump")
+    bump.inputs["Strength"].default_value = g.get("line_bump", 0.12)
+    bump.inputs["Distance"].default_value = 0.0003
+    hsum = nt.nodes.new("ShaderNodeMath")
+    hsum.operation = "ADD"
+    nt.links.new(line.outputs[0], hsum.inputs[0])
+    pw = nt.nodes.new("ShaderNodeMath")
+    pw.operation = "MULTIPLY"
+    pw.inputs[1].default_value = 0.12                    # the pores: barely any relief
+    nt.links.new(pore.outputs["Fac"], pw.inputs[0])
+    nt.links.new(pw.outputs[0], hsum.inputs[1])
+    nt.links.new(hsum.outputs[0], bump.inputs["Height"])
+    bump.invert = True
+    nrm = b.inputs["Normal"]
+    if nrm.is_linked:
+        nt.links.new(nrm.links[0].from_socket, bump.inputs["Normal"])
+    nt.links.new(bump.outputs["Normal"], nrm)
 
 
 def build_pieces(bar_mesh, rd, size):

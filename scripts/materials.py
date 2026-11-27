@@ -851,6 +851,19 @@ def add_segments(mat, g, depth, centre):
     flesh = M("LESS_THAN", depth, g.get("until", 0.86))         # inside the pith ring
     memb = M("LESS_THAN", edge, g.get("membrane_w", 0.035))
     core = M("LESS_THAN", depth, g.get("core", 0.14))
+    if g.get("soft"):
+        # strawberry v5 (28 Nov 2026): soft, faint streaks that fade out toward the rim and a soft
+        # lighter core (hard lines read as a clock face)
+        def ramp(v, a, b, hi):
+            n = nt.nodes.new("ShaderNodeMapRange")
+            n.interpolation_type = "SMOOTHSTEP"
+            n.inputs["From Min"].default_value, n.inputs["From Max"].default_value = a, b
+            n.inputs["To Min"].default_value, n.inputs["To Max"].default_value = hi, 0.0
+            nt.links.new(v, n.inputs["Value"])
+            return n.outputs[0]
+        fade = ramp(depth, 0.15, g.get("until", 0.86), 1.0)
+        memb = M("MULTIPLY", ramp(edge, 0.0, g.get("membrane_w", 0.035), g.get("streak", 0.55)), fade)
+        core = ramp(depth, g.get("core", 0.14) * 0.4, g.get("core", 0.14), g.get("core_light", 0.8))
     pale = M("MULTIPLY", flesh, M("MAXIMUM", memb, core))
     xm = None
     if g.get("x_half_m"):

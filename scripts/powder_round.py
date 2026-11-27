@@ -678,13 +678,23 @@ class PowderRound:
                    + np.abs((V0[:, 2] - H / 2) / (H / 2 * ft)) ** (self.ez or e))
             self.leaf = rho > 1.01
             z1 = np.maximum(top * h, 0.0)
-            z1[self.leaf] *= 0.45
-            self.V1 = np.column_stack([x1, y1, z1])
+            V1 = np.column_stack([x1, y1, z1])
+            # (review 2: pressed flat, the leaves showed as a green sheet at the foot) each leaf point
+            # goes to the nearest point of the body and a little inside it: the leaves shrink onto the
+            # skin and are swallowed as it flows
+            li, bi = np.nonzero(self.leaf)[0], np.nonzero(~self.leaf)[0]
+            if len(li) and len(bi):
+                near = np.empty(len(li), dtype=np.int64)
+                for c0 in range(0, len(li), 512):
+                    d2 = ((V0[li[c0:c0 + 512], None, :] - V0[None, bi, :]) ** 2).sum(-1)
+                    near[c0:c0 + 512] = bi[d2.argmin(1)]
+                V1[li] = V1[near] * np.array([0.9, 0.9, 0.85])
+            self.V1 = V1
             self.h0 = h
         h = self.h0
         # the top goes first (it sinks), the foot follows (it flows out): each point on its own clock,
         # with ripples running down the sides while it moves
-        lag = np.where(self.leaf, -0.4, 0.35 * (1 - h))
+        lag = np.where(self.leaf, -0.6, 0.35 * (1 - h))
         u = np.clip((s - lag * (1 - s)) / 1.0, 0, 1)
         u = u * u * (3 - 2 * u)
         V = V0 + (self.V1 - V0) * u[:, None]

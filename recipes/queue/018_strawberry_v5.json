@@ -235,11 +235,19 @@
                 },
                 {
                     "color": [
-                        0.6,
-                        0.035,
-                        0.045
+                        0.58,
+                        0.03,
+                        0.04
                     ],
                     "until": 0.48
+                },
+                {
+                    "color": [
+                        0.64,
+                        0.055,
+                        0.065
+                    ],
+                    "until": 0.28
                 },
                 {
                     "color": [
@@ -247,21 +255,13 @@
                         0.1,
                         0.11
                     ],
-                    "until": 0.28
+                    "until": 0.14
                 },
                 {
                     "color": [
-                        0.78,
-                        0.22,
-                        0.23
-                    ],
-                    "until": 0.09
-                },
-                {
-                    "color": [
-                        0.82,
-                        0.42,
-                        0.41
+                        0.74,
+                        0.16,
+                        0.17
                     ]
                 }
             ],
@@ -272,24 +272,28 @@
             "ring_power": 2,
             "egg": 0.45,
             "segments": {
-                "count": 16,
+                "count": 11,
                 "membrane": [
-                    0.8,
-                    0.36,
-                    0.36
+                    0.9,
+                    0.5,
+                    0.5
                 ],
-                "membrane_w": 0.007,
-                "core": 0.0,
-                "until": 0.8,
+                "membrane_w": 0.022,
+                "core": 0.11,
+                "until": 0.85,
                 "vesicle_mm": 1.0,
                 "vesicle_light": 0.0,
                 "jelly": {
                     "subsurface": 0.1,
                     "gloss": 0.05
-                }
+                },
+                "soft": true,
+                "streak": 0.45,
+                "core_light": 0.75
             },
             "_about_v5": "v5 review (28 Nov 2026): real strawberry flesh. Deep red at the rim fading to lighter red-pink, a small white-pink core and thin pale streaks out from it. The colours are linear light (the old 0.9/0.25/0.27 'pink' showed as near-white); less gloss and subsurface, so no glowing hotspot under the spot.",
-            "specular": 0.2
+            "specular": 0.2,
+            "_about_v5_2": "review 2: red all through (the 10-cut round's big cubes are cut from the middle, where it used to fade to pale pink); 11 soft pale-pink streaks fading toward the rim; a small soft lighter core"
         },
         "powder_colors": [
             [
@@ -350,11 +354,11 @@
         "10K"
     ],
     "board": {
-        "grain_stretch": 7.0,
+        "grain_stretch": 2.5,
         "fibre_mix": 0.3,
         "bump": 0.14,
         "_about": "v5 review (28 Nov 2026): crisper wood. The template's grain is stretched 30x along the board, which read as motion blur in still frames.",
-        "fibre_stretch": 0.3,
+        "fibre_stretch": 0.8,
         "grey_fibres": true
     },
     "finale_camera": {
