@@ -773,7 +773,10 @@ def lines_material(name, outer_spec, rd, size):
     nt.links.new(M("MULTIPLY", M("SUBTRACT", 1.0, mask), base_coat), b.inputs["Coat Weight"])
     flash = M("MAXIMUM", M("MAXIMUM", flashes[0], flashes[1]), flashes[2])
     b.inputs["Emission Color"].default_value = (1.0, 0.97, 0.92, 1)
-    glow = M("MULTIPLY", flash, 4.0)
+    # v5 10K round (review 3, 28 Nov 2026): one stroke there cuts up to ~80 planes, so the flash on
+    # them was a solid bright white band (seen at the tip in the hold): no flash in that round,
+    # the skin stays matte red; the scored lines and the newest groove still show every cut
+    glow = M("MULTIPLY", flash, 0.0 if ("burst" in rd and fine) else 4.0)
     if glow_src is not None:
         glow = M("ADD", glow, glow_src)
     nt.links.new(glow, b.inputs["Emission Strength"])

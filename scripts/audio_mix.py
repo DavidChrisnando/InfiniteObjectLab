@@ -381,6 +381,8 @@ def build(rounds, fps, first_frame, n_frames, seed=4, flat_family=None):
                                 "volume": round(vol, 3), "kind": kind, "chops_per_s": round(cps, 1),
                                 "cuts_per_s": round(cut_cps, 1), "short": m == short, "round": rd["round"]})
         if "burst" in rd:
+            if r + 1 < len(rounds):
+                rd["_next_cut"] = rounds[r + 1]["cut_list"][0]["frame"]
             _v5_collapse(x, rd, lib, rnd, fps, first_frame, n_frames, log)
         sf = rounds_plan.scrape_frames(rd) if SCRAPE in lib else None
         if sf:                                           # the ending scrape: one soft push
@@ -402,7 +404,7 @@ def build(rounds, fps, first_frame, n_frames, seed=4, flat_family=None):
 # v5 (28 Nov 2026): one collapse sound per round, at its burst (library/sounds/v5, scripts/gen_sfx.py),
 # and a quiet reverse crunch as the heap reassembles in the loop. Each take is levelled to the same
 # peak first, then set under the chops.
-V5_GAIN = {"collapse_chunks": 1.35, "collapse_cubes": 1.35, "collapse_fine": 1.3, "slump_sand": 0.6,
+V5_GAIN = {"collapse_chunks": 2.0, "collapse_cubes": 2.6, "collapse_fine": 2.4, "slump_sand": 0.6,
            "reverse_crunch": 0.35,
            # review 3 (28 Nov 2026): every collapse is the loudest moment of its round (its peak is
            # set above the chops' before mastering), a settle rattle fills the gap after it, and the
@@ -426,10 +428,11 @@ def _v5_events(rd, fps):
     if rd.get("finale") == "explode":
         # sand rains from just after the whoomp until the loop starts (covers the whole hold)
         ev.append(("sand_fall", rd["burst"] + 6, end - rd["burst"] - 6))
-    elif rd["cuts"] > 1:
-        # the settle rattle: from as the heap lands to the end of the round
-        st = rd["burst"] + max(12, rd["burst_frames"])
-        ev.append(("settle_rattle", st, rd["end"] - st + 1))
+    else:
+        # the settle rattle: from as the heap lands until the next round's first cut (no silent gap
+        # between rounds; review 3)
+        st = rd["burst"] + (8 if rd["cuts"] == 1 else max(12, rd["burst_frames"]))
+        ev.append(("settle_rattle", st, rd.get("_next_cut", rd["end"] + 1) - st))
     if rd.get("loop_start"):
         fam = "reverse_whoosh" if rd.get("finale") == "explode" else "reverse_crunch"
         ev.append((fam, rd["loop_start"], rd["loop_frames"] - 10))
@@ -454,6 +457,8 @@ def _v5_collapse(x, rd, lib, rnd, fps, first_frame, n_frames, log):
                 seg = np.concatenate([seg, nxt[xf:]])
         else:
             seg = src
+        if fam.startswith("collapse") or fam == "explosion_whoomp":
+            want = len(src)                                 # the whole take: the collapse is the round's peak
         n = min(len(seg), max(want, int(0.6 * SR)) if fam not in ("reverse_whoosh", "reverse_crunch")
                 else want + int(0.05 * SR))
         seg = seg[:n].copy()
