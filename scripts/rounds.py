@@ -51,6 +51,7 @@ import objects      # noqa: E402
 import materials    # noqa: E402
 import rounds_plan  # noqa: E402
 import finish       # noqa: E402
+import powder_round  # noqa: E402
 
 PROJECT = os.path.dirname(HERE)
 T0 = time.perf_counter()
@@ -79,7 +80,8 @@ SCRAPE = {"tilt_deg": 60.0, "lift": 0.0}
 KNIFE_START = {}
 V5_KNIFE_Z1 = 0.8        # v5: the blade's edge on frame 1, as a share of the object's height
 LOOP_KNIFE = {}          # v5: the frame the knife starts dropping back in, at the loop's end
-V5_SPOT = {"on": False}  # v5 with the standard spotlight: the powder rounds keep the spot only
+V5_SPOT = {"on": False}
+FLAT_MARKS = {"on": False}  # v5: marks of the flat cuts on a round skin (recipe "flat_cut_marks")  # v5 with the standard spotlight: the powder rounds keep the spot only
 
 
 def scrape_tilt(knife):
@@ -142,6 +144,116 @@ def _islands(bm):
         bmesh.ops.delete(part, geom=[f for f in part.faces if f.index not in g], context="FACES")
         parts.append(part)
     return parts
+
+
+def _flecks_setup(rounds, size, roundness, coll, recipe):
+    """Review 3 (28 Nov 2026): with every knife stroke, tiny red flecks of flesh and a few juice
+    droplets fly off the blade where it meets the strawberry, arc out and fall (about half a second).
+    Per stroke: where the blade enters the skin, and a fixed random spray (same on every render)."""
+    import powder_round
+    X, W, H = size
+    rng = np.random.default_rng(23)
+    ev = []
+    for rd in rounds:
+        if rd.get("cut_in_frame0") and rd["cuts"] == 1:
+            pass
+        seen = set()
+        for c in rd["cut_list"]:
+            if c["frame"] in seen or ("burst" in rd and c["frame"] >= rd["burst"]):
+                continue
+            seen.add(c["frame"])
+            fast = rd["mean_interval"] < 2
+            n_f, n_d = (5, 2) if fast else (14, 5)
+            pts = []
+            for _ in range(n_f + n_d):
+                if c["kind"] == "X":
+                    y = rng.uniform(-W * 0.3, W * 0.3)
+                    p = (c["pos"], y, (soap_top(c["pos"], y, size, roundness) or H * 0.9))
+                elif c["kind"] == "V":
+                    x = rng.uniform(-X * 0.3, X * 0.3)
+                    p = (x, c["pos"], (soap_top(x, c["pos"], size, roundness) or H * 0.9))
+                else:
+                    x = rng.uniform(-X * 0.3, X * 0.3)
+                    p = (x, -bar_half_width(c["pos"], size, roundness), c["pos"])
+                pts.append(p)
+            P = np.array(pts, dtype=float)
+            out = P - np.array([0, 0, H * 0.4])
+            out /= np.linalg.norm(out, axis=1, keepdims=True) + 1e-9
+            V = out * rng.uniform(0.12, 0.4, (len(P), 1)) + np.array([0, 0, 1]) * rng.uniform(0.15, 0.45, (len(P), 1))
+            ev.append({"f": c["frame"], "p": P, "v": V, "drop": np.arange(len(P)) >= n_f,
+                       "rot": rng.uniform(0, 6.28, (len(P), 3)), "spin": rng.normal(0, 20, (len(P), 3)),
+                       "sc": rng.uniform(0.6, 1.3, len(P))})
+    fm = materials.simple("FleckFlesh", (0.5, 0.02, 0.03), 0.5)
+    dm = materials.simple("JuiceDrop", (0.35, 0.005, 0.012), 0.08)
+    try:
+        bd = materials._bsdf(dm)
+        bd.inputs["Coat Weight"].default_value = 0.6
+    except Exception:
+        pass
+    fo = powder_round._points_object("Flecks", 0.0012, fm, coll, shape="grain")
+    do = powder_round._points_object("JuiceDrops", 0.0009, dm, coll, shape="grain")
+    return {"ev": ev, "fo": fo, "do": do}
+
+
+FLECK_LIFE = 16
+
+
+def _flecks_set(fl, f):
+    import powder_round
+    out = {True: [], False: []}
+    for e in fl["ev"]:
+        a = f - e["f"]
+        if a < 0 or a > FLECK_LIFE:
+            continue
+        t = a / 30.0
+        P = e["p"] + e["v"] * t + np.array([0, 0, -4.9]) * t * t
+        P[:, 2] = np.maximum(P[:, 2], 0.00035)
+        sc = e["sc"] * (1.0 if a < FLECK_LIFE - 4 else (FLECK_LIFE - a) / 4.0)
+        rot = e["rot"] + e["spin"] * t
+        for drop in (True, False):
+            m = e["drop"] == drop
+            out[drop].append((P[m], rot[m], sc[m]))
+    for drop, obj in ((False, fl["fo"]), (True, fl["do"])):
+        parts = out[drop]
+        if parts:
+            P = np.concatenate([p for p, _, _ in parts])
+            R = np.concatenate([r for _, r, _ in parts])
+            S = np.concatenate([s for _, _, s in parts])
+            powder_round._set_points(obj, P, R, S, np.full(len(P), 0.5))
+        else:
+            powder_round._set_points(obj, [], [], [], [])
+
+
+def _v5_camera_breathing(scene, cam, aim, rounds, k=0.92):
+    """Review 3: a slow push-in through every round's cutting (the camera moves 8% closer along the
+    same line of sight), easing back out as the round collapses, so a hold is never a still picture."""
+    import animate
+    for rd in rounds:
+        if rd.get("cut_in_frame0"):
+            continue
+        # in until 60% of the cutting, back out by the last cuts (at the far end of the object the
+        # closer framing lost the blade: first review-3 test)
+        last = rd["cut_list"][-1]["frame"]
+        a = rd["start"] + 6
+        b = a + int(0.6 * (last - a))
+        out_f = max(b + 20, last - 25)
+        scene.frame_set(a)
+        c0, a0 = cam.location.copy(), aim.location.copy()
+        for ob in (cam, aim):
+            ob.keyframe_insert("location", frame=a)
+        cam.location = a0 + (c0 - a0) * k
+        cam.keyframe_insert("location", frame=b)
+        aim.location = a0
+        aim.keyframe_insert("location", frame=b)
+        cam.location, aim.location = c0, a0
+        cam.keyframe_insert("location", frame=out_f)
+        aim.keyframe_insert("location", frame=out_f)
+    for ob in (cam, aim):
+        for fcv in animate._fcurves(ob.animation_data.action):
+            for kp in fcv.keyframe_points:
+                kp.interpolation = "SINE"
+                kp.easing = "EASE_IN_OUT"
+    scene.frame_set(1)
 
 
 def _board_look(g):
@@ -518,7 +630,17 @@ def lines_material(name, outer_spec, rd, size):
         cut_yet = M("LESS_THAN", idx, M("ADD", k.outputs[0], 0.5))
         inside = M("GREATER_THAN", idx, 0.5)
         light_axis = None
-        if axis == "Z" and ROUND_SKIN["on"]:
+        if axis == "Z" and ROUND_SKIN["on"] and FLAT_MARKS["on"] and "burst" in rd:
+            # v5 review 3 (28 Nov 2026): the flat cuts leave marks too, on the sides only (where the
+            # camera sees them; on the top they drew rings), the same line as the vertical cuts
+            if fine:
+                t6 = M("DIVIDE", t, 6.0)
+                line = lineshape(M("ABSOLUTE", M("MULTIPLY", M("SUBTRACT", t6, M("ROUND", t6)), 6.0 * step)), 0.0001)
+            else:
+                line = mr.outputs[0]
+            line = M("MULTIPLY", line, side)
+            groove_m = None
+        elif axis == "Z" and ROUND_SKIN["on"]:
             line = M("MULTIPLY", inside, 0.0)              # no horizontal seams on a round skin
             groove_m = None
         elif axis == "Z" and fine:
@@ -912,6 +1034,11 @@ def knife_keys(knife, rounds, size, roundness=0.3):
                 # the first flat stroke speeds up into the cut, so the edge leaves the soap on
                 # the cut's own frame (easing out, slow rounds finished it a frame early)
                 add(nxt["frame"] - lead, nloc, nq, "QUAD", "EASE_IN")
+                if "burst" in rd and lead > 1:
+                    # v5 (review 3, slower 10 round): one frame before the cut the edge is still just
+                    # inside the front of the object, so the stroke can't finish a frame early
+                    cl, _ = contact(nxt)
+                    add(nxt["frame"] - 1, (cl[0], cl[1] + 0.003, cl[2]), nq, "LINEAR")
                 continue
             if nxt["kind"] != c["kind"]:                         # turn the knife round, clear of the bar
                 add(c["frame"] + 2, oloc, oq, "SINE", "EASE_IN_OUT")
@@ -1201,7 +1328,8 @@ def fall_cache_key(pieces, rd, size, seed=7, with_shape=True):
     if extra:
         rel_plan["extra"] = extra
     if rd.get("release") in ("halves", "burst"):
-        rel_plan["release"] = [rd["release"], rd["burst"] - F0, V5_BURST_VERSION]
+        rel_plan["release"] = [rd["release"], rd["burst"] - F0, V5_BURST_VERSION,
+                               rd.get("restitution", 0.0), rd.get("top_first", 0), rd.get("burst_push", 1.0)]
     if with_shape:
         geo = hashlib.sha1()
         for p in pieces:
@@ -1230,9 +1358,9 @@ def _v5_release_keys(o, p, c, rd, sf, side, rng, S, size):
         # (first test: let go after the tip, the round halves rolled 3 cm and out of the pool.)
         # The halves are moved all the way, never let go: they part 2.5 mm and lean back 38
         # degrees (a small overshoot, then settle), so both cut faces turn up to the camera
-        T = 9
+        T = 22                                  # review 3: fall apart, bounce and wobble to rest
         lean = math.radians(38 + 3 * rng.random())
-        push = np.array([side * 0.0025, 0.0, 0.0])
+        push = np.array([side * 0.0035, 0.0, 0.0])
         pivot = np.array([c[0], c[1], 0.0])
         axis, kick = (0, 1, 0), side
     else:
@@ -1240,7 +1368,8 @@ def _v5_release_keys(o, p, c, rd, sf, side, rng, S, size):
         top = c[2] / H
         # (first test, 0.20 + 0.16 x height: the cubes skated out into a flat carpet across the
         # pool. Half that keeps a heap where the object stood)
-        e = 0.07 + 0.09 * top + 0.03 * rng.random()
+        e = (0.07 + 0.09 * top + 0.03 * rng.random()) * rd.get("burst_push", 1.0)
+        sf += int(round(rd.get("top_first", 0) * (1 - top)))   # the top layers go first
         push = np.array([c[0] * e, c[1] * e * 1.15, 0.004 * top])
         pivot = c.copy()
         ang = math.radians(4 + 10 * rng.random())
@@ -1260,9 +1389,15 @@ def _v5_release_keys(o, p, c, rd, sf, side, rng, S, size):
         o.keyframe_insert("rotation_quaternion", frame=sf)
     for j in range(1, T + 1):
         u = (j / T) ** 1.5
-        if rd["release"] == "halves":           # eases out, overshoots 8%, settles back
-            t = j / T
-            u = 1 - (1 - t) ** 3 + 0.08 * math.sin(math.pi * min(1.0, t * 1.25)) * t
+        if rd["release"] == "halves":
+            # falls over fast (7 frames, accelerating like gravity), lands, bounces back up a
+            # little and wobbles out over the next 15 frames
+            fall = 7
+            if j <= fall:
+                u = (j / fall) ** 2
+            else:
+                tt = (j - fall) / 30.0
+                u = 1 - 0.14 * math.exp(-tt * 7) * math.cos(tt * 2 * math.pi * 3.2)
             u = u if j < T else 1.0
         q = Quaternion(axis, kick * lean * u)
         R = np.array(q.to_matrix())
@@ -1348,7 +1483,7 @@ def simulate_fall(pieces, centres, rd, size, cache_dir, seed=7):
         rb = o.rigid_body
         rb.collision_shape = "CONVEX_HULL"
         rb.friction = rd.get("friction", 1.0)     # grippy: cubes pile up instead of skating away
-        rb.restitution = 0.0
+        rb.restitution = rd.get("restitution", 0.0)
         rb.linear_damping = 0.5
         rb.angular_damping = rd.get("angular_damping", 0.8)   # rounded end pieces would otherwise roll away
         rb.use_margin = True
@@ -1475,6 +1610,7 @@ def main():
     SHAPE["nz"] = 2.0 / recipe["object"]["roundness_z"] if recipe["object"].get("roundness_z") else None
     FLAT_SKIN["on"] = recipe["object"].get("shape") in objects.MESH_SHAPES
     ROUND_SKIN["on"] = recipe["object"].get("shape") in objects.SMOOTH_MESH_SHAPES
+    FLAT_MARKS["on"] = bool(recipe.get("flat_cut_marks"))
     X, W, H = size
     plan = rounds_plan.plan(recipe, FPS)
     wanted = [int(r) for r in args.rounds.split(",") if r]
@@ -1571,7 +1707,10 @@ def main():
             print(f"[rounds] round {rd['round']}: bar, heap and grains set up in "
                   f"{time.perf_counter() - t:.0f} s", flush=True)
             continue
-        pieces = build_pieces(bar.data, rd, size)
+        # v5 review 3: a round can show coarser cubes than it cuts (the 250 round: 250 knife cuts and
+        # their count, cubes on an 80-cut grid so they read on a phone); pieces and physics use that grid
+        rdv = {**rd, **rd["visual"]} if rd.get("visual") else rd
+        pieces = build_pieces(bar.data, rdv, size)
         outer = lines_material(f"R{rd['round']}_Skin", recipe["material"]["outer"], rd, size)
         inside = materials.inside_from_recipe(f"R{rd['round']}_Inside", recipe["material"]["inside"],
                                               inside_half, (0, 0, H / 2))
@@ -1583,7 +1722,7 @@ def main():
         n_real = len(pieces)
         print(f"[rounds] round {rd['round']}: {n_real} real pieces built in "
               f"{time.perf_counter() - t:.0f} s (plan says {rd['cubes_final']})", flush=True)
-        if n_real != rd["cubes_final"]:
+        if n_real != rd["cubes_final"] and not rd.get("visual"):
             # the plan's count comes from the exact shape; the mesh is a close approximation.
             # The counter must match what is on screen, so the real pieces win.
             print(f"[rounds] note: round {rd['round']} counter uses the {n_real} real pieces", flush=True)
@@ -1592,8 +1731,11 @@ def main():
             rd["cubes_after_cross"] = [sum(per_slab[:i]) + (per_slab[-1] if i == rd["cross"] else 0)
                                        for i in range(1, rd["cross"] + 1)]
             rd["cubes_final"] = n_real
-        rd["real_pieces"] = n_real
-        pos, rot = simulate_fall(pieces, centres, rd, size, os.path.join(PROJECT, "output", "cache"))
+        if not rd.get("visual"):
+            rd["real_pieces"] = n_real
+        else:
+            rd["shown_pieces"] = n_real
+        pos, rot = simulate_fall(pieces, centres, rdv, size, os.path.join(PROJECT, "output", "cache"))
         built[rd["round"]] = {"obj": obj, "rest": rest, "pid": pid, "pieces": pieces,
                               "centres": centres, "pos": pos, "rot": rot}
         cr = recipe["material"].get("crumbs")
@@ -1678,6 +1820,9 @@ def main():
                     kp.interpolation = "SINE"
                     kp.easing = "EASE_IN_OUT"
         scene.frame_set(1)
+    flecks = _flecks_setup(rounds, size, roundness, coll, recipe) if str(recipe.get("template", "v4")).startswith("v5") else None
+    if str(recipe.get("template", "v4")).startswith("v5") and cam.animation_data and cam.animation_data.action:
+        _v5_camera_breathing(scene, cam, aim, rounds)
     loop_rd = rounds[-1] if rounds[-1].get("loop_start") and rounds[0].get("cut_in_frame0") else None
     if loop_rd:
         # v5 loop: the camera eases back in to its frame-1 framing as the object reassembles, and the
@@ -1717,7 +1862,15 @@ def main():
         tr = rd["round"] - 1
         if loop_rd and f >= loop_rd["loop_start"] + loop_rd["loop_frames"] - 10:
             tr = 0                                   # the loop's last frames: back to round 1, as on frame 1
-        rows.append({"frame": f, "round": rd["round"], "tracker": tr, "cuts": cuts, "cubes": cubes,
+        bounce = 1.0
+        if rd.get("finale") == "explode":
+            # review 3: CUBES lands on its final count with a small scale-bounce (up 18%, settles)
+            land = rd["burst"] + rd["burst_frames"] - 1
+            a = f - land
+            if 0 <= a <= 10 and not (rd.get("loop_start") and f >= rd["loop_start"]):
+                bounce = round(1 + 0.18 * math.sin(math.pi * min(1.0, a / 4)) * math.exp(-a / 5)
+                               - (0.04 * math.sin(math.pi * (a - 4) / 6) if a > 4 else 0), 3)
+        rows.append({"frame": f, "round": rd["round"], "tracker": tr, "cuts": cuts, "cubes": cubes, "cubes_scale": bounce,
                      "cuts_text": f"{cuts:,}", "cubes_text": rounds_plan.cubes_text(cubes)})
     log = {"recipe": name, "fps": FPS, "rounds": rounds, "knife_hits": hits}
     json.dump(log, open(os.path.join(out_dir, "cutlog.json"), "w"))
@@ -1737,6 +1890,8 @@ def main():
             scene.render.use_motion_blur = True         # v5: the knife is moving fast at the seam
             scene.render.motion_blur_shutter = 0.5
         seam = bool(loop_rd and f >= loop_rd["loop_start"] + loop_rd["loop_frames"] - 10)
+        if flecks:
+            _flecks_set(flecks, f)
         for rn, pr in powder_rounds.items():
             rd = next(r for r in rounds if r["round"] == rn)
             if rd["start"] <= f <= rd["end"] and not seam:
@@ -1785,6 +1940,10 @@ def main():
                 ff = rd["start"]                                 # and the cut lines are gone
             elif ff < rd["fall_start"]:
                 co = b["rest"]
+                if "burst" in rd and not seam:
+                    j = powder_round.jiggle_amount(rd, f)     # review 3: a small jiggle with every stroke
+                    if j:
+                        co = co * np.array([1 + j / 2, 1 + j / 2, 1 - j])
             else:
                 i = f - rd["fall_start"]
                 R = b["rot"][:, i][b["pid"]]

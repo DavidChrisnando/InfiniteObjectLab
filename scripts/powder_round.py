@@ -143,6 +143,7 @@ class PowderRound:
         else:
             self.rel = self.cross
         self.loop = (rd["loop_start"], rd["end"]) if rd.get("loop_start") else None
+        self.explode = self.slump and rd.get("finale") == "explode"
         self.last = rd["cut_list"][-1]["frame"]
         self.look = powder.look_for(rd, recipe)
         self.seed = seed + self.r
@@ -306,6 +307,9 @@ class PowderRound:
         self._lam_cache = {}
         self.objs = [self.bar, self.ridge, self.side_obj, self.points] + ([self.surf[0]] if self.surf else []) \
             + ([self.around] if self.around else [])
+        if self.explode:
+            self._dust_setup(recipe, coll, bar_volume)
+            self.objs.append(self.dust_obj)
 
     # ------------------------------------------------------------ timing helpers
     def k_at(self, f):
@@ -370,9 +374,86 @@ class PowderRound:
         sc = max(w, 1e-6) ** (1 / 3)
         return xb + self.a * sc, sc, w
 
+    # ------------------------------------------------------------ v5 finale: the explosion
+    DUST_N = 26000
+    SLOWMO = (15, 0.3)          # the first 15 frames after the burst run at 0.3x speed (0.5 s of slow motion)
+
+    def _dust_setup(self, recipe, coll, bar_volume):
+        """Review 3 (28 Nov 2026): the strawberry stays whole through the 10,000 cuts, then explodes
+        into a cloud of red dust that rains down and settles into the mound. Every grain has a start
+        point inside the object, an arc out and up, and a landing point on the mound (weighted by the
+        mound's height, so the grains build exactly that shape). The loop plays the same flight backwards."""
+        X, W, H = self.size
+        rng = np.random.default_rng(self.seed + 991)
+        n = self.DUST_N * 3
+        P = np.stack([rng.uniform(-X / 2, X / 2, n), rng.uniform(-W / 2, W / 2, n), rng.uniform(0, H, n)], 1)
+        e = 2.0 / self.roundness
+        ft = rounds_plan.egg_taper(np.clip(P[:, 0] / (X / 2), -1, 1), self.egg, self.ex)
+        inside = (np.abs(P[:, 0] / (X / 2)) ** self.ex + np.abs(P[:, 1] / (W / 2 * ft)) ** e
+                  + np.abs((P[:, 2] - H / 2) / (H / 2 * ft)) ** (self.ez or e)) <= 1
+        P0 = P[inside][:self.DUST_N]
+        m = len(P0)
+        w = self.cone.ravel() / self.cone.sum()
+        pick = rng.choice(len(w), m, p=w)
+        GXr, GYr = self.GX.ravel(), self.GY.ravel()
+        x1 = GXr[pick] + rng.uniform(-self.step / 2, self.step / 2, m)
+        y1 = GYr[pick] + rng.uniform(-self.step / 2, self.step / 2, m)
+        out = P0 - np.array([0, 0, H * 0.45])
+        out /= np.linalg.norm(out, axis=1, keepdims=True) + 1e-9
+        out[:, 2] = np.abs(out[:, 2]) * 0.6 + 0.25
+        R = rng.uniform(0.012, 0.045, m)
+        U = rng.uniform(0.006, 0.03, m)
+        self.dust = {"p0": P0, "x1": x1, "y1": y1, "ctrl": P0 + out * R[:, None] + np.stack([np.zeros(m), np.zeros(m), U], 1),
+                     "dur": rng.uniform(20, 42, m), "rot": rng.uniform(0, 2 * math.pi, (m, 3)),
+                     "spin": rng.normal(0, 10, (m, 3)), "sc": rng.choice([0.7, 1.0, 1.0, 1.4, 2.2], m),
+                     "gcol": self._colour(P0, rng)}
+        self.dust_obj = _points_object(f"Dust{self.r}", max(self.grain, 0.00045), self.loose_mat, coll, shape="grain")
+        d = self.dust
+        self.tau_end = float(d["dur"].max()) + 2
+
+    def _tau(self, f):
+        """Explosion time (frames) at video frame f: slow motion at the burst, then real time; the loop
+        runs it backwards, from the settled heap to the moment of the burst."""
+        b = self.rd["burst"]
+        n, k = self.SLOWMO
+        if self.loop and f >= self.loop[0]:
+            span = max(1, self.loop[1] - self.loop[0] + 1 - 10)
+            u = min(1.0, (f - self.loop[0] + 1) / span)
+            u = u * u * (3 - 2 * u)
+            return self.tau_end * (1 - u)
+        t = f - b
+        if t <= 0:
+            return 0.0
+        return t * k if t <= n else n * k + (t - n)
+
+    def _landed_share(self, tau):
+        return float((self.dust["dur"] <= tau).mean())
+
+    def _dust_points(self, f):
+        d = self.dust
+        tau = self._tau(f)
+        if tau <= 0:
+            return None
+        s = np.clip(tau / d["dur"], 0, 1)
+        su = 1 - (1 - s) ** 1.5                        # fast out of the burst, slowing at the top of the arc
+        L = self._landed_share(tau)
+        z1 = self._lookup(self._slump_field(f), d["x1"], d["y1"]) + self.fall_grain * 0.4
+        p1 = np.column_stack([d["x1"], d["y1"], z1])
+        a, b_, c = (1 - su) ** 2, 2 * (1 - su) * su, su ** 2
+        P = a[:, None] * d["p0"] + b_[:, None] * d["ctrl"] + c[:, None] * p1
+        # a grain shows in flight and for 6 frames after landing; then it is part of the heap
+        vis = (s < 1) | (tau - d["dur"] < 6)
+        rot = d["rot"] + d["spin"] * np.minimum(tau, d["dur"])[:, None] / 30
+        return P[vis], rot[vis], d["sc"][vis], d["gcol"][vis]
+
     def _slump_field(self, f):
         """The mound rises as the object sinks into it: it grows from the middle out (scaled, so its
         foot spreads as it fills), always a little behind the sinking object."""
+        if self.explode:
+            L = self._landed_share(self._tau(f))
+            if L <= 0:
+                return np.zeros_like(self.GX)
+            return self.cone * L ** 0.7
         s = self.slump_share(f)
         if s < 0.93:
             return np.zeros_like(self.GX)
@@ -428,7 +509,7 @@ class PowderRound:
         P = sd["p"].copy()
         if self.loop and f >= self.loop[0]:
             # the loop: loose grains go back into the heap, a few at a time
-            keep = self.slump_share(f) if self.slump else 0.0
+            keep = (self._landed_share(self._tau(f)) if self.explode else self.slump_share(f)) if self.slump else 0.0
             order = np.random.default_rng(self.seed + 77).random(len(P))
             vis &= order < keep
         if self.sf and f >= self.sf[0]:
@@ -565,9 +646,10 @@ class PowderRound:
         """After the scrape: a few grains roll down the cone's slopes and come to rest at the foot.
         v5 slump: a steady flow of grains running down the rising mound while it slumps."""
         if self.slump:
-            if f < self.rd["burst"] + 6 or (self.loop and f >= self.loop[0]):
+            st = self.rd["burst"] + (int(self.tau_end) + 10 if self.explode else 6)
+            if f < st or (self.loop and f >= self.loop[0]):
                 return []
-            return self._cone_trickle(f, self.rd["burst"] + 6, 14)
+            return self._cone_trickle(f, st, 6 if self.explode else 14)
         if not self.sf:
             return self._ridge_trickle(f)
         return self._cone_trickle(f, self.sf[1] + 4, TRICKLE_PER_FRAME)
@@ -654,6 +736,18 @@ class PowderRound:
             self.LV = LV
             self._s_prev = None
 
+    def _jiggle(self, f):
+        """Review 3: the strawberry gives a small jiggle with every knife stroke (squash and spring
+        back, fading over a few frames)."""
+        j = jiggle_amount(self.rd, f)
+        if abs(j) < 1e-5 and getattr(self, "_j_prev", 0.0) == 0.0:
+            return
+        self._j_prev = j if abs(j) >= 1e-5 else 0.0
+        V = self.V0 * np.array([1 + j / 2, 1 + j / 2, 1 - j])
+        mesh = self.bar.data
+        mesh.vertices.foreach_set("co", V.astype(np.float32).ravel())
+        mesh.update()
+
     def _slump_bar(self, s):
         """Squash the object toward the board and spread it outward, more at its foot: kinetic
         sand slumping into a heap. s = 0 is the untouched shape (exactly the rest mesh)."""
@@ -729,7 +823,13 @@ class PowderRound:
             self._rebuild_bar(k)
             self.bar_k = k
         self.bar.hide_render = self.bar.hide_viewport = k >= self.C     # all freed: the bar is gone
-        if self.slump:
+        if self.explode:
+            tau = self._tau(f)
+            whole = tau <= 0.0
+            self.bar.hide_render = self.bar.hide_viewport = not whole
+            if whole:
+                self._jiggle(f)
+        elif self.slump:
             sl = self.slump_share(f)
             self._slump_bar(round(sl, 4))
             self.bar.hide_render = self.bar.hide_viewport = sl >= 0.97
@@ -761,10 +861,28 @@ class PowderRound:
                 self.around.data.vertices.foreach_set("co", P.ravel())
                 self.around.data.update()
         parts = self._falling(f) + self._trickle(f)
+        if self.explode:
+            dp = self._dust_points(f)
+            _set_points(self.dust_obj, *(dp if dp is not None else ([], [], [], [])))
         if parts:
             _set_points(self.points, *(np.concatenate([p[i] for p in parts]) for i in range(4)))
         else:
             _set_points(self.points, [], [], [], [])
+
+
+def jiggle_amount(rd, f):
+    """Squash share at frame f from the latest knife stroke of round rd (0 when still)."""
+    fs = None
+    for c in rd["cut_list"]:
+        if c["frame"] > f:
+            break
+        fs = c["frame"]
+    if fs is None or ("burst" in rd and f >= rd["burst"]):
+        return 0.0
+    dt = f - fs
+    amp = 0.012 if rd.get("mean_interval", 10) >= 4 else 0.005
+    v = amp * math.exp(-dt / 3.0) * math.cos(dt * 2 * math.pi / 4.5)
+    return v if dt < 14 else 0.0
 
 
 def _smooth(a, b, u):

@@ -29,6 +29,14 @@ PROMPTS = {
                       "crunch and patter, close-up ASMR, no music", 1.4),
     "slump_sand": ("Kinetic sand slowly slumping and flowing into a heap, soft crumbly hiss and gentle "
                    "crunch, close-up ASMR, very satisfying, no music", 2.4),
+    # review 3 (28 Nov 2026)
+    "settle_rattle": ("Small diced fruit cubes settling on a wooden cutting board after a fall, light soft rattle "
+                      "and tiny taps fading out, close-up ASMR, dry, no music", 2.0),
+    "explosion_whoomp": ("A deep soft whoomp of a burst of fine powder exploding outward, low airy thump, "
+                         "close-up, no music, no voice", 1.5),
+    "sand_fall": ("Fine dry sand raining down and pattering onto a pile on a wooden board, soft hiss "
+                  "settling to a gentle trickle, close-up ASMR, no music", 3.5),
+    "whoosh": ("A smooth soft whoosh rising and gathering, airy, short, clean, no music", 2.0),
 }
 TAKES = 3
 
@@ -61,6 +69,12 @@ def main():
             except Exception as e:                       # never prints the key: only the error type
                 print(f"gen_sfx: {os.path.basename(p)} failed ({type(e).__name__}: {getattr(e, 'code', '')})",
                       file=sys.stderr, flush=True)
+    for t in range(1, TAKES + 1):                         # the rewind's reverse whoosh
+        src = os.path.join(OUT, f"whoosh_{t:02d}.mp3")
+        dst = os.path.join(OUT, f"reverse_whoosh_{t:02d}.wav")
+        if os.path.exists(src) and not os.path.exists(dst):
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", src, "-af", "areverse", dst], check=True)
+            print(f"gen_sfx: {os.path.basename(dst)}", flush=True)
     for t in range(1, TAKES + 1):                         # the loop's reverse crunch
         src = os.path.join(OUT, f"slump_sand_{t:02d}.mp3")
         dst = os.path.join(OUT, f"reverse_crunch_{t:02d}.wav")

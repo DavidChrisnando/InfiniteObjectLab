@@ -242,7 +242,12 @@ def plan(recipe, fps=30):
                 v5_keys["loop_start"] = end + 1
                 v5_keys["loop_frames"] = round(rs["loop_s"] * fps)
                 end += v5_keys["loop_frames"]
-        out.append({"round": r, "cuts": N, "lengthwise": L, "cross": C, "h": h, "v": v,
+        visual = None
+        if rs.get("visual_cuts"):
+            vv, vh, vc = choose_split(rs["visual_cuts"], X, W, H)
+            visual = {"v": vv, "h": vh, "cross": vc,
+                      "cell_mm": [round(X / (vc + 1) * 1000, 3), round(W / (vv + 1) * 1000, 3), round(H / (vh + 1) * 1000, 3)]}
+        out.append({"round": r, "cuts": N, "lengthwise": L, "cross": C, "h": h, "v": v, "visual": visual,
                     "cell_mm": [round(dx * 1000, 3), round(dy * 1000, 3), round(dz * 1000, 3)],
                     "start": frame, "end": end, "cut_list": cuts,
                     "collapse_start": last + 2, "collapse_frames": collapse,
@@ -252,7 +257,8 @@ def plan(recipe, fps=30):
                     "look": rs.get("look", "cubes"), "scrape": scrape, **v5_keys,
                     # falling settings, if the recipe sets any (see rounds.simulate_fall)
                     **{k: rs[k] for k in ("friction", "tip", "sim_cube_m", "substeps", "angular_damping", "slide_cells",
-                                          "cut_in_frame0") if k in rs}})
+                                          "cut_in_frame0", "visual_cuts", "restitution", "top_first", "burst_push",
+                                          "finale") if k in rs}})
         frame = end + 1
     return out
 

@@ -313,14 +313,15 @@ def make_video_counter(frames_dir, first, last, fps, width, height, rows, mp4_pa
 
     def runs(key):
         out, start = [], 0
+        val = lambda r: (r[key], r.get("cubes_scale", 1.0) if key == "cubes_text" else 1.0)
         for j in range(1, len(shown) + 1):
-            if j == len(shown) or shown[j][key] != shown[start][key]:
-                out.append((start + 1, j + 1, shown[start][key]))
+            if j == len(shown) or val(shown[j]) != val(shown[start]):
+                out.append((start + 1, j + 1, val(shown[start])))
                 start = j
         return out
     for key, y, ch in (("cuts_text", L["cuts_y"], 4), ("cubes_text", L["cubes_y"], 6)):
-        for n, (a, b, text) in enumerate(runs(key)):
-            size = L["number_size"] * (0.8 if len(text) > 10 else 1.0)    # "≈17.1 BILLION" stays clear of the edges
+        for n, (a, b, (text, bounce)) in enumerate(runs(key)):
+            size = L["number_size"] * (0.8 if len(text) > 10 else 1.0) * bounce   # "≈17.1 BILLION" clear of the edges
             t = _text(strips, f"{key}_{n}", text, ch + (n % 2), a, b, 0.5, y,
                       size * k, WHITE, inter, bold=True)   # Inter: DejaVu's dotted 0 read as "θ"
             _shadow(t, k)

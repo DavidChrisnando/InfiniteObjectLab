@@ -402,32 +402,69 @@ def build(rounds, fps, first_frame, n_frames, seed=4, flat_family=None):
 # v5 (28 Nov 2026): one collapse sound per round, at its burst (library/sounds/v5, scripts/gen_sfx.py),
 # and a quiet reverse crunch as the heap reassembles in the loop. Each take is levelled to the same
 # peak first, then set under the chops.
-V5_GAIN = {"collapse_chunks": 0.55, "collapse_cubes": 0.55, "collapse_fine": 0.50, "slump_sand": 0.60,
-           "reverse_crunch": 0.35}
+V5_GAIN = {"collapse_chunks": 1.35, "collapse_cubes": 1.35, "collapse_fine": 1.3, "slump_sand": 0.6,
+           "reverse_crunch": 0.35,
+           # review 3 (28 Nov 2026): every collapse is the loudest moment of its round (its peak is
+           # set above the chops' before mastering), a settle rattle fills the gap after it, and the
+           # finale is never silent: a deep whoomp, sand raining down, a soft trickle through the hold,
+           # and a reverse whoosh into the loop seam
+           "settle_rattle": 0.32, "explosion_whoomp": 1.5, "sand_fall": 0.55, "reverse_whoosh": 0.7}
 
 
 def _v5_family(rd):
     if rd.get("look") == "powder":
-        return "slump_sand"
+        return "explosion_whoomp" if rd.get("finale") == "explode" else "slump_sand"
     if rd.get("look") in ("grains", "fine", "fine_cubes"):
         return "collapse_fine"
     return "collapse_chunks" if rd["cuts"] <= 10 else "collapse_cubes"
 
 
-def _v5_collapse(x, rd, lib, rnd, fps, first_frame, n_frames, log):
-    events = [(_v5_family(rd), rd["burst"], rd["burst_frames"])]
+def _v5_events(rd, fps):
+    """(family, frame, length in frames) of the round's v5 sounds."""
+    ev = [(_v5_family(rd), rd["burst"], rd["burst_frames"])]
+    end = rd.get("loop_start", rd["end"] + 1) - 1
+    if rd.get("finale") == "explode":
+        # sand rains from just after the whoomp until the loop starts (covers the whole hold)
+        ev.append(("sand_fall", rd["burst"] + 6, end - rd["burst"] - 6))
+    elif rd["cuts"] > 1:
+        # the settle rattle: from as the heap lands to the end of the round
+        st = rd["burst"] + max(12, rd["burst_frames"])
+        ev.append(("settle_rattle", st, rd["end"] - st + 1))
     if rd.get("loop_start"):
-        events.append(("reverse_crunch", rd["loop_start"], rd["loop_frames"] - 10))
-    for fam, frame, span in events:
+        fam = "reverse_whoosh" if rd.get("finale") == "explode" else "reverse_crunch"
+        ev.append((fam, rd["loop_start"], rd["loop_frames"] - 10))
+    return ev
+
+
+def _v5_collapse(x, rd, lib, rnd, fps, first_frame, n_frames, log):
+    for fam, frame, span in _v5_events(rd, fps):
         if fam not in lib or not (first_frame <= frame < first_frame + n_frames):
             continue
         path = rnd.choice(lib[fam])
         src = load(path)
         src = src / (np.abs(src).max() or 1.0) * V5_GAIN[fam]
-        n = min(len(src), int((span / fps + 0.8) * SR))
-        seg = src[:n].copy()
-        fo = min(n, int(0.25 * SR))
-        seg[-fo:] *= np.linspace(1, 0, fo) ** 2
+        want = int(span / fps * SR)
+        if fam in ("sand_fall", "settle_rattle") and len(src) < want:
+            # long gaps: the take loops with a crossfade so the sound never drops out
+            xf = int(0.3 * SR)
+            seg = src.copy()
+            while len(seg) < want:
+                nxt = src.copy()
+                seg[-xf:] = seg[-xf:] * np.linspace(1, 0, xf) + nxt[:xf] * np.linspace(0, 1, xf)
+                seg = np.concatenate([seg, nxt[xf:]])
+        else:
+            seg = src
+        n = min(len(seg), max(want, int(0.6 * SR)) if fam not in ("reverse_whoosh", "reverse_crunch")
+                else want + int(0.05 * SR))
+        seg = seg[:n].copy()
+        if fam in ("reverse_whoosh", "reverse_crunch"):
+            # the reversed take ENDS on the seam: line its end up with the loop's last rewind frame
+            seg = src[-n:].copy() if len(src) >= n else np.concatenate([np.zeros(n - len(src)), src])
+            fi = min(n, int(0.2 * SR))
+            seg[:fi] *= np.linspace(0, 1, fi)
+        else:
+            fo = min(n, int(0.35 * SR))
+            seg[-fo:] *= np.linspace(1, 0, fo) ** 2
         s0 = round((frame - first_frame) / fps * SR)
         seg = seg[:len(x) - s0]
         x[s0:s0 + len(seg)] += seg
