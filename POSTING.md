@@ -950,10 +950,12 @@ The sound is rebuilt from the re-timed cut log (v4 chops, slice_only on flat cut
 | #026 Bread Loaf | `output/2026-11-27/026_bread_loaf_vs_1000_cuts_recut.mp4` | 61.8 s |
 | #027 Layer Cake | `output/2026-11-27/027_layer_cake_vs_1000_cuts_recut.mp4` | 61.7 s |
 
-## #018 Strawberry, v5 pilot (not rendered yet: waiting for your preview approval)
+## #018 Strawberry, v5 pilot
 
-- Variant: **v5** (1 · 10 · 50 · 250 · 10K, the cut in frame 0, hold then collapse, a loop ending, 66 s)
-- Requested by: @TBC (the "requested by" line shows once you give me the handle)
+- Video: `output/2026-11-28/018_strawberry_1_vs_10000_cuts.mp4` (66.0 s, qc PASS on all 30 checks, true peak −1.29 dBTP, 28 Nov 2026)
+- Cover: `output/2026-11-28/018_strawberry_1_vs_10000_cuts_cover.jpg` (frame 0)
+- Variant: **v5** (1 · 10 · 50 · 250 · 10K, the cut in frame 0, hold then collapse, the explosion finale, a rewind loop)
+- Review files are in `output/previews/018_strawberry_v5/final/`: `preview_half_size.mp4`, `full_frame0.png` and `full_mid.png`.
 - The old v4 strawberry (`output/2026-11-26/018_strawberry_vs_1000_cuts.mp4`) is kept. Its 5 Dec slot stays until you choose.
 
 **Title (TikTok, Instagram, YouTube)**
@@ -965,7 +967,7 @@ The sound is rebuilt from the re-timed cut log (v4 chops, slice_only on flat cut
 **Caption (TikTok and Instagram)**
 
 ```
-1 cut. Then 10. Then 50. Then 250. Then 10,000 🍓 wait for the sand
+1 cut. Then 10. Then 50. Then 250. Then 10,000 🍓 wait for the explosion
 
 #satisfying #oddlysatisfying #asmr
 

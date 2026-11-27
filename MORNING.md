@@ -58,10 +58,13 @@ Done earlier and scheduled: #010 kiwi, #011 egg, #012 watermelon, #013 green app
 
 ## Still running
 
-**#018 Strawberry v5, full render** (started 28 Nov 02:50; ETA about 05:40). All 9 points of your final list were checked in the half-size preview, and qc passed.
-- Preview: `output/previews/018_strawberry_v5/final/preview_half_size.mp4`
-- When it's done, `final/` also gets `full_frame0.png` and `full_mid.png`.
-- The video will be at `output/2026-11-28/018_strawberry_1_vs_10000_cuts.mp4`.
+Nothing.
+
+## Done: #018 Strawberry v5 (28 Nov 05:11)
+
+- `output/2026-11-28/018_strawberry_1_vs_10000_cuts.mp4`: 66.0 s, qc PASS, true peak −1.29 dBTP, frame-0 cover.
+- To check before posting: `output/previews/018_strawberry_v5/final/` has `preview_half_size.mp4`, `full_frame0.png` and `full_mid.png`.
+- One qc check, the tag position, failed on the first run because qc expected the v4 layout. I fixed the check and re-checked: PASS (see ERRORS.md).
 
 ## Self-check of the new objects (frame 0 and the cross-section at phone size)
 

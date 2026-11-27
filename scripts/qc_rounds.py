@@ -108,6 +108,8 @@ def _tag_checks(movie, frames_dir, first, last, full):
             return out
         d = np.abs(got - ref).mean(2)
         top = T["top_px"]
+        if t is not None and abs(t.location[1] - (1 - (V5_TAG_TOP - 13 / 34 * T["size_px"]) / 1920)) < 1e-6:
+            top = V5_TAG_TOP                 # v5: the tag sits under the round tracker
         tag_px = int((d[top - 2:top + 42, 360:720] > 12).sum())          # where the tag is
         empty_px = int((d[top + 62:top + 106, 360:720] > 12).sum())      # same size area below it
         if tag_px < 1000 or empty_px > 150:
