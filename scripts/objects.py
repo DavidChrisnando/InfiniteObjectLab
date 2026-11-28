@@ -173,6 +173,14 @@ def _lying_fruit(bm, spec, kind):
             n = (math.sin(2.0 * u + 1.6 * y + 0.6) * math.sin(1.5 * z - 1.2 * u + 0.4)
                  + 0.6 * math.sin(3.2 * y - 2.0 * z + 0.7) * math.sin(2.4 * u + 1.3))
             k = 1 - dn * (0.5 + 0.5 * max(-1.0, min(1.0, n / 1.2)))
+            if spec.get("lumps_mm"):
+                # geode (28 Nov 2026): a rough rock, with smaller knobbly lumps and flat-ish facets
+                # over the big dents (inward only, so nothing pokes outside the cube grid)
+                ln = spec["lumps_mm"] / 1000 / (H / 2)
+                m = (math.sin(5.3 * u + 4.1 * y - 2.2 * z + 0.3) * math.sin(4.6 * z - 3.3 * u + 1.9 * y + 1.2)
+                     + 0.7 * math.sin(8.9 * y + 7.1 * z - 3.0 * u + 2.4) * math.sin(7.7 * u - 6.2 * y + 0.9)
+                     + 0.45 * math.sin(13.1 * u + 11.3 * z + 9.7 * y + 0.5))
+                k *= 1 - ln * (0.5 + 0.5 * max(-1.0, min(1.0, m / 1.3)))
             x, y, z = x * k, y * k, z * k
             if kind == "dragonfruit":
                 phi = math.atan2(z, y)

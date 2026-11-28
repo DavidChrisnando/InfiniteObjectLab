@@ -1835,6 +1835,10 @@ def main():
     SCRAPE["tilt_deg"], SCRAPE["lift"] = scrape_tilt(knife)
     KNIFE_START.clear()
     KNIFE_START.update(recipe.get("camera", {}).get("knife_start", {}))
+    # SCHEDULE.md quality bar (28 Nov 2026): on frame 0 the knife's edge rests on the object,
+    # sharp (no motion blur), instead of a blurred blade coming down over it ("frame0_rest")
+    global V5_KNIFE_Z1
+    V5_KNIFE_Z1 = recipe.get("frame0_rest", {}).get("z", 0.97) if recipe.get("frame0_rest") else 0.8
     knife_keys(knife, rounds, size, roundness)
     V5_SPOT["on"] = (str(recipe.get("template", "v4")).startswith("v5")
                      and recipe.get("lighting", {}).get("style") == "spot")
@@ -1941,6 +1945,8 @@ def main():
         if loop_rd and (f <= 3 or f >= LOOP_KNIFE.get("from", total_frames + 1)):
             scene.render.use_motion_blur = True         # v5: the knife is moving fast at the seam
             scene.render.motion_blur_shutter = 0.5
+        if recipe.get("frame0_rest") and f == 1:
+            scene.render.use_motion_blur = False        # frame 0: a sharp knife on a sharp object
         seam = bool(loop_rd and f >= loop_rd["loop_start"] + loop_rd["loop_frames"] - 10)
         if flecks:
             _flecks_set(flecks, f)
