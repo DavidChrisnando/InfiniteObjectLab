@@ -173,7 +173,7 @@ def outer_from_recipe(name, spec):
         b.inputs["Subsurface Scale"].default_value = 0.2
     if spec.get("z_bands"):
         add_zbands(mat, spec["z_bands"])     # layer cake: bands first, the grain goes on top
-    if spec.get("grain"):
+    if spec.get("grain") and not spec.get("grain_after_spots"):
         add_grain(mat, spec["grain"])
     if spec.get("pressed_squares"):
         add_pressed_squares(mat, spec["pressed_squares"])
@@ -201,6 +201,10 @@ def outer_from_recipe(name, spec):
         add_navel(mat, spec["navel"])
     if spec.get("spot"):
         add_spot(mat, spec["spot"])
+    if spec.get("grain") and spec.get("grain_after_spots"):
+        # 28 Nov 2026 (sugared donut): the grain goes over the colour patches, so the sugar
+        # crystals cover the darker top too
+        add_grain(mat, spec["grain"])
     if spec.get("holes"):
         add_holes(mat, spec["holes"])
     if spec.get("calyx_x"):

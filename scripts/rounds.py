@@ -1359,6 +1359,8 @@ def fall_cache_key(pieces, rd, size, seed=7, with_shape=True):
     if rd.get("release") in ("halves", "burst"):
         rel_plan["release"] = [rd["release"], rd["burst"] - F0, V5_BURST_VERSION,
                                rd.get("restitution", 0.0), rd.get("top_first", 0), rd.get("burst_push", 1.0)]
+        if rd.get("clear_core"):
+            rel_plan["release"].append(rd["clear_core"])
     if with_shape:
         geo = hashlib.sha1()
         for p in pieces:
@@ -1400,7 +1402,20 @@ def _v5_release_keys(o, p, c, rd, sf, side, rng, S, size):
         e = (0.07 + 0.09 * top + 0.03 * rng.random()) * rd.get("burst_push", 1.0)
         sf += int(round(rd.get("top_first", 0) * (1 - top)))   # the top layers go first
         push = np.array([c[0] * e, c[1] * e * 1.15, 0.004 * top])
-        pivot = c.copy()
+        cc_ = rd.get("clear_core")
+        if cc_:
+            # 28 Nov 2026 (jam donut v3): a filled object's core lands on top of the heap. The
+            # cubes above the core are pushed out sideways (they slide off its top) and the core
+            # cubes get no push, so they sink straight down and stay together in the middle
+            at = np.array(cc_["at"])
+            d = math.hypot(c[0] - at[0], c[1] - at[1])
+            if d < cc_["r"]:
+                if c[2] > at[2] + cc_.get("half_z", 0.0):
+                    ux, uy = ((c[0] - at[0]) / d, (c[1] - at[1]) / d) if d > 1e-6 else (1.0, 0.0)
+                    k = cc_.get("push", 0.012) * (0.8 + 0.4 * rng.random())
+                    push = np.array([ux * k, uy * k, 0.002])
+                elif abs(c[2] - at[2]) <= cc_.get("half_z", 0.0):
+                    push = np.array([0.0, 0.0, 0.0])
         ang = math.radians(4 + 10 * rng.random())
         a = rng.normal(0, 1, 3)
         a[2] *= 0.3
