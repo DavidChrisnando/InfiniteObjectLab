@@ -185,3 +185,16 @@ New grain options: randomness, seed_from, seed_sharp, seed_raise. The full rende
 - Tested on the strawberry soundtrack: -1.5 before encoding still gives about +0.3 dBTP after AAC 256k (AAC adds 1.5-2 dB on this limited mix). So after export, `audio_mix.fit_delivered` measures the mp4 and, if it is over, re-encodes only the audio a little quieter (picture copied untouched) to about -1.2 or lower. It's in rounds.py and short_edit.py; the trim is logged as `delivery_trim_db` in audio_log.json.
 - Loudness on the standard stereo meter: our "-15 LUFS" mix (mono measure) reads about -12 LUFS on the mp4. qc's mp4 loudness range is -14 to -11.
 - The strawberry is not redone (your call). Every other finished mp4 also measures over -1 dBTP (-0.5 to +1.8); not touched.
+
+## 28 Nov 2026: delivery audio gets a 15 kHz high-cut instead of a volume trim
+
+- **The problem (donut preview):** the encoded mp4 measured +1.1 dBTP. The soundtrack WAV itself is −2.1 dBTP, so AAC added 3.2 dB. Turning the audio down 2.15 dB to fix it took loudness to −15.3 LUFS, under the −14 minimum. Limiting only the peaks harder still lost about 1.2 LU, because the dense cube clatter sits close to its peaks all the time, and makeup gain didn't help either.
+- **What works:** the overshoot comes from the sharp high-frequency clicks in the chops. A gentle 15 kHz high-cut before AAC took the donut to −1.2 dBTP at the full −13.2 LUFS. 15 kHz is above what phone speakers play and what most adults hear.
+- **Now:** `audio_mix.fit_delivered` re-encodes the audio with the high-cut first. Only if the peak is still over −1.2 does it search for a little extra peak limiting (never a plain volume cut). Nothing changes when the mp4 already passes.
+
+## 28 Nov 2026: jawbreaker v3 (your review)
+
+- **Shell:** electric-blue glossy hard candy (full clear coat) with fine white speckles. Blue rather than hot pink because the rainbow already has a pink ring and its blue ring is a deeper navy, so the shell stands apart. The outer ring of the cross-section is the shell blue.
+- **Mound:** the surface colour is now picked on 0.6 mm sprinkle-sized cells (`powder_look.color_cell_mm`, new). Picking it per grain averaged out to beige-pink at phone size. White is down to 2% of the grains.
+- **Cover:** the halving frame is the suggested cover in POSTING.md (your call for this video); frame 0 is still saved as `_cover.jpg`.
+- **Donut finale (not template):** no top_first, burst_push 0.05, restitution 0.08, so the 100-cut heap is a mound and not a flat spread. These are donut-only (a squat ring shape); the v5_cubes template keeps its settings.

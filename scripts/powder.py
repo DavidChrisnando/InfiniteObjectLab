@@ -265,7 +265,16 @@ def powder_material(name, recipe, grain, look, use_instancer=False, world=False)
         nt.links.new(sub.outputs[0], mix.inputs[0])
         mix.inputs[1].default_value = look.get("patch_mix", 0.7)    # higher: bigger single-colour patches (rainbow sand)
         sep = nt.nodes.new("ShaderNodeSeparateColor")
-        nt.links.new(vor.outputs["Color"], sep.inputs[0])
+        cvor = vor
+        if look.get("color_cell_mm"):
+            # 28 Nov 2026 (jawbreaker v2): pick the colour on sprinkle-sized cells, so the mound stays
+            # visibly multicoloured at phone size (grain-sized colour averages out to beige)
+            cvor = nt.nodes.new("ShaderNodeTexVoronoi")
+            cvor.feature = "F1"
+            cvor.inputs["Scale"].default_value = 1000.0 / look["color_cell_mm"]
+            cvor.inputs["Randomness"].default_value = 1.0
+            nt.links.new(coord_out, cvor.inputs["Vector"])
+        nt.links.new(cvor.outputs["Color"], sep.inputs[0])
         if "grain_mix" in look:
             # 28 Nov 2026 (rainbow jawbreaker): less grain-by-grain randomness, so the colour comes in
             # patches (rainbow sand) instead of averaging out to one pastel at phone size

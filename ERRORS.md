@@ -134,3 +134,9 @@ Problems we hit and how we fixed them. Newest at the bottom.
 
 - **What happened:** qc looked for @infiniteobjectlab at the v4 position (y = 378). v5 puts the round tracker there and moves the tag to y = 440. The preview-size runs skip this check, so it only showed on the full render.
 - **Fix:** `qc_rounds.py` reads the tag's real position. I re-rendered the 3 compared frames (1, 991, 1981) and compared them with the finished MP4 at y = 440: PASS (about 4,000 changed pixels in the tag area, 0–1 below it). Then I finished the video the same way `full_render.sh` does.
+
+## 28 Nov 2026: donut preview failed the mp4 loudness check (fixed)
+
+- **What happened:** to get the peak under −1 dBTP, the delivery trim lowered the audio 2.15 dB, which left −15.3 LUFS (needs −14 to −11).
+- **Fix:** a 15 kHz high-cut before AAC instead of a volume trim (see DECISIONS.md, 28 Nov). The donut preview re-measured at −13.2 LUFS and −1.2 dBTP, qc PASS.
+- **Also:** a still at frame 1981 crashed the stills run (StopIteration). The last frame of a 66 s video is 1980. Frames up to 1975 were saved; nothing else was affected.

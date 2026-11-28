@@ -3,7 +3,14 @@
 Current phase: **Phase 1: Template and slicing prototype** (started 20 Nov 2026).
 Gate: one full video (72 to 75 s, six rounds) passes every check and I would post it.
 
-## Now: strategy v5 (28 Nov 2026, STRATEGY.md)
+## Now (28 Nov 2026, 15:30): v5 objects 2 and 3
+
+- **#028 Rainbow jawbreaker (v5):** approved, with two fixes (blue speckled candy shell, rainbow sprinkle mound). Both were done and checked on stills (`output/previews/028_jawbreaker_v5/review_v3/`). **The full render is running** (started 15:29).
+- **#029 Jam donut (v5_cubes):** the preview is ready for review (`output/previews/029_jam_donut_v5_cubes/review/`): qc PASS, v5 checklist PASS. **No full render until you approve.**
+- **No third v5 object** until you've reviewed the strawberry's analytics.
+- Delivery audio: a 15 kHz high-cut fixes AAC's peak overshoot without losing loudness (DECISIONS.md).
+
+## Strategy v5 (28 Nov 2026, STRATEGY.md)
 
 - **Part 1, template v5:** built and working. v4 still works: all 28 v4 plans were checked and are unchanged.
   - The strawberry v5 pilot previews are in `output/previews/018_strawberry_v5/`: stills, plus a half-size preview video rendering now.

@@ -616,13 +616,29 @@ def check(log, rounds, mp4=None, fps=30, window=None):
     return res
 
 
+DELIVERY_LOWPASS_HZ = 15000
+
+
+def _trim_filter(t):
+    """The delivery audio filter (28 Nov 2026, donut preview). AAC's peak overshoot comes from the
+    sharp high-frequency clicks of the chops: a 15 kHz high-cut (above what phone speakers play)
+    took the donut mp4 from +1.1 to -1.2 dBTP with no loss of loudness, where a 2 dB volume trim
+    cost 2 LU and fell under -14 LUFS. t > 0 also limits only the peaks t dB harder (a brick-wall
+    limiter at -1.5 - t dBFS, no auto gain) when the high-cut alone is not enough."""
+    f = f"aformat=sample_fmts=fltp,lowpass=f={DELIVERY_LOWPASS_HZ}:p=2"
+    if t > 0:
+        lim = 10 ** ((CEILING_DBTP - t) / 20)
+        f = f"aresample=192000,alimiter=limit={lim:.4f}:attack=0.5:release=40:level=0,aresample=48000," + f
+    return f
+
+
 def fit_delivered(mp4, wav, aim=DELIVERY_DBTP - 0.2, tries=6):
-    """28 Nov 2026: AAC encoding adds 1.5-2.5 dB of true peak to the limited mix, so the -1.5 dBTP
+    """28 Nov 2026: AAC encoding adds 1.5-3 dB of true peak to the limited mix, so the -1.5 dBTP
     pre-encode ceiling alone still left the mp4 near 0 dBTP. Measures the encoded mp4; if it is over
-    the delivery limit, re-encodes only the audio (the soundtrack WAV, a little quieter; the picture
-    is copied untouched). AAC's overshoot doesn't scale with the gain, so it searches for the
-    smallest trim that lands at or under `aim` (between aim - 0.5 and aim), keeping the loudness up.
-    Returns the trim in dB (0 if none was needed)."""
+    `aim`, re-encodes only the audio from the soundtrack WAV (the picture is copied untouched): first
+    with the 15 kHz high-cut alone, then, if still over, searching for the smallest extra peak
+    limiting that lands between aim - 0.5 and aim. Returns the peak trim in dB (0 when the high-cut
+    was enough or nothing was needed); the caller logs it."""
     import shutil
     import subprocess
     tp0 = measure_file(mp4)["true_peak"]
@@ -632,12 +648,15 @@ def fit_delivered(mp4, wav, aim=DELIVERY_DBTP - 0.2, tries=6):
 
     def enc(t):
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", mp4, "-i", wav, "-map", "0:v:0", "-map", "1:a:0",
-                        "-c:v", "copy", "-af", f"volume={-t:.2f}dB", "-c:a", "aac", "-b:a", "256k",
+                        "-c:v", "copy", "-af", _trim_filter(t), "-c:a", "aac", "-b:a", "256k",
                         "-ar", "48000", "-ac", "2", "-shortest", "-movflags", "+faststart", tmp], check=True)
         return measure_file(tmp)["true_peak"]
 
+    if enc(0.0) <= aim:                           # the high-cut alone
+        shutil.move(tmp, mp4)
+        return 0.0
     lo, hi, best = 0.0, None, None               # lo: a trim that is too small; hi: one that passes
-    t = tp0 - aim + 0.05
+    t = 0.5
     for _ in range(tries):
         tp = enc(t)
         if tp <= aim:
@@ -652,7 +671,8 @@ def fit_delivered(mp4, wav, aim=DELIVERY_DBTP - 0.2, tries=6):
     if best is None:                              # never passed: the strongest trim tried, +1 dB
         t = t + 1.0
         enc(t)
-        best = (t, tmp)
+        best = (t, tmp + ".best")
+        shutil.copy(tmp, best[1])
     shutil.move(best[1], mp4)
     if os.path.exists(tmp):
         os.remove(tmp)
