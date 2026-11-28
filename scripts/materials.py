@@ -1149,6 +1149,13 @@ def inside_from_recipe(name, spec, half_size, centre):
         # grain on top of the layer colours (22 Nov 2026): before, layered insides (chalk,
         # chocolate) silently got no grain and no crumbly edges, so cut faces read as foam
         add_grain(mat, spec["grain"])
+    if spec.get("spot_over_holes"):
+        # jam donut (28 Nov 2026): the jam fills the crumb's air holes, so it is drawn over them
+        if spec.get("holes"):
+            add_holes(mat, spec["holes"])
+        if spec.get("spot"):
+            add_spot(mat, spec["spot"])
+        return mat
     if spec.get("spot"):
         add_spot(mat, spec["spot"])       # egg yolk (24 Nov 2026)
     if spec.get("holes"):

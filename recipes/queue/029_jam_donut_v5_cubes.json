@@ -147,12 +147,12 @@
         }
     },
     "material": {
-        "_about": "Jam donut v1 (28 Nov 2026): golden-brown fried dough under a thin glossy sugar glaze, darker on top, with the pale fry band around the middle; inside a thin brown crust, a soft cream crumb with air holes, and a glossy red jam centre.",
+        "_about": "Jam donut v1 (28 Nov 2026): golden-brown fried dough under a thin glossy sugar glaze, darker on top, with the pale fry band around the middle; inside a thin brown crust, a soft cream crumb with air holes, and a glossy red jam centre. v2 (self-check): darker glossy jam with an irregular edge and a soaked pink rim, cream-yellow crumb (v1 read white), smoother glazed skin (v1 read as orange peel).",
         "outer": {
             "color": [
-                0.56,
-                0.28,
-                0.075
+                0.5,
+                0.24,
+                0.06
             ],
             "roughness": 0.22,
             "coat": 0.75,
@@ -161,11 +161,11 @@
             "grain": {
                 "scale_mm": 0.7,
                 "coarse_mm": 3.0,
-                "color_var": 0.06,
+                "color_var": 0.05,
                 "coarse_var": 0.08,
-                "bump": 0.35,
-                "pits": 0.04,
-                "pit_depth": 0.3,
+                "bump": 0.1,
+                "pits": 0.01,
+                "pit_depth": 0.1,
                 "sparkle": 0.0
             },
             "mottle": {
@@ -224,22 +224,22 @@
             "layers": [
                 {
                     "color": [
-                        0.48,
-                        0.24,
-                        0.06
+                        0.3,
+                        0.13,
+                        0.03
                     ],
                     "until": 0.955
                 },
                 {
                     "color": [
-                        0.93,
-                        0.78,
-                        0.48
+                        0.47,
+                        0.3,
+                        0.1
                     ]
                 }
             ],
             "roughness": 0.75,
-            "specular": 0.25,
+            "specular": 0.15,
             "ring_power": 2,
             "along_x": 1.0,
             "grain": {
@@ -255,11 +255,32 @@
                 "spacing_mm": 3.5,
                 "r_min": 0.12,
                 "r_max": 0.4,
-                "share": 0.55,
-                "dark": 0.35,
+                "share": 0.45,
+                "dark": 0.3,
                 "bump": 0.6
             },
             "spot": [
+                {
+                    "at": [
+                        0.004,
+                        0.002,
+                        0.0225
+                    ],
+                    "half": [
+                        0.0195,
+                        0.0195,
+                        0.012
+                    ],
+                    "color": [
+                        0.32,
+                        0.05,
+                        0.035
+                    ],
+                    "soft": 0.3,
+                    "wobble": 0.35,
+                    "roughness": 0.4,
+                    "_name": "pink stain where the jam soaked into the crumb"
+                },
                 {
                     "at": [
                         0.0,
@@ -267,21 +288,23 @@
                         0.0225
                     ],
                     "half": [
-                        0.021,
-                        0.021,
-                        0.012
+                        0.017,
+                        0.017,
+                        0.0105
                     ],
                     "color": [
-                        0.42,
-                        0.008,
-                        0.02
+                        0.13,
+                        0.002,
+                        0.007
                     ],
-                    "soft": 0.12,
-                    "wobble": 0.18,
-                    "roughness": 0.12,
-                    "subsurface": 0.25
+                    "soft": 0.18,
+                    "wobble": 0.4,
+                    "roughness": 0.08,
+                    "subsurface": 0.3,
+                    "_name": "the jam: dark, glossy, irregular edge"
                 }
-            ]
+            ],
+            "spot_over_holes": true
         }
     },
     "recipe_note": "Sphere family: jam donut (squashed sphere). v5_cubes variant test. Own element: a warm brown background tone.",
@@ -289,25 +312,25 @@
     "flecks": {
         "colors": [
             [
-                0.93,
-                0.78,
-                0.48
+                0.47,
+                0.3,
+                0.1
             ],
             [
-                0.93,
-                0.78,
-                0.48
+                0.47,
+                0.3,
+                0.1
             ],
             [
-                0.56,
-                0.28,
-                0.075
+                0.5,
+                0.24,
+                0.06
             ]
         ],
         "juice": [
-            0.42,
-            0.008,
-            0.02
+            0.13,
+            0.002,
+            0.007
         ],
         "_about": "dough crumbs (mostly crumb, some crust) and a few red jam drops"
     }
