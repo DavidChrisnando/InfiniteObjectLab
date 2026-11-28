@@ -1416,6 +1416,7 @@ def _v5_release_keys(o, p, c, rd, sf, side, rng, S, size):
                     push = np.array([ux * k, uy * k, 0.002])
                 elif abs(c[2] - at[2]) <= cc_.get("half_z", 0.0):
                     push = np.array([0.0, 0.0, 0.0])
+        pivot = c.copy()
         ang = math.radians(4 + 10 * rng.random())
         a = rng.normal(0, 1, 3)
         a[2] *= 0.3
