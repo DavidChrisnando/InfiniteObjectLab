@@ -100,3 +100,4 @@ Nothing.
 
 1. Nothing right now. Please keep the Mac on the charger.
 - 2026-11-29 01:40: still on battery (48%, ~1h40 left), geode render at frame 1899/1980; charger please.
+- 2026-11-29 01:55: geode done; still on battery (43%). Holding full renders until the charger is in.
