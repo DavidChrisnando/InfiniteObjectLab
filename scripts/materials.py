@@ -1131,6 +1131,17 @@ def inside_from_recipe(name, spec, half_size, centre):
     else:                                      # rounded-box rings (soap): (x^4 + y^4 + z^4)^0.25
         nt.links.new(sq4.outputs[0], dot.inputs[0])
     nt.links.new(dot.outputs["Value"], root.inputs[0])
+    depth = root.outputs[0]
+    if spec.get("ring_wobble"):
+        # geode (28 Nov 2026): uneven bands instead of perfect target rings. Each entry adds noise
+        # to the depth: a big slow one bends the bands, a fine one makes their edges jagged like
+        # crystal points. [{"scale_mm": 14, "amount": 0.08}, {"scale_mm": 1.6, "amount": 0.03}]
+        for w in spec["ring_wobble"]:
+            nz = nt.nodes.new("ShaderNodeTexNoise")
+            nz.inputs["Scale"].default_value = 1000.0 / w["scale_mm"]
+            nz.inputs["Detail"].default_value = w.get("detail", 2.0)
+            nt.links.new(attr.outputs["Vector"], nz.inputs["Vector"])
+            depth = _M(nt, "ADD", depth, _M(nt, "MULTIPLY", _M(nt, "SUBTRACT", nz.outputs["Fac"], 0.5), 2 * w["amount"]))
     # colour bands: sharp edges between layers
     ramp = nt.nodes.new("ShaderNodeValToRGB")
     # sharp bands between layers; "blend": "linear" (avocado, 25 Nov 2026) fades them smoothly
@@ -1145,7 +1156,7 @@ def inside_from_recipe(name, spec, half_size, centre):
     for layer in ordered[2:]:
         e = els.new(layer["until"])
         e.color = (*layer["color"], 1)
-    nt.links.new(root.outputs[0], ramp.inputs["Fac"])
+    nt.links.new(depth, ramp.inputs["Fac"])
     nt.links.new(ramp.outputs["Color"], b.inputs["Base Color"])
     if spec.get("segments"):
         add_segments(mat, spec["segments"], root.outputs[0], centre)

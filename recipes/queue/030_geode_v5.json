@@ -143,7 +143,7 @@
         }
     },
     "material": {
-        "_about": "Amethyst geode v1 (28 Nov 2026): rough grey-brown rock outside with tiny quartz glints; inside a grey rind, a thin white chalcedony line and a blue-grey agate band, then white quartz crystals turning lavender and deep amethyst purple toward a dark cavity in the middle. Crystal cut faces glossy, faceted (big Voronoi cells) and sparkling.",
+        "_about": "Amethyst geode v1 (28 Nov 2026): rough grey-brown rock outside with tiny quartz glints; inside a grey rind, a thin white chalcedony line and a blue-grey agate band, then white quartz crystals turning lavender and deep amethyst purple toward a dark cavity in the middle. Crystal cut faces glossy, faceted (big Voronoi cells) and sparkling. v2 (self-check): v1 read as a target graphic, so the bands are now uneven (ring_wobble) with jagged, crystal-point edges, and there is more purple. v3: fewer bands (thicker grey rind, one white crystal band, one amethyst band), stronger wobble and jagged crystal edges; finale more purple.",
         "outer": {
             "color": [
                 0.2,
@@ -178,7 +178,7 @@
                         0.19,
                         0.18
                     ],
-                    "until": 0.9,
+                    "until": 0.85,
                     "_name": "grey rock rind"
                 },
                 {
@@ -187,16 +187,16 @@
                         0.82,
                         0.86
                     ],
-                    "until": 0.875,
+                    "until": 0.83,
                     "_name": "white chalcedony line"
                 },
                 {
                     "color": [
-                        0.5,
-                        0.5,
-                        0.6
+                        0.42,
+                        0.44,
+                        0.56
                     ],
-                    "until": 0.84,
+                    "until": 0.79,
                     "_name": "blue-grey agate band"
                 },
                 {
@@ -205,7 +205,7 @@
                         0.82,
                         0.86
                     ],
-                    "until": 0.825,
+                    "until": 0.775,
                     "_name": "white line"
                 },
                 {
@@ -214,17 +214,8 @@
                         0.88,
                         0.93
                     ],
-                    "until": 0.7,
+                    "until": 0.66,
                     "_name": "white quartz crystals"
-                },
-                {
-                    "color": [
-                        0.6,
-                        0.42,
-                        0.82
-                    ],
-                    "until": 0.58,
-                    "_name": "lavender crystals"
                 },
                 {
                     "color": [
@@ -232,23 +223,23 @@
                         0.08,
                         0.64
                     ],
-                    "until": 0.44,
-                    "_name": "amethyst"
+                    "until": 0.4,
+                    "_name": "amethyst crystals"
                 },
                 {
                     "color": [
-                        0.19,
+                        0.17,
                         0.02,
-                        0.42
+                        0.4
                     ],
-                    "until": 0.3,
+                    "until": 0.27,
                     "_name": "deep amethyst tips"
                 },
                 {
                     "color": [
-                        0.05,
+                        0.04,
                         0.01,
-                        0.09
+                        0.07
                     ],
                     "_name": "dark cavity"
                 }
@@ -267,13 +258,28 @@
                 "pit_depth": 0.0,
                 "sparkle": 1.0,
                 "sparkle_strength": 2.0
-            }
+            },
+            "ring_wobble": [
+                {
+                    "scale_mm": 18,
+                    "amount": 0.13
+                },
+                {
+                    "scale_mm": 6,
+                    "amount": 0.05
+                },
+                {
+                    "scale_mm": 1.1,
+                    "amount": 0.055,
+                    "detail": 0.5
+                }
+            ]
         },
         "powder_colors": [
             [
-                0.19,
+                0.17,
                 0.02,
-                0.42
+                0.4
             ],
             [
                 0.36,
@@ -281,9 +287,9 @@
                 0.64
             ],
             [
-                0.6,
-                0.42,
-                0.82
+                0.36,
+                0.08,
+                0.64
             ],
             [
                 0.9,
@@ -299,11 +305,11 @@
         "powder_look": {
             "sheen": 0.0,
             "shares": [
-                0.28,
-                0.27,
-                0.17,
-                0.14,
-                0.14
+                0.3,
+                0.25,
+                0.2,
+                0.15,
+                0.1
             ],
             "glint_rough": 0.3,
             "patch_mix": 0.15,
