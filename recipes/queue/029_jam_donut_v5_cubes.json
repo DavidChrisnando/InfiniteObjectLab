@@ -90,8 +90,7 @@
                 "half_z": 0.013,
                 "push": 0.014,
                 "_about": "the dough above the jam slides off sideways; the jam cubes sink straight down and end together on top of the mound's middle",
-                "margin": 0.008,
-                "clear_r": 0.033
+                "margin": 0.008
             }
         }
     ],
