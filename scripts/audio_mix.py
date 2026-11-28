@@ -616,25 +616,47 @@ def check(log, rounds, mp4=None, fps=30, window=None):
     return res
 
 
-def fit_delivered(mp4, wav, aim=DELIVERY_DBTP - 0.2, tries=3):
-    """28 Nov 2026: AAC encoding adds 1.5-2 dB of true peak to the limited mix, so the -1.5 dBTP
+def fit_delivered(mp4, wav, aim=DELIVERY_DBTP - 0.2, tries=6):
+    """28 Nov 2026: AAC encoding adds 1.5-2.5 dB of true peak to the limited mix, so the -1.5 dBTP
     pre-encode ceiling alone still left the mp4 near 0 dBTP. Measures the encoded mp4; if it is over
     the delivery limit, re-encodes only the audio (the soundtrack WAV, a little quieter; the picture
-    is copied untouched) until it is at or under `aim`. Returns the total trim in dB (0 if none)."""
+    is copied untouched). AAC's overshoot doesn't scale with the gain, so it searches for the
+    smallest trim that lands at or under `aim` (between aim - 0.5 and aim), keeping the loudness up.
+    Returns the trim in dB (0 if none was needed)."""
     import shutil
     import subprocess
-    trim = 0.0
-    for _ in range(tries):
-        tp = measure_file(mp4)["true_peak"]
-        if tp <= aim:
-            break
-        trim += tp - aim + 0.05
-        tmp = mp4 + ".trim.mp4"
+    tp0 = measure_file(mp4)["true_peak"]
+    if tp0 <= aim:
+        return 0.0
+    tmp = mp4 + ".trim.mp4"
+
+    def enc(t):
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", mp4, "-i", wav, "-map", "0:v:0", "-map", "1:a:0",
-                        "-c:v", "copy", "-af", f"volume={-trim:.2f}dB", "-c:a", "aac", "-b:a", "256k",
+                        "-c:v", "copy", "-af", f"volume={-t:.2f}dB", "-c:a", "aac", "-b:a", "256k",
                         "-ar", "48000", "-ac", "2", "-shortest", "-movflags", "+faststart", tmp], check=True)
-        shutil.move(tmp, mp4)
-    return round(trim, 2)
+        return measure_file(tmp)["true_peak"]
+
+    lo, hi, best = 0.0, None, None               # lo: a trim that is too small; hi: one that passes
+    t = tp0 - aim + 0.05
+    for _ in range(tries):
+        tp = enc(t)
+        if tp <= aim:
+            hi = t
+            best = (t, tmp + ".best")
+            shutil.copy(tmp, best[1])
+            if tp >= aim - 0.5:
+                break
+        else:
+            lo = t
+        t = (lo + hi) / 2 if hi is not None else t + (tp - aim) + 0.1
+    if best is None:                              # never passed: the strongest trim tried, +1 dB
+        t = t + 1.0
+        enc(t)
+        best = (t, tmp)
+    shutil.move(best[1], mp4)
+    if os.path.exists(tmp):
+        os.remove(tmp)
+    return round(best[0], 2)
 
 
 def check_delivered(mp4):
