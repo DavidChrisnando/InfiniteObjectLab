@@ -4,29 +4,36 @@ Captions for videos ready to post. Claude never posts; you (or Claude in Chrome,
 
 Lengths: #001 and #002 70.3 s, #003 71.2 s, #005 to #007 68.2 s (no end scrape from #005, 24 Nov 2026), new renders about 69.3 s; all 1080 × 1920, 30 fps, with the @infiniteobjectlab tag burned in. The cover (`*_cover.jpg`, next to each video) is **frame 0** (CUTS 0, the whole uncut object with the knife above it); `scripts/covers.py` makes it (rule since 24 Nov 2026; the lime, kinetic sand, orange and cucumber covers were remade from frame 0 that day).
 
-## Posting schedule (updated 26 Nov 2026): one a day from 27 Nov
+## Posting schedule (updated 28 Nov 2026): one a day from 29 Nov
+
+Your plan of 28 Nov: the 14 re-cuts first (022 dragon fruit, 023 coconut, 019 peach, 016 avocado, then the rest), with an open slot every third day for a new v5 video once you approve it. An open slot that has no approved v5 video by then just moves the next re-cut up.
 
 | Date | Video | Notes |
 | --- | --- | --- |
-| Thu 27 Nov | #010 Kiwi | full video, qc PASS |
-| Fri 28 Nov | #011 Hard-boiled egg | full video, qc PASS |
-| Sat 29 Nov | #012 Big watermelon | full video, qc PASS |
-| Sun 30 Nov | #013 Green apple | full video, qc PASS |
-| Mon 1 Dec | #014 Carrot | full video, qc PASS |
-| Tue 2 Dec | #015 Lemon | full video, qc PASS |
-| Wed 3 Dec | #016 Avocado | full video, qc PASS |
-| Thu 4 Dec | #017 Swiss cheese | full video, qc PASS |
-| Fri 5 Dec | #018 Strawberry | full video, qc PASS (added after your list, one a day) |
-| Sat 6 Dec | #019 Peach | full video, qc PASS |
-| Sun 7 Dec | #020 Butter block | full video, qc PASS |
-| Mon 8 Dec | #021 Banana | full video, qc PASS |
-| Tue 9 Dec | #007 Orange v4.1 | full video, qc PASS (re-rendered 25 Nov) |
-| Wed 10 Dec | #022 Dragon fruit | full video, qc PASS |
-| Thu 11 Dec | #023 Coconut | full video, qc PASS (new lighting) |
-| Fri 12 Dec | #024 Mango | full video, qc PASS (new lighting) |
-| Sat 13 Dec | #025 Sushi roll | full video, qc PASS (new lighting) |
-| Sun 14 Dec | #026 Bread loaf | full video, qc PASS (new lighting) |
-| Mon 15 Dec | #027 Layer cake | full video, qc PASS (new lighting) |
+| Fri 27 Nov | #010 Kiwi | full video (earlier schedule) |
+| Sat 28 Nov | #011 Hard-boiled egg | full video (earlier schedule; if this went out, drop the egg re-cut below) |
+| Sun 29 Nov | #022 Dragon Fruit (re-cut) | `output/2026-11-26/022_dragon_fruit_vs_1000_cuts_recut.mp4`, 61.8 s, qc PASS |
+| Mon 30 Nov | #023 Coconut (re-cut) | `output/2026-11-26/023_coconut_vs_1000_cuts_recut.mp4`, 61.8 s, qc PASS |
+| Tue 1 Dec | *open: v5 video* | the next approved v5 video (jawbreaker, then donut) |
+| Wed 2 Dec | #019 Peach (re-cut) | `output/2026-11-26/019_peach_vs_1000_cuts_recut.mp4`, 61.8 s, qc PASS |
+| Thu 3 Dec | #016 Avocado (re-cut) | `output/2026-11-25/016_avocado_vs_1000_cuts_recut.mp4`, 61.8 s, qc PASS |
+| Fri 4 Dec | *open: v5 video* | the next approved v5 video (jawbreaker, then donut) |
+| Sat 5 Dec | #011 Egg (re-cut) | `output/2026-11-24/011_egg_vs_1000_cuts_recut.mp4`, 61.7 s, qc PASS |
+| Sun 6 Dec | #013 Green Apple (re-cut) | `output/2026-11-25/013_green_apple_vs_1000_cuts_recut.mp4`, 61.8 s, qc PASS |
+| Mon 7 Dec | *open: v5 video* | the next approved v5 video (jawbreaker, then donut) |
+| Tue 8 Dec | #014 Carrot (re-cut) | `output/2026-11-25/014_carrot_vs_1000_cuts_recut.mp4`, 61.8 s, qc PASS |
+| Wed 9 Dec | #015 Lemon (re-cut) | `output/2026-11-25/015_lemon_vs_1000_cuts_recut.mp4`, 61.7 s, qc PASS |
+| Thu 10 Dec | *open: v5 video* | the next approved v5 video (jawbreaker, then donut) |
+| Fri 11 Dec | #017 Swiss Cheese (re-cut) | `output/2026-11-26/017_swiss_cheese_vs_1000_cuts_recut.mp4`, 61.7 s, qc PASS |
+| Sat 12 Dec | #020 Butter Block (re-cut) | `output/2026-11-26/020_butter_vs_1000_cuts_recut.mp4`, 61.7 s, qc PASS |
+| Sun 13 Dec | *open: v5 video* | the next approved v5 video (jawbreaker, then donut) |
+| Mon 14 Dec | #021 Banana (re-cut) | `output/2026-11-26/021_banana_vs_1000_cuts_recut.mp4`, 61.7 s, qc PASS |
+| Tue 15 Dec | #025 Sushi Roll (re-cut) | `output/2026-11-27/025_sushi_roll_vs_1000_cuts_recut.mp4`, 61.7 s, qc PASS |
+| Wed 16 Dec | *open: v5 video* | the next approved v5 video (jawbreaker, then donut) |
+| Thu 17 Dec | #026 Bread Loaf (re-cut) | `output/2026-11-27/026_bread_loaf_vs_1000_cuts_recut.mp4`, 61.8 s, qc PASS |
+| Fri 18 Dec | #027 Layer Cake (re-cut) | `output/2026-11-27/027_layer_cake_vs_1000_cuts_recut.mp4`, 61.7 s, qc PASS |
+
+Not scheduled: the v4 originals of these 14 (the re-cuts replace them), and #007 orange, #012 watermelon and #024 mango (no re-cut; v4 only). The old v4 strawberry is out of the schedule: **#018 strawberry v5 is posted** (YouTube and Instagram, 28 Nov; TikTok next).
 
 **Dropped (26 Nov, your call): #002 kinetic sand is not posted on any platform.** Its video and captions stay below, unused.
 
@@ -956,7 +963,8 @@ The sound is rebuilt from the re-timed cut log (v4 chops, slice_only on flat cut
 - Cover: `output/2026-11-28/018_strawberry_1_vs_10000_cuts_cover.jpg` (frame 0)
 - Variant: **v5** (1 · 10 · 50 · 250 · 10K, the cut in frame 0, hold then collapse, the explosion finale, a rewind loop)
 - Review files are in `output/previews/018_strawberry_v5/final/`: `preview_half_size.mp4`, `full_frame0.png` and `full_mid.png`.
-- The old v4 strawberry (`output/2026-11-26/018_strawberry_vs_1000_cuts.mp4`) is kept. Its 5 Dec slot stays until you choose.
+- **Posted:** YouTube and Instagram (28 Nov 2026, by you). TikTok next.
+- The old v4 strawberry (`output/2026-11-26/018_strawberry_vs_1000_cuts.mp4`) is kept but not scheduled.
 
 **Title (TikTok, Instagram, YouTube)**
 

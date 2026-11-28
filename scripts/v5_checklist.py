@@ -1,0 +1,106 @@
+"""
+The v5 checklist (STRATEGY.md "v5 checklist", 28 Nov 2026): run on every v5 / v5_cubes video before
+calling it done. Checks what can be checked from the recipe, the code and the finished mp4, and lists
+the points that need eyes on the frames (LOOK lines: Claude checks those on the stills/preview).
+
+    <Blender python> scripts/v5_checklist.py recipes/queue/<rec>.json [<video>.mp4]
+
+Without an mp4 (before previews) it checks the recipe only. Writes <video>_files/v5_checklist.txt
+when the mp4's files folder exists. Exit code 1 if any check fails.
+"""
+import json
+import os
+import subprocess
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+
+
+def gray_frames(mp4):
+    """Every frame as a small grey picture (108 x 192), for comparing the loop seam."""
+    n = 108 * 192
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", mp4, "-vf", "scale=108:192,format=gray", "-f", "rawvideo", "-"],
+                         capture_output=True, check=True).stdout
+    return [raw[i:i + n] for i in range(0, len(raw) - n + 1, n)]
+
+
+def main():
+    rec_path = sys.argv[1]
+    mp4 = sys.argv[2] if len(sys.argv) > 2 else None
+    r = json.load(open(rec_path))
+    res = []
+    add = lambda name, ok, d: res.append(("PASS" if ok else "FAIL", name, d))
+    look = lambda name, d: res.append(("LOOK", name, d))
+    variant = r.get("variant", "")
+    add("template v5", str(r.get("template", "")).startswith("v5") and variant in ("v5", "v5_cubes"),
+        f"template {r.get('template')}, variant {variant}")
+    rds = r["rounds"]
+    want = [1, 10, 50, 250, 10000] if variant == "v5" else [1, 5, 20, 50, 100]
+    add("rounds", [x["cuts"] for x in rds] == want, f"{[x['cuts'] for x in rds]} (want {want})")
+    r1 = rds[0]
+    add("1. round 1 halving about 1.5 s, cut in frame 0",
+        1.3 <= r1["seconds"] <= 1.7 and r1.get("cut_in_frame0") and r1.get("release") == "halves",
+        f"{r1['seconds']} s, cut_in_frame0 {r1.get('cut_in_frame0')}, release {r1.get('release')}")
+    total = sum(x["seconds"] for x in rds) + rds[-1].get("loop_s", 0)
+    add("length 66-70 s planned", 65.5 <= total <= 70.5, f"{total:.1f} s")
+    src = open(os.path.join(HERE, "rounds.py")).read()
+    add("2. no stroke flash in the 10K round (code)", '0.0 if ("burst" in rd and fine) else' in src,
+        "rounds.py: glow 0 in a v5 fine round" if variant == "v5" else "v5_cubes has no fine round")
+    look("2. 10K hold: tip and ends matte, no bright band", "the 10K push-in stills / preview")
+    look("3. flecks, jiggle and push-in during holds; never more than ~6 s without change",
+         "on for every v5 recipe in code (template v5); check the preview")
+    add("4. vertical-only cut marks", not r.get("flat_cut_marks"), f"flat_cut_marks {r.get('flat_cut_marks', False)}")
+    if variant == "v5":
+        r4 = rds[3]
+        add("5. 250 round: real physics, crisp cubes",
+            r4.get("look") == "small_cubes" and r4.get("visual_cuts") and "restitution" in r4,
+            f"look {r4.get('look')}, visual grid {r4.get('visual_cuts')}, restitution {r4.get('restitution')}")
+        r5 = rds[4]
+        add("6. 10K explosion, ~0.5 s slow motion, 2-3 s hold",
+            r5.get("finale") == "explode" and 2.0 <= r5.get("hold_s", 0) <= 3.0 and r5.get("look") == "powder",
+            f"finale {r5.get('finale')}, hold {r5.get('hold_s')} s (slow motion: 15 frames at 0.3x in powder_round.py)")
+    else:
+        add("5. all readable cubes, no dust", all(x.get("look") in ("cubes", "small_cubes") for x in rds),
+            ", ".join(x.get("look", "?") for x in rds))
+        add("6. finale hold 2-3 s on the cube heap", 2.0 <= rds[-1].get("hold_s", 0) <= 3.0, f"hold {rds[-1].get('hold_s')} s")
+    add("7. loop: reversed finale back into frame 0", rds[-1].get("loop_s", 0) >= 1.5, f"loop {rds[-1].get('loop_s')} s")
+    add("8. no requested-by overlay", not r.get("requested_by"), f"requested_by {r.get('requested_by', '(none)')!r}")
+    add("tracker labels", r.get("tracker") == [("10K" if c == 10000 else str(c)) for c in want], str(r.get("tracker")))
+    import audio_mix as A
+    add("9a. audio limiter -1.5 dBTP before encoding", A.CEILING_DBTP <= -1.5, f"CEILING_DBTP {A.CEILING_DBTP}")
+    own = [k for k in ("board", "knife", "background") if k in r and r[k] != json.load(
+        open(os.path.join(os.path.dirname(HERE), "recipes", "templates",
+                          "v5_base.json" if variant == "v5" else "v5_cubes_base.json"))).get(k)]
+    add("own element (board, knife or background tone)", bool(own), ", ".join(own) or "none differs from the template")
+    if mp4:
+        m = A.measure_file(mp4)
+        add("9b. mp4 true peak at or under -1 dBTP (after AAC)", m["true_peak"] <= A.DELIVERY_DBTP,
+            f"{m['true_peak']} dBTP, sample peak {m['sample_peak']} dBFS")
+        add("9c. mp4 loudness", A.MP4_LUFS[0] <= m["lufs"] <= A.MP4_LUFS[1], f"{m['lufs']} LUFS")
+        dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", mp4],
+                                   capture_output=True, text=True).stdout)
+        add("mp4 length over 60 s", dur > 60.0, f"{dur:.2f} s")
+        fr = gray_frames(mp4)
+        d = lambda a, b: sum(abs(x - y) for x, y in zip(a, b)) / len(a)
+        seam, nxt, prev = d(fr[-1], fr[0]), d(fr[0], fr[1]), d(fr[-2], fr[-1])
+        # the knife is moving fast at the seam, so the seam's jump is compared with the normal
+        # frame-to-frame motion on either side of it (a visible cut would be a much bigger jump)
+        add("7b. last frame flows into frame 0 (loop seam)", seam <= 1.5 * max(nxt, prev) + 0.5,
+            f"seam jump {seam:.2f}, normal motion {prev:.2f} before and {nxt:.2f} after (grey levels of 255)")
+        files = os.path.splitext(mp4)[0] + "_files"
+        qc = os.path.join(files, "qc_report.txt")
+        if os.path.exists(qc):
+            head = open(qc).readline().strip()
+            add("qc report", head.endswith("PASS"), head)
+    fails = [x for x in res if x[0] == "FAIL"]
+    lines = [f"v5 checklist for {os.path.basename(rec_path)}" + (f" / {os.path.basename(mp4)}" if mp4 else "")
+             + f": {'FAIL' if fails else 'PASS (plus the LOOK points)'}", ""] + [f"{s:4s}  {n}: {d}" for s, n, d in res]
+    print("\n".join(lines))
+    if mp4 and os.path.isdir(os.path.splitext(mp4)[0] + "_files"):
+        open(os.path.join(os.path.splitext(mp4)[0] + "_files", "v5_checklist.txt"), "w").write("\n".join(lines) + "\n")
+    sys.exit(1 if fails else 0)
+
+
+if __name__ == "__main__":
+    main()

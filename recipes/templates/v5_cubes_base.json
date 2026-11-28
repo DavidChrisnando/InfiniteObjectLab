@@ -11,7 +11,7 @@
     "rounds": [
         {
             "cuts": 1,
-            "seconds": 3,
+            "seconds": 1.5,
             "split": [
                 0,
                 0,
@@ -21,8 +21,8 @@
             "release": "halves",
             "burst_delay": 0,
             "burst_s": 0.1,
-            "collapse_s": 2.4,
-            "hold_s": 0.4,
+            "collapse_s": 1.2,
+            "hold_s": 0.2,
             "look": "cubes",
             "friction": 4.0,
             "angular_damping": 0.9,
@@ -31,7 +31,7 @@
         },
         {
             "cuts": 5,
-            "seconds": 8,
+            "seconds": 9,
             "collapse_s": 1.7,
             "hold_s": 0.6,
             "burst_s": 0.2,
@@ -43,10 +43,10 @@
         },
         {
             "cuts": 20,
-            "seconds": 13,
+            "seconds": 14,
             "collapse_s": 1.8,
             "hold_s": 0.8,
-            "burst_s": 0.2,
+            "burst_s": 0.3,
             "look": "cubes",
             "friction": 3.0,
             "sim_cube_m": 0.25,
@@ -67,16 +67,20 @@
         },
         {
             "cuts": 100,
-            "seconds": 21,
-            "collapse_s": 2.0,
-            "hold_s": 0.9,
-            "burst_s": 0.4,
-            "look": "tiny_cubes",
-            "friction": 3.0,
+            "seconds": 22.5,
+            "collapse_s": 2.4,
+            "hold_s": 2.5,
+            "burst_s": 0.5,
+            "look": "small_cubes",
+            "restitution": 0.12,
+            "top_first": 10,
+            "burst_push": 0.2,
+            "friction": 5.0,
             "sim_cube_m": 0.25,
-            "angular_damping": 0.95,
+            "angular_damping": 0.96,
             "substeps": 20,
-            "loop_s": 4
+            "loop_s": 2,
+            "_about": "100 round (finale): all readable cubes, real physics, top layers first; a 2.5 s hold on the heap, then the fall plays backwards (2 s) into frame 1. No dust."
         }
     ],
     "lighting": {
@@ -97,7 +101,13 @@
         "pool_screen": 0.7312
     },
     "sound_profile": "soft",
-    "camera_note": "camera: copy from the object's v4 recipe; pull_back frames [55, 100]",
-    "requested_by": "",
-    "_about": "v5_cubes test variant (STRATEGY.md part 1.8): 1 / 5 / 20 / 50 / 100 cuts, every round readable cubes, no dust; same structure as v5; 66 s. For one video only."
+    "board": {
+        "grain_stretch": 2.5,
+        "fibre_mix": 0.3,
+        "bump": 0.14,
+        "fibre_stretch": 0.8,
+        "grey_fibres": true
+    },
+    "camera_note": "camera: copy from the object's v4 recipe (or a similar one); pull_back frames [28, 100], to_aim_x_cm about 0.3",
+    "_about": "Template v5_cubes (STRATEGY.md part 1.8), updated 28 Nov 2026 with the strawberry fixes: 1 / 5 / 20 / 50 / 100 cuts, all readable cubes, no dust; 64 s of rounds + a 2 s loop = 66 s. Same hook, collapse, loop and audio rules as v5."
 }

@@ -33,6 +33,36 @@ Your brief of 27–28 Nov 2026. Template v4 (six rounds, 10 to 1,000 cuts) keeps
 8. **Test variant "v5_cubes":** rounds of 1 · 5 · 20 · 50 · 100, all with clearly readable cubes and no dust. Same structure (the cut in frame 0, hold then collapse, a round tracker with those labels, the loop ending), 66–70 s in total. It's used for one video only, to compare with v5.
 9. **Pilot v5 on the strawberry** with the v2d model. Stop the old-template strawberry render if it's still running: the strawberry is the first v5 video, requested by a viewer (recipe field requested_by = TBC; you'll give me the handle). Show previews first: frame 0, the 1-cut halving, the round 1 collapse, the 50-cut cubes, the 10,000 sand finale and the loop seam. **No full render until you approve.**
 
+## v5 template, locked 28 Nov 2026 (strawberry pilot, posted)
+
+Everything fixed on the strawberry is now the default for every v5 object. The settings are in `recipes/templates/v5_base.json` and `v5_cubes_base.json`; the behaviour is on in code for any recipe with `"template": "v5"`. The part 1 table above is the original brief; where it differs (round 1 length, the sand slump), this section wins.
+
+| Round | v5 | v5_cubes |
+| --- | --- | --- |
+| 1 | 1 cut, 1.5 s: the halving in frame 0, the halves fall, bounce and show the inside | same |
+| 2 | 10 cuts, 9 s | 5 cuts, 9 s |
+| 3 | 50 cuts, 18 s | 20 cuts, 14 s |
+| 4 | 250 cuts, 16 s: real physics, crisp cubes (80-cut visual grid) | 50 cuts, 17 s |
+| 5 | 10,000 cuts, 19.5 s: explosion into dust, ~0.5 s slow motion, mound, 2.5 s hold | 100 cuts, 22.5 s: cube heap, 2.5 s hold, no dust |
+| Loop | 2 s: the explosion plays backwards into frame 0 | 2 s: the fall plays backwards into frame 0 |
+
+66 s in total.
+
+### v5 checklist (run on every v5 video before saying it's done)
+
+Run `scripts/v5_checklist.py recipes/queue/<rec>.json [<video>.mp4]` with Blender's Python. It checks the recipe before the previews, and the recipe plus the final mp4 after the full render, then writes `v5_checklist.txt` into the video's files folder. Points marked LOOK are checked by eye on the stills and the preview.
+
+1. **Round 1 halving at about 1.5 s,** with the cut already happening in frame 0 and the halves falling and bouncing. The cross-section must read clearly: it's the hook.
+2. **No stroke flash in the 10K round** (it made a bright white band at the strawberry's tip). LOOK: the 10K push-in stills show matte ends.
+3. **Flecks, jiggle and a camera push-in during the holds,** and never more than about 6 s without something changing. LOOK: the preview.
+4. **Vertical-only cut marks** (no flat-cut marks).
+5. **Natural physics with crisp, readable cubes** in the 250 round (v5); v5_cubes is readable cubes in every round, with no dust.
+6. **The 10K explosion** with about 0.5 s of slow motion, rain-down into a mound and a 2–3 s hold; the counter bounces as it lands (v5). The v5_cubes finale holds 2–3 s on the cube heap.
+7. **The loop is the finale played backwards** and its last frame flows into frame 0 (checked on the mp4 against the normal frame-to-frame motion).
+8. **No requested-by overlay** (the field is gone).
+9. **Audio:** the limiter is at −1.5 dBTP before encoding. Loudness and true peak are measured on the final mp4: at or under −1 dBTP, −14 to −11 LUFS on the stereo meter. Collapses are the loudest moment of their round, and the finale is never silent.
+10. **Basics:** over 60 s (66 s planned), qc PASS, frame-0 cover, the tracker labels match the rounds, and the video has one element of its own (board, knife or background tone).
+
 ## Part 2: re-cut the backlog (no re-render)
 
 Every finished, unposted video gets a re-cut made from its existing MP4 with ffmpeg:
@@ -81,6 +111,8 @@ Each video has at least one element of its own (board surface, knife style or ba
 3. **Decision rule:** a variant becomes the default when it reaches 70%+ stayed-to-watch **and** 60%+ average viewed on 2 of its 3 videos.
 
 ## Standing rules
+
+- Don't start a third v5 object until the strawberry analytics are reviewed (your note, 28 Nov 2026).
 
 - Never post anything.
 - One render at a time.
