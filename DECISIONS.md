@@ -177,3 +177,11 @@ New grain options: randomness, seed_from, seed_sharp, seed_raise. The full rende
    - True peak is −1.29 dBTP (limit −1.0).
    - The only silences left are the pauses between knife passes inside a round, which qc requires.
 - **The preview passed every point and qc**, so the full render started without waiting, as you said: 02:50 on 28 Nov.
+
+## 28 Nov 2026: true peak measured on the delivered mp4 (your note)
+
+- Your measurement of the strawberry v5 mp4: sample peak +0.1 dBFS, true peak +0.2 dBTP after AAC, not the -1.29 qc reported (qc measured the pre-encode WAV, mono).
+- From now on: the limiter ceiling before encoding is -1.5 dBTP (was -1.0), and qc measures loudness and true peak on the final mp4 with ffmpeg's ebur128 meter (limit -1 dBTP).
+- Tested on the strawberry soundtrack: -1.5 before encoding still gives about +0.3 dBTP after AAC 256k (AAC adds 1.5-2 dB on this limited mix). So after export, `audio_mix.fit_delivered` measures the mp4 and, if it is over, re-encodes only the audio a little quieter (picture copied untouched) to about -1.2 or lower. It's in rounds.py and short_edit.py; the trim is logged as `delivery_trim_db` in audio_log.json.
+- Loudness on the standard stereo meter: our "-15 LUFS" mix (mono measure) reads about -12 LUFS on the mp4. qc's mp4 loudness range is -14 to -11.
+- The strawberry is not redone (your call). Every other finished mp4 also measures over -1 dBTP (-0.5 to +1.8); not touched.

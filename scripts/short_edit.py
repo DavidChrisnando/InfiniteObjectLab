@@ -98,6 +98,7 @@ def main():
          "-c:v", "libx264", "-crf", "14", "-preset", "slow", "-profile:v", "high", "-pix_fmt", "yuv420p",
          "-r", str(FPS), "-g", "18", "-c:a", "aac", "-b:a", "256k", "-ar", "48000", "-ac", "2",
          "-t", f"{total:.4f}", "-movflags", "+faststart", out])
+    A.fit_delivered(out, wav)                    # 28 Nov 2026: the mp4 under -1 dBTP after AAC
 
     # ---- qc (no 60 s rule)
     res = []
@@ -124,9 +125,7 @@ def main():
         f"{len(hits_new)} of {len(alog['hits'])} hits, all inside the video")
     order = all(b["time_s"] >= a_["time_s"] for a_, b in zip(hits_new, hits_new[1:]))
     add("AUDIO hits keep their order", order, "every hit after the one before it")
-    L, tp = A.lufs(wet), A.true_peak_db(wet)
-    add("AUDIO loudness", abs(L - A.TARGET_LUFS) <= 1.0, f"{L:.1f} LUFS (target {A.TARGET_LUFS:.0f})")
-    add("AUDIO true peak", tp <= A.CEILING_DBTP + 0.05, f"{tp:.2f} dBTP (limit {A.CEILING_DBTP:.0f})")
+    res.extend(A.check_delivered(out))          # 28 Nov 2026: measured on the final mp4
     passed = all(ok for _, ok, _ in res)
     seg_txt = "; ".join(f"round {i + 1}: {(t1 - t0):.1f} s -> {(t1 - t0) / k:.1f} s (x{k:g})"
                         for i, (t0, t1, k) in enumerate(segs))

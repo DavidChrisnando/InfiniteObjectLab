@@ -17,7 +17,9 @@ Sound v4 = dry wooden chops only (library/sounds/README.md):
     88 to 100%; a machine-steady rhythm, no extra timing jitter
   * nothing underneath: no hiss bed, no room tone, no swishes; true digital silence
     in the pauses between passes and rounds
-  * master: light compression, a limiter at -1 dBTP (true peak), about -15 LUFS
+  * master: light compression, a limiter at -1.5 dBTP (true peak) before encoding, about -15 LUFS
+    (mono measure). 28 Nov 2026, your note: AAC encoding adds peak, so qc measures loudness and
+    true peak on the delivered mp4 (measure_file), with -1 dBTP as the delivery limit.
 The target sound is library/sounds/demo_mix_v4.mp3.
 
 Added 22 Nov 2026:
@@ -56,7 +58,10 @@ FAST_CPS = 8.0                  # cuts per second at which wood_chop changes to 
 PITCH = 0.04                    # +-4%
 VOLUME = (0.88, 1.00)
 TARGET_LUFS = -15.0
-CEILING_DBTP = -1.0
+CEILING_DBTP = -1.5             # pre-encode limiter ceiling (was -1.0 until 28 Nov 2026)
+DELIVERY_DBTP = -1.0            # the delivered mp4's true peak limit, measured after AAC encoding
+MP4_LUFS = (-14.0, -11.0)       # the mp4 on the standard stereo meter: the -15 mono mix reads about -12,
+                                # less any post-encode peak trim (fit_delivered)
 COMP = {"threshold_db": -14.0, "ratio": 2.0, "attack_ms": 3.0, "release_ms": 80.0}   # light
 LIMIT_RELEASE_MS = 6.0          # fast: the limiter only shaves the first instant of each chop
 MAX_CPS = 25.0                  # chops a second: one per cut up to here, thinned above
@@ -223,6 +228,21 @@ def true_peak_db(x, chunk=SR * 4):
         up = np.fft.irfft(np.fft.rfft(seg), n * 4) * 4
         peak = max(peak, float(np.abs(up).max()) if n else 0.0)
     return 20 * math.log10(max(peak, 1e-12))
+
+
+def measure_file(path):
+    """Integrated loudness, true peak and sample peak of a delivered file (the mp4 after AAC
+    encoding), measured by ffmpeg's ebur128 meter (ITU-R BS.1770, stereo, 4x oversampled true peak).
+    28 Nov 2026: the strawberry v5 soundtrack measured -1.29 dBTP before encoding but +0.2 in the mp4."""
+    import re
+    import subprocess
+    err = subprocess.run(["ffmpeg", "-nostats", "-i", path, "-map", "0:a:0", "-af", "ebur128=peak=true+sample",
+                          "-f", "null", "-"], capture_output=True, text=True).stderr
+    summ = err[err.rfind("Summary:"):]
+    num = lambda pat: float(re.search(pat, summ, re.S).group(1))
+    return {"lufs": num(r"I:\s+(-?[\d.]+|-inf) LUFS"),
+            "sample_peak": num(r"Sample peak:\s+Peak:\s+(-?[\d.]+|-inf)"),
+            "true_peak": num(r"True peak:\s+Peak:\s+(-?[\d.]+|-inf)")}
 
 
 def _smooth_gain(target_db, attack_ms, release_ms, step_s):
@@ -566,9 +586,12 @@ def check(log, rounds, mp4=None, fps=30, window=None):
         with wave.open(log["soundtrack"]) as w:
             y = np.frombuffer(w.readframes(w.getnframes()), "<i2")[::2].astype(np.float64) / 32767
     if y is not None:
-        L, tp = lufs(y), true_peak_db(y)
-        res.append(("AUDIO loudness", abs(L - TARGET_LUFS) <= 1.0, f"{L:.1f} LUFS (target {TARGET_LUFS:.0f})"))
-        res.append(("AUDIO true peak", tp <= CEILING_DBTP + 0.05, f"{tp:.2f} dBTP (limit {CEILING_DBTP:.0f})"))
+        if not mp4:                          # no delivered file yet: the pre-encode soundtrack
+            L, tp = lufs(y), true_peak_db(y)
+            res.append(("AUDIO loudness (pre-encode)", abs(L - TARGET_LUFS) <= 1.0,
+                        f"{L:.1f} LUFS (target {TARGET_LUFS:.0f})"))
+            res.append(("AUDIO true peak (pre-encode)", tp <= CEILING_DBTP + 0.05,
+                        f"{tp:.2f} dBTP (limit {CEILING_DBTP})"))
         first = window[0] if window else min(rd["start"] for rd in rounds)
         loud_gaps = []
         for rd in rounds:                    # pauses: from 0.3 s after a pass's last hit to the next hit
@@ -589,7 +612,43 @@ def check(log, rounds, mp4=None, fps=30, window=None):
                         f"sound track present, {len(d) / SR:.1f} s"))
         except Exception as e:
             res.append(("AUDIO in the video", False, f"could not read the video's sound: {e}"))
+        res += check_delivered(mp4)
     return res
+
+
+def fit_delivered(mp4, wav, aim=DELIVERY_DBTP - 0.2, tries=3):
+    """28 Nov 2026: AAC encoding adds 1.5-2 dB of true peak to the limited mix, so the -1.5 dBTP
+    pre-encode ceiling alone still left the mp4 near 0 dBTP. Measures the encoded mp4; if it is over
+    the delivery limit, re-encodes only the audio (the soundtrack WAV, a little quieter; the picture
+    is copied untouched) until it is at or under `aim`. Returns the total trim in dB (0 if none)."""
+    import shutil
+    import subprocess
+    trim = 0.0
+    for _ in range(tries):
+        tp = measure_file(mp4)["true_peak"]
+        if tp <= aim:
+            break
+        trim += tp - aim + 0.05
+        tmp = mp4 + ".trim.mp4"
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", mp4, "-i", wav, "-map", "0:v:0", "-map", "1:a:0",
+                        "-c:v", "copy", "-af", f"volume={-trim:.2f}dB", "-c:a", "aac", "-b:a", "256k",
+                        "-ar", "48000", "-ac", "2", "-shortest", "-movflags", "+faststart", tmp], check=True)
+        shutil.move(tmp, mp4)
+    return round(trim, 2)
+
+
+def check_delivered(mp4):
+    """Loudness and true peak of the delivered mp4 (28 Nov 2026: measured on the final file, not the
+    pre-encode audio)."""
+    try:
+        m = measure_file(mp4)
+    except Exception as e:
+        return [("AUDIO loudness (mp4)", False, f"could not measure the mp4: {e}")]
+    return [("AUDIO loudness (mp4)", MP4_LUFS[0] <= m["lufs"] <= MP4_LUFS[1],
+             f"{m['lufs']:.1f} LUFS stereo (range {MP4_LUFS[0]:.0f} to {MP4_LUFS[1]:.0f})"),
+            ("AUDIO true peak (mp4)", m["true_peak"] <= DELIVERY_DBTP,
+             f"{m['true_peak']:.1f} dBTP after AAC, sample peak {m['sample_peak']:.1f} dBFS "
+             f"(limit {DELIVERY_DBTP:.0f}; pre-encode ceiling {CEILING_DBTP})")]
 
 
 if __name__ == "__main__":

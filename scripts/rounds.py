@@ -2126,6 +2126,10 @@ def main():
                                           overlay=({"tracker": recipe.get("tracker"),
                                                     "requested_by": recipe.get("requested_by")}
                                                    if str(recipe.get("template", "v4")).startswith("v5") else None))
+    if audio_log and audio_log.get("soundtrack") and os.path.exists(audio_log["soundtrack"]):
+        import audio_mix                       # 28 Nov 2026: the mp4 itself under -1 dBTP after AAC
+        audio_log["delivery_trim_db"] = audio_mix.fit_delivered(mp4, audio_log["soundtrack"])
+        print(f"[audio] mp4 true peak trim: {audio_log['delivery_trim_db']} dB", flush=True)
     json.dump(audio_log, open(os.path.join(out_dir, "audio_log.json"), "w"), indent=1)
 
     # ---- qc for this test (frames must be checked before they are deleted)
