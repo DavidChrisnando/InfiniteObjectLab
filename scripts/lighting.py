@@ -54,7 +54,10 @@ def _world(sc, strength):
 
 
 def _darken(names, k):
-    """Darken the board and backdrop materials (nothing outside the pool brighter than ~10% grey)."""
+    """Darken the board and backdrop materials (nothing outside the pool brighter than ~10% grey).
+    k is one number (grey) or [r, g, b] (28 Nov 2026: a tint, each v5 object's own board or
+    background tone)."""
+    kr, kg, kb = (k, k, k) if isinstance(k, (int, float)) else tuple(k)
     for name in names:
         o = bpy.data.objects.get(name)
         if not o:
@@ -72,11 +75,11 @@ def _darken(names, k):
                         mix.blend_type = "MULTIPLY"
                         mix.inputs["Factor"].default_value = 1.0
                         m.node_tree.links.new(bc.links[0].from_socket, mix.inputs[6])
-                        mix.inputs[7].default_value = (k, k, k, 1)
+                        mix.inputs[7].default_value = (kr, kg, kb, 1)
                         m.node_tree.links.new(mix.outputs[2], bc)
                     else:
                         c = bc.default_value
-                        bc.default_value = (c[0] * k, c[1] * k, c[2] * k, 1)
+                        bc.default_value = (c[0] * kr, c[1] * kg, c[2] * kb, 1)
 
 
 def _dim_knife(k):

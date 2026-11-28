@@ -548,7 +548,7 @@ class PowderRound:
         """Grain colours in the same pink-heavy mix as the heap (coloured by where each grain
         sat in the bar, the mostly-mint core showed as a green blotch against the pink heap)."""
         sh = powder.shares(self.look)
-        return rng.choice([0.05, sh[0] + 0.02, 0.95], len(P), p=sh)
+        return rng.choice(powder.pick_values(self.look), len(P), p=sh)
 
     def _event(self, fc, k0, k1):
         """Grains of the slabs freed by the stroke at frame fc (cross cuts k0 -> k1). They
@@ -639,7 +639,7 @@ class PowderRound:
             out_P.append(np.stack([x, y, z], 1))
             out_r.append(rng.uniform(0, 2 * math.pi, (n, 3)) + (r - r0)[:, None] * 40)
             out_s.append(rng.uniform(0.7, 1.15, n))
-            out_c.append(rng.choice([0.05, powder.shares(self.look)[0] + 0.02, 0.95], n, p=powder.shares(self.look)))
+            out_c.append(rng.choice(powder.pick_values(self.look), n, p=powder.shares(self.look)))
         return [(np.concatenate(out_P), np.concatenate(out_r), np.concatenate(out_s), np.concatenate(out_c))]
 
     def _trickle(self, f):
@@ -674,7 +674,7 @@ class PowderRound:
             out_P.append(np.stack([x, y, zz], 1))
             out_r.append(rng.uniform(0, 2 * math.pi, (n, 3)) + (r - r0)[:, None] * 12)
             out_s.append(rng.uniform(0.7, 1.15, n))
-            out_c.append(rng.choice([0.05, powder.shares(self.look)[0] + 0.02, 0.95], n, p=powder.shares(self.look)))
+            out_c.append(rng.choice(powder.pick_values(self.look), n, p=powder.shares(self.look)))
         return [(np.concatenate(out_P), np.concatenate(out_r), np.concatenate(out_s), np.concatenate(out_c))]
 
     # ------------------------------------------------------------ per frame

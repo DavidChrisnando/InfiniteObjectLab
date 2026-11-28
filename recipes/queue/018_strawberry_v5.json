@@ -90,7 +90,7 @@
             "sim_cube_m": 0.25,
             "angular_damping": 0.96,
             "substeps": 20,
-            "_about": "review 3 (28 Nov 2026): real cube physics like the 50 round. The knife makes 250 cuts (lines, CUBES count from the 250-cut plan, \u2248290,000); the cubes on screen are cut on an 80-cut grid (about 1.7 mm, reads on a phone), they tumble top layers first, bounce, roll and settle"
+            "_about": "review 3 (28 Nov 2026): real cube physics like the 50 round. The knife makes 250 cuts (lines, CUBES count from the 250-cut plan, ≈290,000); the cubes on screen are cut on an 80-cut grid (about 1.7 mm, reads on a phone), they tumble top layers first, bounce, roll and settle"
         },
         {
             "cuts": 10000,
@@ -371,5 +371,20 @@
         "_about": "v5 review (28 Nov 2026): crisper wood. The template's grain is stretched 30x along the board, which read as motion blur in still frames.",
         "fibre_stretch": 0.8,
         "grey_fibres": true
+    },
+    "flecks": {
+        "colors": [
+            [
+                0.5,
+                0.02,
+                0.03
+            ]
+        ],
+        "juice": [
+            0.35,
+            0.005,
+            0.012
+        ],
+        "_about": "as rendered and posted (these were the hard-wired colours before 28 Nov 2026)"
     }
 }

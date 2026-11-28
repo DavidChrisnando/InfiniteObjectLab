@@ -50,8 +50,22 @@ def look_for(rd, recipe):
 
 
 def shares(look):
-    """Pink, cream and mint shares for this round's grains."""
+    """Pink, cream and mint shares for this round's grains (any number of shares from 28 Nov 2026,
+    one per powder colour: the rainbow jawbreaker has 8)."""
     return look.get("shares", SHARES)
+
+
+def pick_values(look):
+    """The ramp value each grain colour is drawn with (one per share). Three colours keep the
+    original values exactly; more colours use the middle of each colour's band."""
+    sh = list(shares(look))
+    if len(sh) == 3:
+        return [0.05, sh[0] + 0.02, 0.95]
+    out, c = [], 0.0
+    for x in sh:
+        out.append(c + x / 2)
+        c += x
+    return out
 
 
 def _noise2(x, y, seed, octaves=4, base=1.0):
@@ -184,15 +198,17 @@ def _layer_colors(recipe):
         cols = order
     while len(cols) < 3:
         cols.append(cols[-1])
-    return cols[:3]
+    return cols if m.get("powder_colors") and len(cols) > 3 else cols[:3]
 
 
 def powder_material(name, recipe, grain, look, use_instancer=False, world=False):
     """Grain-by-grain colour in the soap's proportions, clustered in soft patches,
     with a soft sheen and the odd sparkling grain. world=True pins the grain pattern to
     the board instead of the heap, so grains keep their size while the heap grows."""
-    shell, cream, mint = _layer_colors(recipe)
-    cream = tuple(c * 0.85 for c in cream)             # near-white cream would glare in the side light
+    cols = _layer_colors(recipe)
+    if len(cols) == 3:
+        shell, cream, mint = cols
+        cream = tuple(c * 0.85 for c in cream)         # near-white cream would glare in the side light
     mat = bpy.data.materials.new(name)
     mat.use_nodes = True
     nt = mat.node_tree
@@ -206,10 +222,19 @@ def powder_material(name, recipe, grain, look, use_instancer=False, world=False)
     ramp = nt.nodes.new("ShaderNodeValToRGB")
     ramp.color_ramp.interpolation = "CONSTANT"
     e = ramp.color_ramp.elements
-    e[0].position, e[0].color = 0.0, (*shell, 1)
     sh = shares(look)
-    e[1].position, e[1].color = sh[0], (*cream, 1)
-    e.new(sh[0] + sh[1]).color = (*mint, 1)
+    if len(cols) == 3:
+        e[0].position, e[0].color = 0.0, (*shell, 1)
+        e[1].position, e[1].color = sh[0], (*cream, 1)
+        e.new(sh[0] + sh[1]).color = (*mint, 1)
+    else:                                              # N colours, each over its share of the ramp
+        assert len(sh) == len(cols), f"powder_look shares ({len(sh)}) must match powder_colors ({len(cols)})"
+        e[0].position, e[0].color = 0.0, (*cols[0], 1)
+        e[1].position, e[1].color = sh[0], (*cols[1], 1)
+        c = sh[0] + sh[1]
+        for col, x in zip(cols[2:], sh[2:]):
+            e.new(c).color = (*col, 1)
+            c += x
     if use_instancer:
         attr = nt.nodes.new("ShaderNodeAttribute")
         attr.attribute_type = "INSTANCER"
@@ -228,7 +253,7 @@ def powder_material(name, recipe, grain, look, use_instancer=False, world=False)
         nt.links.new(coord_out, vor.inputs["Vector"])
         # patches: low-frequency noise shifts which colour a grain is likely to be
         patch = nt.nodes.new("ShaderNodeTexNoise")
-        patch.inputs["Scale"].default_value = 60.0
+        patch.inputs["Scale"].default_value = look.get("patch_scale", 60.0)
         patch.inputs["Detail"].default_value = 3.0
         nt.links.new(coord_out, patch.inputs["Vector"])
         mix = nt.nodes.new("ShaderNodeMath")
@@ -238,10 +263,19 @@ def powder_material(name, recipe, grain, look, use_instancer=False, world=False)
         sub.inputs[1].default_value = 0.5
         nt.links.new(patch.outputs["Fac"], sub.inputs[0])
         nt.links.new(sub.outputs[0], mix.inputs[0])
-        mix.inputs[1].default_value = 0.7
+        mix.inputs[1].default_value = look.get("patch_mix", 0.7)    # higher: bigger single-colour patches (rainbow sand)
         sep = nt.nodes.new("ShaderNodeSeparateColor")
         nt.links.new(vor.outputs["Color"], sep.inputs[0])
-        nt.links.new(sep.outputs[0], mix.inputs[2])
+        if "grain_mix" in look:
+            # 28 Nov 2026 (rainbow jawbreaker): less grain-by-grain randomness, so the colour comes in
+            # patches (rainbow sand) instead of averaging out to one pastel at phone size
+            gm = nt.nodes.new("ShaderNodeMath")
+            gm.operation = "MULTIPLY"
+            gm.inputs[1].default_value = look["grain_mix"]
+            nt.links.new(sep.outputs[0], gm.inputs[0])
+            nt.links.new(gm.outputs[0], mix.inputs[2])
+        else:
+            nt.links.new(sep.outputs[0], mix.inputs[2])
         wrap = nt.nodes.new("ShaderNodeMath")
         wrap.operation = "WRAP"
         wrap.inputs[1].default_value = 1.0

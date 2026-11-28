@@ -151,8 +151,16 @@ def _flecks_setup(rounds, size, roundness, coll, recipe):
     droplets fly off the blade where it meets the strawberry, arc out and fall (about half a second).
     Per stroke: where the blade enters the skin, and a fixed random spray (same on every render)."""
     import powder_round
+    import powder
     X, W, H = size
     rng = np.random.default_rng(23)
+    crng = np.random.default_rng(29)                  # fleck colours: own stream, positions unchanged
+    # 28 Nov 2026 (v5 template): the fleck and juice colours come from the recipe's "flecks"
+    # {"colors": [[r,g,b], ...], "juice": [r,g,b] or null}; without it, the flecks take the powder
+    # colours and there is no juice (it was hard-wired to strawberry red before)
+    fs = recipe.get("flecks") or {}
+    f_cols = [tuple(c) for c in (fs.get("colors") or powder._layer_colors(recipe))]
+    juice = fs.get("juice") if "flecks" in recipe else None
     ev = []
     for rd in rounds:
         if rd.get("cut_in_frame0") and rd["cuts"] == 1:
@@ -164,6 +172,8 @@ def _flecks_setup(rounds, size, roundness, coll, recipe):
             seen.add(c["frame"])
             fast = rd["mean_interval"] < 2
             n_f, n_d = (5, 2) if fast else (14, 5)
+            if not juice:
+                n_f, n_d = n_f + n_d, 0
             pts = []
             for _ in range(n_f + n_d):
                 if c["kind"] == "X":
@@ -182,9 +192,24 @@ def _flecks_setup(rounds, size, roundness, coll, recipe):
             V = out * rng.uniform(0.12, 0.4, (len(P), 1)) + np.array([0, 0, 1]) * rng.uniform(0.15, 0.45, (len(P), 1))
             ev.append({"f": c["frame"], "p": P, "v": V, "drop": np.arange(len(P)) >= n_f,
                        "rot": rng.uniform(0, 6.28, (len(P), 3)), "spin": rng.normal(0, 20, (len(P), 3)),
-                       "sc": rng.uniform(0.6, 1.3, len(P))})
-    fm = materials.simple("FleckFlesh", (0.5, 0.02, 0.03), 0.5)
-    dm = materials.simple("JuiceDrop", (0.35, 0.005, 0.012), 0.08)
+                       "sc": rng.uniform(0.6, 1.3, len(P)),
+                       "gc": (crng.integers(0, len(f_cols), len(P)) + 0.5) / len(f_cols)})
+    fm = materials.simple("FleckFlesh", f_cols[0], 0.5)
+    if len(f_cols) > 1:                               # one colour per fleck, from the gcol attribute
+        nt = fm.node_tree
+        at = nt.nodes.new("ShaderNodeAttribute")
+        at.attribute_type = "INSTANCER"
+        at.attribute_name = "gcol"
+        ramp = nt.nodes.new("ShaderNodeValToRGB")
+        ramp.color_ramp.interpolation = "CONSTANT"
+        els = ramp.color_ramp.elements
+        els[0].position, els[0].color = 0.0, (*f_cols[0], 1)
+        els[1].position, els[1].color = 1 / len(f_cols), (*f_cols[1], 1)
+        for i, c in enumerate(f_cols[2:], start=2):
+            els.new(i / len(f_cols)).color = (*c, 1)
+        nt.links.new(at.outputs["Fac"], ramp.inputs["Fac"])
+        nt.links.new(ramp.outputs["Color"], materials._bsdf(fm).inputs["Base Color"])
+    dm = materials.simple("JuiceDrop", tuple(juice or (0.35, 0.005, 0.012)), 0.08)
     try:
         bd = materials._bsdf(dm)
         bd.inputs["Coat Weight"].default_value = 0.6
@@ -212,14 +237,15 @@ def _flecks_set(fl, f):
         rot = e["rot"] + e["spin"] * t
         for drop in (True, False):
             m = e["drop"] == drop
-            out[drop].append((P[m], rot[m], sc[m]))
+            out[drop].append((P[m], rot[m], sc[m], e["gc"][m]))
     for drop, obj in ((False, fl["fo"]), (True, fl["do"])):
         parts = out[drop]
         if parts:
-            P = np.concatenate([p for p, _, _ in parts])
-            R = np.concatenate([r for _, r, _ in parts])
-            S = np.concatenate([s for _, _, s in parts])
-            powder_round._set_points(obj, P, R, S, np.full(len(P), 0.5))
+            P = np.concatenate([p for p, _, _, _ in parts])
+            R = np.concatenate([r for _, r, _, _ in parts])
+            S = np.concatenate([s for _, _, s, _ in parts])
+            G = np.concatenate([g for _, _, _, g in parts])
+            powder_round._set_points(obj, P, R, S, G)
         else:
             powder_round._set_points(obj, [], [], [], [])
 
