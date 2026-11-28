@@ -86,6 +86,8 @@ Nothing.
 - 27 Nov, 11:40: on battery again (100%) during the cake render, the last in the queue.
 - 27 Nov, 23:31: **still on battery (100%) as the strawberry render starts.** It needs about 3¼ hours, so please plug in the charger.
 
+- 28 Nov, 23:40: **on battery (100%)** as the #030 geode full render starts (about 3 hours). Please plug in the charger.
+
 ## Free disk
 
 19 GB.
@@ -97,3 +99,4 @@ Nothing.
 ## What I need you to decide
 
 1. Nothing right now. Please keep the Mac on the charger.
+- 2026-11-29 01:40: still on battery (48%, ~1h40 left), geode render at frame 1899/1980; charger please.
