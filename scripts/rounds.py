@@ -1949,6 +1949,10 @@ def main():
             if seam and rn == rounds[0]["round"]:
                 # the loop's last frames show round 1's own object, whole, exactly as on frame 1
                 on, ff = True, rd["start"]
+            elif seam:
+                # ... and nothing else: the v5_cubes finale's heap has flown back together by now
+                # (28 Nov 2026: it kept showing, fallen, under the donut in the last 10 frames)
+                on = False
             b["obj"].hide_render = b["obj"].hide_viewport = not on
             if "crumbs" in b:
                 cobj, P, F, crot, csc, ccol = b["crumbs"]

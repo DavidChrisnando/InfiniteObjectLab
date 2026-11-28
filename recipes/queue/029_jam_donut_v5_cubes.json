@@ -72,15 +72,14 @@
             "hold_s": 2.5,
             "burst_s": 0.5,
             "look": "small_cubes",
-            "restitution": 0.12,
-            "top_first": 10,
-            "burst_push": 0.2,
+            "restitution": 0.08,
+            "burst_push": 0.05,
             "friction": 5.0,
             "sim_cube_m": 0.25,
             "angular_damping": 0.96,
             "substeps": 20,
             "loop_s": 2,
-            "_about": "100 round (finale): all readable cubes, real physics, top layers first; a 2.5 s hold on the heap, then the fall plays backwards (2 s) into frame 1. No dust."
+            "_about": "100 round (finale): all readable cubes, real physics, top layers first; a 2.5 s hold on the heap, then the fall plays backwards (2 s) into frame 1. No dust. Donut (self-check): no top-first order and a gentler push, so the cubes settle as a mound with the jam cubes showing (v1 spread flat over the pool and buried the jam)."
         }
     ],
     "lighting": {
