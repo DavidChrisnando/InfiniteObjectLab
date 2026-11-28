@@ -1411,8 +1411,15 @@ def _v5_release_keys(o, p, c, rd, sf, side, rng, S, size):
             d = math.hypot(c[0] - at[0], c[1] - at[1])
             if d < cc_["r"]:
                 if c[2] > at[2] + cc_.get("half_z", 0.0):
-                    ux, uy = ((c[0] - at[0]) / d, (c[1] - at[1]) / d) if d > 1e-6 else (1.0, 0.0)
-                    k = cc_.get("push", 0.012) * (0.8 + 0.4 * rng.random())
+                    if d > 1e-4:
+                        ux, uy = (c[0] - at[0]) / d, (c[1] - at[1]) / d
+                    else:
+                        th = 2 * math.pi * rng.random()
+                        ux, uy = math.cos(th), math.sin(th)
+                    # (v3b, a fixed 1.4 cm push: the cubes near the middle still landed on the
+                    # jam and sprinkled it with sugar.) Each is pushed out past the core's edge
+                    k = max(cc_.get("push", 0.012), cc_["r"] + cc_.get("margin", 0.0) - d)
+                    k *= 0.9 + 0.2 * rng.random()
                     push = np.array([ux * k, uy * k, 0.002])
                 elif abs(c[2] - at[2]) <= cc_.get("half_z", 0.0):
                     push = np.array([0.0, 0.0, 0.0])
