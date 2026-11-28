@@ -1409,20 +1409,25 @@ def _v5_release_keys(o, p, c, rd, sf, side, rng, S, size):
             # cubes get no push, so they sink straight down and stay together in the middle
             at = np.array(cc_["at"])
             d = math.hypot(c[0] - at[0], c[1] - at[1])
-            if d < cc_["r"]:
-                if c[2] > at[2] + cc_.get("half_z", 0.0):
-                    if d > 1e-4:
-                        ux, uy = (c[0] - at[0]) / d, (c[1] - at[1]) / d
-                    else:
-                        th = 2 * math.pi * rng.random()
-                        ux, uy = math.cos(th), math.sin(th)
-                    # (v3b, a fixed 1.4 cm push: the cubes near the middle still landed on the
-                    # jam and sprinkled it with sugar.) Each is pushed out past the core's edge
-                    k = max(cc_.get("push", 0.012), cc_["r"] + cc_.get("margin", 0.0) - d)
-                    k *= 0.9 + 0.2 * rng.random()
-                    push = np.array([ux * k, uy * k, 0.002])
-                elif abs(c[2] - at[2]) <= cc_.get("half_z", 0.0):
-                    push = np.array([0.0, 0.0, 0.0])
+            # (v3c: only the dough right above the jam was cleared; the dough beside it caved in
+            # over the jam.) Dough within clear_r of the middle, above or beside the jam, is
+            # pushed out past clear_r; the dough under the jam stays as the mound's base
+            rc = cc_.get("clear_r", cc_["r"])
+            core = d < cc_["r"] and abs(c[2] - at[2]) <= cc_.get("half_z", 0.0)
+            under = d < cc_["r"] and c[2] < at[2] - cc_.get("half_z", 0.0)
+            if d < rc and not core and not under:
+                if d > 1e-4:
+                    ux, uy = (c[0] - at[0]) / d, (c[1] - at[1]) / d
+                else:
+                    th = 2 * math.pi * rng.random()
+                    ux, uy = math.cos(th), math.sin(th)
+                # (v3b, a fixed 1.4 cm push: the cubes near the middle still landed on the
+                # jam and sprinkled it with sugar.) Each is pushed out past the core's edge
+                k = max(cc_.get("push", 0.012), rc + cc_.get("margin", 0.0) - d)
+                k *= 0.9 + 0.2 * rng.random()
+                push = np.array([ux * k, uy * k, 0.002])
+            elif core:
+                push = np.array([0.0, 0.0, 0.0])
         pivot = c.copy()
         ang = math.radians(4 + 10 * rng.random())
         a = rng.normal(0, 1, 3)
