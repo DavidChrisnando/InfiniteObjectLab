@@ -69,9 +69,12 @@ def main():
     add("tracker labels", r.get("tracker") == [("10K" if c == 10000 else str(c)) for c in want], str(r.get("tracker")))
     import audio_mix as A
     add("9a. audio limiter -1.5 dBTP before encoding", A.CEILING_DBTP <= -1.5, f"CEILING_DBTP {A.CEILING_DBTP}")
-    own = [k for k in ("board", "knife", "background") if k in r and r[k] != json.load(
-        open(os.path.join(os.path.dirname(HERE), "recipes", "templates",
-                          "v5_base.json" if variant == "v5" else "v5_cubes_base.json"))).get(k)]
+    tpl = json.load(open(os.path.join(os.path.dirname(HERE), "recipes", "templates",
+                                      "v5_base.json" if variant == "v5" else "v5_cubes_base.json")))
+    own = [k for k in ("board", "knife", "background") if k in r and r[k] != tpl.get(k)]
+    for k, label in (("darken", "board tone"), ("darken_backdrop", "background tone")):
+        if r.get("lighting", {}).get(k) != tpl.get("lighting", {}).get(k):
+            own.append(label)
     add("own element (board, knife or background tone)", bool(own), ", ".join(own) or "none differs from the template")
     if mp4:
         m = A.measure_file(mp4)
