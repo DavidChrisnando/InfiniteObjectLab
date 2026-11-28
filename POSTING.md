@@ -14,22 +14,22 @@ Your plan of 28 Nov: the 14 re-cuts first (022 dragon fruit, 023 coconut, 019 pe
 | Sat 28 Nov | #011 Hard-boiled egg | full video (earlier schedule; if this went out, drop the egg re-cut below) |
 | Sun 29 Nov | #022 Dragon Fruit (re-cut) | `output/2026-11-26/022_dragon_fruit_vs_1000_cuts_recut.mp4`, 61.8 s, qc PASS |
 | Mon 30 Nov | #023 Coconut (re-cut) | `output/2026-11-26/023_coconut_vs_1000_cuts_recut.mp4`, 61.8 s, qc PASS |
-| Tue 1 Dec | *open: v5 video* | the next approved v5 video (jawbreaker, then donut) |
+| Tue 1 Dec | #028 Rainbow Jawbreaker (v5) | `output/2026-11-28/028_jawbreaker_1_vs_10000_cuts.mp4`, 66.1 s, qc PASS; cover: the halving frame (see its entry) |
 | Wed 2 Dec | #019 Peach (re-cut) | `output/2026-11-26/019_peach_vs_1000_cuts_recut.mp4`, 61.8 s, qc PASS |
 | Thu 3 Dec | #016 Avocado (re-cut) | `output/2026-11-25/016_avocado_vs_1000_cuts_recut.mp4`, 61.8 s, qc PASS |
-| Fri 4 Dec | *open: v5 video* | the next approved v5 video (jawbreaker, then donut) |
+| Fri 4 Dec | *open: v5 video* | the next approved v5 video (donut next) |
 | Sat 5 Dec | #011 Egg (re-cut) | `output/2026-11-24/011_egg_vs_1000_cuts_recut.mp4`, 61.7 s, qc PASS |
 | Sun 6 Dec | #013 Green Apple (re-cut) | `output/2026-11-25/013_green_apple_vs_1000_cuts_recut.mp4`, 61.8 s, qc PASS |
-| Mon 7 Dec | *open: v5 video* | the next approved v5 video (jawbreaker, then donut) |
+| Mon 7 Dec | *open: v5 video* | the next approved v5 video (donut next) |
 | Tue 8 Dec | #014 Carrot (re-cut) | `output/2026-11-25/014_carrot_vs_1000_cuts_recut.mp4`, 61.8 s, qc PASS |
 | Wed 9 Dec | #015 Lemon (re-cut) | `output/2026-11-25/015_lemon_vs_1000_cuts_recut.mp4`, 61.7 s, qc PASS |
-| Thu 10 Dec | *open: v5 video* | the next approved v5 video (jawbreaker, then donut) |
+| Thu 10 Dec | *open: v5 video* | the next approved v5 video (donut next) |
 | Fri 11 Dec | #017 Swiss Cheese (re-cut) | `output/2026-11-26/017_swiss_cheese_vs_1000_cuts_recut.mp4`, 61.7 s, qc PASS |
 | Sat 12 Dec | #020 Butter Block (re-cut) | `output/2026-11-26/020_butter_vs_1000_cuts_recut.mp4`, 61.7 s, qc PASS |
-| Sun 13 Dec | *open: v5 video* | the next approved v5 video (jawbreaker, then donut) |
+| Sun 13 Dec | *open: v5 video* | the next approved v5 video (donut next) |
 | Mon 14 Dec | #021 Banana (re-cut) | `output/2026-11-26/021_banana_vs_1000_cuts_recut.mp4`, 61.7 s, qc PASS |
 | Tue 15 Dec | #025 Sushi Roll (re-cut) | `output/2026-11-27/025_sushi_roll_vs_1000_cuts_recut.mp4`, 61.7 s, qc PASS |
-| Wed 16 Dec | *open: v5 video* | the next approved v5 video (jawbreaker, then donut) |
+| Wed 16 Dec | *open: v5 video* | the next approved v5 video (donut next) |
 | Thu 17 Dec | #026 Bread Loaf (re-cut) | `output/2026-11-27/026_bread_loaf_vs_1000_cuts_recut.mp4`, 61.8 s, qc PASS |
 | Fri 18 Dec | #027 Layer Cake (re-cut) | `output/2026-11-27/027_layer_cake_vs_1000_cuts_recut.mp4`, 61.7 s, qc PASS |
 
@@ -986,6 +986,41 @@ What should we cut next? 👇
 
 ```
 One strawberry, cut 1, 10, 50, 250, then 10,000 times. 10,000 cuts makes about 17 billion cubes.
+
+#satisfying #oddlysatisfying #asmr
+
+What should we cut next? 👇
+```
+
+
+## #028 Rainbow Jawbreaker (v5)
+
+- Video: `output/2026-11-28/028_jawbreaker_1_vs_10000_cuts.mp4` (66.1 s, 73 MB, qc PASS on all 31 checks, v5 checklist PASS; audio −12.3 LUFS and −1.4 dBTP measured on the mp4; 28 Nov 2026, 17:44)
+- **Suggested cover: the halving frame** (the rainbow cross-section): `output/2026-11-28/028_jawbreaker_1_vs_10000_cuts_cover_halving.jpg` (frame 30). The frame-0 cover is also saved as usual: `028_jawbreaker_1_vs_10000_cuts_cover.jpg`.
+- Variant: **v5**. Own element: a dark walnut board.
+- Final frames: `output/previews/028_jawbreaker_v5/final/` (`full_frame0.png`, `full_halving.png`, `full_mid.png`).
+- Scheduled: Tue 1 Dec (the first open v5 slot). Not posted.
+
+**Title (TikTok, Instagram, YouTube)**
+
+```
+1 Cut vs 10,000 Cuts: Rainbow Jawbreaker 🍭
+```
+
+**Caption (TikTok and Instagram)**
+
+```
+What's inside a jawbreaker? 1 cut. Then 10, 50, 250, then 10,000 🌈 wait for the explosion
+
+#satisfying #oddlysatisfying #asmr
+
+What should we cut next? 👇
+```
+
+**YouTube description**
+
+```
+One rainbow jawbreaker, cut 1, 10, 50, 250, then 10,000 times. 10,000 cuts makes about 19 billion cubes.
 
 #satisfying #oddlysatisfying #asmr
 
