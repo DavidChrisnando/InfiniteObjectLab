@@ -21,7 +21,7 @@ Unused re-cuts, in fallback order:
 | Date | Main post (YT 9am, IG 9am, TikTok 4pm) | Extra YouTube 12pm |
 | --- | --- | --- |
 | Sun 29 Nov | **#028 Rainbow Jawbreaker (v5)** `output/2026-11-28/028_jawbreaker_1_vs_10000_cuts.mp4`; cover `028_jawbreaker_1_vs_10000_cuts_cover_halving.jpg` (halving) | #022 Dragon Fruit re-cut `output/2026-11-26/022_dragon_fruit_vs_1000_cuts_recut.mp4` |
-| Mon 30 Nov | **#029 Jam Donut (v5_cubes)**: rendering now (28 Nov 21:05), path added when done | #023 Coconut re-cut `output/2026-11-26/023_coconut_vs_1000_cuts_recut.mp4` |
+| Mon 30 Nov | **#029 Jam Donut (v5_cubes)** `output/2026-11-28/029_jam_donut_1_vs_100_cuts.mp4`; cover `029_jam_donut_1_vs_100_cuts_cover_halving.jpg` (halving) | #023 Coconut re-cut `output/2026-11-26/023_coconut_vs_1000_cuts_recut.mp4` |
 | Tue 1 Dec | #030 Geode (v5): to make | #019 Peach re-cut `output/2026-11-26/019_peach_vs_1000_cuts_recut.mp4` |
 | Wed 2 Dec | #031 Rainbow Layer Cake (v5): to make | #016 Avocado re-cut `output/2026-11-25/016_avocado_vs_1000_cuts_recut.mp4` |
 | Thu 3 Dec | #032 Chocolate Santa (v5): to make | #025 Sushi Roll re-cut `output/2026-11-27/025_sushi_roll_vs_1000_cuts_recut.mp4` |
@@ -1018,6 +1018,36 @@ What should we cut next? 👇
 
 ```
 One rainbow jawbreaker, cut 1, 10, 50, 250, then 10,000 times. 10,000 cuts makes about 19 billion cubes.
+
+#satisfying #oddlysatisfying #asmr
+
+What should we cut next? 👇
+```
+
+## #029 Jam Donut (v5_cubes)
+
+- Video: `output/2026-11-28/029_jam_donut_1_vs_100_cuts.mp4` (66.0 s, 79 MB). qc PASS on all 31 checks; v5 checklist PASS. Audio −13.2 LUFS and −1.2 dBTP measured on the mp4. Done 28 Nov 2026, 23:21.
+- **Suggested cover: the halving frame** (the red jam inside): `output/2026-11-28/029_jam_donut_1_vs_100_cuts_cover_halving.jpg`. The frame-0 cover is also saved: `029_jam_donut_1_vs_100_cuts_cover.jpg`.
+- Variant: **v5_cubes** (the one test video for 1 · 5 · 20 · 50 · 100). Own element: a warm brown background tone.
+- Final frames are in `output/previews/029_jam_donut_v5_cubes/final/`: `full_frame0.png`, `full_halving.png`, `full_mid_50heap.png`, `full_finale.png` and `cover.jpg`.
+- Scheduled: Mon 30 Nov, main post. Not posted.
+
+**Title (TikTok, Instagram, YouTube)**
+
+```
+1 Cut vs 100 Cuts: Jam Donut 🍩
+```
+
+**Caption (TikTok and Instagram)**
+
+```
+1 jam donut vs 100 cuts 🍩🔪 wait for the end. What should we cut next? 👇 #satisfying #oddlysatisfying #asmr #jamdonut #satisfyingvideos
+```
+
+**YouTube description**
+
+```
+One sugar-coated jam donut, cut 1, 5, 20, 50, then 100 times. 100 cuts makes about 21,000 cubes.
 
 #satisfying #oddlysatisfying #asmr
 
