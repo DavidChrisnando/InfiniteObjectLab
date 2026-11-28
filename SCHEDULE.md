@@ -1,0 +1,106 @@
+# 10-day autonomous run: 29 Nov to 8 Dec 2026
+
+David's brief of 28 Nov 2026, 21:00. Claude follows it.
+
+## Who does what
+
+- **David** works 7am to 7pm and checks in only 9 to 10pm.
+- **Claude Code** (this project) makes the videos and is the approver while David is away.
+- **Chat Claude** reviews the output every night. It handles all posting and scheduling on YouTube, Instagram and TikTok through the browser, and fills in ANALYTICS.md.
+- **Chat Claude's nightly notes,** pasted by David at 9pm, count as David's instructions.
+- **Claude Code never posts.**
+
+This brief replaces the 28 Nov rule "no third v5 object until the strawberry analytics are reviewed". The queue below is approved.
+
+## Goal
+
+Get v5 Shorts past 70% stayed-to-watch.
+
+- Ship one new v5 video every day, always at least one day ahead of its posting slot.
+- Aim for two a day when the Mac allows.
+
+## Production queue (after the 029 jam donut, in order)
+
+1. **Geode:** rough grey rock outside, a purple and white crystal cavity inside.
+2. **Rainbow layer cake:** plain white frosting outside, 6 bright rainbow sponge layers inside.
+3. **Hollow chocolate Santa:** colourful candy pieces hidden inside. Generic, no brands.
+4. **Candy cane:** red and white spiral stripes through the whole cross-section.
+5. **Golf ball:** white and dimpled outside, coloured rubber core layers inside.
+6. **Scotch egg:** breadcrumb crust, a meat layer, a whole egg inside.
+7. **Gingerbread man** with white icing.
+8. **Pomegranate:** jewel-red seeds inside.
+
+Rules for the queue:
+
+- **Viewer requests** David adds to REQUESTS.md jump the queue. Check it every morning.
+- **Two preview rounds per object.** If an object doesn't reach the quality bar after 2 preview rounds, log why in ERRORS.md and move to the next.
+- **Two tries per fix.** When a fix stops improving after 2 tries, ship the best version instead of looping (like the donut finale).
+
+## Quality bar (Claude checks every video before calling it done)
+
+- **Frame 0:** the object is sharp and clearly recognisable at phone size, with the knife touching it. Never a motion-blurred blade covering it. The inside is revealed by 0.3 s.
+- **Holds:** colourful and interesting (flecks, jiggle, push-in). Never more than about 6 s without clearly visible change.
+- **Colours:** every heap and the finale keep the object's colours, with no beige or grey averaging. The finale looks at least as good as the 50 heap.
+- **Physics:** plausible falls. No floating, no glitches, no white bands, nothing poking through.
+- **Checks on the final mp4:** the full v5 checklist plus qc. True peak at or below −1 dBTP, measured after encoding, with the 15 kHz low-pass.
+- **One unique element per video:** board surface, knife style or background tone, so the channel doesn't read as mass-produced.
+- **Final stills:** save frame 0, the halving, a mid heap, the finale and the cover in `output/previews/<id>/final/`. Use the halving frame as the cover when it's the stronger image.
+
+## Nightly report
+
+Rewrite `output/NIGHTLY.md` by 8:30pm Melbourne time every day. Keep it short. It covers:
+
+- what finished: paths, length and qc
+- the final-still paths
+- what failed and why
+- disk free
+- what's rendering overnight
+
+## POSTING.md
+
+Keep the calendar updated with exact file paths, titles, captions and cover choice. All times are Melbourne time.
+
+- **Main post:** YouTube 9am, Instagram 9am, TikTok 4pm.
+- **Extra YouTube post:** 12pm.
+
+| Date | Main post | Extra YouTube 12pm |
+| --- | --- | --- |
+| 29 Nov | jawbreaker | 022 dragon fruit re-cut |
+| 30 Nov | jam donut | 023 coconut re-cut |
+| 1 Dec | geode | 019 peach re-cut |
+| 2 Dec | rainbow cake | 016 avocado re-cut |
+| 3 Dec | chocolate Santa | 025 sushi re-cut |
+| 4 Dec | candy cane | 027 layer cake re-cut |
+| 5 Dec | golf ball | 021 banana re-cut |
+| 6 Dec | scotch egg | 026 bread re-cut |
+| 7 Dec | gingerbread man | 011 egg re-cut |
+| 8 Dec | pomegranate | 017 swiss cheese re-cut |
+
+9 Dec orange stays.
+
+If a new video isn't ready for its slot, put the next unused re-cut there and say so in NIGHTLY.md.
+
+**Titles:**
+
+- v5: "1 Cut vs 10,000 Cuts: <Object> <emoji>"
+- v5_cubes: "1 Cut vs 100 Cuts: <Object> <emoji>"
+
+**Captions:** "1 <object> vs 10,000 cuts <emoji>🔪 wait for the end. What should we cut next? 👇 #satisfying #oddlysatisfying #asmr #<object> #satisfyingvideos". For the v5_cubes donut it says 100 cuts.
+
+## Housekeeping
+
+- **Power:** keep the Mac awake during renders (caffeinate).
+- **Disk:** keep at least 10 GB free.
+  - After a video passes qc, delete its frame folders and caches. Never delete mp4s, covers or `previews/*/final`.
+  - If free space drops below 8 GB, pause the queue and say so in NIGHTLY.md.
+- **Commits:** commit after each finished video.
+- **When something breaks:** log it, skip to the next object and keep going.
+- **ANALYTICS.md:** don't touch it. Chat Claude fills it.
+
+## Never
+
+- Post or upload anything.
+- Change any account settings.
+- Generate more than about 10 new ElevenLabs sounds a day. Reuse the library first.
+
+Standing rules from before still apply: one render at a time, free disk checked before full renders, previews and a self-check before full renders, and anything that fails twice goes in ERRORS.md and is skipped.

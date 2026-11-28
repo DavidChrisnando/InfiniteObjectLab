@@ -4,34 +4,35 @@ Captions for videos ready to post. Claude never posts; you (or Claude in Chrome,
 
 Lengths: #001 and #002 70.3 s, #003 71.2 s, #005 to #007 68.2 s (no end scrape from #005, 24 Nov 2026), new renders about 69.3 s; all 1080 × 1920, 30 fps, with the @infiniteobjectlab tag burned in. The cover (`*_cover.jpg`, next to each video) is **frame 0** (CUTS 0, the whole uncut object with the knife above it); `scripts/covers.py` makes it (rule since 24 Nov 2026; the lime, kinetic sand, orange and cucumber covers were remade from frame 0 that day).
 
-## Posting schedule (updated 28 Nov 2026): one a day from 29 Nov
+## Posting calendar: 29 Nov to 9 Dec 2026 (SCHEDULE.md)
 
-Your plan of 28 Nov: the 14 re-cuts first (022 dragon fruit, 023 coconut, 019 peach, 016 avocado, then the rest), with an open slot every third day for a new v5 video once you approve it. An open slot that has no approved v5 video by then just moves the next re-cut up.
+Chat Claude posts and schedules everything; Claude Code never posts. Times are Melbourne.
+- **Main post:** YouTube 9am, Instagram 9am, TikTok 4pm.
+- **Extra YouTube:** 12pm.
 
-| Date | Video | Notes |
+Titles, captions and cover choice are in each video's entry below. A main slot with no finished video gets the next unused re-cut, and NIGHTLY.md says so.
+
+Unused re-cuts, in fallback order:
+1. 013 green apple
+2. 014 carrot
+3. 015 lemon
+4. 020 butter
+
+| Date | Main post (YT 9am, IG 9am, TikTok 4pm) | Extra YouTube 12pm |
 | --- | --- | --- |
-| Fri 27 Nov | #010 Kiwi | full video (earlier schedule) |
-| Sat 28 Nov | #011 Hard-boiled egg | full video (earlier schedule; if this went out, drop the egg re-cut below) |
-| Sun 29 Nov | #022 Dragon Fruit (re-cut) | `output/2026-11-26/022_dragon_fruit_vs_1000_cuts_recut.mp4`, 61.8 s, qc PASS |
-| Mon 30 Nov | #023 Coconut (re-cut) | `output/2026-11-26/023_coconut_vs_1000_cuts_recut.mp4`, 61.8 s, qc PASS |
-| Tue 1 Dec | #028 Rainbow Jawbreaker (v5) | `output/2026-11-28/028_jawbreaker_1_vs_10000_cuts.mp4`, 66.1 s, qc PASS; cover: the halving frame (see its entry) |
-| Wed 2 Dec | #019 Peach (re-cut) | `output/2026-11-26/019_peach_vs_1000_cuts_recut.mp4`, 61.8 s, qc PASS |
-| Thu 3 Dec | #016 Avocado (re-cut) | `output/2026-11-25/016_avocado_vs_1000_cuts_recut.mp4`, 61.8 s, qc PASS |
-| Fri 4 Dec | *open: v5 video* | the next approved v5 video (donut next) |
-| Sat 5 Dec | #011 Egg (re-cut) | `output/2026-11-24/011_egg_vs_1000_cuts_recut.mp4`, 61.7 s, qc PASS |
-| Sun 6 Dec | #013 Green Apple (re-cut) | `output/2026-11-25/013_green_apple_vs_1000_cuts_recut.mp4`, 61.8 s, qc PASS |
-| Mon 7 Dec | *open: v5 video* | the next approved v5 video (donut next) |
-| Tue 8 Dec | #014 Carrot (re-cut) | `output/2026-11-25/014_carrot_vs_1000_cuts_recut.mp4`, 61.8 s, qc PASS |
-| Wed 9 Dec | #015 Lemon (re-cut) | `output/2026-11-25/015_lemon_vs_1000_cuts_recut.mp4`, 61.7 s, qc PASS |
-| Thu 10 Dec | *open: v5 video* | the next approved v5 video (donut next) |
-| Fri 11 Dec | #017 Swiss Cheese (re-cut) | `output/2026-11-26/017_swiss_cheese_vs_1000_cuts_recut.mp4`, 61.7 s, qc PASS |
-| Sat 12 Dec | #020 Butter Block (re-cut) | `output/2026-11-26/020_butter_vs_1000_cuts_recut.mp4`, 61.7 s, qc PASS |
-| Sun 13 Dec | *open: v5 video* | the next approved v5 video (donut next) |
-| Mon 14 Dec | #021 Banana (re-cut) | `output/2026-11-26/021_banana_vs_1000_cuts_recut.mp4`, 61.7 s, qc PASS |
-| Tue 15 Dec | #025 Sushi Roll (re-cut) | `output/2026-11-27/025_sushi_roll_vs_1000_cuts_recut.mp4`, 61.7 s, qc PASS |
-| Wed 16 Dec | *open: v5 video* | the next approved v5 video (donut next) |
-| Thu 17 Dec | #026 Bread Loaf (re-cut) | `output/2026-11-27/026_bread_loaf_vs_1000_cuts_recut.mp4`, 61.8 s, qc PASS |
-| Fri 18 Dec | #027 Layer Cake (re-cut) | `output/2026-11-27/027_layer_cake_vs_1000_cuts_recut.mp4`, 61.7 s, qc PASS |
+| Sun 29 Nov | **#028 Rainbow Jawbreaker (v5)** `output/2026-11-28/028_jawbreaker_1_vs_10000_cuts.mp4`; cover `028_jawbreaker_1_vs_10000_cuts_cover_halving.jpg` (halving) | #022 Dragon Fruit re-cut `output/2026-11-26/022_dragon_fruit_vs_1000_cuts_recut.mp4` |
+| Mon 30 Nov | **#029 Jam Donut (v5_cubes)**: rendering now (28 Nov 21:05), path added when done | #023 Coconut re-cut `output/2026-11-26/023_coconut_vs_1000_cuts_recut.mp4` |
+| Tue 1 Dec | #030 Geode (v5): to make | #019 Peach re-cut `output/2026-11-26/019_peach_vs_1000_cuts_recut.mp4` |
+| Wed 2 Dec | #031 Rainbow Layer Cake (v5): to make | #016 Avocado re-cut `output/2026-11-25/016_avocado_vs_1000_cuts_recut.mp4` |
+| Thu 3 Dec | #032 Chocolate Santa (v5): to make | #025 Sushi Roll re-cut `output/2026-11-27/025_sushi_roll_vs_1000_cuts_recut.mp4` |
+| Fri 4 Dec | #033 Candy Cane (v5): to make | #027 Layer Cake re-cut `output/2026-11-27/027_layer_cake_vs_1000_cuts_recut.mp4` |
+| Sat 5 Dec | #034 Golf Ball (v5): to make | #021 Banana re-cut `output/2026-11-26/021_banana_vs_1000_cuts_recut.mp4` |
+| Sun 6 Dec | #035 Scotch Egg (v5): to make | #026 Bread Loaf re-cut `output/2026-11-27/026_bread_loaf_vs_1000_cuts_recut.mp4` |
+| Mon 7 Dec | #036 Gingerbread Man (v5): to make | #011 Egg re-cut `output/2026-11-24/011_egg_vs_1000_cuts_recut.mp4` |
+| Tue 8 Dec | #037 Pomegranate (v5): to make | #017 Swiss Cheese re-cut `output/2026-11-26/017_swiss_cheese_vs_1000_cuts_recut.mp4` |
+| Wed 9 Dec | #007 Orange (v4, stays) `output/2026-11-23/007_orange_vs_1000_cuts.mp4` | |
+
+The old one-a-day schedule of 28 Nov (re-cuts first, with open v5 slots) is replaced by this calendar. A copy of the old file is in `output/POSTING_backup_2026-11-28.md`.
 
 Not scheduled: the v4 originals of these 14 (the re-cuts replace them), and #007 orange, #012 watermelon and #024 mango (no re-cut; v4 only). The old v4 strawberry is out of the schedule: **#018 strawberry v5 is posted** (YouTube and Instagram, 28 Nov; TikTok next).
 
@@ -999,7 +1000,7 @@ What should we cut next? 👇
 - **Suggested cover: the halving frame** (the rainbow cross-section): `output/2026-11-28/028_jawbreaker_1_vs_10000_cuts_cover_halving.jpg` (frame 30). The frame-0 cover is also saved as usual: `028_jawbreaker_1_vs_10000_cuts_cover.jpg`.
 - Variant: **v5**. Own element: a dark walnut board.
 - Final frames: `output/previews/028_jawbreaker_v5/final/` (`full_frame0.png`, `full_halving.png`, `full_mid.png`).
-- Scheduled: Tue 1 Dec (the first open v5 slot). Not posted.
+- Scheduled: Sun 29 Nov main post (SCHEDULE.md). Not posted.
 
 **Title (TikTok, Instagram, YouTube)**
 
@@ -1007,14 +1008,10 @@ What should we cut next? 👇
 1 Cut vs 10,000 Cuts: Rainbow Jawbreaker 🍭
 ```
 
-**Caption (TikTok and Instagram)**
+**Caption (TikTok and Instagram; SCHEDULE.md format)**
 
 ```
-What's inside a jawbreaker? 1 cut. Then 10, 50, 250, then 10,000 🌈 wait for the explosion
-
-#satisfying #oddlysatisfying #asmr
-
-What should we cut next? 👇
+1 jawbreaker vs 10,000 cuts 🍭🔪 wait for the end. What should we cut next? 👇 #satisfying #oddlysatisfying #asmr #jawbreaker #satisfyingvideos
 ```
 
 **YouTube description**
