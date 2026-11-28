@@ -140,3 +140,10 @@ Problems we hit and how we fixed them. Newest at the bottom.
 - **What happened:** to get the peak under −1 dBTP, the delivery trim lowered the audio 2.15 dB, which left −15.3 LUFS (needs −14 to −11).
 - **Fix:** a 15 kHz high-cut before AAC instead of a volume trim (see DECISIONS.md, 28 Nov). The donut preview re-measured at −13.2 LUFS and −1.2 dBTP, qc PASS.
 - **Also:** a still at frame 1981 crashed the stills run (StopIteration). The last frame of a 66 s video is 1980. Frames up to 1975 were saved; nothing else was affected.
+
+## 28 Nov 2026: donut finale jam not as bold as the 50 heap (waiting for your call)
+
+- Measured as the share of bold red in the reddest 300-pixel patch: 50 heap 76%; finale v3b 52%, v3c 63%, v3d 39%.
+- v3c pushes the dough above the jam out past its edge, and is kept. v3d also pushed out the dough beside the jam: the jam spread and the dough fell back over it, so it was reverted.
+- Side by side: `output/previews/029_jam_donut_v5_cubes/finale_compare_50heap_v3c_v3d.png`.
+- Full render not started: the brief asked for "at least as good as the 50 heap".
