@@ -190,7 +190,7 @@
                     "roughness": 0.4
                 },
                 {
-                    "until_z": 0.0084,
+                    "until_z": 0.0087,
                     "color": [
                         0.32,
                         0.04,
@@ -199,7 +199,7 @@
                     "roughness": 0.75
                 },
                 {
-                    "until_z": 0.0153,
+                    "until_z": 0.016,
                     "color": [
                         0.02,
                         0.2,
@@ -208,7 +208,7 @@
                     "roughness": 0.75
                 },
                 {
-                    "until_z": 0.0223,
+                    "until_z": 0.0232,
                     "color": [
                         0.06,
                         0.55,
@@ -217,7 +217,7 @@
                     "roughness": 0.75
                 },
                 {
-                    "until_z": 0.0292,
+                    "until_z": 0.0305,
                     "color": [
                         0.95,
                         0.72,
@@ -226,7 +226,7 @@
                     "roughness": 0.75
                 },
                 {
-                    "until_z": 0.0361,
+                    "until_z": 0.0377,
                     "color": [
                         0.95,
                         0.25,
@@ -235,7 +235,7 @@
                     "roughness": 0.75
                 },
                 {
-                    "until_z": 0.043,
+                    "until_z": 0.045,
                     "color": [
                         0.8,
                         0.02,
@@ -302,19 +302,19 @@
         "powder_look": {
             "sheen": 0.0,
             "shares": [
+                0.17,
+                0.16,
+                0.16,
+                0.16,
+                0.16,
                 0.15,
-                0.15,
-                0.15,
-                0.15,
-                0.15,
-                0.13,
-                0.12
+                0.04
             ],
             "glint_rough": 0.5,
             "patch_mix": 0.15,
             "patch_scale": 260.0,
             "grain_mix": 1.0,
-            "color_cell_mm": 0.6
+            "color_cell_mm": 1.0
         }
     },
     "recipe_note": "Layer-stack family: rainbow cake. Own element: blush-pink background tone.",
