@@ -62,7 +62,7 @@ Nothing.
 
 ## Done: #018 Strawberry v5 (28 Nov 05:11)
 
-- `output/2026-11-28/018_strawberry_1_vs_10000_cuts.mp4`: 66.0 s, qc PASS, true peak −1.29 dBTP, frame-0 cover.
+- `output/2026-11-28/018_strawberry_1_vs_10000_cuts.mp4`: 66.0 s, qc PASS, true peak +0.2 dBTP measured on the mp4 (the −1.29 was the pre-encode WAV; see DECISIONS.md, 28 Nov), frame-0 cover.
 - To check before posting: `output/previews/018_strawberry_v5/final/` has `preview_half_size.mp4`, `full_frame0.png` and `full_mid.png`.
 - One qc check, the tag position, failed on the first run because qc expected the v4 layout. I fixed the check and re-checked: PASS (see ERRORS.md).
 

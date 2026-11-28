@@ -952,7 +952,7 @@ The sound is rebuilt from the re-timed cut log (v4 chops, slice_only on flat cut
 
 ## #018 Strawberry, v5 pilot
 
-- Video: `output/2026-11-28/018_strawberry_1_vs_10000_cuts.mp4` (66.0 s, qc PASS on all 30 checks, true peak −1.29 dBTP, 28 Nov 2026)
+- Video: `output/2026-11-28/018_strawberry_1_vs_10000_cuts.mp4` (66.0 s, qc PASS on all 30 checks, true peak +0.2 dBTP measured on the mp4 (the −1.29 was the pre-encode WAV; see DECISIONS.md, 28 Nov), 28 Nov 2026)
 - Cover: `output/2026-11-28/018_strawberry_1_vs_10000_cuts_cover.jpg` (frame 0)
 - Variant: **v5** (1 · 10 · 50 · 250 · 10K, the cut in frame 0, hold then collapse, the explosion finale, a rewind loop)
 - Review files are in `output/previews/018_strawberry_v5/final/`: `preview_half_size.mp4`, `full_frame0.png` and `full_mid.png`.
