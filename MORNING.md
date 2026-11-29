@@ -101,3 +101,8 @@ Nothing.
 1. Nothing right now. Please keep the Mac on the charger.
 - 2026-11-29 01:40: still on battery (48%, ~1h40 left), geode render at frame 1899/1980; charger please.
 - 2026-11-29 01:55: geode done; still on battery (43%). Holding full renders until the charger is in.
+- 2026-11-29 06:21: still on battery (25%). Cake full render is waiting for the charger and starts by itself when it's plugged in.
+- 2026-11-29 14:21: still on battery (12%). NIGHTLY written early in case the Mac shuts down.
+- 2026-11-29 20:02: back on AC power; starting 031 rainbow cake full render.
+- 2026-11-29 20:02: back on AC power (battery 2%); 031 cake full render started.
+- 2026-11-29 21:37: on battery again (charger out); cake render finished on battery at 22:08 (80% left). Santa previews wait for the charger.
