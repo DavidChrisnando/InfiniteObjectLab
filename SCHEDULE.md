@@ -19,16 +19,18 @@ Get v5 Shorts past 70% stayed-to-watch.
 - Ship one new v5 video every day, always at least one day ahead of its posting slot.
 - Aim for two a day when the Mac allows.
 
-## Production queue (after the 029 jam donut, in order)
+## Production queue (changed 29 Nov 2026, from the jawbreaker data)
 
-1. **Geode:** rough grey rock outside, a purple and white crystal cavity inside.
-2. **Rainbow layer cake:** plain white frosting outside, 6 bright rainbow sponge layers inside.
-3. **Hollow chocolate Santa:** colourful candy pieces hidden inside. Generic, no brands.
-4. **Candy cane:** red and white spiral stripes through the whole cross-section.
-5. **Golf ball:** white and dimpled outside, coloured rubber core layers inside.
-6. **Scotch egg:** breadcrumb crust, a meat layer, a whole egg inside.
-7. **Gingerbread man** with white icing.
-8. **Pomegranate:** jewel-red seeds inside.
+The jawbreaker got 54% stayed-to-watch, our worst: viewers swipe when frame 0 isn't instantly recognisable. So recognisable foods go first. After the 031 rainbow cake, in order:
+
+1. **Hollow chocolate Santa:** colourful candy pieces hidden inside. Generic, no brands.
+2. **Scotch egg:** breadcrumb crust, a meat layer, a whole egg inside.
+3. **Gingerbread man** with white icing.
+4. **Pomegranate:** jewel-red seeds inside.
+5. **Candy cane:** red and white spiral stripes through the whole cross-section.
+6. **Golf ball:** white and dimpled outside, coloured rubber core layers inside.
+
+The geode (#030, already made) posts after 8 Dec (10 Dec). The golf ball moves to the end.
 
 Rules for the queue:
 
@@ -66,15 +68,16 @@ Keep the calendar updated with exact file paths, titles, captions and cover choi
 | Date | Main post | Extra YouTube 12pm |
 | --- | --- | --- |
 | 29 Nov | jawbreaker | 022 dragon fruit re-cut |
-| 30 Nov | jam donut | 023 coconut re-cut |
-| 1 Dec | geode | 019 peach re-cut |
-| 2 Dec | rainbow cake | 016 avocado re-cut |
-| 3 Dec | chocolate Santa | 025 sushi re-cut |
-| 4 Dec | candy cane | 027 layer cake re-cut |
-| 5 Dec | golf ball | 021 banana re-cut |
-| 6 Dec | scotch egg | 026 bread re-cut |
-| 7 Dec | gingerbread man | 011 egg re-cut |
-| 8 Dec | pomegranate | 017 swiss cheese re-cut |
+| 30 Nov | jam donut (YouTube and Instagram); TikTok: 016 avocado re-cut | 023 coconut re-cut |
+| 1 Dec | rainbow cake if it passes qc on 29 Nov, else the next re-cut | 019 peach re-cut |
+| 2 Dec | chocolate Santa | 016 avocado re-cut |
+| 3 Dec | scotch egg | 025 sushi re-cut |
+| 4 Dec | gingerbread man | 027 layer cake re-cut |
+| 5 Dec | pomegranate | 021 banana re-cut |
+| 6 Dec | candy cane | 026 bread re-cut |
+| 7 Dec | golf ball | 011 egg re-cut |
+| 8 Dec | open: a viewer request, or the next re-cut | 017 swiss cheese re-cut |
+| 10 Dec | geode | |
 
 9 Dec orange stays.
 

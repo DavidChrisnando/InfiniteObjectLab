@@ -4,7 +4,7 @@ Captions for videos ready to post. Claude never posts; you (or Claude in Chrome,
 
 Lengths: #001 and #002 70.3 s, #003 71.2 s, #005 to #007 68.2 s (no end scrape from #005, 24 Nov 2026), new renders about 69.3 s; all 1080 × 1920, 30 fps, with the @infiniteobjectlab tag burned in. The cover (`*_cover.jpg`, next to each video) is **frame 0** (CUTS 0, the whole uncut object with the knife above it); `scripts/covers.py` makes it (rule since 24 Nov 2026; the lime, kinetic sand, orange and cucumber covers were remade from frame 0 that day).
 
-## Posting calendar: 29 Nov to 9 Dec 2026 (SCHEDULE.md)
+## Posting calendar: 29 Nov to 10 Dec 2026 (SCHEDULE.md; queue changed 29 Nov: recognisable foods first)
 
 Chat Claude posts and schedules everything; Claude Code never posts. Times are Melbourne.
 - **Main post:** YouTube 9am, Instagram 9am, TikTok 4pm.
@@ -21,16 +21,17 @@ Unused re-cuts, in fallback order:
 | Date | Main post (YT 9am, IG 9am, TikTok 4pm) | Extra YouTube 12pm |
 | --- | --- | --- |
 | Sun 29 Nov | **#028 Rainbow Jawbreaker (v5)** `output/2026-11-28/028_jawbreaker_1_vs_10000_cuts.mp4`; cover `028_jawbreaker_1_vs_10000_cuts_cover_halving.jpg` (halving) | #022 Dragon Fruit re-cut `output/2026-11-26/022_dragon_fruit_vs_1000_cuts_recut.mp4` |
-| Mon 30 Nov | **#029 Jam Donut (v5_cubes)** `output/2026-11-28/029_jam_donut_1_vs_100_cuts.mp4`; cover `029_jam_donut_1_vs_100_cuts_cover_halving.jpg` (halving) | #023 Coconut re-cut `output/2026-11-26/023_coconut_vs_1000_cuts_recut.mp4` |
-| Tue 1 Dec | **#030 Amethyst Geode (v5)** `output/2026-11-28/030_geode_1_vs_10000_cuts.mp4`; cover `030_geode_1_vs_10000_cuts_cover_halving.jpg` (halving) | #019 Peach re-cut `output/2026-11-26/019_peach_vs_1000_cuts_recut.mp4` |
-| Wed 2 Dec | #031 Rainbow Layer Cake (v5): to make | #016 Avocado re-cut `output/2026-11-25/016_avocado_vs_1000_cuts_recut.mp4` |
-| Thu 3 Dec | #032 Chocolate Santa (v5): to make | #025 Sushi Roll re-cut `output/2026-11-27/025_sushi_roll_vs_1000_cuts_recut.mp4` |
-| Fri 4 Dec | #033 Candy Cane (v5): to make | #027 Layer Cake re-cut `output/2026-11-27/027_layer_cake_vs_1000_cuts_recut.mp4` |
-| Sat 5 Dec | #034 Golf Ball (v5): to make | #021 Banana re-cut `output/2026-11-26/021_banana_vs_1000_cuts_recut.mp4` |
-| Sun 6 Dec | #035 Scotch Egg (v5): to make | #026 Bread Loaf re-cut `output/2026-11-27/026_bread_loaf_vs_1000_cuts_recut.mp4` |
-| Mon 7 Dec | #036 Gingerbread Man (v5): to make | #011 Egg re-cut `output/2026-11-24/011_egg_vs_1000_cuts_recut.mp4` |
-| Tue 8 Dec | #037 Pomegranate (v5): to make | #017 Swiss Cheese re-cut `output/2026-11-26/017_swiss_cheese_vs_1000_cuts_recut.mp4` |
+| Mon 30 Nov | **#029 Jam Donut (v5_cubes)** on **YouTube and Instagram 9am** `output/2026-11-28/029_jam_donut_1_vs_100_cuts.mp4`; cover `029_jam_donut_1_vs_100_cuts_cover_halving.jpg` (halving). **TikTok 4pm: #016 Avocado re-cut** `output/2026-11-25/016_avocado_vs_1000_cuts_recut.mp4` instead of the donut (test: does the old bright look still work on TikTok?). | #023 Coconut re-cut `output/2026-11-26/023_coconut_vs_1000_cuts_recut.mp4` |
+| Tue 1 Dec | **#031 Rainbow Layer Cake (v5)** if it passes qc tonight (rendering now; path and cover added when done). Otherwise the next unused re-cut (013 green apple). | #019 Peach re-cut `output/2026-11-26/019_peach_vs_1000_cuts_recut.mp4` |
+| Wed 2 Dec | #032 Chocolate Santa (v5): to make | #016 Avocado re-cut `output/2026-11-25/016_avocado_vs_1000_cuts_recut.mp4` |
+| Thu 3 Dec | #033 Scotch Egg (v5): to make | #025 Sushi Roll re-cut `output/2026-11-27/025_sushi_roll_vs_1000_cuts_recut.mp4` |
+| Fri 4 Dec | #034 Gingerbread Man (v5): to make | #027 Layer Cake re-cut `output/2026-11-27/027_layer_cake_vs_1000_cuts_recut.mp4` |
+| Sat 5 Dec | #035 Pomegranate (v5): to make | #021 Banana re-cut `output/2026-11-26/021_banana_vs_1000_cuts_recut.mp4` |
+| Sun 6 Dec | #036 Candy Cane (v5): to make | #026 Bread Loaf re-cut `output/2026-11-27/026_bread_loaf_vs_1000_cuts_recut.mp4` |
+| Mon 7 Dec | #037 Golf Ball (v5): to make | #011 Egg re-cut `output/2026-11-24/011_egg_vs_1000_cuts_recut.mp4` |
+| Tue 8 Dec | Open: a REQUESTS.md object if one is ready, otherwise the next unused re-cut | #017 Swiss Cheese re-cut `output/2026-11-26/017_swiss_cheese_vs_1000_cuts_recut.mp4` |
 | Wed 9 Dec | #007 Orange (v4, stays) `output/2026-11-23/007_orange_vs_1000_cuts.mp4` | |
+| Thu 10 Dec | **#030 Amethyst Geode (v5)** `output/2026-11-28/030_geode_1_vs_10000_cuts.mp4`; cover `030_geode_1_vs_10000_cuts_cover_halving.jpg` (halving). Moved from 1 Dec (29 Nov, your call: recognisable foods first). | |
 
 The old one-a-day schedule of 28 Nov (re-cuts first, with open v5 slots) is replaced by this calendar. A copy of the old file is in `output/POSTING_backup_2026-11-28.md`.
 
@@ -1030,7 +1031,7 @@ What should we cut next? 👇
 - **Suggested cover: the halving frame** (the red jam inside): `output/2026-11-28/029_jam_donut_1_vs_100_cuts_cover_halving.jpg`. The frame-0 cover is also saved: `029_jam_donut_1_vs_100_cuts_cover.jpg`.
 - Variant: **v5_cubes** (the one test video for 1 · 5 · 20 · 50 · 100). Own element: a warm brown background tone.
 - Final frames are in `output/previews/029_jam_donut_v5_cubes/final/`: `full_frame0.png`, `full_halving.png`, `full_mid_50heap.png`, `full_finale.png` and `cover.jpg`.
-- Scheduled: Mon 30 Nov, main post. Not posted.
+- Scheduled: Mon 30 Nov, YouTube and Instagram only. TikTok gets the 016 avocado re-cut that day instead (29 Nov change); the donut's TikTok post is not scheduled. Not posted.
 
 **Title (TikTok, Instagram, YouTube)**
 
@@ -1060,7 +1061,7 @@ What should we cut next? 👇
 - **Suggested cover: the halving frame** (purple and white crystal inside): `output/2026-11-28/030_geode_1_vs_10000_cuts_cover_halving.jpg`. The frame-0 cover is also saved: `030_geode_1_vs_10000_cuts_cover.jpg`.
 - Own element: a violet background tone. First video with the new sharp frame 0 (knife resting on the object, no motion blur).
 - Final frames are in `output/previews/030_geode_v5/final/`: `full_frame0.png`, `full_halving.png`, `full_mid_50heap.png`, `full_finale.png` and `cover.jpg`.
-- Scheduled: Tue 1 Dec, main post. Not posted.
+- Scheduled: Thu 10 Dec, main post (moved from 1 Dec on 29 Nov). Not posted.
 
 **Title (TikTok, Instagram, YouTube)**
 
