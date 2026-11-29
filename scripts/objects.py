@@ -118,7 +118,9 @@ def _lying_fruit(bm, spec, kind):
     "size", which is also the knife's model of it (roundness 1.0)."""
     import math
     X, W, H = spec["size"]
-    bmesh.ops.create_uvsphere(bm, u_segments=128, v_segments=96, radius=1.0)
+    # pomegranate (30 Nov 2026): more rings, so the crown's walls and tips get enough vertices
+    bmesh.ops.create_uvsphere(bm, u_segments=spec.get("u_segments", 128),
+                              v_segments=spec.get("v_segments", 96), radius=1.0)
     # poles along X (pole-to-pole lines run along the fruit, like an onion's skin)
     bmesh.ops.rotate(bm, verts=bm.verts, cent=(0, 0, 0), matrix=__import__("mathutils").Matrix.Rotation(math.radians(90), 3, "Y"))
     for v in bm.verts:
@@ -290,6 +292,32 @@ def _lying_fruit(bm, spec, kind):
                     phi = math.atan2(z, y)
                     lobe = (0.5 + 0.5 * math.cos(5 * phi)) ** 3
                     x -= 0.9 / 1000 / ux * lobe * math.sin(math.pi * (rr - 0.03) / 0.12)
+        elif kind == "pomegranate":
+            # 30 Nov 2026: a pomegranate lying on its side, crown at +X (toward the camera side).
+            # Round, a little squashed, softly faceted round the axis (inward only), gentle dents,
+            # and the crown: a short tapering tube out of the +X end with a hollow middle and
+            # "crown_tips" pointed sepals standing up round its rim.
+            phi = math.atan2(z, y)
+            fc = spec.get("facet_mm", 0.8) / 1000 / (H / 2)
+            k = 1 - fc * (0.5 + 0.5 * math.cos(spec.get("facets", 6) * phi + 0.4)) * r ** 2
+            dn = spec.get("dent_mm", 0.6) / 1000 / (H / 2)
+            n = (math.sin(2.1 * u + 1.5 * y + 0.7) * math.sin(1.6 * z - 1.2 * u + 0.9)
+                 + 0.7 * math.sin(2.9 * y - 2.4 * z + 1.1) * math.sin(2.0 * u + 0.4))
+            k *= 1 - dn * (0.5 + 0.5 * max(-1.0, min(1.0, n / 1.2)))
+            x, y, z = x * k, y * k, z * k
+            rr = (y * y + z * z) ** 0.5
+            ux = X / 2
+            cr = spec.get("crown_r", 0.30)                 # crown footprint (share of the radius)
+            if u > 0 and rr < cr:
+                t = rr / cr
+                h = spec.get("crown_mm", 7.0) / 1000 / ux
+                wall = 1.0 if t < 0.62 else 0.5 + 0.5 * math.cos(math.pi * (t - 0.62) / 0.38)
+                body = h * wall
+                hole = 0.62 * h * max(0.0, 1 - (t / 0.42) ** 2) ** 1.5   # hollow middle
+                lobe = (0.5 + 0.5 * math.cos(spec.get("crown_tips", 6) * phi)) ** 4
+                ring = max(0.0, 1 - ((t - 0.5) / 0.2) ** 2)              # tips on the rim
+                tip = spec.get("tip_mm", 4.0) / 1000 / ux * lobe * ring
+                x += body - hole + tip
         elif kind == "onion":
             neck =spec.get("neck_mm", 8.0) / 1000 / (X / 2)
             if u > 0:                            # +X: the neck, tapering to a point
@@ -509,6 +537,7 @@ SHAPES = {"rounded_box": _rounded_box, "sphere": _sphere, "chocolate_slab": _cho
           "avocado": lambda bm, spec: _lying_fruit(bm, spec, "avocado"),
           "strawberry": lambda bm, spec: _lying_fruit(bm, spec, "strawberry"),
           "peach": lambda bm, spec: _lying_fruit(bm, spec, "peach"),
+          "pomegranate": lambda bm, spec: _lying_fruit(bm, spec, "pomegranate"),
           "banana": _cucumber,
           "sushi": _cucumber,
           "dragonfruit": lambda bm, spec: _lying_fruit(bm, spec, "dragonfruit"),
@@ -516,8 +545,8 @@ SHAPES = {"rounded_box": _rounded_box, "sphere": _sphere, "chocolate_slab": _cho
           "mango": lambda bm, spec: _lying_fruit(bm, spec, "mango"),
           "cake": _cake,
           "gingerbread": _gingerbread}
-MESH_SHAPES = {"chocolate_slab", "lime", "onion", "tomato", "cucumber", "egg", "kiwi", "apple", "carrot", "avocado", "strawberry", "peach", "banana", "sushi", "dragonfruit", "coconut", "mango", "cake", "gingerbread"}   # modelled shapes, not a formula
-SMOOTH_MESH_SHAPES = {"lime", "onion", "tomato", "cucumber", "egg", "kiwi", "apple", "carrot", "avocado", "strawberry", "peach", "banana", "sushi", "dragonfruit", "coconut", "mango", "cake"}   # organic: smooth skin, normals from the whole object
+MESH_SHAPES = {"chocolate_slab", "lime", "onion", "tomato", "cucumber", "egg", "kiwi", "apple", "carrot", "avocado", "strawberry", "peach", "banana", "sushi", "dragonfruit", "coconut", "mango", "cake", "gingerbread", "pomegranate"}   # modelled shapes, not a formula
+SMOOTH_MESH_SHAPES = {"lime", "onion", "tomato", "cucumber", "egg", "kiwi", "apple", "carrot", "avocado", "strawberry", "peach", "banana", "sushi", "dragonfruit", "coconut", "mango", "cake", "pomegranate"}   # organic: smooth skin, normals from the whole object
 
 
 def build(spec, name="Subject"):
