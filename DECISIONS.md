@@ -198,3 +198,14 @@ New grain options: randomness, seed_from, seed_sharp, seed_raise. The full rende
 - **Mound:** the surface colour is now picked on 0.6 mm sprinkle-sized cells (`powder_look.color_cell_mm`, new). Picking it per grain averaged out to beige-pink at phone size. White is down to 2% of the grains.
 - **Cover:** the halving frame is the suggested cover in POSTING.md (your call for this video); frame 0 is still saved as `_cover.jpg`.
 - **Donut finale (not template):** no top_first, burst_push 0.05, restitution 0.08, so the 100-cut heap is a mound and not a flat spread. These are donut-only (a squat ring shape); the v5_cubes template keeps its settings.
+
+## 29 Nov 2026: particles match the object (your call)
+
+- **The problem:** the flecks and droplets that fly off the blade on every cut were too much, and one setting was used for everything.
+- **Now:** each recipe sets `"particles"`.
+  - **`"juice"`** for juicy objects (strawberry, pomegranate, watermelon, citrus): a light spray, about half the strawberry amount (5 flecks and 4 drops per slow stroke, 2 and 2 in fast rounds; was 14 and 5, then 5 and 2), in the object's real juice colour (`flecks.juice`, required).
+  - **`"crumbs"`** for soft or crumbly food (scotch egg, gingerbread, cake, bread): 3 small crumbs (2 in fast rounds), 30% smaller, on about a third of the strokes; no juice.
+  - **`"none"`** for hard or solid objects (chocolate Santa, candy cane, golf ball, geode): nothing flies off.
+- **The holds:** they stay interesting with the slow camera push-in and the small jiggle on each cut, so the 6-second rule still holds without particles.
+- **Code and checks:** in `rounds.py` (`_flecks_setup`). The v5 checklist checks the field (3a).
+- **Not redone:** recipes without the field keep the old full spray. That covers every video up to #031; the cake render that was running is left alone (your call).

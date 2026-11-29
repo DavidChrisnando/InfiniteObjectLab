@@ -608,5 +608,6 @@
         "bump": 0.14,
         "fibre_stretch": 0.8,
         "grey_fibres": true
-    }
+    },
+    "particles": "none"
 }

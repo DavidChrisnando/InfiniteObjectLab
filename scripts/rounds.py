@@ -161,6 +161,20 @@ def _flecks_setup(rounds, size, roundness, coll, recipe):
     fs = recipe.get("flecks") or {}
     f_cols = [tuple(c) for c in (fs.get("colors") or powder._layer_colors(recipe))]
     juice = fs.get("juice") if "flecks" in recipe else None
+    # 29 Nov 2026 (David): the spray was too much. "particles" matches it to the object:
+    #   "juice":  juicy objects, a light spray, about half the strawberry amount, in flecks.juice
+    #   "crumbs": soft or crumbly food, a few small crumbs on some strokes only, no juice
+    #   "none":   hard or solid objects, nothing flies off
+    # Without the field (videos made before 29 Nov) it is the old full spray.
+    mode = recipe.get("particles")
+    if mode not in (None, "juice", "crumbs", "none"):
+        raise ValueError(f'"particles" is {mode!r}: use "juice", "crumbs" or "none"')
+    if mode == "none":
+        return None
+    if mode == "juice" and not juice:
+        raise ValueError('"particles": "juice" needs a juice colour in the recipe: "flecks": {"juice": [r, g, b]}')
+    if mode == "crumbs":
+        juice = None
     ev = []
     for rd in rounds:
         if rd.get("cut_in_frame0") and rd["cuts"] == 1:
@@ -172,6 +186,12 @@ def _flecks_setup(rounds, size, roundness, coll, recipe):
             seen.add(c["frame"])
             fast = rd["mean_interval"] < 2
             n_f, n_d = (5, 2) if fast else (14, 5)
+            if mode == "juice":
+                n_f, n_d = (2, 2) if fast else (5, 4)        # about half the strawberry's 7 / 19
+            elif mode == "crumbs":
+                if rng.random() > 0.35:                       # crumbs on about a third of the strokes
+                    continue
+                n_f, n_d = (2, 0) if fast else (3, 0)
             if not juice:
                 n_f, n_d = n_f + n_d, 0
             pts = []
@@ -192,7 +212,7 @@ def _flecks_setup(rounds, size, roundness, coll, recipe):
             V = out * rng.uniform(0.12, 0.4, (len(P), 1)) + np.array([0, 0, 1]) * rng.uniform(0.15, 0.45, (len(P), 1))
             ev.append({"f": c["frame"], "p": P, "v": V, "drop": np.arange(len(P)) >= n_f,
                        "rot": rng.uniform(0, 6.28, (len(P), 3)), "spin": rng.normal(0, 20, (len(P), 3)),
-                       "sc": rng.uniform(0.6, 1.3, len(P)),
+                       "sc": rng.uniform(0.6, 1.3, len(P)) * (0.7 if mode == "crumbs" else 1.0),
                        "gc": (crng.integers(0, len(f_cols), len(P)) + 0.5) / len(f_cols)})
     fm = materials.simple("FleckFlesh", f_cols[0], 0.5)
     if len(f_cols) > 1:                               # one colour per fleck, from the gcol attribute

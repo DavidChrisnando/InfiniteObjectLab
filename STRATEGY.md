@@ -54,7 +54,12 @@ Run `scripts/v5_checklist.py recipes/queue/<rec>.json [<video>.mp4]` with Blende
 
 1. **Round 1 halving at about 1.5 s,** with the cut already happening in frame 0 and the halves falling and bouncing. The cross-section must read clearly: it's the hook.
 2. **No stroke flash in the 10K round** (it made a bright white band at the strawberry's tip). LOOK: the 10K push-in stills show matte ends.
-3. **Flecks, jiggle and a camera push-in during the holds,** and never more than about 6 s without something changing. LOOK: the preview.
+3. **Jiggle and a camera push-in during the holds,** and never more than about 6 s without something changing. LOOK: the preview.
+   - **Particles match the object** (29 Nov 2026): every recipe has `"particles"`.
+     - `"juice"`: juicy objects (strawberry, pomegranate, watermelon, citrus). A light spray, about half the strawberry amount, in the real juice colour (`flecks.juice`).
+     - `"crumbs"`: soft or crumbly food (scotch egg, gingerbread, cake, bread). A few small crumbs on about a third of the strokes, no juice.
+     - `"none"`: hard or solid objects (chocolate Santa, candy cane, golf ball, geode). Nothing flies off.
+   - Videos made before 29 Nov (up to #031) keep the old full spray.
 4. **Vertical-only cut marks** (no flat-cut marks).
 5. **Natural physics with crisp, readable cubes** in the 250 round (v5); v5_cubes is readable cubes in every round, with no dust.
 6. **The 10K explosion** with about 0.5 s of slow motion, rain-down into a mound and a 2–3 s hold; the counter bounces as it lands (v5). The v5_cubes finale holds 2–3 s on the cube heap.

@@ -109,5 +109,6 @@
         "grey_fibres": true
     },
     "camera_note": "camera: copy from the object's v4 recipe (or a similar one); pull_back frames [28, 100], to_aim_x_cm about 0.3",
-    "_about": "Template v5, updated 28 Nov 2026 from the approved strawberry pilot: 1 / 10 / 50 / 250 / 10,000 cuts, 64 s of rounds + a 2 s loop = 66 s. No requested_by field (removed). Run the v5 checklist in STRATEGY.md before calling a video done. Copy this, add object, material, camera, and one element of its own (board, knife or background tone)."
+    "_about": "Template v5, updated 28 Nov 2026 from the approved strawberry pilot: 1 / 10 / 50 / 250 / 10,000 cuts, 64 s of rounds + a 2 s loop = 66 s. No requested_by field (removed). Run the v5 checklist in STRATEGY.md before calling a video done. Copy this, add object, material, camera, and one element of its own (board, knife or background tone).",
+    "_about_particles": "Set \"particles\" in every new recipe (29 Nov 2026): \"juice\" (juicy, needs flecks.juice), \"crumbs\" (soft or crumbly food) or \"none\" (hard or solid). The v5 checklist fails without it."
 }

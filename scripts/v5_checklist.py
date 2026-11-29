@@ -48,8 +48,17 @@ def main():
     add("2. no stroke flash in the 10K round (code)", '0.0 if ("burst" in rd and fine) else' in src,
         "rounds.py: glow 0 in a v5 fine round" if variant == "v5" else "v5_cubes has no fine round")
     look("2. 10K hold: tip and ends matte, no bright band", "the 10K push-in stills / preview")
-    look("3. flecks, jiggle and push-in during holds; never more than ~6 s without change",
-         "on for every v5 recipe in code (template v5); check the preview")
+    # 29 Nov 2026 (David): particles match the object instead of one spray for everything
+    pm = r.get("particles")
+    if pm is None and r.get("test_number", 99) <= 31:
+        add("3a. particles field (juice / crumbs / none)", True, "made before the 29 Nov change: the old full spray")
+    else:
+        ok = pm in ("juice", "crumbs", "none") and (pm != "juice" or (r.get("flecks") or {}).get("juice"))
+        add("3a. particles field (juice / crumbs / none)", ok,
+            f"particles {pm!r}" + (", juice colour " + str((r.get('flecks') or {}).get('juice')) if pm == "juice" else "")
+            + " (juicy = juice, soft or crumbly food = crumbs, hard or solid = none)")
+    look("3b. jiggle and push-in during holds (plus the particles); never more than ~6 s without change",
+         "push-in and jiggle on for every v5 recipe in code (template v5); check the preview")
     add("4. vertical-only cut marks", not r.get("flat_cut_marks"), f"flat_cut_marks {r.get('flat_cut_marks', False)}")
     if variant == "v5":
         r4 = rds[3]
