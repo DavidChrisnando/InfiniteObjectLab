@@ -120,6 +120,7 @@ class PowderRound:
         self.roundness = recipe["object"].get("roundness", 0.3)
         rx = recipe["object"].get("roundness_x")
         self.ex = 2.0 / rx if rx else 2.0 / self.roundness     # long-axis exponent (cylinder family)
+        self.shape = recipe["object"].get("shape")
         self.egg = recipe["object"].get("egg")                 # egg family taper (rounds_plan.egg_taper)
         rz = recipe["object"].get("roundness_z")
         self.ez = 2.0 / rz if rz else None                     # height-axis exponent (layer-stack family)
@@ -378,6 +379,19 @@ class PowderRound:
     DUST_N = 26000
     SLOWMO = (15, 0.3)          # the first 15 frames after the burst run at 0.3x speed (0.5 s of slow motion)
 
+    def _inside(self, P, margin=0.0):
+        """True where the points are inside the object's own shape (margin 0.01 = 1% outside
+        still counts). The cookie-cutter family (gingerbread, 30 Nov 2026) uses its exact outline."""
+        X, W, H = self.size
+        if self.shape == "gingerbread":
+            import silhouette
+            return silhouette.inside(P, H, margin=margin * H / 2)
+        e = 2.0 / self.roundness
+        ft = rounds_plan.egg_taper(np.clip(P[:, 0] / (X / 2), -1, 1), self.egg, self.ex)
+        rho = (np.abs(P[:, 0] / (X / 2)) ** self.ex + np.abs(P[:, 1] / (W / 2 * ft)) ** e
+               + np.abs((P[:, 2] - H / 2) / (H / 2 * ft)) ** (self.ez or e))
+        return rho <= 1 + margin
+
     def _dust_setup(self, recipe, coll, bar_volume):
         """Review 3 (28 Nov 2026): the strawberry stays whole through the 10,000 cuts, then explodes
         into a cloud of red dust that rains down and settles into the mound. Every grain has a start
@@ -387,10 +401,7 @@ class PowderRound:
         rng = np.random.default_rng(self.seed + 991)
         n = self.DUST_N * 3
         P = np.stack([rng.uniform(-X / 2, X / 2, n), rng.uniform(-W / 2, W / 2, n), rng.uniform(0, H, n)], 1)
-        e = 2.0 / self.roundness
-        ft = rounds_plan.egg_taper(np.clip(P[:, 0] / (X / 2), -1, 1), self.egg, self.ex)
-        inside = (np.abs(P[:, 0] / (X / 2)) ** self.ex + np.abs(P[:, 1] / (W / 2 * ft)) ** e
-                  + np.abs((P[:, 2] - H / 2) / (H / 2 * ft)) ** (self.ez or e)) <= 1
+        inside = self._inside(P)
         P0 = P[inside][:self.DUST_N]
         m = len(P0)
         w = self.cone.ravel() / self.cone.sum()
@@ -561,10 +572,7 @@ class PowderRound:
         x_hi, x_lo = self.face_x(k0), self.face_x(k1)
         n = PER_STROKE * 2
         P = np.stack([rng.uniform(x_lo, x_hi, n), rng.uniform(-W / 2, W / 2, n), rng.uniform(0, H, n)], 1)
-        e = 2.0 / self.roundness
-        ft = rounds_plan.egg_taper(np.clip(P[:, 0] / (X / 2), -1, 1), self.egg, self.ex)
-        inside = (np.abs(P[:, 0] / (X / 2)) ** self.ex + np.abs(P[:, 1] / (W / 2 * ft)) ** e
-                  + np.abs((P[:, 2] - H / 2) / (H / 2 * ft)) ** (self.ez or e)) <= 1
+        inside = self._inside(P)
         P = P[inside][:PER_STROKE]
         m = len(P)
         tip = P[:, 2] / H
@@ -766,11 +774,7 @@ class PowderRound:
             top = powder.mound_heights(x1, y1, self.a, self.b, self.H0, self.seed, self.look["lumps"])
             # leaves and stem (points outside the body's own shape) sink into the mound first, under
             # the flowing surface, so no green is smeared over the heap
-            ft = rounds_plan.egg_taper(np.clip(V0[:, 0] / (X / 2), -1, 1), self.egg, self.ex)
-            e = 2.0 / self.roundness
-            rho = (np.abs(V0[:, 0] / (X / 2)) ** self.ex + np.abs(V0[:, 1] / (W / 2 * ft)) ** e
-                   + np.abs((V0[:, 2] - H / 2) / (H / 2 * ft)) ** (self.ez or e))
-            self.leaf = rho > 1.01
+            self.leaf = ~self._inside(V0, margin=0.01)
             z1 = np.maximum(top * h, 0.0)
             V1 = np.column_stack([x1, y1, z1])
             # (review 2: pressed flat, the leaves showed as a green sheet at the foot) each leaf point

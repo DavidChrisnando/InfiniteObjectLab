@@ -1,0 +1,234 @@
+"""Cookie-cutter shapes (30 Nov 2026, gingerbread man): a flat cookie cut from a 2D outline,
+with a round rim (a half circle all the way round the edge, like a baked cookie).
+
+Plain numpy, no Blender, so the cut plan (rounds_plan), the knife, the qc checks and the powder
+all use the same exact shape as the mesh (objects.py builds the mesh from these functions).
+
+The outline is a 2D signed distance: sdf(x, y) < 0 inside, in metres, the cookie lying flat on
+the board (z up), centred on the origin, its head toward +y (away from the camera, so it stands
+upright on screen). A point (x, y, z) is inside the cookie when its depth inside the outline
+d = -sdf(x, y) gives a half-height hh(d) = (H / 2) * sqrt(1 - (1 - d / R)^2) for d < R
+(R = H / 2, the rim's radius) and H / 2 beyond, and |z - H / 2| <= hh.
+
+Recipe: "object": {"shape": "gingerbread", "size": [X, W, H]}; X and W are the outline's
+bounding box (filled in from the outline, checked), H the cookie's thickness.
+"""
+import numpy as np
+
+# ---------------------------------------------------------------- the outline
+# Gingerbread man, in metres. Head toward +y. Sizes chosen so the whole man is about 8.3 cm
+# across the arms and 9.1 cm from head to feet.
+GINGERBREAD = {
+    "head": ((0.0, 0.0300), 0.0150),                        # circle: centre, radius
+    "body": ((0.0, -0.0105), (0.0, 0.0120), 0.0170),        # capsule: a, b, radius
+    "arms": ((-0.0140, 0.0085), (-0.0330, 0.0030), 0.0080),  # left arm; the right one is mirrored
+    "legs": ((-0.0085, -0.0160), (-0.0175, -0.0370), 0.0088),
+    "blend": 0.0035,                                        # smooth joins (neck, armpits, crotch)
+    "dy": 0.0004,                                           # shift so the bounding box is centred
+}
+
+
+def _circle(x, y, c, r):
+    return np.hypot(x - c[0], y - c[1]) - r
+
+
+def _capsule(x, y, a, b, r):
+    ax, ay = a
+    bx, by = b
+    px, py = x - ax, y - ay
+    vx, vy = bx - ax, by - ay
+    t = np.clip((px * vx + py * vy) / (vx * vx + vy * vy), 0.0, 1.0)
+    return np.hypot(px - vx * t, py - vy * t) - r
+
+
+def _smin(a, b, k):
+    """Smooth union (polynomial smooth minimum): rounds the inside corners where parts meet."""
+    h = np.clip(0.5 + 0.5 * (b - a) / k, 0.0, 1.0)
+    return b * (1 - h) + a * h - k * h * (1 - h)
+
+
+def sdf(x, y, spec=GINGERBREAD):
+    x = np.asarray(x, dtype=float)
+    y = np.asarray(y, dtype=float) - spec.get("dy", 0.0)
+    k = spec["blend"]
+    ax = np.abs(x)                       # left-right mirror: build the left half, use |x|
+    d = _capsule(x, y, *spec["body"])
+    d = _smin(d, _circle(x, y, *spec["head"]), k)
+    a, b, r = spec["arms"]
+    d = _smin(d, _capsule(-ax, y, a, b, r), k)
+    a, b, r = spec["legs"]
+    d = _smin(d, _capsule(-ax, y, a, b, r), k)
+    return d
+
+
+def grad(x, y, spec=GINGERBREAD, e=1e-6):
+    gx = (sdf(x + e, y, spec) - sdf(x - e, y, spec)) / (2 * e)
+    gy = (sdf(x, y + e, spec) - sdf(x, y - e, spec)) / (2 * e)
+    n = np.hypot(gx, gy) + 1e-12
+    return gx / n, gy / n
+
+
+def bbox(spec=GINGERBREAD, step=0.0002):
+    """The outline's extent [x0, x1, y0, y1], measured on a fine grid."""
+    xs = np.arange(-0.07, 0.07, step)
+    X, Y = np.meshgrid(xs, xs, indexing="ij")
+    ins = sdf(X, Y, spec) < 0
+    xi = np.nonzero(ins.any(1))[0]
+    yi = np.nonzero(ins.any(0))[0]
+    return xs[xi[0]], xs[xi[-1]], xs[yi[0]], xs[yi[-1]]
+
+
+# ---------------------------------------------------------------- the 3D cookie
+def half_height(d, H):
+    """Half the cookie's thickness at depth d inside the outline (0 outside)."""
+    R = H / 2
+    u = np.clip(1 - np.asarray(d, dtype=float) / R, 0.0, 1.0)
+    hh = R * np.sqrt(np.clip(1 - u * u, 0.0, 1.0))
+    return np.where(np.asarray(d) > 0, hh, 0.0)
+
+
+def inside(P, H, spec=GINGERBREAD, margin=0.0):
+    """P: (n, 3) points; True where the point is inside the cookie (margin > 0 = a bit outside too)."""
+    P = np.asarray(P, dtype=float)
+    d = -sdf(P[:, 0], P[:, 1], spec)
+    return np.abs(P[:, 2] - H / 2) <= half_height(d + margin, H)
+
+
+def top(x, y, H, spec=GINGERBREAD):
+    """Height of the cookie's top surface above (x, y); 0 off the cookie."""
+    d = -sdf(x, y, spec)
+    hh = half_height(d, H)
+    return np.where(hh > 0, H / 2 + hh, 0.0)
+
+
+def front_y(z, H, spec=GINGERBREAD, step=0.0002):
+    """How far the cookie reaches toward the front (-y) at height z: the flat knife's way out."""
+    hh_need = abs(z - H / 2)
+    R = H / 2
+    if hh_need >= R:
+        return 0.0
+    # depth inside the outline needed for that height: invert half_height
+    d_need = R * (1 - np.sqrt(max(0.0, 1 - (hh_need / R) ** 2)))
+    xs = np.arange(-0.07, 0.07, step)
+    ys = np.arange(-0.07, 0.07, step)
+    X, Y = np.meshgrid(xs, ys, indexing="ij")
+    ok = -sdf(X, Y, spec) >= d_need
+    if not ok.any():
+        return 0.0
+    return float(-Y[ok].min())
+
+
+def slab_counts(size, h, v, c, spec=GINGERBREAD, chunk=400_000):
+    """Cells with cookie in each cross slab, slab 0 = right end (+x), for a cut grid of v
+    lengthwise, h horizontal and c cross cuts over the bounding box size (X, W, H). A cell
+    counts when its centre is inside the cookie (the plan's CUBES; the rounds with real pieces
+    count the pieces they build)."""
+    X, W, H = size
+    yc = -W / 2 + W / (v + 1) * (np.arange(v + 1) + 0.5)
+    dz = H / (h + 1)
+    zc = dz * (np.arange(h + 1) + 0.5)                      # cell centres from the board up
+    xc = X / 2 - X / (c + 1) * (np.arange(c + 1) + 0.5)     # slab 0 at +x
+    zoff = np.sort(np.abs(zc - H / 2))                      # each cell's distance from the middle
+    counts = np.zeros(c + 1, dtype=np.int64)
+    per = max(1, chunk // len(yc))
+    for i0 in range(0, len(xc), per):
+        XX, YY = np.meshgrid(xc[i0:i0 + per], yc, indexing="ij")
+        hh = half_height(-sdf(XX, YY, spec), H)
+        # z cells inside a column = cells whose centre is within hh of the middle
+        n = np.searchsorted(zoff, hh, side="right")
+        counts[i0:i0 + per] = n.sum(1)
+    return [int(k) for k in counts]
+
+
+# ---------------------------------------------------------------- the mesh (rings)
+def outline(n=720, spec=GINGERBREAD):
+    """n points evenly spaced along the outline, counter-clockwise, and their outward normals."""
+    step = 0.0002
+    x0, x1, y0, y1 = bbox(spec, step)
+    # march round the outline: points on a fine polar ray fan won't do (it isn't star-shaped
+    # round the armpits), so trace the zero contour with marching squares and resample it
+    xs = np.arange(x0 - 0.002, x1 + 0.002, step)
+    ys = np.arange(y0 - 0.002, y1 + 0.002, step)
+    G = sdf(*np.meshgrid(xs, ys, indexing="ij"), spec)
+    segs = []
+    for i in range(len(xs) - 1):
+        a, b = G[i, :-1], G[i + 1, :-1]
+        cc, dd = G[i + 1, 1:], G[i, 1:]
+        for j in np.nonzero((np.sign(a) != np.sign(b)) | (np.sign(b) != np.sign(cc))
+                            | (np.sign(cc) != np.sign(dd)) | (np.sign(dd) != np.sign(a)))[0]:
+            corners = [(xs[i], ys[j], a[j]), (xs[i + 1], ys[j], b[j]),
+                       (xs[i + 1], ys[j + 1], cc[j]), (xs[i], ys[j + 1], dd[j])]
+            pts = []
+            for k in range(4):
+                (px, py, pv), (qx, qy, qv) = corners[k], corners[(k + 1) % 4]
+                if (pv < 0) != (qv < 0):
+                    t = pv / (pv - qv)
+                    pts.append((px + (qx - px) * t, py + (qy - py) * t))
+            if len(pts) == 2:
+                segs.append(pts)
+    # chain the segments into one loop
+    from collections import defaultdict
+    key = lambda p: (round(p[0] / 1e-7), round(p[1] / 1e-7))
+    nb = defaultdict(list)
+    for s0, s1 in segs:
+        nb[key(s0)].append(s1)
+        nb[key(s1)].append(s0)
+    start = segs[0][0]
+    loop, prev, cur = [start], None, start
+    for _ in range(len(segs) + 2):
+        nxt = [q for q in nb[key(cur)] if prev is None or key(q) != key(prev)]
+        if not nxt:
+            break
+        prev, cur = cur, nxt[0]
+        if key(cur) == key(start):
+            break
+        loop.append(cur)
+    L = np.array(loop)
+    # resample evenly by arc length
+    seg = np.hypot(*np.diff(np.vstack([L, L[:1]]), axis=0).T)
+    s = np.concatenate([[0], np.cumsum(seg)])
+    t = np.linspace(0, s[-1], n, endpoint=False)
+    Lc = np.vstack([L, L[:1]])
+    P = np.stack([np.interp(t, s, Lc[:, 0]), np.interp(t, s, Lc[:, 1])], 1)
+    # counter-clockwise (positive area)
+    area = 0.5 * np.sum(P[:, 0] * np.roll(P[:, 1], -1) - np.roll(P[:, 0], -1) * P[:, 1])
+    if area < 0:
+        P = P[::-1].copy()
+    gx, gy = grad(P[:, 0], P[:, 1], spec)
+    return P, np.stack([gx, gy], 1)
+
+
+def inset(P, d, spec=GINGERBREAD, iters=4):
+    """The outline points moved inward to depth d (exactly on the level sdf = -d)."""
+    Q = P.copy()
+    gx, gy = grad(Q[:, 0], Q[:, 1], spec)
+    Q = Q - np.stack([gx, gy], 1) * d
+    for _ in range(iters):
+        e = sdf(Q[:, 0], Q[:, 1], spec) + d
+        gx, gy = grad(Q[:, 0], Q[:, 1], spec)
+        Q = Q - np.stack([gx, gy], 1) * e[:, None]
+    return Q
+
+
+def rings(H, n=720, steps=16, spec=GINGERBREAD):
+    """The cookie's skin as rings round the rim, bottom cap edge first, top cap edge last:
+    a list of (n, 3) arrays. Ring k sits at angle th from -90 to +90 degrees round the rim."""
+    P, _ = outline(n, spec)
+    R = H / 2
+    out = []
+    for k in range(steps + 1):
+        th = -np.pi / 2 + np.pi * k / steps
+        d = R * (1 - np.cos(th))
+        Q = inset(P, d, spec) if d > 1e-7 else P
+        z = H / 2 + R * np.sin(th)
+        out.append(np.column_stack([Q, np.full(len(Q), z)]))
+    return out
+
+
+if __name__ == "__main__":
+    x0, x1, y0, y1 = bbox()
+    print("bbox x %.4f..%.4f y %.4f..%.4f -> size %.4f x %.4f" % (x0, x1, y0, y1, x1 - x0, y1 - y0))
+    P, N = outline()
+    print("outline points", len(P))
+    print("front_y at mid", front_y(0.006, 0.012))
+    print("slab counts 10x?", sum(slab_counts((x1 - x0, y1 - y0, 0.012), 3, 6, 7)))

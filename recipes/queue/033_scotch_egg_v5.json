@@ -141,25 +141,25 @@
         }
     },
     "material": {
-        "_about": "Scotch egg v1 (30 Nov 2026): rough golden-brown breadcrumb crust; inside a 3 mm crumb ring, pink-brown sausage meat, then a whole hard-boiled egg (white and a bright orange-yellow yolk).",
+        "_about": "Scotch egg v2 (v2: darker crumbly crust, cooked meat colour, orange yolk) (30 Nov 2026): rough golden-brown breadcrumb crust; inside a 3 mm crumb ring, pink-brown sausage meat, then a whole hard-boiled egg (white and a bright orange-yellow yolk).",
         "outer": {
             "color": [
-                0.52,
-                0.27,
-                0.07
+                0.42,
+                0.19,
+                0.035
             ],
             "roughness": 0.8,
             "metallic": 0.0,
             "coat": 0.0,
             "specular": 0.35,
             "grain": {
-                "scale_mm": 1.1,
-                "coarse_mm": 4.0,
-                "color_var": 0.16,
-                "coarse_var": 0.14,
-                "bump": 0.9,
-                "pits": 0.35,
-                "pit_depth": 0.5,
+                "scale_mm": 0.7,
+                "coarse_mm": 2.5,
+                "color_var": 0.28,
+                "coarse_var": 0.2,
+                "bump": 1.0,
+                "pits": 0.04,
+                "pit_depth": 0.3,
                 "sparkle": 0.0
             }
         },
@@ -167,18 +167,18 @@
             "layers": [
                 {
                     "color": [
-                        0.6,
-                        0.33,
-                        0.09
+                        0.55,
+                        0.28,
+                        0.05
                     ],
                     "until": 0.93,
                     "_name": "breadcrumb crust"
                 },
                 {
                     "color": [
-                        0.58,
-                        0.36,
-                        0.27
+                        0.42,
+                        0.25,
+                        0.17
                     ],
                     "until": 0.7,
                     "_name": "sausage meat"
@@ -194,9 +194,9 @@
                 },
                 {
                     "color": [
-                        0.98,
-                        0.6,
-                        0.05
+                        0.95,
+                        0.45,
+                        0.0
                     ],
                     "_name": "yolk"
                 }
@@ -219,14 +219,14 @@
         },
         "powder_colors": [
             [
-                0.6,
-                0.33,
-                0.09
+                0.55,
+                0.28,
+                0.05
             ],
             [
-                0.58,
-                0.36,
-                0.27
+                0.42,
+                0.25,
+                0.17
             ],
             [
                 0.93,
@@ -234,9 +234,9 @@
                 0.88
             ],
             [
-                0.98,
-                0.6,
-                0.05
+                0.95,
+                0.45,
+                0.0
             ]
         ],
         "powder_look": {
@@ -259,19 +259,19 @@
     "flecks": {
         "colors": [
             [
-                0.6,
-                0.33,
-                0.09
+                0.55,
+                0.28,
+                0.05
             ],
             [
-                0.52,
-                0.27,
-                0.07
+                0.42,
+                0.19,
+                0.035
             ],
             [
-                0.58,
-                0.36,
-                0.27
+                0.42,
+                0.25,
+                0.17
             ]
         ],
         "juice": null,

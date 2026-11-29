@@ -23,7 +23,7 @@ Unused re-cuts, in fallback order:
 | Sun 29 Nov | **#028 Rainbow Jawbreaker (v5)** `output/2026-11-28/028_jawbreaker_1_vs_10000_cuts.mp4`; cover `028_jawbreaker_1_vs_10000_cuts_cover_halving.jpg` (halving) | #022 Dragon Fruit re-cut `output/2026-11-26/022_dragon_fruit_vs_1000_cuts_recut.mp4` |
 | Mon 30 Nov | **#029 Jam Donut (v5_cubes)** on **YouTube and Instagram 9am** `output/2026-11-28/029_jam_donut_1_vs_100_cuts.mp4`; cover `029_jam_donut_1_vs_100_cuts_cover_halving.jpg` (halving). **TikTok 4pm: #016 Avocado re-cut** `output/2026-11-25/016_avocado_vs_1000_cuts_recut.mp4` instead of the donut (test: does the old bright look still work on TikTok?). | #023 Coconut re-cut `output/2026-11-26/023_coconut_vs_1000_cuts_recut.mp4` |
 | Tue 1 Dec | **#031 Rainbow Layer Cake (v5)** `output/2026-11-29/031_rainbow_cake_1_vs_10000_cuts.mp4`; cover `031_rainbow_cake_1_vs_10000_cuts_cover_halving.jpg` (halving). qc PASS 29 Nov. | #019 Peach re-cut `output/2026-11-26/019_peach_vs_1000_cuts_recut.mp4` |
-| Wed 2 Dec | #032 Chocolate Santa (v5): to make | #016 Avocado re-cut `output/2026-11-25/016_avocado_vs_1000_cuts_recut.mp4` |
+| Wed 2 Dec | **#032 Chocolate Santa (v5)** `output/2026-11-30/032_chocolate_santa_1_vs_10000_cuts.mp4`; cover `032_chocolate_santa_1_vs_10000_cuts_cover_halving.jpg` (halving). qc PASS 30 Nov. | #016 Avocado re-cut `output/2026-11-25/016_avocado_vs_1000_cuts_recut.mp4` |
 | Thu 3 Dec | #033 Scotch Egg (v5): to make | #025 Sushi Roll re-cut `output/2026-11-27/025_sushi_roll_vs_1000_cuts_recut.mp4` |
 | Fri 4 Dec | #034 Gingerbread Man (v5): to make | #027 Layer Cake re-cut `output/2026-11-27/027_layer_cake_vs_1000_cuts_recut.mp4` |
 | Sat 5 Dec | #035 Pomegranate (v5): to make | #021 Banana re-cut `output/2026-11-26/021_banana_vs_1000_cuts_recut.mp4` |
@@ -1109,6 +1109,36 @@ What should we cut next? 👇
 
 ```
 One rainbow layer cake, cut 1, 10, 50, 250, then 10,000 times. 10,000 cuts makes about 25.9 billion cubes.
+
+#satisfying #oddlysatisfying #asmr
+
+What should we cut next? 👇
+```
+
+## #032 Chocolate Santa (v5)
+
+- Video: `output/2026-11-30/032_chocolate_santa_1_vs_10000_cuts.mp4` (66.0 s, 59 MB). qc PASS; v5 checklist PASS. Done 30 Nov 2026, 07:31.
+- **Suggested cover: the halving frame** (the candy-filled inside): `output/2026-11-30/032_chocolate_santa_1_vs_10000_cuts_cover_halving.jpg`. The frame-0 cover is also saved: `032_chocolate_santa_1_vs_10000_cuts_cover.jpg`.
+- Own element: a dark Christmas-green background tone. First video with no particles (hard object); the longest stretch without visible change is 1.5 s.
+- Final frames are in `output/previews/032_chocolate_santa_v5/final/`: `full_frame0.jpg`, `full_halving.jpg`, `full_mid_50heap.jpg`, `full_finale.jpg` and `cover.jpg`.
+- Scheduled: Wed 2 Dec, main post. Not posted.
+
+**Title (TikTok, Instagram, YouTube)**
+
+```
+1 Cut vs 10,000 Cuts: Chocolate Santa 🎅
+```
+
+**Caption (TikTok and Instagram)**
+
+```
+1 chocolate Santa vs 10,000 cuts 🎅🔪 wait for the end. What should we cut next? 👇 #satisfying #oddlysatisfying #asmr #chocolatesanta #satisfyingvideos
+```
+
+**YouTube description**
+
+```
+One hollow chocolate Santa filled with candy, cut 1, 10, 50, 250, then 10,000 times. 10,000 cuts makes about 15.8 billion cubes.
 
 #satisfying #oddlysatisfying #asmr
 

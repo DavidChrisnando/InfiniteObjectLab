@@ -513,6 +513,26 @@ FLAT_SKIN = {"on": False}      # set from the recipe in main(): True for objects
 def skin_normals(mesh, V, mats, size, roundness):
     """Custom normals: the skin (material 0) uses the true shape's normal, so seams between
     uncut pieces vanish and the rounded bar shades perfectly smoothly. Cut faces stay flat."""
+    if FLAT_SKIN.get("fn") is not None:
+        # cookie-cutter shapes: the exact normal of the round rim / flat caps at every skin point
+        nl = len(mesh.loops)
+        lv = np.zeros(nl, dtype=np.int64)
+        mesh.loops.foreach_get("vertex_index", lv)
+        ls = np.zeros(len(mesh.polygons), dtype=np.int64)
+        lt = np.zeros(len(mesh.polygons), dtype=np.int64)
+        mesh.polygons.foreach_get("loop_start", ls)
+        mesh.polygons.foreach_get("loop_total", lt)
+        pn = np.zeros(len(mesh.polygons) * 3)
+        mesh.polygons.foreach_get("normal", pn)
+        pn = pn.reshape(-1, 3)
+        order = np.argsort(ls)
+        lmat = np.repeat(np.array(mats)[order], lt[order])
+        lpn = np.repeat(pn[order], lt[order], axis=0)
+        vn = FLAT_SKIN["fn"](V)
+        normals = np.where((lmat == 0)[:, None], vn[lv], lpn)
+        mesh.polygons.foreach_set("use_smooth", [True] * len(mesh.polygons))
+        mesh.normals_split_custom_set(normals.tolist())
+        return
     if FLAT_SKIN["on"] and FLAT_SKIN.get("kd") is None:
         # modelled shapes (chocolate slab...): their own faces carry the detail, so the
         # skin keeps the mesh's flat face normals (no formula smoothing over the bevels)
@@ -913,6 +933,13 @@ def set_cut_lines(nodes, rd, f):
 def bar_half_width(z, size, roundness):
     """How far the soap reaches toward the front at height z (the rounded box's profile)."""
     X, W, H = size
+    if SHAPE["sil"]:
+        # cookie: the front-most point of the outline at that height (the feet), cached
+        import silhouette
+        key = round(z, 6)
+        if key not in _SIL_FRONT:
+            _SIL_FRONT[key] = silhouette.front_y(z, H)
+        return _SIL_FRONT[key]
     n = 2.0 / roundness
     u = min(1.0, abs(z - H / 2) / (H / 2))
     return W / 2 * max(0.0, 1 - u ** _nz(n)) ** (1 / n)
@@ -926,7 +953,8 @@ BLADE_HALF = 0.001       # half the blade's thickness (it is 2 mm thick at the s
 # with n = 2 / roundness and nx = 2 / roundness_x. Without "roundness_x" nx = n (every shape
 # before the cucumber). A lying cylinder (cucumber): roundness 1.0 = a round cross-section,
 # roundness_x about 0.3 = a long straight body whose ends round off and taper.
-SHAPE = {"nx": None, "egg": None, "nz": None}   # "nz": the height axis's own exponent (layer-stack family)   # "egg": taper k (rounds_plan.egg_taper), egg family
+SHAPE = {"nx": None, "egg": None, "nz": None, "sil": False}   # "sil": cookie-cutter family (silhouette.py, gingerbread 30 Nov 2026)
+_SIL_FRONT = {}   # "nz": the height axis's own exponent (layer-stack family)   # "egg": taper k (rounds_plan.egg_taper), egg family
 
 
 def _nx(n):
@@ -942,6 +970,10 @@ def _nz(n):
 def soap_top(x, y, size, roundness):
     """Height of the soap's (rounded) top surface above the point (x, y); None off the bar."""
     X, W, H = size
+    if SHAPE["sil"]:
+        import silhouette
+        t = float(silhouette.top(x, y, H))
+        return t if t > 0 else None
     n = 2.0 / roundness
     f = rounds_plan.egg_taper(max(-1.0, min(1.0, x / (X / 2))), SHAPE["egg"], _nx(n))
     inner = 1 - abs(x / (X / 2)) ** _nx(n) - abs(y / (W / 2 * f)) ** n
@@ -1187,11 +1219,16 @@ def flat_pass_gaps(knife, rounds, size, frames=None, roundness=0.3):
         for o, V in local:
             M = np.array(o.matrix_world)
             P = V @ M[:3, :3].T + M[:3, 3]
-            ft = rounds_plan.egg_taper(np.clip(P[:, 0] / (X / 2), -1, 1), SHAPE["egg"], _nx(n))
-            inner = 1 - np.abs(P[:, 0] / (X / 2)) ** _nx(n) - np.abs(P[:, 1] / (W / 2 * ft)) ** n
-            over = inner > 0
+            if SHAPE["sil"]:
+                import silhouette
+                tall = silhouette.top(P[:, 0], P[:, 1], H)
+                over = tall > 0
+            else:
+                ft = rounds_plan.egg_taper(np.clip(P[:, 0] / (X / 2), -1, 1), SHAPE["egg"], _nx(n))
+                inner = 1 - np.abs(P[:, 0] / (X / 2)) ** _nx(n) - np.abs(P[:, 1] / (W / 2 * ft)) ** n
+                over = inner > 0
             if over.any():
-                top = H / 2 + H / 2 * ft[over] * inner[over] ** (1 / _nz(n))
+                top = tall[over] if SHAPE["sil"] else H / 2 + H / 2 * ft[over] * inner[over] ** (1 / _nz(n))
                 above = P[over, 2] - top                 # height above the soap's top there
                 rel.append(above)
                 tops.append(top)
@@ -1680,6 +1717,24 @@ def main():
     SHAPE["nx"] = 2.0 / recipe["object"]["roundness_x"] if recipe["object"].get("roundness_x") else None
     SHAPE["egg"] = recipe["object"].get("egg")
     SHAPE["nz"] = 2.0 / recipe["object"]["roundness_z"] if recipe["object"].get("roundness_z") else None
+    SHAPE["sil"] = recipe["object"].get("shape") == "gingerbread"
+    FLAT_SKIN["fn"] = None
+    if SHAPE["sil"]:
+        import silhouette
+        _H = recipe["object"]["size"][2]
+
+        def _sil_normals(V, H=_H):
+            # the rim is a half circle round the inset outline (depth R = H / 2): the normal points
+            # from that circle's centre line out to the point; on the flat caps straight up or down
+            R = H / 2
+            d = -silhouette.sdf(V[:, 0], V[:, 1])
+            gx, gy = silhouette.grad(V[:, 0], V[:, 1])
+            out = np.clip(R - d, 0.0, None)
+            N = np.column_stack([gx * out, gy * out, V[:, 2] - H / 2])
+            cap = d >= R - 1e-6
+            N[cap] = np.column_stack([np.zeros(cap.sum()), np.zeros(cap.sum()), np.sign(V[cap, 2] - H / 2)])
+            return N / (np.linalg.norm(N, axis=1, keepdims=True) + 1e-12)
+        FLAT_SKIN["fn"] = _sil_normals
     FLAT_SKIN["on"] = recipe["object"].get("shape") in objects.MESH_SHAPES
     ROUND_SKIN["on"] = recipe["object"].get("shape") in objects.SMOOTH_MESH_SHAPES
     FLAT_MARKS["on"] = bool(recipe.get("flat_cut_marks"))

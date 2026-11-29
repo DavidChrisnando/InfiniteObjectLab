@@ -473,6 +473,30 @@ def _cake(bm, spec):
         v.co = (dx * s * X / 2, dy * s * W / 2, dz * s * H / 2)
 
 
+def _gingerbread(bm, spec):
+    """A gingerbread man cookie (cookie-cutter family, 30 Nov 2026): the outline from
+    silhouette.py, a round rim (a half circle all round the edge) and flat top and bottom,
+    built as rings round the rim with the two flat caps filled in. Same shape as the plan's,
+    the knife's and the powder's (they all call silhouette.py)."""
+    import silhouette
+    X, W, H = spec["size"]
+    x0, x1, y0, y1 = silhouette.bbox()
+    if abs((x1 - x0) - X) > 0.001 or abs((y1 - y0) - W) > 0.001:
+        raise ValueError(f"gingerbread: set \"size\" to [{x1 - x0:.4f}, {y1 - y0:.4f}, H] "
+                         f"(the outline's real width and height), not {X}, {W}")
+    R = silhouette.rings(H, n=spec.get("outline_points", 720), steps=spec.get("rim_steps", 16))
+    rv = [[bm.verts.new(tuple(p)) for p in ring] for ring in R]
+    n = len(rv[0])
+    for a, b in zip(rv[:-1], rv[1:]):
+        for i in range(n):
+            j = (i + 1) % n
+            bm.faces.new((a[i], a[j], b[j], b[i]))
+    bot = bm.faces.new(list(reversed(rv[0])))
+    topf = bm.faces.new(rv[-1])
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:])
+    bmesh.ops.triangulate(bm, faces=[bot, topf], quad_method="BEAUTY", ngon_method="BEAUTY")
+
+
 SHAPES = {"rounded_box": _rounded_box, "sphere": _sphere, "chocolate_slab": _chocolate_slab,
           "cucumber": _cucumber,
           "carrot": _cucumber,
@@ -490,8 +514,9 @@ SHAPES = {"rounded_box": _rounded_box, "sphere": _sphere, "chocolate_slab": _cho
           "dragonfruit": lambda bm, spec: _lying_fruit(bm, spec, "dragonfruit"),
           "coconut": lambda bm, spec: _lying_fruit(bm, spec, "coconut"),
           "mango": lambda bm, spec: _lying_fruit(bm, spec, "mango"),
-          "cake": _cake}
-MESH_SHAPES = {"chocolate_slab", "lime", "onion", "tomato", "cucumber", "egg", "kiwi", "apple", "carrot", "avocado", "strawberry", "peach", "banana", "sushi", "dragonfruit", "coconut", "mango", "cake"}   # modelled shapes, not a formula
+          "cake": _cake,
+          "gingerbread": _gingerbread}
+MESH_SHAPES = {"chocolate_slab", "lime", "onion", "tomato", "cucumber", "egg", "kiwi", "apple", "carrot", "avocado", "strawberry", "peach", "banana", "sushi", "dragonfruit", "coconut", "mango", "cake", "gingerbread"}   # modelled shapes, not a formula
 SMOOTH_MESH_SHAPES = {"lime", "onion", "tomato", "cucumber", "egg", "kiwi", "apple", "carrot", "avocado", "strawberry", "peach", "banana", "sushi", "dragonfruit", "coconut", "mango", "cake"}   # organic: smooth skin, normals from the whole object
 
 

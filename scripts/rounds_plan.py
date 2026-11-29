@@ -202,8 +202,12 @@ def plan(recipe, fps=30):
             else:
                 i = k - h - v + 1
                 cuts.append({"frame": f, "kind": "X", "i": i, "pos": round(X / 2 - dx * i, 6)})
-        slabs = slab_cell_counts((X, W, H), obj.get("roundness", 0.3), h, v, C, obj.get("roundness_x"), obj.get("egg"),
-                                    obj.get("roundness_z"))
+        if obj.get("shape") == "gingerbread":        # cookie-cutter family (30 Nov 2026): the exact outline
+            import silhouette
+            slabs = silhouette.slab_counts((X, W, H), h, v, C)
+        else:
+            slabs = slab_cell_counts((X, W, H), obj.get("roundness", 0.3), h, v, C, obj.get("roundness_x"), obj.get("egg"),
+                                     obj.get("roundness_z"))
         cubes_after = []                               # CUBES after each cross cut
         for i in range(1, C + 1):
             cubes_after.append(sum(slabs[:i]) + (slabs[C] if i == C else 0))
