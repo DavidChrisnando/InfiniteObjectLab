@@ -147,8 +147,10 @@ def outline(n=720, spec=GINGERBREAD):
     x0, x1, y0, y1 = bbox(spec, step)
     # march round the outline: points on a fine polar ray fan won't do (it isn't star-shaped
     # round the armpits), so trace the zero contour with marching squares and resample it
-    xs = np.arange(x0 - 0.002, x1 + 0.002, step)
-    ys = np.arange(y0 - 0.002, y1 + 0.002, step)
+    # (grid nudged off round numbers, so no grid point sits exactly on the outline: those made
+    # zero-length segments that broke the chaining)
+    xs = np.arange(x0 - 0.002, x1 + 0.002, step) + 0.0000317
+    ys = np.arange(y0 - 0.002, y1 + 0.002, step) + 0.0000223
     G = sdf(*np.meshgrid(xs, ys, indexing="ij"), spec)
     segs = []
     for i in range(len(xs) - 1):
@@ -164,7 +166,7 @@ def outline(n=720, spec=GINGERBREAD):
                 if (pv < 0) != (qv < 0):
                     t = pv / (pv - qv)
                     pts.append((px + (qx - px) * t, py + (qy - py) * t))
-            if len(pts) == 2:
+            if len(pts) == 2 and np.hypot(pts[0][0] - pts[1][0], pts[0][1] - pts[1][1]) > 1e-9:
                 segs.append(pts)
     # chain the segments into one loop
     from collections import defaultdict
@@ -176,7 +178,7 @@ def outline(n=720, spec=GINGERBREAD):
     start = segs[0][0]
     loop, prev, cur = [start], None, start
     for _ in range(len(segs) + 2):
-        nxt = [q for q in nb[key(cur)] if prev is None or key(q) != key(prev)]
+        nxt = [q for q in nb[key(cur)] if key(q) != key(cur) and (prev is None or key(q) != key(prev))]
         if not nxt:
             break
         prev, cur = cur, nxt[0]

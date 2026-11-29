@@ -209,3 +209,10 @@ New grain options: randomness, seed_from, seed_sharp, seed_raise. The full rende
 - **The holds:** they stay interesting with the slow camera push-in and the small jiggle on each cut, so the 6-second rule still holds without particles.
 - **Code and checks:** in `rounds.py` (`_flecks_setup`). The v5 checklist checks the field (3a).
 - **Not redone:** recipes without the field keep the old full spray. That covers every video up to #031; the cake render that was running is left alone (your call).
+
+## 30 Nov 2026: cookie-cutter shapes for the gingerbread man (Claude, as approver)
+
+- **Why:** every shape so far is a formula (rounded box, egg, cylinder, cake). A gingerbread man drawn on a round cookie wouldn't be instantly recognisable, and frame-0 recognisability is the whole point of the new queue (jawbreaker data).
+- **What:** a new shape family, `"shape": "gingerbread"`. The outline lives in `scripts/silhouette.py` as a 2D distance field (head, body, arms and legs joined smoothly), with a round rim and flat top and bottom. The mesh, the cut plan's CUBES, the knife's height, the flat-cut exit, the skin shading, the floating-knife qc and the 10K powder all use those same functions, so they can't disagree.
+- **Icing:** drawn with the existing colour patches (eyes, a dotted smile, red and green sweet buttons, squiggles at the wrists and ankles).
+- **Risk:** new code. If it fails two preview rounds, log it in ERRORS.md and swap the gingerbread (Thu 4 Dec) with the pomegranate (Fri 5 Dec).
