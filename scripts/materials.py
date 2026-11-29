@@ -380,7 +380,45 @@ def add_spot(mat, g):
     else:
         mix.inputs[6].default_value = b.inputs["Base Color"].default_value
     color = (*g["color"], 1)
-    if g.get("crumb"):
+    if g.get("palette"):
+        # candy filling (hollow chocolate Santa, 29 Nov 2026): the patch is packed with small
+        # pieces, each one colour from the palette, with "color" (the chocolate) in the thin
+        # gaps between them.  "palette": [[r,g,b], ...], "piece_mm": 3.0, "gap": 0.06
+        pv = nt.nodes.new("ShaderNodeTexVoronoi")
+        pv.inputs["Scale"].default_value = 1.0 / (g.get("piece_mm", 3.0) / 1000)
+        pv.inputs["Randomness"].default_value = 0.9
+        nt.links.new(attr.outputs["Vector"], pv.inputs["Vector"])
+        psep = nt.nodes.new("ShaderNodeSeparateColor")
+        nt.links.new(pv.outputs["Color"], psep.inputs[0])
+        pr = nt.nodes.new("ShaderNodeValToRGB")
+        pr.color_ramp.interpolation = "CONSTANT"
+        pals = g["palette"]
+        pels = pr.color_ramp.elements
+        pels[0].position, pels[0].color = 0.0, (*pals[0], 1)
+        pels[1].position, pels[1].color = 1.0 / len(pals), (*pals[1 % len(pals)], 1)
+        for i in range(2, len(pals)):
+            pels.new(i / len(pals)).color = (*pals[i], 1)
+        nt.links.new(psep.outputs[0], pr.inputs["Fac"])
+        pe = nt.nodes.new("ShaderNodeTexVoronoi")
+        pe.feature = "DISTANCE_TO_EDGE"
+        pe.inputs["Scale"].default_value = pv.inputs["Scale"].default_value
+        pe.inputs["Randomness"].default_value = 0.9
+        nt.links.new(attr.outputs["Vector"], pe.inputs["Vector"])
+        gap = M("LESS_THAN", pe.outputs["Distance"], g.get("gap", 0.06))
+        pm = nt.nodes.new("ShaderNodeMix")
+        pm.data_type = "RGBA"
+        nt.links.new(gap, pm.inputs["Factor"])
+        nt.links.new(pr.outputs["Color"], pm.inputs[6])
+        pm.inputs[7].default_value = color
+        nt.links.new(pm.outputs[2], mix.inputs[7])
+        pb = nt.nodes.new("ShaderNodeBump")              # rounded pieces: high in the middle, low at the gaps
+        pb.inputs["Distance"].default_value = g.get("piece_mm", 3.0) / 1000 * 0.3
+        nt.links.new(pe.outputs["Distance"], pb.inputs["Height"])
+        nt.links.new(M("MULTIPLY", k, g.get("bump", 0.5)), pb.inputs["Strength"])
+        if b.inputs["Normal"].is_linked:
+            nt.links.new(b.inputs["Normal"].links[0].from_socket, pb.inputs["Normal"])
+        nt.links.new(pb.outputs["Normal"], b.inputs["Normal"])
+    elif g.get("crumb"):
         # crumbly: small cells, each a little lighter or darker, with shadowed gaps between them
         cr = g["crumb"]
         vor = nt.nodes.new("ShaderNodeTexVoronoi")
