@@ -106,3 +106,7 @@ Nothing.
 - 2026-11-29 20:02: back on AC power; starting 031 rainbow cake full render.
 - 2026-11-29 20:02: back on AC power (battery 2%); 031 cake full render started.
 - 2026-11-29 21:37: on battery again (charger out); cake render finished on battery at 22:08 (80% left). Santa previews wait for the charger.
+- 2026-11-29 22:13: on battery (79%); Santa late stills and full render wait for the charger.
+- 2026-11-29 23:42: still on battery (69%); Santa late preview stills started on battery, auto-stop at 30%.
+- 2026-11-29 23:56: Santa late stills done on battery (65%); full render waits for the charger.
+- 2026-11-30 05:24: back on AC power; 032 Santa full render started.
