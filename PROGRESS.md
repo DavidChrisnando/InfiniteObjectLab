@@ -7,7 +7,9 @@ Gate: one full video (72 to 75 s, six rounds) passes every check and I would pos
 
 - **The whole production queue is done.** #032 chocolate Santa, #033 scotch egg, #034 gingerbread man, #035 pomegranate, #036 candy cane and #037 golf ball are all v5, qc PASS, in `output/2026-11-30/`, and slotted in POSTING.md for 2 to 7 Dec. Nothing was posted (chat Claude posts).
 - New shape families: cookie-cutter outlines (`scripts/silhouette.py`: gingerbread, candy cane) and a pomegranate fruit kind.
-- **Next:** Tue 8 Dec is open. A viewer request from REQUESTS.md (empty on 30 Nov), otherwise the next re-cut. Nightly report: `output/NIGHTLY.md`.
+- **#038 Television (viewer request, posts Tue 8 Dec): in previews.** A new "television" shape (`objects._television`: superellipse body, curved screen, knobs, rabbit ears), live static on the screen that dies with a flash 1 s after the halving (`materials.add_screen`), a filled inside (board, smoky glass tube, coil, speakers, wire bundles), static hiss and a plastic-glass crunch made from library takes (no ElevenLabs). Full render tonight after preview round 2.
+- Calendar 30 Nov: gingerbread on Tue 1 Dec, rainbow cake on Fri 4 Dec, television on Tue 8 Dec. Sound fix in (round 1 = cut + thud; drops under the chops).
+- **Next (old note):** Tue 8 Dec is open. A viewer request from REQUESTS.md (empty on 30 Nov), otherwise the next re-cut. Nightly report: `output/NIGHTLY.md`.
 
 ## Earlier (28 Nov 2026, 15:30): v5 objects 2 and 3
 

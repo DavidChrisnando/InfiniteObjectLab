@@ -354,6 +354,7 @@ def write_wav(path, y):
 # ---------------------------------------------------------------- the mix
 def build(rounds, fps, first_frame, n_frames, seed=4, flat_family=None):
     """Dry mix (mono, 48 kHz) and the log of every hit."""
+    HISS_REF.clear()                     # the TV hiss is levelled against this video's round 1 chop
     lib = library()
     if flat_family is None and DEFAULT_FLAT in lib:
         flat_family = DEFAULT_FLAT
@@ -400,6 +401,10 @@ def build(rounds, fps, first_frame, n_frames, seed=4, flat_family=None):
                                 "family": fam, "file": os.path.basename(path), "pitch": round(pitch, 4),
                                 "volume": round(vol, 3), "kind": kind, "chops_per_s": round(cps, 1),
                                 "cuts_per_s": round(cut_cps, 1), "short": m == short, "round": rd["round"]})
+        if rd.get("crunch"):
+            _crunch_layer(x, rd, lib, rnd, log)
+        if rd.get("static_hiss"):
+            _static_hiss(x, rd, rnd, fps, first_frame, n_frames, log)
         if "burst" in rd:
             if r + 1 < len(rounds):
                 rd["_next_cut"] = rounds[r + 1]["cut_list"][0]["frame"]
@@ -583,6 +588,121 @@ def _v5_collapse(x, rd, lib, rnd, fps, first_frame, n_frames, log):
         log.setdefault("v5_sounds", []).append({"family": fam, "frame": frame, "file": os.path.basename(path),
                                                  "time_s": round(s0 / SR, 4), "length_s": round(len(seg) / SR, 3),
                                                  "round": rd["round"], "vs_chops_db": round(rel, 1)})
+
+
+# Television (#038, 30 Nov 2026, chat Claude's notes): a plastic-and-glass crunch under the chops,
+# and the TV's static hiss. No new ElevenLabs sounds: the crunch is cut from the library's own
+# crumbly takes (collapse_fine, settle_rattle), the hiss is filtered noise made here.
+CRUNCH_UNDER_DB = 6.0           # each crunch's peak this far under its chop's peak
+CRUNCH_MS = 110
+CRUNCH_HP_HZ = 1800             # bright, brittle: no thud in it
+HISS_UNDER_DB = 9.0             # the hiss's loudness this far under round 1's chop
+
+
+def _crunch_snips(lib, rnd):
+    """Short bright crunches: the loudest moments of the library's crumbly takes, high-passed."""
+    if "_crunch" in _CACHE:
+        return _CACHE["_crunch"]
+    out = []
+    n = int(CRUNCH_MS / 1000 * SR)
+    for fam in ("collapse_fine", "settle_rattle", "collapse_cubes"):
+        for path in lib.get(fam, []):
+            src = load(path)
+            env = np.abs(src)
+            for _ in range(4):                          # four different grabs from each take
+                i = int(np.argmax(env))
+                a = max(0, i - int(0.004 * SR))
+                seg = highpass(src[a:a + n], CRUNCH_HP_HZ)
+                if len(seg) < n:
+                    break
+                fo = int(0.05 * SR)
+                seg[-fo:] *= np.linspace(1, 0, fo) ** 2
+                seg /= (np.abs(seg).max() or 1.0)
+                out.append(seg)
+                env[max(0, i - n):i + n] = 0                # the next grab is somewhere else
+    _CACHE["_crunch"] = out
+    return out
+
+
+_CACHE = {}
+
+
+def _crunch_layer(x, rd, lib, rnd, log):
+    """One crunch under every chop of the round (placed after the round's chops, so each one is
+    levelled against the chop it sits under). In the 10K round they thin out (powder doesn't crunch)."""
+    snips = _crunch_snips(lib, rnd)
+    if not snips:
+        return
+    hits = [h for h in log["hits"] if h["round"] == rd["round"]]
+    keep = 1.0 if rd["cuts"] <= 250 else 0.3
+    n_done = 0
+    for h in hits:
+        if keep < 1.0 and rnd.random() > keep:
+            continue
+        s0 = int(round(h["time_s"] * SR))
+        if s0 >= len(x):
+            continue
+        pk = np.abs(x[s0:s0 + int(0.03 * SR)]).max()
+        seg = rnd.choice(snips) * pk * 10 ** (-(CRUNCH_UNDER_DB + rnd.uniform(-1.5, 1.5)) / 20)
+        if h.get("short"):
+            seg = seg[:int(0.05 * SR)].copy()
+            seg[-int(0.015 * SR):] *= np.linspace(1, 0, int(0.015 * SR))
+        seg = seg[:len(x) - s0]
+        x[s0:s0 + len(seg)] += seg
+        n_done += 1
+    log.setdefault("crunch", []).append({"round": rd["round"], "layered": n_done, "of": len(hits)})
+
+
+def _hiss(n, rnd):
+    """TV static hiss: white noise, band-limited to about 1.5 to 9 kHz, with a light crackle."""
+    g = np.random.default_rng(rnd.randrange(1 << 30))
+    w = g.normal(0, 1, n)
+    y = highpass(w, 1500)
+    k = math.exp(-2 * math.pi * 9000 / SR)              # one-pole low-pass at 9 kHz
+    acc, lp = 0.0, np.empty(n)
+    for i in range(n):
+        acc = k * acc + (1 - k) * y[i]
+        lp[i] = acc
+    blk = int(0.01 * SR)                                # crackle: the level wavers every 10 ms
+    wav = np.repeat(1 + 0.25 * g.uniform(-1, 1, n // blk + 1), blk)[:n]
+    return lp * wav
+
+
+def _static_hiss(x, rd, rnd, fps, first_frame, n_frames, log):
+    """Round 1: hiss from the first frame until the screen dies ("until", its last frame of static,
+    ending in a soft click). The last round: "back_frames" of hiss at the very end of the loop,
+    fading in, so the loop's seam runs into frame 1's hiss."""
+    g = rd["static_hiss"]
+    ref = HISS_REF.get("lufs")
+    if ref is None:                                     # round 1's chop, measured on the mix so far
+        t0 = (rd["cut_list"][0]["frame"] - first_frame) / fps
+        ref = HISS_REF["lufs"] = _loudest_400ms(x, t0, t0 + 0.5)
+    if "until" in g:
+        a, b = 0, int(round((g["until"] + 1 - first_frame) / fps * SR))
+    else:
+        b = int(round(n_frames / fps * SR))
+        a = b - int(round(g["back_frames"] / fps * SR))
+    a, b = max(0, a), min(len(x), b)
+    if b - a < 100:
+        return
+    h = _hiss(b - a, rnd)
+    h *= 10 ** ((ref - HISS_UNDER_DB - _loudest_400ms(h, 0, len(h) / SR)) / 20)
+    if "until" in g:
+        fo = int(0.012 * SR)                            # it stops dead, with a tiny click
+        h[-fo:] *= np.linspace(1, 0, fo)
+        clk = np.zeros(int(0.006 * SR))
+        clk[:int(0.001 * SR)] = np.abs(h).max() * 1.2
+        h = np.concatenate([h, highpass(clk, 800)])
+    else:
+        fi = int(0.15 * SR)
+        h[:fi] *= np.linspace(0, 1, fi)
+    h = h[:len(x) - a]
+    x[a:a + len(h)] += h
+    log.setdefault("static_hiss", []).append({"round": rd["round"], "from_s": round(a / SR, 3),
+                                              "to_s": round((a + len(h)) / SR, 3), "under_chop_db": HISS_UNDER_DB})
+
+
+HISS_REF = {}
 
 
 def place(scene, strips, rounds, fps, profile_name, first_frame=1, out_dir=None, n_frames=None, seed=4,

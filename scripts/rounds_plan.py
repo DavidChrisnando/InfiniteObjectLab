@@ -263,7 +263,7 @@ def plan(recipe, fps=30):
                     # falling settings, if the recipe sets any (see rounds.simulate_fall)
                     **{k: rs[k] for k in ("friction", "tip", "sim_cube_m", "substeps", "angular_damping", "slide_cells",
                                           "cut_in_frame0", "visual_cuts", "restitution", "top_first", "burst_push", "clear_core",
-                                          "finale") if k in rs}})
+                                          "finale", "static_hiss", "crunch", "halves_lean_deg", "halves_push_mm") if k in rs}})
         frame = end + 1
     return out
 

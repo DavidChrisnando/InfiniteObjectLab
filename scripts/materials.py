@@ -211,6 +211,8 @@ def outer_from_recipe(name, spec):
         add_holes(mat, spec["holes"])
     if spec.get("calyx_x"):
         add_calyx_x(mat, spec["calyx_x"])
+    if spec.get("screen"):
+        add_screen(mat, spec["screen"])      # television (30 Nov 2026): live static, last
     return mat
 
 
@@ -332,6 +334,170 @@ def add_mottle(mat, g):
     return mat
 
 
+def _spot_distance(nt, g, rel, q):
+    """How far a point is into a spot, 1.0 on its edge (television, 30 Nov 2026: more shapes).
+      "kind": "ellipsoid" (default)  length of (point - at) / half
+              "box"     the largest of |x|, |y|, |z| of (point - at) / half: a soft-edged box
+              "cone"    along Y (a CRT tube funnel): half = [x, y, z] at its front (-Y) end,
+                        shrinking to "neck" (share of that size) at its back (+Y) end
+              "ring"    a torus round the Y axis (a copper coil): "R" its radius (m), half[0]
+                        the tube's radial half-thickness, half[1] its half-length along Y"""
+    M = lambda *a: _M(nt, *a)
+    kind = g.get("kind", "ellipsoid")
+    if kind == "ellipsoid":
+        ln = nt.nodes.new("ShaderNodeVectorMath")
+        ln.operation = "LENGTH"
+        nt.links.new(q, ln.inputs[0])
+        return ln.outputs["Value"]
+    if kind == "ring":
+        sp = nt.nodes.new("ShaderNodeSeparateXYZ")
+        nt.links.new(rel, sp.inputs[0])
+        rho = M("SQRT", M("ADD", M("MULTIPLY", sp.outputs["X"], sp.outputs["X"]),
+                          M("MULTIPLY", sp.outputs["Z"], sp.outputs["Z"])))
+        a = M("DIVIDE", M("SUBTRACT", rho, g["R"]), g["half"][0])
+        b = M("DIVIDE", sp.outputs["Y"], g["half"][1])
+        return M("SQRT", M("ADD", M("MULTIPLY", a, a), M("MULTIPLY", b, b)))
+    sp = nt.nodes.new("ShaderNodeSeparateXYZ")
+    nt.links.new(q, sp.inputs[0])
+    ax, ay, az = (M("ABSOLUTE", sp.outputs[k]) for k in ("X", "Y", "Z"))
+    if kind == "box":
+        return M("MAXIMUM", M("MAXIMUM", ax, ay), az)
+    if kind == "cone":
+        # t: 0 at the front end (y = -1), 1 at the back (y = +1); the cross-section shrinks with t
+        t = M("MINIMUM", M("MAXIMUM", M("MULTIPLY", M("ADD", sp.outputs["Y"], 1.0), 0.5), 0.0), 1.0)
+        sc = M("SUBTRACT", 1.0, M("MULTIPLY", t, 1.0 - g.get("neck", 0.25)))
+        rx, rz = M("DIVIDE", sp.outputs["X"], sc), M("DIVIDE", sp.outputs["Z"], sc)
+        radial = M("SQRT", M("ADD", M("MULTIPLY", rx, rx), M("MULTIPLY", rz, rz)))
+        return M("MAXIMUM", radial, ay)
+    raise ValueError(f"spot kind {kind!r}: use ellipsoid, box, cone or ring")
+
+
+def add_screen(mat, g):
+    """A TV screen with live static (television, 30 Nov 2026). In the object's rest coordinates:
+        "screen": {"at": [x, y, z], "half": [a, b, c] (a soft-edged box round the glass),
+                   "dead": [r, g, b] (the glass when off), "pixel_mm": 0.45, "glow": 2.5,
+                   "on_until": 33, "flash_frames": 3, "back_from": 1975, "end": 1982,
+                   "roughness": 0.06}
+    Grey static (one random grey per pixel cell, new every frame, with faint scanlines) glows from
+    frame 1 until a few frames before "on_until", then a short white flash and black glass. From
+    "back_from" to "end" (the end of the loop) the static is back on, so the loop joins frame 1."""
+    nt = mat.node_tree
+    b = _bsdf(mat)
+    M = lambda *a: _M(nt, *a)
+    attr = nt.nodes.new("ShaderNodeAttribute")
+    attr.attribute_name = "rest"
+    sub = nt.nodes.new("ShaderNodeVectorMath")
+    sub.operation = "SUBTRACT"
+    sub.inputs[1].default_value = g["at"]
+    div = nt.nodes.new("ShaderNodeVectorMath")
+    div.operation = "DIVIDE"
+    div.inputs[1].default_value = g["half"]
+    nt.links.new(attr.outputs["Vector"], sub.inputs[0])
+    nt.links.new(sub.outputs[0], div.inputs[0])
+    d = _spot_distance(nt, {"kind": "box"}, sub.outputs[0], div.outputs[0])
+    soft = g.get("soft", 0.03)
+    mr = nt.nodes.new("ShaderNodeMapRange")
+    mr.interpolation_type = "SMOOTHSTEP"
+    mr.inputs["From Min"].default_value = 1.0 + soft / 2
+    mr.inputs["From Max"].default_value = 1.0 - soft / 2
+    nt.links.new(d, mr.inputs["Value"])
+    k = mr.outputs[0]
+    # the frame-driven values: W (a new static pattern each frame), on (static), flash
+    vals = {}
+    for key in ("w", "on", "flash"):
+        n = nt.nodes.new("ShaderNodeValue")
+        n.name = n.label = f"screen_{key}"
+        vals[key] = n
+    pix = g.get("pixel_mm", 0.45) / 1000
+    sc = nt.nodes.new("ShaderNodeVectorMath")
+    sc.operation = "DIVIDE"
+    sc.inputs[1].default_value = (pix, pix, pix)
+    nt.links.new(attr.outputs["Vector"], sc.inputs[0])
+    fl = nt.nodes.new("ShaderNodeVectorMath")
+    fl.operation = "FLOOR"
+    nt.links.new(sc.outputs[0], fl.inputs[0])
+    wn = nt.nodes.new("ShaderNodeTexWhiteNoise")
+    wn.noise_dimensions = "4D"
+    nt.links.new(fl.outputs[0], wn.inputs["Vector"])
+    nt.links.new(vals["w"].outputs[0], wn.inputs["W"])
+    sp = nt.nodes.new("ShaderNodeSeparateXYZ")
+    nt.links.new(attr.outputs["Vector"], sp.inputs[0])
+    scan = M("ADD", 0.78, M("MULTIPLY", 0.22, M("SINE", M("MULTIPLY", sp.outputs["Z"], 3.14159 / pix))))
+    grey = M("MULTIPLY", M("POWER", wn.outputs["Value"], 1.4), scan)
+    lit = M("ADD", M("MULTIPLY", grey, vals["on"].outputs[0]), M("MULTIPLY", vals["flash"].outputs[0], 3.2))
+    # base colour: the dead glass, or the static's grey while it is on
+    on_k = M("MULTIPLY", k, M("MINIMUM", M("ADD", vals["on"].outputs[0], vals["flash"].outputs[0]), 1.0))
+    gcol = nt.nodes.new("ShaderNodeCombineColor")
+    for i in range(3):
+        nt.links.new(M("MULTIPLY", lit, 0.45), gcol.inputs[i])
+    dead = nt.nodes.new("ShaderNodeMix")
+    dead.data_type = "RGBA"
+    if b.inputs["Base Color"].is_linked:
+        nt.links.new(b.inputs["Base Color"].links[0].from_socket, dead.inputs[6])
+    else:
+        dead.inputs[6].default_value = b.inputs["Base Color"].default_value
+    dead.inputs[7].default_value = (*g.get("dead", (0.025, 0.035, 0.035)), 1)
+    nt.links.new(k, dead.inputs["Factor"])
+    mixc = nt.nodes.new("ShaderNodeMix")
+    mixc.data_type = "RGBA"
+    nt.links.new(dead.outputs[2], mixc.inputs[6])
+    nt.links.new(gcol.outputs[0], mixc.inputs[7])
+    nt.links.new(on_k, mixc.inputs["Factor"])
+    nt.links.new(mixc.outputs[2], b.inputs["Base Color"])
+    ecol = nt.nodes.new("ShaderNodeCombineColor")
+    em = M("MULTIPLY", lit, k)
+    for i in range(3):
+        nt.links.new(em, ecol.inputs[i])
+    nt.links.new(ecol.outputs[0], b.inputs["Emission Color"])
+    b.inputs["Emission Strength"].default_value = g.get("glow", 2.5)
+    rough = b.inputs["Roughness"]
+    base_r = rough.links[0].from_socket if rough.is_linked else rough.default_value
+    rm = nt.nodes.new("ShaderNodeMix")
+    rm.data_type = "FLOAT"
+    if isinstance(base_r, float):
+        rm.inputs[2].default_value = base_r
+    else:
+        nt.links.new(base_r, rm.inputs[2])
+    rm.inputs[3].default_value = g.get("roughness", 0.06)
+    nt.links.new(k, rm.inputs[0])
+    nt.links.new(rm.outputs[0], rough)
+    # keyframes, all constant (no in-between values): the static changes every frame
+    import bpy
+    prefs = bpy.context.preferences.edit
+    old = prefs.keyframe_new_interpolation_type
+    prefs.keyframe_new_interpolation_type = "CONSTANT"
+    try:
+        until, nf = g["on_until"], g.get("flash_frames", 3)
+        back, end = g.get("back_from"), g.get("end")
+
+        def key(name, f, v):
+            sock = vals[name].outputs[0]
+            sock.default_value = v
+            sock.keyframe_insert("default_value", frame=f)
+        frames = list(range(1, until + 2)) + (list(range(back, end + 2)) if back else [])
+        for f in frames:
+            key("w", f, (f * 7.31) % 1000)
+        key("on", 1, 1.0); key("flash", 1, 0.0)
+        key("on", until - nf + 1, 0.0); key("flash", until - nf + 1, 1.0)
+        key("flash", until + 1, 0.0)
+        if back:
+            key("on", back, 1.0)
+    finally:
+        prefs.keyframe_new_interpolation_type = old
+    # (v1 preview: Blender 5 ignored the preference above and eased between the keys, so the
+    # static faded out from frame 1.) Every key is set to constant here, on the curves themselves
+    ad = nt.animation_data
+    try:
+        curves = ad.action.fcurves
+    except AttributeError:
+        from bpy_extras import anim_utils
+        curves = anim_utils.action_get_channelbag_for_slot(ad.action, ad.action_slot).fcurves
+    for fc in curves:
+        for kp in fc.keyframe_points:
+            kp.interpolation = "CONSTANT"
+    return mat
+
+
 def add_spot(mat, g):
     """A soft-edged ellipsoidal patch of another colour (24 Nov 2026), in the object's own rest
     coordinates (origin on the board under the object's centre, z up):
@@ -356,12 +522,9 @@ def add_spot(mat, g):
     div = nt.nodes.new("ShaderNodeVectorMath")
     div.operation = "DIVIDE"
     div.inputs[1].default_value = g["half"]
-    ln = nt.nodes.new("ShaderNodeVectorMath")
-    ln.operation = "LENGTH"
     nt.links.new(attr.outputs["Vector"], sub.inputs[0])
     nt.links.new(sub.outputs[0], div.inputs[0])
-    nt.links.new(div.outputs[0], ln.inputs[0])
-    d = ln.outputs["Value"]
+    d = _spot_distance(nt, g, sub.outputs[0], div.outputs[0])
     if g.get("wobble"):
         noi = nt.nodes.new("ShaderNodeTexNoise")
         noi.inputs["Scale"].default_value = 1.0 / max(g["half"]) * 1.5
@@ -462,6 +625,18 @@ def add_spot(mat, g):
         rm.inputs[3].default_value = g["roughness"]
         nt.links.new(k, rm.inputs[0])
         nt.links.new(rm.outputs[0], rough)
+    if "metallic" in g:              # television (30 Nov 2026): chrome antennas
+        met = b.inputs["Metallic"]
+        base_m = met.links[0].from_socket if met.is_linked else met.default_value
+        mm = nt.nodes.new("ShaderNodeMix")
+        mm.data_type = "FLOAT"
+        if isinstance(base_m, float):
+            mm.inputs[2].default_value = base_m
+        else:
+            nt.links.new(base_m, mm.inputs[2])
+        mm.inputs[3].default_value = g["metallic"]
+        nt.links.new(k, mm.inputs[0])
+        nt.links.new(mm.outputs[0], met)
     if "subsurface" in g:            # e.g. no see-through glow in an opaque yolk
         ss = b.inputs["Subsurface Weight"]
         base_s = ss.links[0].from_socket if ss.is_linked else ss.default_value

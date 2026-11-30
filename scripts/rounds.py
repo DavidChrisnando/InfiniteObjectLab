@@ -1267,7 +1267,7 @@ def scrape_gaps(knife, rounds, scene):
     return bad
 
 
-def handle_gaps(knife, rounds, size):
+def handle_gaps(knife, rounds, size, detail=None):
     """qc (22 Nov 2026): the knife's handle must never be over or inside the object. When the
     knife lies along the bar (lengthwise and flat passes) its handle starts about 50 mm from the
     centre, so an object longer than about 9.4 cm had the handle passing through its end.
@@ -1287,7 +1287,16 @@ def handle_gaps(knife, rounds, size):
         for o, V in local:
             M = np.array(o.matrix_world)
             P = V @ M[:3, :3].T + M[:3, 3]
-            if ((np.abs(P[:, 0]) < X / 2) & (np.abs(P[:, 1]) < W / 2) & (P[:, 2] < H + 0.001)).any():
+            hit = (np.abs(P[:, 0]) < X / 2) & (np.abs(P[:, 1]) < W / 2) & (P[:, 2] < H + 0.001)
+            if detail is not None and hit.any():
+                # television (30 Nov 2026): above the body there are only thin rabbit ears, so
+                # there a point counts only when it is within 2.5 mm of the ears themselves
+                body_h, kd = detail
+                hi = hit & (P[:, 2] > body_h + 0.001)
+                for i in np.nonzero(hi)[0]:
+                    if kd.find(P[i])[2] >= 0.0025:
+                        hit[i] = False
+            if hit.any():
                 bad.append(f)
                 break
     return bad
@@ -1418,6 +1427,9 @@ def fall_cache_key(pieces, rd, size, seed=7, with_shape=True):
                                rd.get("restitution", 0.0), rd.get("top_first", 0), rd.get("burst_push", 1.0)]
         if rd.get("clear_core"):
             rel_plan["release"].append(rd["clear_core"])
+        for k in ("halves_lean_deg", "halves_push_mm"):      # television, 30 Nov 2026
+            if k in rd:
+                rel_plan["release"].append([k, rd[k]])
     if with_shape:
         geo = hashlib.sha1()
         for p in pieces:
@@ -1447,8 +1459,10 @@ def _v5_release_keys(o, p, c, rd, sf, side, rng, S, size):
         # The halves are moved all the way, never let go: they part 2.5 mm and lean back 38
         # degrees (a small overshoot, then settle), so both cut faces turn up to the camera
         T = 22                                  # review 3: fall apart, bounce and wobble to rest
-        lean = math.radians(38 + 3 * rng.random())
-        push = np.array([side * 0.0035, 0.0, 0.0])
+        # television (30 Nov 2026 notes): a tall object leaning 38 degrees swung its top 4 cm out
+        # of the frame; "halves_lean_deg" and "halves_push_mm" in the recipe's round 1 override
+        lean = math.radians(rd.get("halves_lean_deg", 38) + 3 * rng.random())
+        push = np.array([side * rd.get("halves_push_mm", 3.5) / 1000, 0.0, 0.0])
         pivot = np.array([c[0], c[1], 0.0])
         axis, kick = (0, 1, 0), side
     else:
@@ -2129,7 +2143,16 @@ def main():
     knife_problems = []
     if gaps:
         knife_problems.append(f"knife floats above the object on {len(gaps)} frames (first {gaps[0][0]})")
-    hbad = handle_gaps(knife, rounds, reach)        # the object's real reach (onion neck, lime nubs)
+    detail = None
+    if recipe["object"].get("shape") == "television":
+        from mathutils.kdtree import KDTree
+        up = BV[BV[:, 2] > H + 0.0005]
+        kd_e = KDTree(len(up))
+        for i, co in enumerate(up):
+            kd_e.insert(co, i)
+        kd_e.balance()
+        detail = (H, kd_e)
+    hbad = handle_gaps(knife, rounds, reach, detail)  # the object's real reach (onion neck, lime nubs)
     print("[rounds] knife handle check: " + ("the handle never touches or overhangs the object"
           if not hbad else f"the handle is over or in the object on {len(hbad)} frames, first {hbad[:5]}"), flush=True)
     if hbad:

@@ -526,6 +526,82 @@ def _gingerbread(bm, spec):
     bmesh.ops.triangulate(bm, faces=[bot, topf], quad_method="BEAUTY", ngon_method="BEAUTY")
 
 
+def _television(bm, spec):
+    """A retro CRT television (#038, viewer request, 30 Nov 2026). Front (the screen) faces the
+    camera (-Y). Built as separate closed solids, like the strawberry's leaves (a cut cell's small
+    bits ride on its big piece, rounds.build_pieces):
+      body    the cake's superellipse box (roundness 0.2 = boxy with soft edges), so the plan,
+              the knife and the powder all see the same shape;
+      screen  a curved glass bulge: a superellipsoid sunk into the front, its dome 2.5 mm proud;
+      knobs   two cylinders on the right-hand panel;
+      ears    a small dark base on top at the back and two thin rabbit-ear rods in a V.
+    Every detail is set in "tv" (metres): {"screen": [cx, cz, half_x, half_z], "knobs": [[x, z], ...],
+    "knob_r", "knob_out", "ear_len", "ear_r", "ear_spread_deg", "ear_back_deg", "base_y"}."""
+    import math
+    from mathutils import Matrix, Vector
+    X, W, H = spec["size"]
+    tv = spec.get("tv", {})
+    _cake(bm, spec)                                     # the body, centred on z = 0 for now
+    lift = H / 2                                        # (build() grounds it afterwards)
+
+    def superellipsoid(c, half, ex, ey, ez, seg=(64, 32)):
+        g = bmesh.new()
+        bmesh.ops.create_uvsphere(g, u_segments=seg[0], v_segments=seg[1], radius=1.0)
+        for v in g.verts:
+            dx, dy, dz = v.co
+            lo, hi = 0.0, 2.0
+            for _ in range(40):
+                mid = (lo + hi) / 2
+                val = abs(dx * mid) ** ex + abs(dy * mid) ** ey + abs(dz * mid) ** ez
+                lo, hi = (mid, hi) if val < 1 else (lo, mid)
+            s_ = (lo + hi) / 2
+            v.co = (c[0] + dx * s_ * half[0], c[1] + dy * s_ * half[1], c[2] + dz * s_ * half[2])
+        return g
+
+    def merge(g):
+        me = bpy.data.meshes.new("_tvpart")
+        g.to_mesh(me)
+        g.free()
+        bm.from_mesh(me)
+        bpy.data.meshes.remove(me)
+
+    def cylinder(r0, r1, length, mat_world, seg=24):
+        g = bmesh.new()
+        bmesh.ops.create_cone(g, cap_ends=True, cap_tris=True, segments=seg, radius1=r0, radius2=r1, depth=length)
+        bmesh.ops.transform(g, matrix=mat_world, verts=g.verts)
+        return g
+
+    front = -W / 2
+    # the screen: rounded-rectangle outline (exponent 6), domed front (exponent 2)
+    sx, sz, sa, sc = tv.get("screen", [-0.010, 0.034, 0.025, 0.021])
+    t = tv.get("screen_dome", 0.0065)
+    sink = tv.get("screen_sink", 0.004)
+    merge(superellipsoid((sx, front + sink, sz - lift), (sa, t, sc), 6, 2, 6))
+    # the knobs: short cylinders along Y, sticking out of the front
+    kr, kout = tv.get("knob_r", 0.0045), tv.get("knob_out", 0.004)
+    for kx, kz in tv.get("knobs", [[0.030, 0.044], [0.030, 0.027]]):
+        L = kout + 0.002
+        m = Matrix.Translation((kx, front + 0.002 - L / 2, kz - lift)) @ Matrix.Rotation(math.radians(90), 4, "X")
+        merge(cylinder(kr, kr * 0.92, L, m))
+    # the rabbit ears: a flattened dark base and two thin rods in a V, leaning back a little
+    by = tv.get("base_y", 0.02)
+    merge(superellipsoid((0.0, by, H / 2 - 0.001), (0.0085, 0.0075, 0.0045), 2, 2, 2, seg=(32, 16)))
+    L, r = tv.get("ear_len", 0.048), tv.get("ear_r", 0.0008)
+    spread, back = math.radians(tv.get("ear_spread_deg", 30)), math.radians(tv.get("ear_back_deg", 12))
+    for side in (-1, 1):
+        rot = Matrix.Rotation(-back, 4, "X") @ Matrix.Rotation(side * -spread, 4, "Y")
+        d = rot @ Vector((0, 0, 1))
+        foot = Vector((side * 0.002, by, H / 2 + 0.001))
+        m = Matrix.Translation(foot + d * (L / 2)) @ rot
+        merge(cylinder(r, r * 0.85, L, m, seg=12))
+        if tv.get("ear_tip_balls", False):
+            # (v4 preview, 30 Nov 2026: in the 250 round a cut-off tip ball stayed floating where
+            # the tip had been, so they are off by default)
+            tip = foot + d * L
+            merge(superellipsoid(tuple(tip), (0.0015, 0.0015, 0.0015), 2, 2, 2, seg=(16, 8)))
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:])
+
+
 SHAPES = {"rounded_box": _rounded_box, "sphere": _sphere, "chocolate_slab": _chocolate_slab,
           "cucumber": _cucumber,
           "carrot": _cucumber,
@@ -546,9 +622,10 @@ SHAPES = {"rounded_box": _rounded_box, "sphere": _sphere, "chocolate_slab": _cho
           "mango": lambda bm, spec: _lying_fruit(bm, spec, "mango"),
           "cake": _cake,
           "gingerbread": _gingerbread,
-          "candy_cane": _gingerbread}       # same cookie-cutter builder, a tube-wide outline
-MESH_SHAPES = {"chocolate_slab", "lime", "onion", "tomato", "cucumber", "egg", "kiwi", "apple", "carrot", "avocado", "strawberry", "peach", "banana", "sushi", "dragonfruit", "coconut", "mango", "cake", "gingerbread", "candy_cane", "pomegranate"}   # modelled shapes, not a formula
-SMOOTH_MESH_SHAPES = {"lime", "onion", "tomato", "cucumber", "egg", "kiwi", "apple", "carrot", "avocado", "strawberry", "peach", "banana", "sushi", "dragonfruit", "coconut", "mango", "cake", "pomegranate"}   # organic: smooth skin, normals from the whole object
+          "candy_cane": _gingerbread,       # same cookie-cutter builder, a tube-wide outline
+          "television": _television}
+MESH_SHAPES = {"chocolate_slab", "lime", "onion", "tomato", "cucumber", "egg", "kiwi", "apple", "carrot", "avocado", "strawberry", "peach", "banana", "sushi", "dragonfruit", "coconut", "mango", "cake", "gingerbread", "candy_cane", "pomegranate", "television"}   # modelled shapes, not a formula
+SMOOTH_MESH_SHAPES = {"lime", "onion", "tomato", "cucumber", "egg", "kiwi", "apple", "carrot", "avocado", "strawberry", "peach", "banana", "sushi", "dragonfruit", "coconut", "mango", "cake", "pomegranate", "television"}   # organic: smooth skin, normals from the whole object
 
 
 def build(spec, name="Subject"):

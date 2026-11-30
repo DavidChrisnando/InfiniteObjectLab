@@ -112,3 +112,4 @@ Nothing.
 - 2026-11-30 05:24: back on AC power; 032 Santa full render started.
 - 2026-11-30 12:01: on battery (the charger was unplugged) during the last 13 minutes of the 034 gingerbread render. It finished on battery at 12:14 at 100% charge; qc PASS. No new full render starts until AC is back.
 - 2026-11-30 ~14:17: back on AC power. The chain rendered #035 pomegranate (14:17 to 16:36), #036 candy cane (to 18:52) and #037 golf ball (to 21:16), all on mains; all qc PASS.
+- 2026-12-01 00:42: on battery (87%) at the end of the #038 television v4 preview (the preview itself ran on mains until about midnight). The #038 full render waits for AC.
