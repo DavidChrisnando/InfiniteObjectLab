@@ -105,6 +105,25 @@ def main():
         if os.path.exists(qc):
             head = open(qc).readline().strip()
             add("qc report", head.endswith("PASS"), head)
+        # 9d. sound fix (30 Nov 2026, DECISIONS.md): the chops are the main sound. Round 1 has no
+        # crumble or drop, only a soft thud; every collapse sits under its round's chops; the 10K
+        # explosion is the one sound allowed near the chops. Videos mixed before 30 Nov have no
+        # "v5_mix" in their audio log and are reported, not failed (they stay as they are).
+        al = os.path.join(files, "audio_log.json")
+        if os.path.exists(al):
+            alog = json.load(open(al))
+            snd = alog.get("v5_sounds", [])
+            if alog.get("v5_mix", 1) < 2:
+                res.append(("OLD", "9d. drop sounds under the chops", "mixed before the 30 Nov 2026 sound fix"))
+            else:
+                r1 = [e["family"] for e in snd if e["round"] == 1]
+                loud = [f"r{e['round']} {e['family']} {e['vs_chops_db']:+.1f} dB" for e in snd
+                        if e["family"] not in ("explosion_whoomp", "reverse_whoosh", "reverse_crunch")
+                        and e.get("vs_chops_db", 0) > -3.0]
+                add("9d. round 1: only the cut and a soft thud", r1 == ["thud"], ", ".join(r1) or "none")
+                add("9d. collapse, rattle and sand at least 3 dB under the chops", not loud,
+                    ", ".join(loud) or ", ".join(f"r{e['round']} {e['family']} {e['vs_chops_db']:+.1f}"
+                                                for e in snd if e["family"] != "thud"))
     fails = [x for x in res if x[0] == "FAIL"]
     lines = [f"v5 checklist for {os.path.basename(rec_path)}" + (f" / {os.path.basename(mp4)}" if mp4 else "")
              + f": {'FAIL' if fails else 'PASS (plus the LOOK points)'}", ""] + [f"{s:4s}  {n}: {d}" for s, n, d in res]

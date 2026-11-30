@@ -65,7 +65,8 @@ Run `scripts/v5_checklist.py recipes/queue/<rec>.json [<video>.mp4]` with Blende
 6. **The 10K explosion** with about 0.5 s of slow motion, rain-down into a mound and a 2–3 s hold; the counter bounces as it lands (v5). The v5_cubes finale holds 2–3 s on the cube heap.
 7. **The loop is the finale played backwards** and its last frame flows into frame 0 (checked on the mp4 against the normal frame-to-frame motion).
 8. **No requested-by overlay** (the field is gone).
-9. **Audio:** the limiter is at −1.5 dBTP before encoding. Loudness and true peak are measured on the final mp4: at or under −1 dBTP, −14 to −11 LUFS on the stereo meter. Collapses are the loudest moment of their round, and the finale is never silent.
+9. **Audio:** the limiter is at −1.5 dBTP before encoding. Loudness and true peak are measured on the final mp4: at or under −1 dBTP, −14 to −11 LUFS on the stereo meter. The finale is never silent.
+   - **Sound fix (30 Nov 2026, replaces "collapses are the loudest moment"):** the chops are the main sound. Round 1 has no crumble or drop, only the cut and a soft, short thud as the halves land. Every later collapse sits under its round's chops (at least 3 dB; the mixer aims for 4), with a short tail and no boom. The settle rattle is low (14 dB under). The 10K explosion is the one big moment, 30% quieter than before. Checked as 9d from the video's audio log. Videos mixed before 30 Nov show "OLD" there and stay as they are.
 10. **Basics:** over 60 s (66 s planned), qc PASS, frame-0 cover, the tracker labels match the rounds, and the video has one element of its own (board, knife or background tone).
 
 ## Part 2: re-cut the backlog (no re-render)

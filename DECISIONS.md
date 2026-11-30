@@ -222,3 +222,14 @@ New grain options: randomness, seed_from, seed_sharp, seed_raise. The full rende
 - `silhouette.use(name)` picks the outline; the plan, knife, qc and powder all follow it, so any new flat or tube shape only needs an outline.
 - Stripes: a new `cane_stripes` material follows the cane's centreline round the hook and tilts with height, so they spiral. They run through the whole candy, so every cut face is striped (SCHEDULE.md asks for that).
 - The gingerbread recipe still passes its checklist after the change.
+
+## 30 Nov 2026: sound fix, drops under the chops (chat Claude's notes, via David)
+- **Why:** the drop and collapse sounds were too loud, especially in round 1. Measured on the golf ball: every collapse was 4 to 8 dB louder than the chops around it, and the 10K explosion and falling sand about 6 dB over.
+- **New rules, for every new video** (finished videos stay as they are), in `scripts/audio_mix.py` (`V5_MIX = 2`):
+  - **Round 1 (the halving):** no crumble, drop or rattle. Only the cut and a soft, short thud (0.16 s, made in code, no ElevenLabs sound) as the halves land 7 frames later, 7 dB under the chop.
+  - **Later rounds:** each collapse is levelled against its own round's chops. Its loudest 400 ms sits 4 dB under theirs, and its peak is at least 4 dB under the chop peak. The tail is cut to 0.7 to 0.8 s and high-passed at 140 Hz, so it doesn't boom. In practice that's 5 to 11 dB under.
+  - **The 10K explosion** stays the one big moment, 30% quieter (gain 1.5 to 1.05). The falling sand sits 9 dB under the chops.
+  - **The settle rattle** is 14 dB under the chops.
+  - Unchanged: the reverse whoosh into the loop seam (it plays after the chops end).
+- **Checks:** v5 checklist item 9d reads the audio log. Round 1 must be only the thud, and the collapses, rattle and sand must sit at least 3 dB under the chops.
+- **Tested:** the golf ball and candy cane were re-mixed into `output/tests/sound_fix_30nov/` (the finished mp4s are untouched). Both read −1.8 and −1.5 dBTP and −13.5 and −12.9 LUFS on the encoded mp4, and the checklist passes.

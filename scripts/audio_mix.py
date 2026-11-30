@@ -422,15 +422,79 @@ def build(rounds, fps, first_frame, n_frames, seed=4, flat_family=None):
 
 
 # v5 (28 Nov 2026): one collapse sound per round, at its burst (library/sounds/v5, scripts/gen_sfx.py),
-# and a quiet reverse crunch as the heap reassembles in the loop. Each take is levelled to the same
-# peak first, then set under the chops.
-V5_GAIN = {"collapse_chunks": 2.0, "collapse_cubes": 2.6, "collapse_fine": 2.4, "slump_sand": 0.6,
-           "reverse_crunch": 0.35,
-           # review 3 (28 Nov 2026): every collapse is the loudest moment of its round (its peak is
-           # set above the chops' before mastering), a settle rattle fills the gap after it, and the
-           # finale is never silent: a deep whoomp, sand raining down, a soft trickle through the hold,
-           # and a reverse whoosh into the loop seam
-           "settle_rattle": 0.32, "explosion_whoomp": 1.5, "sand_fall": 0.55, "reverse_whoosh": 0.7}
+# and a quiet reverse crunch as the heap reassembles in the loop.
+# Sound fix (30 Nov 2026, chat Claude's notes; DECISIONS.md): the drops were 4 to 8 dB louder than
+# the chops. Now the chops are the main sound:
+#   * round 1 (the halving): no crumble or drop, only the cut and a soft short thud as the halves land;
+#   * every later collapse is levelled against that round's own chops (V5_UNDER_DB: its loudest
+#     400 ms sits that far under the chops' loudest 400 ms, and its peak under theirs), cut short
+#     (V5_TAIL_S) and high-passed so it never booms;
+#   * the 10K explosion stays the one big moment, 30% quieter than before (gain 1.5 -> 1.05);
+#   * the settle rattle and the falling sand sit low under the chops.
+V5_MIX = 2                      # audio_log "v5_mix": 2 = the 30 Nov 2026 rules (the v5 checklist reads it)
+V5_GAIN = {"explosion_whoomp": 1.05, "reverse_crunch": 0.35, "reverse_whoosh": 0.7}
+V5_UNDER_DB = {"collapse_chunks": 4.0, "collapse_cubes": 4.0, "collapse_fine": 4.0, "slump_sand": 4.0,
+               "settle_rattle": 14.0, "sand_fall": 9.0, "thud": 7.0}
+V5_PEAK_UNDER_DB = 4.0          # a collapse's peak stays at least this far under the chops' peak
+V5_TAIL_S = {"collapse_chunks": 0.7, "collapse_cubes": 0.8, "collapse_fine": 0.8, "slump_sand": 0.8}
+V5_HIGHPASS_HZ = 140            # takes the boom out of the collapses
+THUD_FRAMES = 7                 # the halves land 7 frames after the cut (rounds.py, "halves")
+
+
+def _onepole_hp(x, hz):
+    a = math.exp(-2 * math.pi * hz / SR)
+    y = np.empty_like(x)
+    prev_x = prev_y = 0.0
+    for i, v in enumerate(x):
+        prev_y = a * (prev_y + v - prev_x)
+        prev_x = v
+        y[i] = prev_y
+    return y
+
+
+def highpass(x, hz=V5_HIGHPASS_HZ):
+    """Two one-pole high-pass filters in a row (12 dB an octave): cuts the low boom."""
+    return _onepole_hp(_onepole_hp(np.asarray(x, dtype=np.float64), hz), hz)
+
+
+def thud(rnd):
+    """A soft, short thud (about 0.15 s): a low knock of the halves landing on wood, made here,
+    not generated (no ElevenLabs sound needed)."""
+    n = int(0.16 * SR)
+    t = np.arange(n) / SR
+    f = 95 * (1 + 0.04 * rnd.uniform(-1, 1))
+    body = np.sin(2 * math.pi * f * t) * np.exp(-t / 0.035)
+    nz = np.random.default_rng(rnd.randrange(1 << 30)).normal(0, 1, n)
+    lp = np.empty(n); acc = 0.0; k = math.exp(-2 * math.pi * 700 / SR)
+    for i in range(n):                                  # soft woody knock: low-passed noise
+        acc = k * acc + (1 - k) * nz[i]
+        lp[i] = acc
+    knock = lp / (np.abs(lp).max() or 1) * np.exp(-t / 0.018)
+    y = 0.8 * body + 0.5 * knock
+    a = int(0.004 * SR)
+    y[:a] *= np.linspace(0, 1, a)
+    return y
+
+
+def _loudest_400ms(x, t0, t1):
+    if len(x) < int(0.4 * SR):                          # a short sound (the thud): measured padded
+        x = np.concatenate([x, np.zeros(int(0.4 * SR) - len(x))])
+    best = -99.0
+    s, step, w = int(t0 * SR), int(0.1 * SR), int(0.4 * SR)
+    e = max(s + 1, int(t1 * SR) - w)
+    for i in range(max(0, s), min(e, len(x) - w) + 1, step):
+        best = max(best, lufs(x[i:i + w]))
+    return best
+
+
+def _chop_ref(x, rd, fps, first_frame):
+    """(loudest 400 ms loudness, peak in dB) of this round's chops, measured on the mix so far
+    (the round's chops are placed before its collapse)."""
+    t0 = (rd["cut_list"][0]["frame"] - first_frame) / fps
+    t1 = max((rd["burst"] - first_frame) / fps, t0 + 0.5)
+    seg = x[max(0, int(t0 * SR)):int(t1 * SR)]
+    pk = 20 * math.log10(np.abs(seg).max() + 1e-12) if len(seg) else -99.0
+    return _loudest_400ms(x, t0, t1), pk
 
 
 def _v5_family(rd):
@@ -443,6 +507,9 @@ def _v5_family(rd):
 
 def _v5_events(rd, fps):
     """(family, frame, length in frames) of the round's v5 sounds."""
+    if rd["cuts"] == 1:
+        # round 1, the halving: just the cut and a soft thud as the two halves land (30 Nov 2026)
+        return [("thud", rd["burst"] + THUD_FRAMES, 5)]
     ev = [(_v5_family(rd), rd["burst"], rd["burst_frames"])]
     end = rd.get("loop_start", rd["end"] + 1) - 1
     if rd.get("finale") == "explode":
@@ -450,8 +517,8 @@ def _v5_events(rd, fps):
         ev.append(("sand_fall", rd["burst"] + 6, end - rd["burst"] - 6))
     else:
         # the settle rattle: from as the heap lands until the next round's first cut (no silent gap
-        # between rounds; review 3)
-        st = rd["burst"] + (8 if rd["cuts"] == 1 else max(12, rd["burst_frames"]))
+        # between rounds; review 3), low under the chops
+        st = rd["burst"] + max(12, rd["burst_frames"])
         ev.append(("settle_rattle", st, rd.get("_next_cut", rd["end"] + 1) - st))
     if rd.get("loop_start"):
         fam = "reverse_whoosh" if rd.get("finale") == "explode" else "reverse_crunch"
@@ -460,12 +527,16 @@ def _v5_events(rd, fps):
 
 
 def _v5_collapse(x, rd, lib, rnd, fps, first_frame, n_frames, log):
+    ref_l, ref_pk = _chop_ref(x, rd, fps, first_frame)
     for fam, frame, span in _v5_events(rd, fps):
-        if fam not in lib or not (first_frame <= frame < first_frame + n_frames):
+        if (fam != "thud" and fam not in lib) or not (first_frame <= frame < first_frame + n_frames):
             continue
-        path = rnd.choice(lib[fam])
-        src = load(path)
-        src = src / (np.abs(src).max() or 1.0) * V5_GAIN[fam]
+        if fam == "thud":
+            path, src = "thud (made in audio_mix.py)", thud(rnd)
+        else:
+            path = rnd.choice(lib[fam])
+            src = load(path)
+            src = src / (np.abs(src).max() or 1.0)
         want = int(span / fps * SR)
         if fam in ("sand_fall", "settle_rattle") and len(src) < want:
             # long gaps: the take loops with a crossfade so the sound never drops out
@@ -477,25 +548,41 @@ def _v5_collapse(x, rd, lib, rnd, fps, first_frame, n_frames, log):
                 seg = np.concatenate([seg, nxt[xf:]])
         else:
             seg = src
-        if fam.startswith("collapse") or fam == "explosion_whoomp":
-            want = len(src)                                 # the whole take: the collapse is the round's peak
-        n = min(len(seg), max(want, int(0.6 * SR)) if fam not in ("reverse_whoosh", "reverse_crunch")
-                else want + int(0.05 * SR))
+        if fam in V5_TAIL_S:
+            want = min(len(src), int(V5_TAIL_S[fam] * SR))  # a short tail, no long rumble
+        elif fam in ("explosion_whoomp", "thud"):
+            want = len(src)                                 # the whole take
+        n = min(len(seg), max(want, int(0.6 * SR)) if fam not in ("reverse_whoosh", "reverse_crunch", "thud")
+                else want + (0 if fam == "thud" else int(0.05 * SR)))
+        if fam in V5_TAIL_S:
+            n = min(len(seg), want)
         seg = seg[:n].copy()
         if fam in ("reverse_whoosh", "reverse_crunch"):
             # the reversed take ENDS on the seam: line its end up with the loop's last rewind frame
             seg = src[-n:].copy() if len(src) >= n else np.concatenate([np.zeros(n - len(src)), src])
             fi = min(n, int(0.2 * SR))
             seg[:fi] *= np.linspace(0, 1, fi)
-        else:
-            fo = min(n, int(0.35 * SR))
+        elif fam != "thud":
+            fo = min(n, int((0.25 if fam in V5_TAIL_S else 0.35) * SR))
             seg[-fo:] *= np.linspace(1, 0, fo) ** 2
+        if fam in V5_TAIL_S:
+            seg = highpass(seg)
+        # level: a fixed gain (explosion, loop sounds) or set under this round's chops
+        if fam in V5_UNDER_DB:
+            g_l = 10 ** ((ref_l - V5_UNDER_DB[fam] - _loudest_400ms(seg, 0, len(seg) / SR)) / 20)
+            pk = np.abs(seg).max() or 1.0
+            g_p = 10 ** ((ref_pk - V5_PEAK_UNDER_DB) / 20) / pk
+            seg = seg * min(g_l, g_p)
+        else:
+            seg = seg / (np.abs(seg).max() or 1.0) * V5_GAIN[fam]
         s0 = round((frame - first_frame) / fps * SR)
         seg = seg[:len(x) - s0]
         x[s0:s0 + len(seg)] += seg
+        rel = _loudest_400ms(seg, 0, len(seg) / SR) - ref_l
+        log["v5_mix"] = V5_MIX
         log.setdefault("v5_sounds", []).append({"family": fam, "frame": frame, "file": os.path.basename(path),
                                                  "time_s": round(s0 / SR, 4), "length_s": round(len(seg) / SR, 3),
-                                                 "round": rd["round"]})
+                                                 "round": rd["round"], "vs_chops_db": round(rel, 1)})
 
 
 def place(scene, strips, rounds, fps, profile_name, first_frame=1, out_dir=None, n_frames=None, seed=4,
