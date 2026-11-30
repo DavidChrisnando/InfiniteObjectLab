@@ -20,16 +20,16 @@ Unused re-cuts, in fallback order:
 
 | Date | Main post (YT 9am, IG 9am, TikTok 4pm) | Extra YouTube 12pm |
 | --- | --- | --- |
-| Sun 29 Nov | **#028 Rainbow Jawbreaker (v5)** `output/2026-11-28/028_jawbreaker_1_vs_10000_cuts.mp4`; cover `028_jawbreaker_1_vs_10000_cuts_cover_halving.jpg` (halving) | #022 Dragon Fruit re-cut `output/2026-11-26/022_dragon_fruit_vs_1000_cuts_recut.mp4` |
-| Mon 30 Nov | **#029 Jam Donut (v5_cubes)** on **YouTube and Instagram 9am** `output/2026-11-28/029_jam_donut_1_vs_100_cuts.mp4`; cover `029_jam_donut_1_vs_100_cuts_cover_halving.jpg` (halving). **TikTok 4pm: #016 Avocado re-cut** `output/2026-11-25/016_avocado_vs_1000_cuts_recut.mp4` instead of the donut (test: does the old bright look still work on TikTok?). | #023 Coconut re-cut `output/2026-11-26/023_coconut_vs_1000_cuts_recut.mp4` |
-| Tue 1 Dec | **#034 Gingerbread Man (v5)** `output/2026-11-30/034_gingerbread_man_1_vs_10000_cuts.mp4`; cover `034_gingerbread_man_1_vs_10000_cuts_cover.jpg` (frame 0: the whole iced man). qc PASS 30 Nov. **Scheduled by chat Claude (30 Nov): YouTube and Instagram 9am, TikTok 4pm** (TikTok uses the gingerbread, not the green apple). | #019 Peach re-cut `output/2026-11-26/019_peach_vs_1000_cuts_recut.mp4` |
-| Wed 2 Dec | **#032 Chocolate Santa (v5)** `output/2026-11-30/032_chocolate_santa_1_vs_10000_cuts.mp4`; cover `032_chocolate_santa_1_vs_10000_cuts_cover_halving.jpg` (halving). qc PASS 30 Nov. | #016 Avocado re-cut `output/2026-11-25/016_avocado_vs_1000_cuts_recut.mp4` |
-| Thu 3 Dec | **#033 Scotch Egg (v5)** `output/2026-11-30/033_scotch_egg_1_vs_10000_cuts.mp4`; cover `033_scotch_egg_1_vs_10000_cuts_cover_halving.jpg` (halving). qc PASS 30 Nov. | #025 Sushi Roll re-cut `output/2026-11-27/025_sushi_roll_vs_1000_cuts_recut.mp4` |
-| Fri 4 Dec | **#031 Rainbow Layer Cake (v5)** `output/2026-11-29/031_rainbow_cake_1_vs_10000_cuts.mp4`; cover `031_rainbow_cake_1_vs_10000_cuts_cover_halving.jpg` (halving). qc PASS 29 Nov. Moved from 1 Dec (30 Nov notes: the gingerbread took 1 Dec). | #027 Layer Cake re-cut `output/2026-11-27/027_layer_cake_vs_1000_cuts_recut.mp4` |
-| Sat 5 Dec | **#035 Pomegranate (v5)** `output/2026-11-30/035_pomegranate_1_vs_10000_cuts.mp4`; cover `035_pomegranate_1_vs_10000_cuts_cover_halving.jpg` (the halving: seeds in cream wedges). qc PASS 30 Nov. | #021 Banana re-cut `output/2026-11-26/021_banana_vs_1000_cuts_recut.mp4` |
-| Sun 6 Dec | **#036 Candy Cane (v5)** `output/2026-11-30/036_candy_cane_1_vs_10000_cuts.mp4`; cover `036_candy_cane_1_vs_10000_cuts_cover.jpg` (frame 0: the whole striped cane). qc PASS 30 Nov. | #026 Bread Loaf re-cut `output/2026-11-27/026_bread_loaf_vs_1000_cuts_recut.mp4` |
-| Mon 7 Dec | **#037 Golf Ball (v5)** `output/2026-11-30/037_golf_ball_1_vs_10000_cuts.mp4`; cover `037_golf_ball_1_vs_10000_cuts_cover_halving.jpg` (the halving: blue, orange and yellow core rings). qc PASS 30 Nov. | #011 Egg re-cut `output/2026-11-24/011_egg_vs_1000_cuts_recut.mp4` |
-| Tue 8 Dec | **#038 Television (v5), viewer request** (TikTok, usagijuhoonie, under the kiwi): `output/2026-12-01/038_television_1_vs_10000_cuts.mp4`; cover `038_television_1_vs_10000_cuts_cover_halving.jpg` (the halving: both screens still showing static, green board and red, yellow and blue wires inside). qc PASS 1 Dec. | #017 Swiss Cheese re-cut `output/2026-11-26/017_swiss_cheese_vs_1000_cuts_recut.mp4` |
+| Sun 29 Nov | **#028 Rainbow Jawbreaker (v5)** `output/2026-11-28/028_jawbreaker_1_vs_10000_cuts.mp4`; cover `028_jawbreaker_1_vs_10000_cuts_cover_halving.jpg` (halving) | #022 Dragon Fruit re-cut `output/2026-11-26/022_dragon_fruit_vs_1000_cuts_recut_tp.mp4` |
+| Mon 30 Nov | **#029 Jam Donut (v5_cubes)** on **YouTube and Instagram 9am** `output/2026-11-28/029_jam_donut_1_vs_100_cuts.mp4`; cover `029_jam_donut_1_vs_100_cuts_cover_halving.jpg` (halving). **TikTok 4pm: #016 Avocado re-cut** `output/2026-11-25/016_avocado_vs_1000_cuts_recut_tp.mp4` instead of the donut (test: does the old bright look still work on TikTok?). | #023 Coconut re-cut `output/2026-11-26/023_coconut_vs_1000_cuts_recut_tp.mp4` |
+| Tue 1 Dec | **#034 Gingerbread Man (v5)** `output/2026-11-30/034_gingerbread_man_1_vs_10000_cuts.mp4`; cover `034_gingerbread_man_1_vs_10000_cuts_cover.jpg` (frame 0: the whole iced man). qc PASS 30 Nov. **Scheduled by chat Claude (30 Nov): YouTube and Instagram 9am, TikTok 4pm** (TikTok uses the gingerbread, not the green apple). | #019 Peach re-cut `output/2026-11-26/019_peach_vs_1000_cuts_recut_tp.mp4` |
+| Wed 2 Dec | **#032 Chocolate Santa (v5)** `output/2026-11-30/032_chocolate_santa_1_vs_10000_cuts.mp4`; cover `032_chocolate_santa_1_vs_10000_cuts_cover_halving.jpg` (halving). qc PASS 30 Nov. | #016 Avocado re-cut `output/2026-11-25/016_avocado_vs_1000_cuts_recut_tp.mp4` |
+| Thu 3 Dec | **#033 Scotch Egg (v5)** `output/2026-11-30/033_scotch_egg_1_vs_10000_cuts.mp4`; cover `033_scotch_egg_1_vs_10000_cuts_cover_halving.jpg` (halving). qc PASS 30 Nov. | #025 Sushi Roll re-cut `output/2026-11-27/025_sushi_roll_vs_1000_cuts_recut_tp.mp4` |
+| Fri 4 Dec | **#031 Rainbow Layer Cake (v5)** `output/2026-11-29/031_rainbow_cake_1_vs_10000_cuts.mp4`; cover `031_rainbow_cake_1_vs_10000_cuts_cover_halving.jpg` (halving). qc PASS 29 Nov. Moved from 1 Dec (30 Nov notes: the gingerbread took 1 Dec). | #027 Layer Cake re-cut `output/2026-11-27/027_layer_cake_vs_1000_cuts_recut_tp.mp4` |
+| Sat 5 Dec | **#035 Pomegranate (v5)** `output/2026-11-30/035_pomegranate_1_vs_10000_cuts.mp4`; cover `035_pomegranate_1_vs_10000_cuts_cover_halving.jpg` (the halving: seeds in cream wedges). qc PASS 30 Nov. | #021 Banana re-cut `output/2026-11-26/021_banana_vs_1000_cuts_recut_tp.mp4` |
+| Sun 6 Dec | **#036 Candy Cane (v5)** `output/2026-11-30/036_candy_cane_1_vs_10000_cuts.mp4`; cover `036_candy_cane_1_vs_10000_cuts_cover.jpg` (frame 0: the whole striped cane). qc PASS 30 Nov. | #026 Bread Loaf re-cut `output/2026-11-27/026_bread_loaf_vs_1000_cuts_recut_tp.mp4` |
+| Mon 7 Dec | **#037 Golf Ball (v5)** `output/2026-11-30/037_golf_ball_1_vs_10000_cuts.mp4`; cover `037_golf_ball_1_vs_10000_cuts_cover_halving.jpg` (the halving: blue, orange and yellow core rings). qc PASS 30 Nov. | #011 Egg re-cut `output/2026-11-24/011_egg_vs_1000_cuts_recut_tp.mp4` |
+| Tue 8 Dec | **#038 Television (v5), viewer request** (TikTok, usagijuhoonie, under the kiwi): `output/2026-12-01/038_television_1_vs_10000_cuts.mp4`; cover `038_television_1_vs_10000_cuts_cover_halving.jpg` (the halving: both screens still showing static, green board and red, yellow and blue wires inside). qc PASS 1 Dec. | #017 Swiss Cheese re-cut `output/2026-11-26/017_swiss_cheese_vs_1000_cuts_recut_tp.mp4` |
 | Wed 9 Dec | #007 Orange (v4, stays) `output/2026-11-23/007_orange_vs_1000_cuts.mp4` | |
 | Thu 10 Dec | **#030 Amethyst Geode (v5)** `output/2026-11-28/030_geode_1_vs_10000_cuts.mp4`; cover `030_geode_1_vs_10000_cuts_cover_halving.jpg` (halving). Moved from 1 Dec (29 Nov, your call: recognisable foods first). | |
 
@@ -944,20 +944,20 @@ The sound is rebuilt from the re-timed cut log (v4 chops, slice_only on flat cut
 
 | Video | Re-cut | Length |
 | --- | --- | --- |
-| #011 Egg | `output/2026-11-24/011_egg_vs_1000_cuts_recut.mp4` | 61.7 s |
-| #013 Green Apple | `output/2026-11-25/013_green_apple_vs_1000_cuts_recut.mp4` | 61.8 s |
-| #014 Carrot | `output/2026-11-25/014_carrot_vs_1000_cuts_recut.mp4` | 61.8 s |
-| #015 Lemon | `output/2026-11-25/015_lemon_vs_1000_cuts_recut.mp4` | 61.7 s |
-| #016 Avocado | `output/2026-11-25/016_avocado_vs_1000_cuts_recut.mp4` | 61.8 s |
-| #017 Swiss Cheese | `output/2026-11-26/017_swiss_cheese_vs_1000_cuts_recut.mp4` | 61.7 s |
-| #019 Peach | `output/2026-11-26/019_peach_vs_1000_cuts_recut.mp4` | 61.8 s |
-| #020 Butter Block | `output/2026-11-26/020_butter_vs_1000_cuts_recut.mp4` | 61.7 s |
-| #021 Banana | `output/2026-11-26/021_banana_vs_1000_cuts_recut.mp4` | 61.7 s |
-| #022 Dragon Fruit | `output/2026-11-26/022_dragon_fruit_vs_1000_cuts_recut.mp4` | 61.8 s |
-| #023 Coconut | `output/2026-11-26/023_coconut_vs_1000_cuts_recut.mp4` | 61.8 s |
-| #025 Sushi Roll | `output/2026-11-27/025_sushi_roll_vs_1000_cuts_recut.mp4` | 61.7 s |
-| #026 Bread Loaf | `output/2026-11-27/026_bread_loaf_vs_1000_cuts_recut.mp4` | 61.8 s |
-| #027 Layer Cake | `output/2026-11-27/027_layer_cake_vs_1000_cuts_recut.mp4` | 61.7 s |
+| #011 Egg | `output/2026-11-24/011_egg_vs_1000_cuts_recut_tp.mp4` | 61.7 s |
+| #013 Green Apple | `output/2026-11-25/013_green_apple_vs_1000_cuts_recut_tp.mp4` | 61.8 s |
+| #014 Carrot | `output/2026-11-25/014_carrot_vs_1000_cuts_recut_tp.mp4` | 61.8 s |
+| #015 Lemon | `output/2026-11-25/015_lemon_vs_1000_cuts_recut_tp.mp4` | 61.7 s |
+| #016 Avocado | `output/2026-11-25/016_avocado_vs_1000_cuts_recut_tp.mp4` | 61.8 s |
+| #017 Swiss Cheese | `output/2026-11-26/017_swiss_cheese_vs_1000_cuts_recut_tp.mp4` | 61.7 s |
+| #019 Peach | `output/2026-11-26/019_peach_vs_1000_cuts_recut_tp.mp4` | 61.8 s |
+| #020 Butter Block | `output/2026-11-26/020_butter_vs_1000_cuts_recut_tp.mp4` | 61.7 s |
+| #021 Banana | `output/2026-11-26/021_banana_vs_1000_cuts_recut_tp.mp4` | 61.7 s |
+| #022 Dragon Fruit | `output/2026-11-26/022_dragon_fruit_vs_1000_cuts_recut_tp.mp4` | 61.8 s |
+| #023 Coconut | `output/2026-11-26/023_coconut_vs_1000_cuts_recut_tp.mp4` | 61.8 s |
+| #025 Sushi Roll | `output/2026-11-27/025_sushi_roll_vs_1000_cuts_recut_tp.mp4` | 61.7 s |
+| #026 Bread Loaf | `output/2026-11-27/026_bread_loaf_vs_1000_cuts_recut_tp.mp4` | 61.8 s |
+| #027 Layer Cake | `output/2026-11-27/027_layer_cake_vs_1000_cuts_recut_tp.mp4` | 61.7 s |
 
 ## #018 Strawberry, v5 pilot
 
@@ -1266,3 +1266,36 @@ What should we cut next? 👇
 ```
 1 television vs 10,000 cuts 📺🔪 wait for the end. What should we cut next? 👇 #satisfying #oddlysatisfying #asmr #television #satisfyingvideos
 ```
+
+## Short-length test (1 Dec 2026): 15 to 25 s cuts, not in the calendar
+
+Made from the finished mp4s with `scripts/make_short.py` (no re-render), for chat Claude to slot in. Each is qc PASS (`<name>_qc.txt` next to it): 1080 x 1920, 30 fps, -12.5 LUFS, true peak -1.9 to -3.5 dBTP, counters truthful (every join jumps to a later round; CUTS never goes down inside a round), last frame flows into frame 0. Frame-0 covers are `<name>_cover.jpg`.
+
+### 018 Strawberry short (18.1 s)
+
+- Video: `output/shorts/018_strawberry_short20.mp4`; cover `output/shorts/018_strawberry_short20_cover.jpg`.
+- Cut: the halving from frame 0, then the end of the 50 round (CUTS 39 to 50 and the collapse), then the 10K run from CUTS 6,338, the explosion, the mound and the reversed loop back into frame 0.
+
+```
+1 Cut vs 10,000 Cuts: Strawberry 🍓 #shorts #satisfying
+```
+
+### 035 Pomegranate short (18.1 s)
+
+- Video: `output/shorts/035_pomegranate_short20.mp4`; cover `output/shorts/035_pomegranate_short20_cover.jpg`.
+- Cut: the same as the strawberry (halving, 50-round collapse, 10K explosion, mound and loop).
+
+```
+1 Cut vs 10,000 Cuts: Pomegranate 💎 #shorts #satisfying
+```
+
+### 024 Mango short (16.7 s, v4)
+
+- Video: `output/shorts/024_mango_short20.mp4`; cover `output/shorts/024_mango_short20_cover.jpg`.
+- Cut: the first cut lands on frame 2, round 1 to its chunky cubes, then the 250-round collapse (CUTS 164 to 250), then the 1,000 finale (CUTS 663 to 1,000) and the mound. v4 has no built-in loop, so the last 0.5 s dissolves into frame 0 (the old and new counter numbers cross-fade for those 15 frames).
+- **Title note:** mango is a v4 video that ends at 1,000 cuts, so the title says 1,000. The pattern you asked for says 10,000, which would not be true for this one.
+
+```
+1 Cut vs 1,000 Cuts: Mango 🥭 #shorts #satisfying
+```
+

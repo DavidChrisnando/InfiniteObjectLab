@@ -1,5 +1,7 @@
 # 10-day autonomous run: 29 Nov to 8 Dec 2026
 
+**New instructions from chat Claude are in CHAT_NOTES.md: read it before the next job.**
+
 David's brief of 28 Nov 2026, 21:00. Claude follows it.
 
 ## Who does what
