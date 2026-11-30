@@ -29,7 +29,7 @@ Unused re-cuts, in fallback order:
 | Sat 5 Dec | **#035 Pomegranate (v5)** `output/2026-11-30/035_pomegranate_1_vs_10000_cuts.mp4`; cover `035_pomegranate_1_vs_10000_cuts_cover_halving.jpg` (the halving: seeds in cream wedges). qc PASS 30 Nov. | #021 Banana re-cut `output/2026-11-26/021_banana_vs_1000_cuts_recut.mp4` |
 | Sun 6 Dec | **#036 Candy Cane (v5)** `output/2026-11-30/036_candy_cane_1_vs_10000_cuts.mp4`; cover `036_candy_cane_1_vs_10000_cuts_cover.jpg` (frame 0: the whole striped cane). qc PASS 30 Nov. | #026 Bread Loaf re-cut `output/2026-11-27/026_bread_loaf_vs_1000_cuts_recut.mp4` |
 | Mon 7 Dec | **#037 Golf Ball (v5)** `output/2026-11-30/037_golf_ball_1_vs_10000_cuts.mp4`; cover `037_golf_ball_1_vs_10000_cuts_cover_halving.jpg` (the halving: blue, orange and yellow core rings). qc PASS 30 Nov. | #011 Egg re-cut `output/2026-11-24/011_egg_vs_1000_cuts_recut.mp4` |
-| Tue 8 Dec | **#038 Television (v5), viewer request** (TikTok, usagijuhoonie, under the kiwi): `output/2026-11-30/038_television_1_vs_10000_cuts.mp4`. Being made; if it isn't ready, the next unused re-cut goes here | #017 Swiss Cheese re-cut `output/2026-11-26/017_swiss_cheese_vs_1000_cuts_recut.mp4` |
+| Tue 8 Dec | **#038 Television (v5), viewer request** (TikTok, usagijuhoonie, under the kiwi): `output/2026-12-01/038_television_1_vs_10000_cuts.mp4`; cover `038_television_1_vs_10000_cuts_cover_halving.jpg` (the halving: both screens still showing static, green board and red, yellow and blue wires inside). qc PASS 1 Dec. | #017 Swiss Cheese re-cut `output/2026-11-26/017_swiss_cheese_vs_1000_cuts_recut.mp4` |
 | Wed 9 Dec | #007 Orange (v4, stays) `output/2026-11-23/007_orange_vs_1000_cuts.mp4` | |
 | Thu 10 Dec | **#030 Amethyst Geode (v5)** `output/2026-11-28/030_geode_1_vs_10000_cuts.mp4`; cover `030_geode_1_vs_10000_cuts_cover_halving.jpg` (halving). Moved from 1 Dec (29 Nov, your call: recognisable foods first). | |
 
@@ -1244,4 +1244,25 @@ What should we cut next? 👇
 
 ```
 1 golf ball vs 10,000 cuts ⛳🔪 wait for the end. What should we cut next? 👇 #satisfying #oddlysatisfying #asmr #golfball #satisfyingvideos
+```
+
+## #038 Television (v5), viewer request
+
+- Video: `output/2026-12-01/038_television_1_vs_10000_cuts.mp4` (66.1 s, 52 MB, -12.9 LUFS, -2.0 dBTP; finale ≈34.9 billion cubes). qc PASS; v5 checklist PASS (including the 30 Nov sound fix: round 1 is the cut plus a soft thud). Done 1 Dec 2026.
+- Requested by **usagijuhoonie** on TikTok (reply under the kiwi). No requested-by overlay on the video; credit them in a comment or reply if you like: "You asked, we cut it 📺 thanks @usagijuhoonie".
+- **Suggested cover: the halving frame** (both halves still showing static, with the green board and red, yellow and blue wires inside): `output/2026-12-01/038_television_1_vs_10000_cuts_cover_halving.jpg`. The frame-0 cover is also saved: `038_television_1_vs_10000_cuts_cover.jpg`.
+- Own element: a burnt-orange background, and the static that keeps flickering on both halves after the cut, then dies with a flash about 1 s later. The hiss stops with the screen. No particles; the heaps and the mound stay green, red, blue, yellow and cream. The longest stretch without visible change is 1.5 s.
+- Final frames are in `output/previews/038_television/final/`: `full_frame0.jpg`, `full_halving.jpg`, `full_flash.jpg`, `full_screens_dead.jpg`, `full_mid_50heap.jpg`, `full_finale.jpg` and `cover.jpg`.
+- Scheduled: Tue 8 Dec, main post. Not posted.
+
+**Title (TikTok, Instagram, YouTube)**
+
+```
+1 Cut vs 10,000 Cuts: Television 📺
+```
+
+**Caption (TikTok and Instagram)**
+
+```
+1 television vs 10,000 cuts 📺🔪 wait for the end. What should we cut next? 👇 #satisfying #oddlysatisfying #asmr #television #satisfyingvideos
 ```

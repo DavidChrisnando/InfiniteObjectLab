@@ -824,15 +824,20 @@ def check(log, rounds, mp4=None, fps=30, window=None):
 
 
 DELIVERY_LOWPASS_HZ = 15000
+# 1 Dec 2026 (#038 television): its bright plastic/glass crunch made AAC overshoot so much that the
+# 15 kHz cut needed a 3.6 dB peak trim, which dropped the mp4 to -14.6 LUFS (qc FAIL). A 12 kHz
+# high-cut with a 1.5 dB trim gave -12.9 LUFS / -2.0 dBTP. So after 15 kHz alone, 12 kHz is tried
+# alone, and any extra peak trim is searched at 12 kHz (phone speakers barely play above 12 kHz).
+DELIVERY_LOWPASS_FALLBACK_HZ = 12000
 
 
-def _trim_filter(t):
+def _trim_filter(t, lowpass_hz=DELIVERY_LOWPASS_HZ):
     """The delivery audio filter (28 Nov 2026, donut preview). AAC's peak overshoot comes from the
     sharp high-frequency clicks of the chops: a 15 kHz high-cut (above what phone speakers play)
     took the donut mp4 from +1.1 to -1.2 dBTP with no loss of loudness, where a 2 dB volume trim
     cost 2 LU and fell under -14 LUFS. t > 0 also limits only the peaks t dB harder (a brick-wall
     limiter at -1.5 - t dBFS, no auto gain) when the high-cut alone is not enough."""
-    f = f"aformat=sample_fmts=fltp,lowpass=f={DELIVERY_LOWPASS_HZ}:p=2"
+    f = f"aformat=sample_fmts=fltp,lowpass=f={lowpass_hz}:p=2"
     if t > 0:
         lim = 10 ** ((CEILING_DBTP - t) / 20)
         f = f"aresample=192000,alimiter=limit={lim:.4f}:attack=0.5:release=40:level=0,aresample=48000," + f
@@ -853,13 +858,16 @@ def fit_delivered(mp4, wav, aim=DELIVERY_DBTP - 0.2, tries=6):
         return 0.0
     tmp = mp4 + ".trim.mp4"
 
-    def enc(t):
+    def enc(t, lp=DELIVERY_LOWPASS_FALLBACK_HZ):
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", mp4, "-i", wav, "-map", "0:v:0", "-map", "1:a:0",
-                        "-c:v", "copy", "-af", _trim_filter(t), "-c:a", "aac", "-b:a", "256k",
+                        "-c:v", "copy", "-af", _trim_filter(t, lp), "-c:a", "aac", "-b:a", "256k",
                         "-ar", "48000", "-ac", "2", "-shortest", "-movflags", "+faststart", tmp], check=True)
         return measure_file(tmp)["true_peak"]
 
-    if enc(0.0) <= aim:                           # the high-cut alone
+    if enc(0.0, DELIVERY_LOWPASS_HZ) <= aim:      # the 15 kHz high-cut alone
+        shutil.move(tmp, mp4)
+        return 0.0
+    if enc(0.0) <= aim:                           # the 12 kHz high-cut alone
         shutil.move(tmp, mp4)
         return 0.0
     lo, hi, best = 0.0, None, None               # lo: a trim that is too small; hi: one that passes

@@ -3,11 +3,11 @@
 Current phase: **Phase 1: Template and slicing prototype** (started 20 Nov 2026).
 Gate: one full video (72 to 75 s, six rounds) passes every check and I would post it.
 
-## Now (30 Nov 2026, 21:30): 10-day autonomous run (SCHEDULE.md)
+## Now (1 Dec 2026, 08:30): 10-day autonomous run (SCHEDULE.md)
 
 - **The whole production queue is done.** #032 chocolate Santa, #033 scotch egg, #034 gingerbread man, #035 pomegranate, #036 candy cane and #037 golf ball are all v5, qc PASS, in `output/2026-11-30/`, and slotted in POSTING.md for 2 to 7 Dec. Nothing was posted (chat Claude posts).
 - New shape families: cookie-cutter outlines (`scripts/silhouette.py`: gingerbread, candy cane) and a pomegranate fruit kind.
-- **#038 Television (viewer request, posts Tue 8 Dec): in previews.** A new "television" shape (`objects._television`: superellipse body, curved screen, knobs, rabbit ears), live static on the screen that dies with a flash 1 s after the halving (`materials.add_screen`), a filled inside (board, smoky glass tube, coil, speakers, wire bundles), static hiss and a plastic-glass crunch made from library takes (no ElevenLabs). Full render tonight after preview round 2.
+- **#038 Television (viewer request, posts Tue 8 Dec): done 1 Dec, qc PASS.** `output/2026-12-01/038_television_1_vs_10000_cuts.mp4` (-12.9 LUFS, -2.0 dBTP), halving cover. A new "television" shape (`objects._television`), live static that dies with a flash 1 s after the halving (`materials.add_screen`), a filled inside, static hiss and a plastic-glass crunch from library takes (no ElevenLabs). The render's qc failed only on mp4 loudness (-14.6 LUFS): fixed by re-encoding the audio with a 12 kHz high-cut, now a fallback in `audio_mix.fit_delivered` (ERRORS.md 1 Dec).
 - Calendar 30 Nov: gingerbread on Tue 1 Dec, rainbow cake on Fri 4 Dec, television on Tue 8 Dec. Sound fix in (round 1 = cut + thud; drops under the chops).
 - **Next (old note):** Tue 8 Dec is open. A viewer request from REQUESTS.md (empty on 30 Nov), otherwise the next re-cut. Nightly report: `output/NIGHTLY.md`.
 

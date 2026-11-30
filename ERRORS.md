@@ -147,3 +147,10 @@ Problems we hit and how we fixed them. Newest at the bottom.
 - v3c pushes the dough above the jam out past its edge, and is kept. v3d also pushed out the dough beside the jam: the jam spread and the dough fell back over it, so it was reverted.
 - Side by side: `output/previews/029_jam_donut_v5_cubes/finale_compare_50heap_v3c_v3d.png`.
 - Full render not started: the brief asked for "at least as good as the 50 heap".
+
+## 1 Dec 2026: #038 television full render failed the mp4 loudness check (fixed)
+
+- **What happened:** the mix was right before encoding (-15.1 LUFS), but the TV's bright plastic-and-glass crunch made AAC overshoot. `fit_delivered` needed a 3.6 dB peak trim on top of the 15 kHz high-cut, which left the mp4 at -14.6 LUFS (needs -14 to -11). Everything else passed.
+- **Fix (try 1):** re-encoded only the audio from the saved soundtrack (picture copied): a 12 kHz high-cut plus a 1.5 dB peak trim gave -12.9 LUFS and -2.0 dBTP. Full qc re-run on the new mp4 (`qc_remix.py`): PASS; v5 checklist PASS.
+- **Template:** `audio_mix.fit_delivered` now tries the 15 kHz cut alone, then 12 kHz alone, and searches any extra trim at 12 kHz. Phone speakers barely play above 12 kHz.
+
