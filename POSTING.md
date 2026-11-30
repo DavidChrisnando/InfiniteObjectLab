@@ -25,7 +25,7 @@ Unused re-cuts, in fallback order:
 | Tue 1 Dec | **#031 Rainbow Layer Cake (v5)** `output/2026-11-29/031_rainbow_cake_1_vs_10000_cuts.mp4`; cover `031_rainbow_cake_1_vs_10000_cuts_cover_halving.jpg` (halving). qc PASS 29 Nov. | #019 Peach re-cut `output/2026-11-26/019_peach_vs_1000_cuts_recut.mp4` |
 | Wed 2 Dec | **#032 Chocolate Santa (v5)** `output/2026-11-30/032_chocolate_santa_1_vs_10000_cuts.mp4`; cover `032_chocolate_santa_1_vs_10000_cuts_cover_halving.jpg` (halving). qc PASS 30 Nov. | #016 Avocado re-cut `output/2026-11-25/016_avocado_vs_1000_cuts_recut.mp4` |
 | Thu 3 Dec | **#033 Scotch Egg (v5)** `output/2026-11-30/033_scotch_egg_1_vs_10000_cuts.mp4`; cover `033_scotch_egg_1_vs_10000_cuts_cover_halving.jpg` (halving). qc PASS 30 Nov. | #025 Sushi Roll re-cut `output/2026-11-27/025_sushi_roll_vs_1000_cuts_recut.mp4` |
-| Fri 4 Dec | #034 Gingerbread Man (v5): to make | #027 Layer Cake re-cut `output/2026-11-27/027_layer_cake_vs_1000_cuts_recut.mp4` |
+| Fri 4 Dec | **#034 Gingerbread Man (v5)** `output/2026-11-30/034_gingerbread_man_1_vs_10000_cuts.mp4`; cover `034_gingerbread_man_1_vs_10000_cuts_cover.jpg` (frame 0: the whole iced man). qc PASS 30 Nov. | #027 Layer Cake re-cut `output/2026-11-27/027_layer_cake_vs_1000_cuts_recut.mp4` |
 | Sat 5 Dec | #035 Pomegranate (v5): to make | #021 Banana re-cut `output/2026-11-26/021_banana_vs_1000_cuts_recut.mp4` |
 | Sun 6 Dec | #036 Candy Cane (v5): to make | #026 Bread Loaf re-cut `output/2026-11-27/026_bread_loaf_vs_1000_cuts_recut.mp4` |
 | Mon 7 Dec | #037 Golf Ball (v5): to make | #011 Egg re-cut `output/2026-11-24/011_egg_vs_1000_cuts_recut.mp4` |
@@ -1163,4 +1163,24 @@ What should we cut next? 👇
 
 ```
 1 scotch egg vs 10,000 cuts 🥚🔪 wait for the end. What should we cut next? 👇 #satisfying #oddlysatisfying #asmr #scotchegg #satisfyingvideos
+```
+
+## #034 Gingerbread Man (v5)
+
+- Video: `output/2026-11-30/034_gingerbread_man_1_vs_10000_cuts.mp4` (66.1 s, 59 MB, -12.2 LUFS, -1.2 dBTP). qc PASS; v5 checklist PASS. Done 30 Nov 2026, 12:14. Finale ≈6.2 billion cubes.
+- **Suggested cover: frame 0** (the whole iced gingerbread man; it reads better than the halving here): `output/2026-11-30/034_gingerbread_man_1_vs_10000_cuts_cover.jpg`.
+- Own element: a deep cranberry background tone. First cookie-cutter shape. The 50 and 250 heaps keep the man's outline, icing and buttons; the finale is speckled brown, white, red and green. Crumbs particles; the longest stretch without visible change is 1.5 s.
+- Final frames are in `output/previews/034_gingerbread_man_v5/final/`: `full_frame0.jpg`, `full_halving.jpg`, `full_mid_50heap.jpg`, `full_finale.jpg` and `cover.jpg`.
+- Scheduled: Fri 4 Dec, main post. Not posted.
+
+**Title (TikTok, Instagram, YouTube)**
+
+```
+1 Cut vs 10,000 Cuts: Gingerbread Man 🍪
+```
+
+**Caption (TikTok and Instagram)**
+
+```
+1 gingerbread man vs 10,000 cuts 🍪🔪 wait for the end. What should we cut next? 👇 #satisfying #oddlysatisfying #asmr #gingerbreadman #satisfyingvideos
 ```

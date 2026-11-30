@@ -110,3 +110,4 @@ Nothing.
 - 2026-11-29 23:42: still on battery (69%); Santa late preview stills started on battery, auto-stop at 30%.
 - 2026-11-29 23:56: Santa late stills done on battery (65%); full render waits for the charger.
 - 2026-11-30 05:24: back on AC power; 032 Santa full render started.
+- 2026-11-30 12:01: on battery (the charger was unplugged) during the last 13 minutes of the 034 gingerbread render. It finished on battery at 12:14 at 100% charge; qc PASS. No new full render starts until AC is back.
