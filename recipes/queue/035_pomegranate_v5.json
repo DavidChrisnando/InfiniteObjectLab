@@ -130,11 +130,11 @@
   "camera": {
     "yaw_deg": 12,
     "elevation_deg": 45,
-    "width_cm": 12.5,
+    "width_cm": 15.0,
     "aim_z_cm": 3.0,
     "aim_x_cm": 0.0,
     "pull_back": {
-      "to_width_cm": 19.5,
+      "to_width_cm": 22.0,
       "frames": [
         28,
         100
@@ -151,9 +151,9 @@
     "_about": "pomegranate: crimson skin, cream pith, jewel-red arils",
     "outer": {
       "color": [
-        0.4,
-        0.03,
-        0.035
+        0.26,
+        0.012,
+        0.02
       ],
       "roughness": 0.45,
       "metallic": 0.0,
@@ -201,14 +201,14 @@
             0.05
           ],
           "half": [
-            0.02,
-            0.015,
-            0.02
+            0.014,
+            0.012,
+            0.014
           ],
           "color": [
-            0.58,
-            0.2,
-            0.08
+            0.38,
+            0.07,
+            0.035
           ],
           "soft": 0.9,
           "wobble": 0.15
@@ -219,18 +219,18 @@
       "layers": [
         {
           "color": [
-            0.4,
-            0.03,
-            0.035
+            0.26,
+            0.012,
+            0.02
           ],
           "until": 0.985,
           "_name": "skin"
         },
         {
           "color": [
-            0.93,
-            0.84,
-            0.62
+            0.85,
+            0.7,
+            0.45
           ],
           "_name": "pith"
         }
@@ -243,9 +243,9 @@
       "segments": {
         "count": 6,
         "membrane": [
-          0.93,
-          0.84,
-          0.62
+          0.85,
+          0.7,
+          0.45
         ],
         "membrane_w": 0.03,
         "core": 0.12,
@@ -253,40 +253,40 @@
         "vesicle_mm": 1.0,
         "vesicle_light": 0.0,
         "seeds": {
-          "mm": 3.6,
-          "size": 0.42,
-          "share": 0.97,
+          "mm": 3.2,
+          "size": 0.62,
+          "share": 1.0,
           "color": [
-            0.55,
-            0.005,
-            0.03
+            0.42,
+            0.0,
+            0.02
           ],
-          "from": 0.1,
-          "to": 0.88
+          "from": 0.08,
+          "to": 0.9
         }
       },
       "_about": "thin red skin over cream pith; 6 cream membranes split the inside; packed jewel-red arils"
     },
     "powder_colors": [
       [
-        0.55,
-        0.005,
-        0.03
+        0.42,
+        0.0,
+        0.02
       ],
       [
-        0.93,
-        0.84,
-        0.62
+        0.85,
+        0.7,
+        0.45
       ],
       [
-        0.4,
-        0.03,
-        0.035
+        0.26,
+        0.012,
+        0.02
       ],
       [
-        0.75,
-        0.05,
-        0.08
+        0.6,
+        0.02,
+        0.05
       ]
     ],
     "powder_look": {
@@ -309,14 +309,14 @@
   "flecks": {
     "colors": [
       [
-        0.55,
-        0.005,
-        0.03
+        0.42,
+        0.0,
+        0.02
       ],
       [
-        0.75,
-        0.05,
-        0.08
+        0.6,
+        0.02,
+        0.05
       ]
     ],
     "juice": [
@@ -336,5 +336,6 @@
     "fibre_stretch": 0.8,
     "grey_fibres": true
   },
-  "particles": "juice"
+  "particles": "juice",
+  "_preview_note": "v2 30 Nov: deeper crimson skin, smaller blush; packed jewel arils on cream pith; wider framing"
 }
