@@ -26,9 +26,9 @@ Unused re-cuts, in fallback order:
 | Wed 2 Dec | **#032 Chocolate Santa (v5)** `output/2026-11-30/032_chocolate_santa_1_vs_10000_cuts.mp4`; cover `032_chocolate_santa_1_vs_10000_cuts_cover_halving.jpg` (halving). qc PASS 30 Nov. | #016 Avocado re-cut `output/2026-11-25/016_avocado_vs_1000_cuts_recut.mp4` |
 | Thu 3 Dec | **#033 Scotch Egg (v5)** `output/2026-11-30/033_scotch_egg_1_vs_10000_cuts.mp4`; cover `033_scotch_egg_1_vs_10000_cuts_cover_halving.jpg` (halving). qc PASS 30 Nov. | #025 Sushi Roll re-cut `output/2026-11-27/025_sushi_roll_vs_1000_cuts_recut.mp4` |
 | Fri 4 Dec | **#034 Gingerbread Man (v5)** `output/2026-11-30/034_gingerbread_man_1_vs_10000_cuts.mp4`; cover `034_gingerbread_man_1_vs_10000_cuts_cover.jpg` (frame 0: the whole iced man). qc PASS 30 Nov. | #027 Layer Cake re-cut `output/2026-11-27/027_layer_cake_vs_1000_cuts_recut.mp4` |
-| Sat 5 Dec | #035 Pomegranate (v5): to make | #021 Banana re-cut `output/2026-11-26/021_banana_vs_1000_cuts_recut.mp4` |
-| Sun 6 Dec | #036 Candy Cane (v5): to make | #026 Bread Loaf re-cut `output/2026-11-27/026_bread_loaf_vs_1000_cuts_recut.mp4` |
-| Mon 7 Dec | #037 Golf Ball (v5): to make | #011 Egg re-cut `output/2026-11-24/011_egg_vs_1000_cuts_recut.mp4` |
+| Sat 5 Dec | **#035 Pomegranate (v5)** `output/2026-11-30/035_pomegranate_1_vs_10000_cuts.mp4`; cover `035_pomegranate_1_vs_10000_cuts_cover_halving.jpg` (the halving: seeds in cream wedges). qc PASS 30 Nov. | #021 Banana re-cut `output/2026-11-26/021_banana_vs_1000_cuts_recut.mp4` |
+| Sun 6 Dec | **#036 Candy Cane (v5)** `output/2026-11-30/036_candy_cane_1_vs_10000_cuts.mp4`; cover `036_candy_cane_1_vs_10000_cuts_cover.jpg` (frame 0: the whole striped cane). qc PASS 30 Nov. | #026 Bread Loaf re-cut `output/2026-11-27/026_bread_loaf_vs_1000_cuts_recut.mp4` |
+| Mon 7 Dec | **#037 Golf Ball (v5)** `output/2026-11-30/037_golf_ball_1_vs_10000_cuts.mp4`; cover `037_golf_ball_1_vs_10000_cuts_cover_halving.jpg` (the halving: blue, orange and yellow core rings). qc PASS 30 Nov. | #011 Egg re-cut `output/2026-11-24/011_egg_vs_1000_cuts_recut.mp4` |
 | Tue 8 Dec | Open: a REQUESTS.md object if one is ready, otherwise the next unused re-cut | #017 Swiss Cheese re-cut `output/2026-11-26/017_swiss_cheese_vs_1000_cuts_recut.mp4` |
 | Wed 9 Dec | #007 Orange (v4, stays) `output/2026-11-23/007_orange_vs_1000_cuts.mp4` | |
 | Thu 10 Dec | **#030 Amethyst Geode (v5)** `output/2026-11-28/030_geode_1_vs_10000_cuts.mp4`; cover `030_geode_1_vs_10000_cuts_cover_halving.jpg` (halving). Moved from 1 Dec (29 Nov, your call: recognisable foods first). | |
@@ -1183,4 +1183,65 @@ What should we cut next? 👇
 
 ```
 1 gingerbread man vs 10,000 cuts 🍪🔪 wait for the end. What should we cut next? 👇 #satisfying #oddlysatisfying #asmr #gingerbreadman #satisfyingvideos
+```
+
+## #035 Pomegranate (v5)
+
+- Video: `output/2026-11-30/035_pomegranate_1_vs_10000_cuts.mp4` (66.0 s, 63 MB, -12.9 LUFS, -1.3 dBTP; finale ≈19.4 billion cubes). qc PASS; v5 checklist PASS. Done 30 Nov 2026.
+- **Suggested cover: the halving frame** (jewel-red seeds in cream wedges): `output/2026-11-30/035_pomegranate_1_vs_10000_cuts_cover_halving.jpg`. The frame-0 cover is also saved: `035_pomegranate_1_vs_10000_cuts_cover.jpg`.
+- Own element: a dark teal background tone. Juice particles; the heaps stay red and cream. The longest stretch without visible change is 1.5 s.
+- Final frames are in `output/previews/035_pomegranate_v5/final/`: `full_frame0.jpg`, `full_halving.jpg`, `full_mid_50heap.jpg`, `full_finale.jpg` and `cover.jpg`.
+- Scheduled: Sat 5 Dec, main post. Not posted.
+- There is no pomegranate emoji, so the title uses 💎 for the jewel seeds. Swap it if you prefer.
+
+**Title (TikTok, Instagram, YouTube)**
+
+```
+1 Cut vs 10,000 Cuts: Pomegranate 💎
+```
+
+**Caption (TikTok and Instagram)**
+
+```
+1 pomegranate vs 10,000 cuts 💎🔪 wait for the end. What should we cut next? 👇 #satisfying #oddlysatisfying #asmr #pomegranate #satisfyingvideos
+```
+
+## #036 Candy Cane (v5)
+
+- Video: `output/2026-11-30/036_candy_cane_1_vs_10000_cuts.mp4` (66.1 s, 54 MB, -12.2 LUFS, -1.2 dBTP; finale ≈5.4 billion cubes). qc PASS; v5 checklist PASS. Done 30 Nov 2026.
+- **Suggested cover: frame 0** (the whole striped cane; it reads better than the halving): `output/2026-11-30/036_candy_cane_1_vs_10000_cuts_cover.jpg`.
+- Own element: a deep plum background tone. Second cookie-cutter shape; stripes run through the whole candy, and the 50 heap keeps the J outline. The longest stretch without visible change is 1.5 s.
+- Final frames are in `output/previews/036_candy_cane_v5/final/`: `full_frame0.jpg`, `full_halving.jpg`, `full_mid_50heap.jpg`, `full_finale.jpg` and `cover.jpg`.
+- Scheduled: Sun 6 Dec, main post. Not posted.
+
+**Title (TikTok, Instagram, YouTube)**
+
+```
+1 Cut vs 10,000 Cuts: Candy Cane 🍬
+```
+
+**Caption (TikTok and Instagram)**
+
+```
+1 candy cane vs 10,000 cuts 🍬🔪 wait for the end. What should we cut next? 👇 #satisfying #oddlysatisfying #asmr #candycane #satisfyingvideos
+```
+
+## #037 Golf Ball (v5)
+
+- Video: `output/2026-11-30/037_golf_ball_1_vs_10000_cuts.mp4` (66.1 s, 64 MB, -12.3 LUFS, -1.4 dBTP; finale ≈19.4 billion cubes). qc PASS; v5 checklist PASS. Done 30 Nov 2026.
+- **Suggested cover: the halving frame** (blue, orange and yellow core rings): `output/2026-11-30/037_golf_ball_1_vs_10000_cuts_cover_halving.jpg`. The frame-0 cover is also saved: `037_golf_ball_1_vs_10000_cuts_cover.jpg`.
+- Own element: an olive fairway-green background and board tone. No particles; the heaps stay blue, orange, yellow and white. The longest stretch without visible change is 1.5 s.
+- Final frames are in `output/previews/037_golf_ball_v5/final/`: `full_frame0.jpg`, `full_halving.jpg`, `full_mid_50heap.jpg`, `full_finale.jpg` and `cover.jpg`.
+- Scheduled: Mon 7 Dec, main post. Not posted.
+
+**Title (TikTok, Instagram, YouTube)**
+
+```
+1 Cut vs 10,000 Cuts: Golf Ball ⛳
+```
+
+**Caption (TikTok and Instagram)**
+
+```
+1 golf ball vs 10,000 cuts ⛳🔪 wait for the end. What should we cut next? 👇 #satisfying #oddlysatisfying #asmr #golfball #satisfyingvideos
 ```
