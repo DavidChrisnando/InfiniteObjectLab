@@ -122,11 +122,11 @@
   "camera": {
     "yaw_deg": 12,
     "elevation_deg": 55,
-    "width_cm": 11.0,
+    "width_cm": 12.5,
     "aim_z_cm": 0.6,
     "aim_x_cm": 0.0,
     "pull_back": {
-      "to_width_cm": 18.0,
+      "to_width_cm": 19.5,
       "frames": [
         28,
         100
@@ -290,5 +290,5 @@
     "grey_fibres": true
   },
   "particles": "none",
-  "_preview_note": "v1 30 Nov passed frame 0 and the halving; framing tightened (12.5 -> 11 cm)"
+  "_preview_note": "v1 30 Nov passed frame 0 and the halving; 11 cm framing put the knife out of frame in the 250 round, so back to the gingerbread's 12.5 / 19.5 cm"
 }
