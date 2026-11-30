@@ -116,6 +116,10 @@ Each video has at least one element of its own (board surface, knife style or ba
    - Captions end with "What should we cut next? 👇"
 3. **Decision rule:** a variant becomes the default when it reaches 70%+ stayed-to-watch **and** 60%+ average viewed on 2 of its 3 videos.
 
+## Ideas backlog (not scheduled; don't render without a go-ahead)
+
+- **Infinite chocolate glitch** (TikTok comment, added 30 Nov 2026).
+
 ## Standing rules
 
 - Don't start a third v5 object until the strawberry analytics are reviewed (your note, 28 Nov 2026).

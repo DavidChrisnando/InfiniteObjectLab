@@ -233,3 +233,9 @@ New grain options: randomness, seed_from, seed_sharp, seed_raise. The full rende
   - Unchanged: the reverse whoosh into the loop seam (it plays after the chops end).
 - **Checks:** v5 checklist item 9d reads the audio log. Round 1 must be only the thud, and the collapses, rattle and sand must sit at least 3 dB under the chops.
 - **Tested:** the golf ball and candy cane were re-mixed into `output/tests/sound_fix_30nov/` (the finished mp4s are untouched). Both read −1.8 and −1.5 dBTP and −13.5 and −12.9 LUFS on the encoded mp4, and the checklist passes.
+
+## 30 Nov 2026: frame 0 must be instantly recognisable (chat Claude's notes)
+- Plain shapes underperform: the white cake and the blue jawbreaker read as "a shape", not a thing, at frame 0, and viewers swipe.
+- **Rule:** every new object must be instantly recognisable at phone size on frame 0 (a gingerbread man, a candy cane, a TV), with its own colours and details showing.
+- Calendar: the gingerbread man moved to Tue 1 Dec (scheduled on all three platforms; TikTok uses it, not the green apple), and the #031 rainbow cake moved to Fri 4 Dec.
+- Viewer request: #038 television (TikTok, usagijuhoonie) takes the open Tue 8 Dec slot.

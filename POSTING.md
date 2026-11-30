@@ -22,14 +22,14 @@ Unused re-cuts, in fallback order:
 | --- | --- | --- |
 | Sun 29 Nov | **#028 Rainbow Jawbreaker (v5)** `output/2026-11-28/028_jawbreaker_1_vs_10000_cuts.mp4`; cover `028_jawbreaker_1_vs_10000_cuts_cover_halving.jpg` (halving) | #022 Dragon Fruit re-cut `output/2026-11-26/022_dragon_fruit_vs_1000_cuts_recut.mp4` |
 | Mon 30 Nov | **#029 Jam Donut (v5_cubes)** on **YouTube and Instagram 9am** `output/2026-11-28/029_jam_donut_1_vs_100_cuts.mp4`; cover `029_jam_donut_1_vs_100_cuts_cover_halving.jpg` (halving). **TikTok 4pm: #016 Avocado re-cut** `output/2026-11-25/016_avocado_vs_1000_cuts_recut.mp4` instead of the donut (test: does the old bright look still work on TikTok?). | #023 Coconut re-cut `output/2026-11-26/023_coconut_vs_1000_cuts_recut.mp4` |
-| Tue 1 Dec | **#031 Rainbow Layer Cake (v5)** `output/2026-11-29/031_rainbow_cake_1_vs_10000_cuts.mp4`; cover `031_rainbow_cake_1_vs_10000_cuts_cover_halving.jpg` (halving). qc PASS 29 Nov. | #019 Peach re-cut `output/2026-11-26/019_peach_vs_1000_cuts_recut.mp4` |
+| Tue 1 Dec | **#034 Gingerbread Man (v5)** `output/2026-11-30/034_gingerbread_man_1_vs_10000_cuts.mp4`; cover `034_gingerbread_man_1_vs_10000_cuts_cover.jpg` (frame 0: the whole iced man). qc PASS 30 Nov. **Scheduled by chat Claude (30 Nov): YouTube and Instagram 9am, TikTok 4pm** (TikTok uses the gingerbread, not the green apple). | #019 Peach re-cut `output/2026-11-26/019_peach_vs_1000_cuts_recut.mp4` |
 | Wed 2 Dec | **#032 Chocolate Santa (v5)** `output/2026-11-30/032_chocolate_santa_1_vs_10000_cuts.mp4`; cover `032_chocolate_santa_1_vs_10000_cuts_cover_halving.jpg` (halving). qc PASS 30 Nov. | #016 Avocado re-cut `output/2026-11-25/016_avocado_vs_1000_cuts_recut.mp4` |
 | Thu 3 Dec | **#033 Scotch Egg (v5)** `output/2026-11-30/033_scotch_egg_1_vs_10000_cuts.mp4`; cover `033_scotch_egg_1_vs_10000_cuts_cover_halving.jpg` (halving). qc PASS 30 Nov. | #025 Sushi Roll re-cut `output/2026-11-27/025_sushi_roll_vs_1000_cuts_recut.mp4` |
-| Fri 4 Dec | **#034 Gingerbread Man (v5)** `output/2026-11-30/034_gingerbread_man_1_vs_10000_cuts.mp4`; cover `034_gingerbread_man_1_vs_10000_cuts_cover.jpg` (frame 0: the whole iced man). qc PASS 30 Nov. | #027 Layer Cake re-cut `output/2026-11-27/027_layer_cake_vs_1000_cuts_recut.mp4` |
+| Fri 4 Dec | **#031 Rainbow Layer Cake (v5)** `output/2026-11-29/031_rainbow_cake_1_vs_10000_cuts.mp4`; cover `031_rainbow_cake_1_vs_10000_cuts_cover_halving.jpg` (halving). qc PASS 29 Nov. Moved from 1 Dec (30 Nov notes: the gingerbread took 1 Dec). | #027 Layer Cake re-cut `output/2026-11-27/027_layer_cake_vs_1000_cuts_recut.mp4` |
 | Sat 5 Dec | **#035 Pomegranate (v5)** `output/2026-11-30/035_pomegranate_1_vs_10000_cuts.mp4`; cover `035_pomegranate_1_vs_10000_cuts_cover_halving.jpg` (the halving: seeds in cream wedges). qc PASS 30 Nov. | #021 Banana re-cut `output/2026-11-26/021_banana_vs_1000_cuts_recut.mp4` |
 | Sun 6 Dec | **#036 Candy Cane (v5)** `output/2026-11-30/036_candy_cane_1_vs_10000_cuts.mp4`; cover `036_candy_cane_1_vs_10000_cuts_cover.jpg` (frame 0: the whole striped cane). qc PASS 30 Nov. | #026 Bread Loaf re-cut `output/2026-11-27/026_bread_loaf_vs_1000_cuts_recut.mp4` |
 | Mon 7 Dec | **#037 Golf Ball (v5)** `output/2026-11-30/037_golf_ball_1_vs_10000_cuts.mp4`; cover `037_golf_ball_1_vs_10000_cuts_cover_halving.jpg` (the halving: blue, orange and yellow core rings). qc PASS 30 Nov. | #011 Egg re-cut `output/2026-11-24/011_egg_vs_1000_cuts_recut.mp4` |
-| Tue 8 Dec | Open: a REQUESTS.md object if one is ready, otherwise the next unused re-cut | #017 Swiss Cheese re-cut `output/2026-11-26/017_swiss_cheese_vs_1000_cuts_recut.mp4` |
+| Tue 8 Dec | **#038 Television (v5), viewer request** (TikTok, usagijuhoonie, under the kiwi): `output/2026-11-30/038_television_1_vs_10000_cuts.mp4`. Being made; if it isn't ready, the next unused re-cut goes here | #017 Swiss Cheese re-cut `output/2026-11-26/017_swiss_cheese_vs_1000_cuts_recut.mp4` |
 | Wed 9 Dec | #007 Orange (v4, stays) `output/2026-11-23/007_orange_vs_1000_cuts.mp4` | |
 | Thu 10 Dec | **#030 Amethyst Geode (v5)** `output/2026-11-28/030_geode_1_vs_10000_cuts.mp4`; cover `030_geode_1_vs_10000_cuts_cover_halving.jpg` (halving). Moved from 1 Dec (29 Nov, your call: recognisable foods first). | |
 
@@ -1091,7 +1091,7 @@ What should we cut next? 👇
 - **Suggested cover: the halving frame** (the rainbow layers inside the white frosting): `output/2026-11-29/031_rainbow_cake_1_vs_10000_cuts_cover_halving.jpg`. The frame-0 cover is also saved: `031_rainbow_cake_1_vs_10000_cuts_cover.jpg`.
 - Own element: a blush-pink background tone.
 - Final frames are in `output/previews/031_rainbow_cake_v5/final/`: `full_frame0.jpg`, `full_halving.jpg`, `full_mid_50heap.jpg`, `full_finale.jpg` and `cover.jpg`.
-- Scheduled: Tue 1 Dec, main post. Not posted.
+- Scheduled: Fri 4 Dec, main post (moved from Tue 1 Dec on 30 Nov: the gingerbread took 1 Dec). Not posted.
 
 **Title (TikTok, Instagram, YouTube)**
 
@@ -1171,7 +1171,7 @@ What should we cut next? 👇
 - **Suggested cover: frame 0** (the whole iced gingerbread man; it reads better than the halving here): `output/2026-11-30/034_gingerbread_man_1_vs_10000_cuts_cover.jpg`.
 - Own element: a deep cranberry background tone. First cookie-cutter shape. The 50 and 250 heaps keep the man's outline, icing and buttons; the finale is speckled brown, white, red and green. Crumbs particles; the longest stretch without visible change is 1.5 s.
 - Final frames are in `output/previews/034_gingerbread_man_v5/final/`: `full_frame0.jpg`, `full_halving.jpg`, `full_mid_50heap.jpg`, `full_finale.jpg` and `cover.jpg`.
-- Scheduled: Fri 4 Dec, main post. Not posted.
+- Scheduled: Tue 1 Dec (moved from Fri 4 Dec, 30 Nov notes). Chat Claude has scheduled it: YouTube and Instagram 9am, TikTok 4pm.
 
 **Title (TikTok, Instagram, YouTube)**
 

@@ -69,14 +69,14 @@ Keep the calendar updated with exact file paths, titles, captions and cover choi
 | --- | --- | --- |
 | 29 Nov | jawbreaker | 022 dragon fruit re-cut |
 | 30 Nov | jam donut (YouTube and Instagram); TikTok: 016 avocado re-cut | 023 coconut re-cut |
-| 1 Dec | rainbow cake if it passes qc on 29 Nov, else the next re-cut | 019 peach re-cut |
+| 1 Dec | gingerbread man (moved from 4 Dec, 30 Nov; TikTok too) | 019 peach re-cut |
 | 2 Dec | chocolate Santa | 016 avocado re-cut |
 | 3 Dec | scotch egg | 025 sushi re-cut |
-| 4 Dec | gingerbread man | 027 layer cake re-cut |
+| 4 Dec | rainbow cake (moved from 1 Dec, 30 Nov) | 027 layer cake re-cut |
 | 5 Dec | pomegranate | 021 banana re-cut |
 | 6 Dec | candy cane | 026 bread re-cut |
 | 7 Dec | golf ball | 011 egg re-cut |
-| 8 Dec | open: a viewer request, or the next re-cut | 017 swiss cheese re-cut |
+| 8 Dec | #038 television (viewer request, 30 Nov) | 017 swiss cheese re-cut |
 | 10 Dec | geode | |
 
 9 Dec orange stays.

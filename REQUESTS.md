@@ -6,3 +6,4 @@ One line each: the object, who asked (optional), and the date added.
 
 | Object | Asked by | Added | Status |
 | --- | --- | --- | --- |
+| Television (#038, posts Tue 8 Dec) | usagijuhoonie (TikTok, reply under the kiwi) | 30 Nov 2026 | in production |
