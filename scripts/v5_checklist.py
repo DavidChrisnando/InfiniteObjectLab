@@ -57,6 +57,13 @@ def main():
         add("3a. particles field (juice / crumbs / none)", ok,
             f"particles {pm!r}" + (", juice colour " + str((r.get('flecks') or {}).get('juice')) if pm == "juice" else "")
             + " (juicy = juice, soft or crumbly food = crumbs, hard or solid = none)")
+    # 1 Dec 2026 (chat Claude's notes): from #039 the cut lines open and show the inside colour, so
+    # the 50 and 10K rounds never go more than about 6 s without visible change
+    if r.get("test_number", 0) >= 39:
+        add("3c. score lines open to the inside colour (from #039)", bool(r.get("score_open")),
+            f"score_open {r.get('score_open')!r}")
+    look("3d. frame 0 reads as the object at phone size in under 0.5 s; no plain white or blank face to the camera",
+         "the frame-0 still")
     look("3b. jiggle and push-in during holds (plus the particles); never more than ~6 s without change",
          "push-in and jiggle on for every v5 recipe in code (template v5); check the preview")
     add("4. vertical-only cut marks", not r.get("flat_cut_marks"), f"flat_cut_marks {r.get('flat_cut_marks', False)}")

@@ -114,3 +114,4 @@ Nothing.
 - 2026-11-30 ~14:17: back on AC power. The chain rendered #035 pomegranate (14:17 to 16:36), #036 candy cane (to 18:52) and #037 golf ball (to 21:16), all on mains; all qc PASS.
 - 2026-12-01 00:42: on battery (87%) at the end of the #038 television v4 preview (the preview itself ran on mains until about midnight). The #038 full render waits for AC.
 - 2026-12-01 06:01: back on AC power; #038 television full render started.
+- 2026-12-01 08:22: on AC; #033 scotch egg colour re-render started (chat notes item 4).

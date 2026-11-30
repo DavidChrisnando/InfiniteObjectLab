@@ -81,6 +81,12 @@ KNIFE_START = {}
 V5_KNIFE_Z1 = 0.8        # v5: the blade's edge on frame 1, as a share of the object's height
 LOOP_KNIFE = {}          # v5: the frame the knife starts dropping back in, at the loop's end
 V5_SPOT = {"on": False}
+# v5 from #039 (1 Dec 2026, chat Claude's notes: never more than about 6 s where the object looks
+# the same; the 50 and 10K rounds held about 14 s with only the knife and counter moving). Recipe
+# "score_open": {"color": [r, g, b], "width_x": 2.2}: each cut line opens to about 2.2 times its
+# width and shows the inside colour instead of a dark groove, and the 10K scored band takes the
+# inside colour too, so every cut visibly changes the object. Off unless the recipe asks for it.
+SCORE_OPEN = {"on": False, "color": None, "width_x": 2.2}
 FLAT_MARKS = {"on": False}  # v5: marks of the flat cuts on a round skin (recipe "flat_cut_marks")  # v5 with the standard spotlight: the powder rounds keep the spot only
 
 
@@ -610,6 +616,7 @@ def lines_material(name, outer_spec, rd, size):
     # half-width of a cut line: at least about half a pixel (0.09 mm at our framing), so
     # the 250-cut round's lines still show
     w = max(0.00009, min(0.00016, 0.08 * cell))
+    w_line = w * (SCORE_OPEN["width_x"] if SCORE_OPEN["on"] and "burst" in rd else 1.0)
     strength = min(1.0, max(0.85, (cell / 0.0012) ** 0.5))
     # When planes are closer than about 3 pixels (the 1,000-cut round), single lines would
     # shimmer, so the area the knife has already scored is drawn as one even, darker,
@@ -617,6 +624,8 @@ def lines_material(name, outer_spec, rd, size):
     # bar never looks untouched (feedback on test #0003).
     fine = cell < 0.0005
     COVER = 0.45                                     # how strongly the scored band shows (seams and groove: full)
+    if SCORE_OPEN["on"] and "burst" in rd:
+        COVER = 0.8                                  # score_open: the band shows the inside colour clearly
 
     def M(op, a, bval=None):
         node = nt.nodes.new("ShaderNodeMath")
@@ -688,8 +697,8 @@ def lines_material(name, outer_spec, rd, size):
         dist = M("ABSOLUTE", M("MULTIPLY", M("SUBTRACT", t, idx), step))
         mr = nt.nodes.new("ShaderNodeMapRange")
         mr.interpolation_type = "SMOOTHSTEP"
-        mr.inputs["From Min"].default_value = w * 0.35
-        mr.inputs["From Max"].default_value = w
+        mr.inputs["From Min"].default_value = w_line * 0.35
+        mr.inputs["From Max"].default_value = w_line
         mr.inputs["To Min"].default_value = 1.0
         mr.inputs["To Max"].default_value = 0.0
         nt.links.new(dist, mr.inputs["Value"])
@@ -784,6 +793,12 @@ def lines_material(name, outer_spec, rd, size):
         nt.links.new(base_src, dk.inputs[6])
         dk.inputs[7].default_value = (0.4, 0.38, 0.38, 1)
         nt.links.new(dk.outputs[2], col.inputs[7])
+    if v5 and SCORE_OPEN["on"]:
+        # score_open: the opened line shows the inside, slightly shaded (it is a narrow gap)
+        ic = SCORE_OPEN["color"]
+        if col.inputs[7].is_linked:
+            nt.links.remove(col.inputs[7].links[0])
+        col.inputs[7].default_value = (ic[0] * 0.85, ic[1] * 0.85, ic[2] * 0.85, 1)
     nt.links.new(mask, col.inputs["Factor"])
     light = lights[0] if len(lights) == 1 else M("MAXIMUM", lights[0], lights[1])
     col2 = nt.nodes.new("ShaderNodeMix")
@@ -1755,6 +1770,14 @@ def main():
     FLAT_SKIN["on"] = recipe["object"].get("shape") in objects.MESH_SHAPES
     ROUND_SKIN["on"] = recipe["object"].get("shape") in objects.SMOOTH_MESH_SHAPES
     FLAT_MARKS["on"] = bool(recipe.get("flat_cut_marks"))
+    so = recipe.get("score_open")
+    SCORE_OPEN["on"] = bool(so)
+    if so:
+        layers = recipe["material"].get("inside", {}).get("layers") or []
+        default = (layers[1] if len(layers) > 1 else layers[0])["color"] if layers else \
+            recipe["material"].get("powder_colors", [[0.8, 0.8, 0.8]])[0]
+        SCORE_OPEN["color"] = (so.get("color") if isinstance(so, dict) else None) or default
+        SCORE_OPEN["width_x"] = (so.get("width_x") if isinstance(so, dict) else None) or 2.2
     X, W, H = size
     plan = rounds_plan.plan(recipe, FPS)
     wanted = [int(r) for r in args.rounds.split(",") if r]

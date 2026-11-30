@@ -251,3 +251,12 @@ New grain options: randomness, seed_from, seed_sharp, seed_raise. The full rende
   - A plastic-and-glass crunch under every chop, 6 dB under it. It's cut from the library's own crumbly takes, so there are no ElevenLabs credits and no new files.
   - Round 1 is the cut, the crunch and the soft thud (the 30 Nov sound fix).
 - **Cost:** about 22,000 cubes in the 250 round take about 50 minutes of physics, once. The result is cached and the full render reuses it.
+
+## 1 Dec 2026: chat Claude's notes (David approved from his phone)
+
+- **v4 re-cuts' true peak:** all 14 re-encoded audio-only (picture copied, 15 kHz high-cut plus the smallest true-peak limit) to `<name>_recut_tp.mp4`, -1.2 to -1.9 dBTP, -12.9 to -13.4 LUFS. POSTING.md points at the new files; the old ones are kept. Tool: `scripts/tp_fix.py`.
+- **Short-length test:** three 16 to 18 s cuts made from finished mp4s (`scripts/make_short.py`, `output/shorts/`), not in the calendar. Joins only jump forward to a later round, so the counters stay truthful; audio crossfades 0.1 s at each join with every chop still on its frame. Shorts are mostly the dense fast rounds, so they are levelled to -12.5 LUFS first (they came out at -10 LUFS).
+- **From #039: no more than about 6 s without visible change.** Recipe key `score_open`: each cut line opens to about 2.2 times its width and shows the inside colour instead of a dark groove, and the 10K scored band takes the inside colour. Chosen over a crumble every 3 to 4 s because it changes the object on every cut, needs no new physics and works on every shape. Tested first on the golf ball. v5 checklist 3c requires it from test number 39.
+- **Frame 0 from #039:** the object reads at phone size in under 0.5 s, with no plain white or blank face toward the camera (v5 checklist look point 3d).
+- **Delivery fallback:** when the 15 kHz high-cut needs a big peak trim, 12 kHz is tried (the #038 television fell to -14.6 LUFS otherwise).
+
