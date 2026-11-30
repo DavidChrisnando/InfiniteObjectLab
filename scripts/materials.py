@@ -173,6 +173,8 @@ def outer_from_recipe(name, spec):
         b.inputs["Subsurface Scale"].default_value = 0.2
     if spec.get("z_bands"):
         add_zbands(mat, spec["z_bands"])     # layer cake: bands first, the grain goes on top
+    if spec.get("cane_stripes"):
+        add_cane_stripes(mat, spec["cane_stripes"])   # candy cane (30 Nov 2026)
     if spec.get("grain") and not spec.get("grain_after_spots"):
         add_grain(mat, spec["grain"])
     if spec.get("pressed_squares"):
@@ -678,6 +680,61 @@ def add_calyx_x(mat, g):
     return mat
 
 
+def add_cane_stripes(mat, g):
+    """Candy cane stripes (30 Nov 2026): bands that wind round the tube and run through the whole
+    candy, so every cut face shows them too. The band position follows the cane's centreline
+    (the stick, the half-circle hook, the tail; numbers from silhouette.CANDY_CANE), tilted by
+    the height above the tube's middle so they spiral.
+        "cane_stripes": {"pitch_mm": 10, "slant": 1.0, "share": 0.38, "red": [r,g,b],
+                         "white": [r,g,b], "thin": {"color": [r,g,b], "at": 0.62, "w": 0.07},
+                         "H": 0.012}"""
+    import math
+    import silhouette
+    sp = silhouette.CANDY_CANE
+    x0, x1, (cx, cy), R, xt = silhouette.cane_path(sp)
+    dy = sp.get("dy", 0.0)
+    nt = mat.node_tree
+    b = _bsdf(mat)
+    M = lambda *a: _M(nt, *a)
+    attr = nt.nodes.new("ShaderNodeAttribute")
+    attr.attribute_name = "rest"
+    sep = nt.nodes.new("ShaderNodeSeparateXYZ")
+    nt.links.new(attr.outputs["Vector"], sep.inputs[0])
+    x = sep.outputs["X"]
+    y = M("SUBTRACT", sep.outputs["Y"], dy)
+    zc = M("SUBTRACT", sep.outputs["Z"], g.get("H", 0.012) / 2)
+    # distance along the centreline: the stick is plain x; round the hook, x1 plus the arc; on
+    # the tail, past the half circle and back toward -x
+    phi = M("ARCTAN2", M("SUBTRACT", y, cy), M("SUBTRACT", x, cx))          # -pi/2 .. pi/2 on the hook
+    s_hook = M("ADD", x1, M("MULTIPLY", R, M("ADD", phi, math.pi / 2)))
+    s_tail = M("ADD", x1 + R * math.pi, M("SUBTRACT", x1, x))
+    hook = M("GREATER_THAN", x, cx)
+    tail = M("MULTIPLY", M("SUBTRACT", 1.0, hook), M("GREATER_THAN", y, cy))
+    stick = M("SUBTRACT", M("SUBTRACT", 1.0, hook), tail)
+    s = M("ADD", M("ADD", M("MULTIPLY", x, stick), M("MULTIPLY", s_hook, hook)), M("MULTIPLY", s_tail, tail))
+    pitch = g.get("pitch_mm", 10.0) / 1000
+    t = M("DIVIDE", M("ADD", s, M("MULTIPLY", zc, g.get("slant", 1.0))), pitch)
+    f = M("FRACT", t)
+    red = M("LESS_THAN", f, g.get("share", 0.38))
+    mx = nt.nodes.new("ShaderNodeMix")
+    mx.data_type = "RGBA"
+    mx.inputs[6].default_value = (*g.get("white", [0.9, 0.88, 0.85]), 1)
+    mx.inputs[7].default_value = (*g.get("red", [0.7, 0.01, 0.02]), 1)
+    nt.links.new(red, mx.inputs["Factor"])
+    out = mx.outputs[2]
+    th = g.get("thin")
+    if th:
+        thin = M("LESS_THAN", M("ABSOLUTE", M("SUBTRACT", f, th.get("at", 0.62))), th.get("w", 0.07) / 2)
+        mx2 = nt.nodes.new("ShaderNodeMix")
+        mx2.data_type = "RGBA"
+        nt.links.new(out, mx2.inputs[6])
+        mx2.inputs[7].default_value = (*th.get("color", [0.7, 0.01, 0.02]), 1)
+        nt.links.new(thin, mx2.inputs["Factor"])
+        out = mx2.outputs[2]
+    nt.links.new(out, b.inputs["Base Color"])
+    return mat
+
+
 def add_zbands(mat, g):
     """Horizontal colour bands by height (layer-stack family, 26 Nov 2026): a layer cake's sponge,
     cream and ganache layers, the same on its sides and on every cut face.
@@ -1112,6 +1169,8 @@ def inside_from_recipe(name, spec, half_size, centre):
     if len(layers) == 1 or all(tuple(l["color"]) == tuple(layers[-1]["color"]) for l in layers):
         if spec.get("z_bands"):              # layer cake (26 Nov 2026)
             add_zbands(mat, spec["z_bands"])
+        if spec.get("cane_stripes"):         # candy cane (30 Nov 2026): stripes all through
+            add_cane_stripes(mat, spec["cane_stripes"])
         if spec.get("grain"):                # one even colour all through (kinetic sand)
             add_grain(mat, spec["grain"])
         if spec.get("holes"):                # Swiss cheese (25 Nov 2026)

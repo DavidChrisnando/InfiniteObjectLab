@@ -216,3 +216,9 @@ New grain options: randomness, seed_from, seed_sharp, seed_raise. The full rende
 - **What:** a new shape family, `"shape": "gingerbread"`. The outline lives in `scripts/silhouette.py` as a 2D distance field (head, body, arms and legs joined smoothly), with a round rim and flat top and bottom. The mesh, the cut plan's CUBES, the knife's height, the flat-cut exit, the skin shading, the floating-knife qc and the 10K powder all use those same functions, so they can't disagree.
 - **Icing:** drawn with the existing colour patches (eyes, a dotted smile, red and green sweet buttons, squiggles at the wrists and ankles).
 - **Risk:** new code. If it fails two preview rounds, log it in ERRORS.md and swap the gingerbread (Thu 4 Dec) with the pomegranate (Fri 5 Dec).
+
+## 30 Nov 2026: candy cane as a cookie-cutter shape
+- The candy cane (#036) reuses the gingerbread's cookie-cutter builder (`scripts/silhouette.py`): a J-shaped outline (stick, half-circle hook, short tail) exactly as wide as the candy is thick, so the round rim gives it a round cross-section.
+- `silhouette.use(name)` picks the outline; the plan, knife, qc and powder all follow it, so any new flat or tube shape only needs an outline.
+- Stripes: a new `cane_stripes` material follows the cane's centreline round the hook and tilts with height, so they spiral. They run through the whole candy, so every cut face is striped (SCHEDULE.md asks for that).
+- The gingerbread recipe still passes its checklist after the change.

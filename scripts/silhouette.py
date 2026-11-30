@@ -28,6 +28,49 @@ GINGERBREAD = {
 }
 
 
+# Candy cane (30 Nov 2026): a tube lying flat, its outline as wide as the cookie is thick, so the
+# round rim makes the cross-section a full circle. A straight stick along x, then a half-circle
+# hook at the +x end curling toward +y, then a short tail back toward -x.
+CANDY_CANE = {
+    "kind": "cane",
+    "stick": (-0.0373, 0.0247),      # x from .. to, at y = 0 (the hook starts at the right end)
+    "hook_r": 0.0125,                # the hook's centreline radius
+    "tail": 0.006,                   # straight tail after the hook, back toward -x
+    "r": 0.0062,                     # tube radius: a hair over H / 2 (0.006), so the top keeps a thin flat strip
+    "dy": -0.0125,                   # shift so the bounding box is centred
+}
+
+SPECS = {"gingerbread": GINGERBREAD, "candy_cane": CANDY_CANE}
+SHAPES = set(SPECS)
+ACTIVE = GINGERBREAD
+
+
+def use(name):
+    """Pick the outline every function below uses by default (one recipe per process)."""
+    global ACTIVE
+    ACTIVE = SPECS[name]
+    return ACTIVE
+
+
+def cane_path(spec=None):
+    """The cane's centreline pieces in the outline's own frame (before the dy shift):
+    stick end x, hook centre (x, y), hook radius, tail end x."""
+    spec = spec or ACTIVE
+    x0, x1 = spec["stick"]
+    R = spec["hook_r"]
+    return x0, x1, (x1, R), R, x1 - spec["tail"]
+
+
+def _cane(x, y, spec):
+    x0, x1, (cx, cy), R, xt = cane_path(spec)
+    r = spec["r"]
+    d = _capsule(x, y, (x0, 0.0), (x1, 0.0), r)                   # the stick
+    d = np.minimum(d, _capsule(x, y, (x1, 2 * R), (xt, 2 * R), r))  # the tail
+    ring = np.abs(np.hypot(x - cx, y - cy) - R) - r                 # the hook: right half ring
+    d = np.minimum(d, np.where(x >= cx, ring, np.inf))
+    return d
+
+
 def _circle(x, y, c, r):
     return np.hypot(x - c[0], y - c[1]) - r
 
@@ -47,9 +90,12 @@ def _smin(a, b, k):
     return b * (1 - h) + a * h - k * h * (1 - h)
 
 
-def sdf(x, y, spec=GINGERBREAD):
+def sdf(x, y, spec=None):
+    spec = spec or ACTIVE
     x = np.asarray(x, dtype=float)
     y = np.asarray(y, dtype=float) - spec.get("dy", 0.0)
+    if spec.get("kind") == "cane":
+        return _cane(x, y, spec)
     k = spec["blend"]
     ax = np.abs(x)                       # left-right mirror: build the left half, use |x|
     d = _capsule(x, y, *spec["body"])
@@ -61,14 +107,14 @@ def sdf(x, y, spec=GINGERBREAD):
     return d
 
 
-def grad(x, y, spec=GINGERBREAD, e=1e-6):
+def grad(x, y, spec=None, e=1e-6):
     gx = (sdf(x + e, y, spec) - sdf(x - e, y, spec)) / (2 * e)
     gy = (sdf(x, y + e, spec) - sdf(x, y - e, spec)) / (2 * e)
     n = np.hypot(gx, gy) + 1e-12
     return gx / n, gy / n
 
 
-def bbox(spec=GINGERBREAD, step=0.0002):
+def bbox(spec=None, step=0.0002):
     """The outline's extent [x0, x1, y0, y1], measured on a fine grid."""
     xs = np.arange(-0.07, 0.07, step)
     X, Y = np.meshgrid(xs, xs, indexing="ij")
@@ -87,21 +133,21 @@ def half_height(d, H):
     return np.where(np.asarray(d) > 0, hh, 0.0)
 
 
-def inside(P, H, spec=GINGERBREAD, margin=0.0):
+def inside(P, H, spec=None, margin=0.0):
     """P: (n, 3) points; True where the point is inside the cookie (margin > 0 = a bit outside too)."""
     P = np.asarray(P, dtype=float)
     d = -sdf(P[:, 0], P[:, 1], spec)
     return np.abs(P[:, 2] - H / 2) <= half_height(d + margin, H)
 
 
-def top(x, y, H, spec=GINGERBREAD):
+def top(x, y, H, spec=None):
     """Height of the cookie's top surface above (x, y); 0 off the cookie."""
     d = -sdf(x, y, spec)
     hh = half_height(d, H)
     return np.where(hh > 0, H / 2 + hh, 0.0)
 
 
-def front_y(z, H, spec=GINGERBREAD, step=0.0002):
+def front_y(z, H, spec=None, step=0.0002):
     """How far the cookie reaches toward the front (-y) at height z: the flat knife's way out."""
     hh_need = abs(z - H / 2)
     R = H / 2
@@ -118,7 +164,7 @@ def front_y(z, H, spec=GINGERBREAD, step=0.0002):
     return float(-Y[ok].min())
 
 
-def slab_counts(size, h, v, c, spec=GINGERBREAD, chunk=400_000):
+def slab_counts(size, h, v, c, spec=None, chunk=400_000):
     """Cells with cookie in each cross slab, slab 0 = right end (+x), for a cut grid of v
     lengthwise, h horizontal and c cross cuts over the bounding box size (X, W, H). A cell
     counts when its centre is inside the cookie (the plan's CUBES; the rounds with real pieces
@@ -141,7 +187,7 @@ def slab_counts(size, h, v, c, spec=GINGERBREAD, chunk=400_000):
 
 
 # ---------------------------------------------------------------- the mesh (rings)
-def outline(n=720, spec=GINGERBREAD):
+def outline(n=720, spec=None):
     """n points evenly spaced along the outline, counter-clockwise, and their outward normals."""
     step = 0.0002
     x0, x1, y0, y1 = bbox(spec, step)
@@ -200,7 +246,7 @@ def outline(n=720, spec=GINGERBREAD):
     return P, np.stack([gx, gy], 1)
 
 
-def inset(P, d, spec=GINGERBREAD, iters=4):
+def inset(P, d, spec=None, iters=4):
     """The outline points moved inward to depth d (exactly on the level sdf = -d)."""
     Q = P.copy()
     gx, gy = grad(Q[:, 0], Q[:, 1], spec)
@@ -212,7 +258,7 @@ def inset(P, d, spec=GINGERBREAD, iters=4):
     return Q
 
 
-def rings(H, n=720, steps=16, spec=GINGERBREAD):
+def rings(H, n=720, steps=16, spec=None):
     """The cookie's skin as rings round the rim, bottom cap edge first, top cap edge last:
     a list of (n, 3) arrays. Ring k sits at angle th from -90 to +90 degrees round the rim."""
     P, _ = outline(n, spec)

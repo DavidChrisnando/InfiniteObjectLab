@@ -1717,7 +1717,10 @@ def main():
     SHAPE["nx"] = 2.0 / recipe["object"]["roundness_x"] if recipe["object"].get("roundness_x") else None
     SHAPE["egg"] = recipe["object"].get("egg")
     SHAPE["nz"] = 2.0 / recipe["object"]["roundness_z"] if recipe["object"].get("roundness_z") else None
-    SHAPE["sil"] = recipe["object"].get("shape") == "gingerbread"
+    import silhouette as _silmod
+    SHAPE["sil"] = recipe["object"].get("shape") in _silmod.SHAPES
+    if SHAPE["sil"]:
+        _silmod.use(recipe["object"]["shape"])
     FLAT_SKIN["fn"] = None
     if SHAPE["sil"]:
         import silhouette

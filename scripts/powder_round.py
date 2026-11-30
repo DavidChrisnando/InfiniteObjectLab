@@ -383,8 +383,9 @@ class PowderRound:
         """True where the points are inside the object's own shape (margin 0.01 = 1% outside
         still counts). The cookie-cutter family (gingerbread, 30 Nov 2026) uses its exact outline."""
         X, W, H = self.size
-        if self.shape == "gingerbread":
-            import silhouette
+        import silhouette
+        if self.shape in silhouette.SHAPES:
+            silhouette.use(self.shape)
             return silhouette.inside(P, H, margin=margin * H / 2)
         e = 2.0 / self.roundness
         ft = rounds_plan.egg_taper(np.clip(P[:, 0] / (X / 2), -1, 1), self.egg, self.ex)

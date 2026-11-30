@@ -507,10 +507,11 @@ def _gingerbread(bm, spec):
     built as rings round the rim with the two flat caps filled in. Same shape as the plan's,
     the knife's and the powder's (they all call silhouette.py)."""
     import silhouette
+    silhouette.use(spec["shape"])         # gingerbread or candy_cane
     X, W, H = spec["size"]
     x0, x1, y0, y1 = silhouette.bbox()
     if abs((x1 - x0) - X) > 0.001 or abs((y1 - y0) - W) > 0.001:
-        raise ValueError(f"gingerbread: set \"size\" to [{x1 - x0:.4f}, {y1 - y0:.4f}, H] "
+        raise ValueError(f"{spec['shape']}: set \"size\" to [{x1 - x0:.4f}, {y1 - y0:.4f}, H] "
                          f"(the outline's real width and height), not {X}, {W}")
     R = silhouette.rings(H, n=spec.get("outline_points", 720), steps=spec.get("rim_steps", 16))
     rv = [[bm.verts.new(tuple(p)) for p in ring] for ring in R]
@@ -544,8 +545,9 @@ SHAPES = {"rounded_box": _rounded_box, "sphere": _sphere, "chocolate_slab": _cho
           "coconut": lambda bm, spec: _lying_fruit(bm, spec, "coconut"),
           "mango": lambda bm, spec: _lying_fruit(bm, spec, "mango"),
           "cake": _cake,
-          "gingerbread": _gingerbread}
-MESH_SHAPES = {"chocolate_slab", "lime", "onion", "tomato", "cucumber", "egg", "kiwi", "apple", "carrot", "avocado", "strawberry", "peach", "banana", "sushi", "dragonfruit", "coconut", "mango", "cake", "gingerbread", "pomegranate"}   # modelled shapes, not a formula
+          "gingerbread": _gingerbread,
+          "candy_cane": _gingerbread}       # same cookie-cutter builder, a tube-wide outline
+MESH_SHAPES = {"chocolate_slab", "lime", "onion", "tomato", "cucumber", "egg", "kiwi", "apple", "carrot", "avocado", "strawberry", "peach", "banana", "sushi", "dragonfruit", "coconut", "mango", "cake", "gingerbread", "candy_cane", "pomegranate"}   # modelled shapes, not a formula
 SMOOTH_MESH_SHAPES = {"lime", "onion", "tomato", "cucumber", "egg", "kiwi", "apple", "carrot", "avocado", "strawberry", "peach", "banana", "sushi", "dragonfruit", "coconut", "mango", "cake", "pomegranate"}   # organic: smooth skin, normals from the whole object
 
 
