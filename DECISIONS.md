@@ -260,3 +260,4 @@ New grain options: randomness, seed_from, seed_sharp, seed_raise. The full rende
 - **Frame 0 from #039:** the object reads at phone size in under 0.5 s, with no plain white or blank face toward the camera (v5 checklist look point 3d).
 - **Delivery fallback:** when the 15 kHz high-cut needs a big peak trim, 12 kHz is tried (the #038 television fell to -14.6 LUFS otherwise).
 
+- **`score_open` test result (golf ball, 1 Dec 10:35):** works on the first try, settings kept (width 2.2x, inside colour = the first layer under the skin). Compare `output/tests/score_open/compare.png` (top row new, bottom row the shipped #037 at the same frames). In the 50 round the lines read as bold blue rings instead of faint grey ones; in the 10K round the scored part of the ball turns blue as the band grows, so the ball visibly changes all through the round where before it stayed white. Next: use it on the #039 object once one is chosen.
