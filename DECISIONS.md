@@ -239,3 +239,15 @@ New grain options: randomness, seed_from, seed_sharp, seed_raise. The full rende
 - **Rule:** every new object must be instantly recognisable at phone size on frame 0 (a gingerbread man, a candy cane, a TV), with its own colours and details showing.
 - Calendar: the gingerbread man moved to Tue 1 Dec (scheduled on all three platforms; TikTok uses it, not the green apple), and the #031 rainbow cake moved to Fri 4 Dec.
 - Viewer request: #038 television (TikTok, usagijuhoonie) takes the open Tue 8 Dec slot.
+
+## 1 Dec 2026: #038 television (viewer request), the first non-food "gadget" object
+- **Shape** (`objects._television`): the cake's superellipse box for the body (so the plan, knife and powder agree), plus separate solids for the curved screen, two knobs and the rabbit ears. A cut cell's small bits ride on its big piece.
+- **Rabbit ears:** 4 cm long in a 26° V, with no tip balls. A cut-off tip ball floated in the 250 round (v4 preview). The handle check now measures the real distance to the ears above the body (TV only), not the whole box up to their tips.
+- **Unique element:** live grey static on the screen (`materials.add_screen`). It changes every frame, keeps flickering on both halves, then a white flash and black glass at frame 33 (about 1 s after the cut). It comes back on for the last 8 frames of the loop so the loop joins frame 0. Keys are set to constant on the curves, because Blender 5 ignored the preference.
+- **Halving:** for a tall object the halves part 11 mm left and right and lean only 18° (`halves_push_mm`, `halves_lean_deg`), so both stay in frame with their screens to the camera. The camera pull-back starts at frame 6.
+- **Inside** (chat Claude's v2 notes): a thick green board across the bottom, a dark smoky glass funnel with a highlight streak, a copper coil round the neck, two black speakers, and red, yellow and blue wire bundles. The grey chassis is under a third of the cut face. New spot shapes: box, cone and ring (`materials._spot_distance`).
+- **Sound:**
+  - Static hiss is filtered noise made in code, from frame 0 until the screen dies (ending in a click), and back for the loop's last 8 frames.
+  - A plastic-and-glass crunch under every chop, 6 dB under it. It's cut from the library's own crumbly takes, so there are no ElevenLabs credits and no new files.
+  - Round 1 is the cut, the crunch and the soft thud (the 30 Nov sound fix).
+- **Cost:** about 22,000 cubes in the 250 round take about 50 minutes of physics, once. The result is cached and the full render reuses it.
