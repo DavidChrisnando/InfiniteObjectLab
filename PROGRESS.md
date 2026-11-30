@@ -3,7 +3,13 @@
 Current phase: **Phase 1: Template and slicing prototype** (started 20 Nov 2026).
 Gate: one full video (72 to 75 s, six rounds) passes every check and I would post it.
 
-## Now (28 Nov 2026, 15:30): v5 objects 2 and 3
+## Now (30 Nov 2026, 21:30): 10-day autonomous run (SCHEDULE.md)
+
+- **The whole production queue is done.** #032 chocolate Santa, #033 scotch egg, #034 gingerbread man, #035 pomegranate, #036 candy cane and #037 golf ball are all v5, qc PASS, in `output/2026-11-30/`, and slotted in POSTING.md for 2 to 7 Dec. Nothing was posted (chat Claude posts).
+- New shape families: cookie-cutter outlines (`scripts/silhouette.py`: gingerbread, candy cane) and a pomegranate fruit kind.
+- **Next:** Tue 8 Dec is open. A viewer request from REQUESTS.md (empty on 30 Nov), otherwise the next re-cut. Nightly report: `output/NIGHTLY.md`.
+
+## Earlier (28 Nov 2026, 15:30): v5 objects 2 and 3
 
 - **#028 Rainbow jawbreaker (v5):** approved, with two fixes (blue speckled candy shell, rainbow sprinkle mound). Both were done and checked on stills (`output/previews/028_jawbreaker_v5/review_v3/`). **The full render is running** (started 15:29).
 - **#029 Jam donut (v5_cubes):** the preview is ready for review (`output/previews/029_jam_donut_v5_cubes/review/`): qc PASS, v5 checklist PASS. **No full render until you approve.**
