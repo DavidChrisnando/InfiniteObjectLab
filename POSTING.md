@@ -1401,5 +1401,5 @@ Made from the finished mp4s with `scripts/make_short.py` (no re-render), for cha
 **Caption (TikTok and Instagram)**
 
 ```
-1 dubai chocolate vs 10,000 cuts 🍫🔪 wait for the end. What should we cut next? 👇 #satisfying #oddlysatisfying #asmr #dubaichocolate #satisfyingvideos
+1 Dubai chocolate bar vs 10,000 cuts 🍫🔪 wait for the end. What should we cut next? 👇 #satisfying #oddlysatisfying #asmr #dubaichocolate #satisfyingvideos
 ```
