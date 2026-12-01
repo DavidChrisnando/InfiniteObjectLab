@@ -33,7 +33,7 @@ Unused re-cuts, in fallback order:
 | Mon 7 Dec | **v6 (all three platforms): #037 Golf Ball v6** `output/2026-12-02/037_golf_ball_1_vs_10000_cuts_v6.mp4` (37.1 s, -12.1 LUFS, -1.2 dBTP, done 2 Dec 03:11; orange, yellow and blue patchy heap, ≈19.4 BILLION, qc PASS, v6 checklist PASS); cover `037_golf_ball_1_vs_10000_cuts_v6_cover_halving.jpg` (the halving). *Kept, not posting:* the 66 s v5 `output/2026-11-30/037_golf_ball_1_vs_10000_cuts.mp4`. | #011 Egg re-cut `output/2026-11-24/011_egg_vs_1000_cuts_recut_tp.mp4` |
 | Tue 8 Dec | **v6 (all three platforms): #038 Television v6** `output/2026-12-02/038_television_1_vs_10000_cuts_v6.mp4` (37.1 s, -12.6 LUFS, -1.3 dBTP, done 2 Dec 04:36; circuit-green and white patchy heap, ≈34.9 BILLION, qc PASS, v6 checklist PASS); cover `038_television_1_vs_10000_cuts_v6_cover_halving.jpg` (the halving). *Kept, not posting:* the 66 s v5 `output/2026-12-01/038_television_1_vs_10000_cuts.mp4`. | #017 Swiss Cheese re-cut `output/2026-11-26/017_swiss_cheese_vs_1000_cuts_recut_tp.mp4` |
 | Wed 9 Dec | **#039 Giant Gummy Bear (v6)**, *being made* (SCHEDULE.md, 1 Dec notes). Replaces #007 Orange (v4), which stays available. | |
-| Thu 10 Dec | **v6 short format test:** `030_geode_1_vs_10000_cuts_v6.mp4`, *being made*. Until it passes, the 66 s v5 version: **#030 Amethyst Geode (v5)** `output/2026-11-28/030_geode_1_vs_10000_cuts.mp4`; cover `030_geode_1_vs_10000_cuts_cover_halving.jpg` (halving). Moved from 1 Dec (29 Nov, your call: recognisable foods first). | |
+| Thu 10 Dec | **v6 (all three platforms): #030 Amethyst Geode v6** `output/2026-12-02/030_geode_1_vs_10000_cuts_v6.mp4` (37.1 s, -12.6 LUFS, -1.5 dBTP, done 2 Dec 06:40; purple and grey patchy heap, ≈19.3 BILLION, qc PASS, v6 checklist PASS); cover `030_geode_1_vs_10000_cuts_v6_cover_halving.jpg` (the halving). *Kept, not posting:* the 66 s v5 `output/2026-11-28/030_geode_1_vs_10000_cuts.mp4`. | |
 | Fri 11 Dec | **#040 Dubai Chocolate Bar (v6)**, *being made* | |
 | Sat 12 Dec | **#041 Pepperoni Pizza Slice (v6)**, *being made* | |
 | Sun 13 Dec | **#042 Pink Macaron (v6)**, *being made* | |
@@ -1061,7 +1061,17 @@ One sugar-coated jam donut, cut 1, 5, 20, 50, then 100 times. 100 cuts makes abo
 What should we cut next? 👇
 ```
 
-## #030 Amethyst Geode (v5)
+## #030 Amethyst Geode v6 (posts Thu 10 Dec)
+
+- Video: `output/2026-12-02/030_geode_1_vs_10000_cuts_v6.mp4` (37.1 s, -12.6 LUFS, -1.5 dBTP, done 2 Dec 06:40; purple and grey patchy heap, ≈19.3 BILLION). qc PASS; v6 checklist PASS.
+
+- **Cover: the halving** (frame 24): `030_geode_1_vs_10000_cuts_v6_cover_halving.jpg`.
+
+- Title: as the v5 entry below.
+
+- Contact sheet: `output/previews/030_geode_v6/final/contact_sheet.jpg`. Not posted.
+
+## #030 Amethyst Geode (v5, kept, not posting)
 
 - Video: `output/2026-11-28/030_geode_1_vs_10000_cuts.mp4` (66.0 s, 70 MB). qc PASS; v5 checklist PASS. Audio −12.9 LUFS and −1.2 dBTP measured on the mp4. Done 29 Nov 2026, 01:51.
 - **Suggested cover: the halving frame** (purple and white crystal inside): `output/2026-11-28/030_geode_1_vs_10000_cuts_cover_halving.jpg`. The frame-0 cover is also saved: `030_geode_1_vs_10000_cuts_cover.jpg`.
