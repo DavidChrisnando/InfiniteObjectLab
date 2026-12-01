@@ -117,11 +117,8 @@
     "_about_particles": "Set \"particles\" in every new recipe (29 Nov 2026): \"juice\" (juicy, needs flecks.juice), \"crumbs\" (soft or crumbly food) or \"none\" (hard or solid). The v5 checklist fails without it.",
     "score_open": {
         "width_x": 2.2,
-        "color": [
-            0.98,
-            0.8,
-            0.45
-        ]
+        "color": "outer",
+        "_about": "2 Dec: the cut lines keep each stripe's colour (the cream colour turned the whole bear white in the 10K round)"
     },
     "test_number": 39,
     "title": "1 Cut vs 10,000 Cuts: Giant Gummy Bear",

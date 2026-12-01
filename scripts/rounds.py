@@ -793,7 +793,11 @@ def lines_material(name, outer_spec, rd, size):
         nt.links.new(base_src, dk.inputs[6])
         dk.inputs[7].default_value = (0.4, 0.38, 0.38, 1)
         nt.links.new(dk.outputs[2], col.inputs[7])
-    if v5 and SCORE_OPEN["on"]:
+    if v5 and SCORE_OPEN["on"] and SCORE_OPEN["color"] == "outer" and base_src is not None:
+        # score_open "color": "outer" (2 Dec 2026, the striped gummy bear): the inside is the same
+        # stripes as the skin, so the opened line keeps each stripe's own colour, a little shaded
+        dk.inputs[7].default_value = (0.8, 0.8, 0.8, 1)
+    elif v5 and SCORE_OPEN["on"]:
         # score_open: the opened line shows the inside, slightly shaded (it is a narrow gap)
         ic = SCORE_OPEN["color"]
         if col.inputs[7].is_linked:
