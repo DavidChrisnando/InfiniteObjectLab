@@ -27,7 +27,7 @@ Unused re-cuts, in fallback order:
 | Tue 1 Dec | **#034 Gingerbread Man (v5)** `output/2026-11-30/034_gingerbread_man_1_vs_10000_cuts.mp4`; cover `034_gingerbread_man_1_vs_10000_cuts_cover.jpg` (frame 0: the whole iced man). qc PASS 30 Nov. **Scheduled by chat Claude (30 Nov): YouTube and Instagram 9am, TikTok 4pm** (TikTok uses the gingerbread, not the green apple). | #019 Peach re-cut `output/2026-11-26/019_peach_vs_1000_cuts_recut_tp.mp4` |
 | Wed 2 Dec | **#032 Chocolate Santa (v5)** `output/2026-11-30/032_chocolate_santa_1_vs_10000_cuts.mp4`; cover `032_chocolate_santa_1_vs_10000_cuts_cover_halving.jpg` (halving). qc PASS 30 Nov. | #016 Avocado re-cut `output/2026-11-25/016_avocado_vs_1000_cuts_recut_tp.mp4` |
 | Thu 3 Dec | **v6 (all three platforms): #033 Scotch Egg v6** `output/2026-12-01/033_scotch_egg_1_vs_10000_cuts_v6.mp4` (37.1 s, done 1 Dec 21:48, qc PASS, v6 checklist PASS); cover `033_scotch_egg_1_vs_10000_cuts_v6_cover_halving.jpg` (the halving). *Not posting:* the first v6 `_v6pour.mp4` (replaced by David's correction) and the v5 `output/2026-11-30/033_scotch_egg_1_vs_10000_cuts.mp4`; both kept. | #025 Sushi Roll re-cut `output/2026-11-27/025_sushi_roll_vs_1000_cuts_recut_tp.mp4` |
-| Fri 4 Dec | **v6 short format test (all three platforms):** `output/2026-11-29/031_rainbow_cake_1_vs_10000_cuts_v6.mp4`, *being made* (status in PROGRESS.md). Until it passes, the 66 s v5 version below. **#031 Rainbow Layer Cake (v5)** `output/2026-11-29/031_rainbow_cake_1_vs_10000_cuts.mp4`; cover `031_rainbow_cake_1_vs_10000_cuts_cover_halving.jpg` (halving). qc PASS 29 Nov. Moved from 1 Dec (30 Nov notes: the gingerbread took 1 Dec). | #027 Layer Cake re-cut `output/2026-11-27/027_layer_cake_vs_1000_cuts_recut_tp.mp4` |
+| Fri 4 Dec | **v6 (all three platforms): #031 Rainbow Layer Cake v6** `output/2026-12-01/031_rainbow_cake_1_vs_10000_cuts_v6.mp4` (37.1 s, done 1 Dec 23:15, qc PASS, v6 checklist PASS); cover `031_rainbow_cake_1_vs_10000_cuts_v6_cover_halving.jpg` (the halving). *Kept, not posting:* the 66 s v5 `output/2026-11-29/031_rainbow_cake_1_vs_10000_cuts.mp4`. | #027 Layer Cake re-cut `output/2026-11-27/027_layer_cake_vs_1000_cuts_recut_tp.mp4` |
 | Sat 5 Dec | **v6 short format test (all three platforms):** `output/2026-11-30/035_pomegranate_1_vs_10000_cuts_v6.mp4`, *being made* (status in PROGRESS.md). Until it passes, the 66 s v5 version below. **#035 Pomegranate (v5)** `output/2026-11-30/035_pomegranate_1_vs_10000_cuts.mp4`; cover `035_pomegranate_1_vs_10000_cuts_cover_halving.jpg` (the halving: seeds in cream wedges). qc PASS 30 Nov. | #021 Banana re-cut `output/2026-11-26/021_banana_vs_1000_cuts_recut_tp.mp4` |
 | Sun 6 Dec | **v6 short format test (all three platforms):** `output/2026-11-30/036_candy_cane_1_vs_10000_cuts_v6.mp4`, *being made* (status in PROGRESS.md). Until it passes, the 66 s v5 version below. **#036 Candy Cane (v5)** `output/2026-11-30/036_candy_cane_1_vs_10000_cuts.mp4`; cover `036_candy_cane_1_vs_10000_cuts_cover.jpg` (frame 0: the whole striped cane). qc PASS 30 Nov. | #026 Bread Loaf re-cut `output/2026-11-27/026_bread_loaf_vs_1000_cuts_recut_tp.mp4` |
 | Mon 7 Dec | **v6 short format test (all three platforms):** `output/2026-11-30/037_golf_ball_1_vs_10000_cuts_v6.mp4`, *being made* (status in PROGRESS.md). Until it passes, the 66 s v5 version below. **#037 Golf Ball (v5)** `output/2026-11-30/037_golf_ball_1_vs_10000_cuts.mp4`; cover `037_golf_ball_1_vs_10000_cuts_cover_halving.jpg` (the halving: blue, orange and yellow core rings). qc PASS 30 Nov. | #011 Egg re-cut `output/2026-11-24/011_egg_vs_1000_cuts_recut_tp.mp4` |
@@ -1091,7 +1091,17 @@ One amethyst geode, cut 1, 10, 50, 250, then 10,000 times. 10,000 cuts makes abo
 What should we cut next? 👇
 ```
 
-## #031 Rainbow Layer Cake (v5)
+## #031 Rainbow Layer Cake v6 (posts Fri 4 Dec)
+
+- Video: `output/2026-12-01/031_rainbow_cake_1_vs_10000_cuts_v6.mp4` (37.1 s, -12.4 LUFS, -1.3 dBTP). qc PASS; v6 checklist PASS. Done 1 Dec 2026, 23:15. The 10K cake drops into a heap of rainbow patches (≈25.9 BILLION).
+
+- **Cover: the halving** (frame 24): `031_rainbow_cake_1_vs_10000_cuts_v6_cover_halving.jpg`.
+
+- Title: as the v5 entry below.
+
+- Contact sheet: `output/previews/031_rainbow_cake_v6/final/contact_sheet.jpg`. Not posted.
+
+## #031 Rainbow Layer Cake (v5, kept, not posting)
 
 - Video: `output/2026-11-29/031_rainbow_cake_1_vs_10000_cuts.mp4` (66.0 s, 68 MB). qc PASS; v5 checklist PASS. Audio −12.2 LUFS and −1.2 dBTP measured on the mp4. Done 29 Nov 2026, 22:08.
 - **Suggested cover: the halving frame** (the rainbow layers inside the white frosting): `output/2026-11-29/031_rainbow_cake_1_vs_10000_cuts_cover_halving.jpg`. The frame-0 cover is also saved: `031_rainbow_cake_1_vs_10000_cuts_cover.jpg`.
