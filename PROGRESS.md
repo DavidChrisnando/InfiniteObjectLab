@@ -3,7 +3,14 @@
 Current phase: **Phase 1: Template and slicing prototype** (started 20 Nov 2026).
 Gate: one full video (72 to 75 s, six rounds) passes every check and I would post it.
 
-## Now (1 Dec 2026, 12:00): v6 short format test (chat Claude's notes; DECISIONS.md 1 Dec)
+## Now (1 Dec 2026, 20:15): v6 corrected by David (DECISIONS.md, 1 Dec evening)
+
+- v6 = rounds 1 / 10 / 50 / 250 / 10K (as v5), 35 to 42 s, the 10K "drop" (holds 0.3 s, collapses straight down, heap in 0.5 s, colour patches). Template `recipes/templates/v6_base.json`; all 12 v6 recipes regenerated (`scripts/to_v6.py`, `--refresh` for 039 to 043), checklist PASS.
+- Drop preview: 2 rounds on the scotch egg, self-checked (`output/previews/033_scotch_egg_v6/drop1`, `drop2`).
+- The first egg v6 (pour, round 100) is renamed `_v6pour`: the Thursday fallback. The stopped cake render's files are deleted.
+- **Running:** #033 scotch egg v6 full render, waiting for AC (`scripts/render_on_ac.sh`). Next: `scripts/v6_chain.sh` 031 035 036 037 038 030, then stills and renders of 039 to 043.
+
+## Earlier (1 Dec 2026, 12:00): the first v6 (replaced the same evening)
 
 - **Format change:** template v6 (`recipes/templates/v6_base.json`) replaces v5 for everything not yet posted: 32 to 38 s, rounds 1 / 10 / 50 / 100 / 10K, a straight-down powder "pour" instead of the explosion, no slow motion, holds under 1 s, quick reversed-drop loop, landings scaled to size, no booms or whooshes.
 - **Code:** `finale: "pour"` in `powder_round.py`; `pour_sand` sound in `audio_mix.py`; v6 in `rounds_plan.py`, `rounds.py`, `qc_rounds.py` (32 to 38 s) and `v5_checklist.py`; `scripts/to_v6.py` converts a v5 recipe.
