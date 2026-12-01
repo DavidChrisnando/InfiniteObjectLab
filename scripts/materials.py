@@ -351,6 +351,16 @@ def _spot_distance(nt, g, rel, q):
         ln.operation = "LENGTH"
         nt.links.new(q, ln.inputs[0])
         return ln.outputs["Value"]
+    if kind == "zring":
+        # a band round the Z axis (pizza crust, 1 Dec 2026): "R" its radius (m) from "at",
+        # half[0] the band's half-width, half[2] its half-height
+        sp = nt.nodes.new("ShaderNodeSeparateXYZ")
+        nt.links.new(rel, sp.inputs[0])
+        rho = M("SQRT", M("ADD", M("MULTIPLY", sp.outputs["X"], sp.outputs["X"]),
+                          M("MULTIPLY", sp.outputs["Y"], sp.outputs["Y"])))
+        a = M("DIVIDE", M("SUBTRACT", rho, g["R"]), g["half"][0])
+        b = M("DIVIDE", sp.outputs["Z"], g["half"][2])
+        return M("MAXIMUM", M("ABSOLUTE", a), M("ABSOLUTE", b))
     if kind == "ring":
         sp = nt.nodes.new("ShaderNodeSeparateXYZ")
         nt.links.new(rel, sp.inputs[0])
@@ -371,7 +381,7 @@ def _spot_distance(nt, g, rel, q):
         rx, rz = M("DIVIDE", sp.outputs["X"], sc), M("DIVIDE", sp.outputs["Z"], sc)
         radial = M("SQRT", M("ADD", M("MULTIPLY", rx, rx), M("MULTIPLY", rz, rz)))
         return M("MAXIMUM", radial, ay)
-    raise ValueError(f"spot kind {kind!r}: use ellipsoid, box, cone or ring")
+    raise ValueError(f"spot kind {kind!r}: use ellipsoid, box, cone, ring or zring")
 
 
 def add_screen(mat, g):
@@ -1001,6 +1011,63 @@ def add_axis_bands(mat, g):
     return mat
 
 
+def add_strands(mat, g):
+    """Thin crunchy strands in a filling (Dubai chocolate bar, 1 Dec 2026: golden kataifi in green
+    pistachio cream), drawn in the shading on cut faces: stretched noise along two directions,
+    thresholded into thin streaks, only inside the core box (not in the chocolate shell).
+        "strands": {"color": [r, g, b], "core_half": [hx, hy, hz], "core_centre": [x, y, z],
+                    "len_mm": 6, "w_mm": 0.35, "share": 0.22, "roughness": 0.45}"""
+    nt = mat.node_tree
+    b = _bsdf(mat)
+    M = lambda *a: _M(nt, *a)
+    attr = nt.nodes.new("ShaderNodeAttribute")
+    attr.attribute_name = "rest"
+    L, Wd = g.get("len_mm", 6.0) / 1000, g.get("w_mm", 0.35) / 1000
+    lines = None
+    for k, sc in enumerate(((1 / L, 1 / Wd, 1 / Wd), (1 / Wd, 1 / L, 1 / Wd), (1 / (0.7 * L), 1 / (0.7 * L), 1 / Wd))):
+        mp = nt.nodes.new("ShaderNodeMapping")
+        mp.inputs["Scale"].default_value = sc
+        mp.inputs["Location"].default_value = (0.37 * k, 1.3 * k, 0.71 * k)
+        nt.links.new(attr.outputs["Vector"], mp.inputs["Vector"])
+        noi = nt.nodes.new("ShaderNodeTexNoise")
+        noi.inputs["Scale"].default_value = 1.0
+        noi.inputs["Detail"].default_value = 1.0
+        noi.inputs["Distortion"].default_value = 0.6
+        nt.links.new(mp.outputs["Vector"], noi.inputs["Vector"])
+        # a thin streak where the noise crosses its middle (a contour line, not a blob)
+        band = M("LESS_THAN", M("ABSOLUTE", M("SUBTRACT", noi.outputs["Fac"], 0.5)), g.get("share", 0.22) * 0.1)
+        lines = band if lines is None else M("MAXIMUM", lines, band)
+    sep = nt.nodes.new("ShaderNodeSeparateXYZ")
+    nt.links.new(attr.outputs["Vector"], sep.inputs[0])
+    hx, hy, hz = g["core_half"]
+    cx, cy, cz = g.get("core_centre", (0, 0, hz))
+    core = None
+    for comp, c, h in (("X", cx, hx), ("Y", cy, hy), ("Z", cz, hz)):
+        m = M("LESS_THAN", M("ABSOLUTE", M("SUBTRACT", sep.outputs[comp], c)), h)
+        core = m if core is None else M("MULTIPLY", core, m)
+    fac = M("MULTIPLY", lines, core)
+    mix = nt.nodes.new("ShaderNodeMix")
+    mix.data_type = "RGBA"
+    if b.inputs["Base Color"].is_linked:
+        nt.links.new(b.inputs["Base Color"].links[0].from_socket, mix.inputs[6])
+    else:
+        mix.inputs[6].default_value = b.inputs["Base Color"].default_value
+    mix.inputs[7].default_value = (*g.get("color", [0.8, 0.45, 0.08]), 1)
+    nt.links.new(fac, mix.inputs["Factor"])
+    nt.links.new(mix.outputs[2], b.inputs["Base Color"])
+    if "roughness" in g:
+        rm = nt.nodes.new("ShaderNodeMix")
+        rm.data_type = "FLOAT"
+        if b.inputs["Roughness"].is_linked:
+            nt.links.new(b.inputs["Roughness"].links[0].from_socket, rm.inputs[2])
+        else:
+            rm.inputs[2].default_value = b.inputs["Roughness"].default_value
+        rm.inputs[3].default_value = g["roughness"]
+        nt.links.new(fac, rm.inputs[0])
+        nt.links.new(rm.outputs[0], b.inputs["Roughness"])
+    return mat
+
+
 def add_stem(mat, g):
     """A green stem patch at the +X end of a lying fruit (tomato, 23 Nov 2026): the skin turns
     to the stem colour, matte, from "from_x" (m, along the axis) outwards, with a soft edge.
@@ -1399,6 +1466,8 @@ def inside_from_recipe(name, spec, half_size, centre):
             add_grain(mat, spec["grain"])
         if spec.get("holes"):                # Swiss cheese (25 Nov 2026)
             add_holes(mat, spec["holes"])
+        if spec.get("spot"):                 # pizza (1 Dec 2026): the crust's dough at the back
+            add_spot(mat, spec["spot"])
         return mat
     nt = mat.node_tree
     b = _bsdf(mat)
@@ -1496,6 +1565,8 @@ def inside_from_recipe(name, spec, half_size, centre):
         add_spot(mat, spec["spot"])       # egg yolk (24 Nov 2026)
     if spec.get("holes"):
         add_holes(mat, spec["holes"])
+    if spec.get("strands"):
+        add_strands(mat, spec["strands"])  # Dubai chocolate bar: golden kataifi (1 Dec 2026)
     return mat
 
 

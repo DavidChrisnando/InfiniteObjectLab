@@ -624,8 +624,10 @@ SHAPES = {"rounded_box": _rounded_box, "sphere": _sphere, "chocolate_slab": _cho
           "gingerbread": _gingerbread,
           "candy_cane": _gingerbread,       # same cookie-cutter builder, a tube-wide outline
           "gummy_bear": _gingerbread,       # same builder, a thick round rim (1 Dec 2026)
+          "pizza_slice": _gingerbread,      # same builder, a circle-sector outline (1 Dec 2026)
+          "controller": _gingerbread,       # same builder, a game-controller outline (1 Dec 2026)
           "television": _television}
-MESH_SHAPES = {"chocolate_slab", "lime", "onion", "tomato", "cucumber", "egg", "kiwi", "apple", "carrot", "avocado", "strawberry", "peach", "banana", "sushi", "dragonfruit", "coconut", "mango", "cake", "gingerbread", "candy_cane", "gummy_bear", "pomegranate", "television"}   # modelled shapes, not a formula
+MESH_SHAPES = {"chocolate_slab", "lime", "onion", "tomato", "cucumber", "egg", "kiwi", "apple", "carrot", "avocado", "strawberry", "peach", "banana", "sushi", "dragonfruit", "coconut", "mango", "cake", "gingerbread", "candy_cane", "gummy_bear", "pizza_slice", "controller", "pomegranate", "television"}   # modelled shapes, not a formula
 SMOOTH_MESH_SHAPES = {"lime", "onion", "tomato", "cucumber", "egg", "kiwi", "apple", "carrot", "avocado", "strawberry", "peach", "banana", "sushi", "dragonfruit", "coconut", "mango", "cake", "pomegranate", "television"}   # organic: smooth skin, normals from the whole object
 
 

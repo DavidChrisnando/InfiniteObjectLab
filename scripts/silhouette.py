@@ -54,7 +54,30 @@ GUMMY_BEAR = {
     "dy": 0.0010,                                           # shift so the bounding box is centred
 }
 
-SPECS = {"gingerbread": GINGERBREAD, "candy_cane": CANDY_CANE, "gummy_bear": GUMMY_BEAR}
+# Pizza slice (1 Dec 2026, #041): a circle sector lying flat, its tip toward the camera (-y) and
+# the curved crust edge at the back (+y), corners rounded. "L" is the slice's radius (tip to
+# crust), "half_deg" half its angle, "rc" the corner rounding.
+PIZZA_SLICE = {
+    "kind": "pie",
+    "L": 0.090,
+    "half_deg": 21.0,
+    "rc": 0.004,
+    "rim_r": 0.0045,
+    "dy": 0.0,
+}
+
+# Game controller (1 Dec 2026, #043): generic, no brand shape. Lying flat, face up: a wide body
+# with two grips angling down toward the camera (-y). About 9 cm across, 6.3 cm deep.
+CONTROLLER = {
+    "kind": "controller",
+    "body": ((-0.0225, 0.0075), (0.0225, 0.0075), 0.0185),  # capsule: a, b, radius
+    "grip": ((-0.0265, 0.0040), (-0.0335, -0.0195), 0.0125),  # left grip; the right one is mirrored
+    "blend": 0.0060,
+    "rim_r": 0.0085,
+    "dy": 0.0030,                                           # shift so the bounding box is centred
+}
+
+SPECS = {"gingerbread": GINGERBREAD, "candy_cane": CANDY_CANE, "gummy_bear": GUMMY_BEAR, "pizza_slice": PIZZA_SLICE, "controller": CONTROLLER}
 SHAPES = set(SPECS)
 ACTIVE = GINGERBREAD
 
@@ -85,6 +108,28 @@ def _cane(x, y, spec):
     return d
 
 
+def pie_apex(spec=None):
+    """The slice's tip (x, y) in world coordinates (after the dy shift)."""
+    spec = spec or ACTIVE
+    return 0.0, -spec["L"] / 2 + spec.get("rc", 0.0) + spec.get("dy", 0.0)
+
+
+def _pie(x, y, spec):
+    """Exact signed distance to a circle sector (tip at the origin of the slice's own frame,
+    opening toward +y), rounded by rc."""
+    th = np.radians(spec["half_deg"])
+    c, sn = np.cos(th), np.sin(th)
+    rc = spec.get("rc", 0.0)
+    r = spec["L"] - 2 * rc
+    px = np.abs(x)
+    py = y + spec["L"] / 2 - rc
+    l = np.hypot(px, py) - r
+    t = np.clip(px * sn + py * c, 0.0, r)
+    m = np.hypot(px - sn * t, py - c * t)
+    side = np.sign(c * px - sn * py)
+    return np.maximum(l, m * side) - rc
+
+
 def _circle(x, y, c, r):
     return np.hypot(x - c[0], y - c[1]) - r
 
@@ -110,6 +155,12 @@ def sdf(x, y, spec=None):
     y = np.asarray(y, dtype=float) - spec.get("dy", 0.0)
     if spec.get("kind") == "cane":
         return _cane(x, y, spec)
+    if spec.get("kind") == "pie":
+        return _pie(x, y, spec)
+    if spec.get("kind") == "controller":
+        d = _capsule(x, y, *spec["body"])
+        a, b, r = spec["grip"]
+        return _smin(d, _capsule(-np.abs(x), y, a, b, r), spec["blend"])
     k = spec["blend"]
     ax = np.abs(x)                       # left-right mirror: build the left half, use |x|
     d = _capsule(x, y, *spec["body"])
