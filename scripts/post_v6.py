@@ -29,7 +29,7 @@ cells[1] = (f"**v6 (all three platforms): #{num} {NAME} v6** `{v6}` ({NOTE}, qc 
             + (f" *Kept, not posting:* the 66 s v5 `{old.group(1)}`." if old else ""))
 L[i] = " | ".join(cells)
 s = "\n".join(L)
-head = re.search(r"^## #" + num + r" [^\n]*\(v5\)$", s, re.M)
+head = re.search(r"^## #" + num + r" [^\n]*\(v5\)[^\n]*$", s, re.M)
 entry = (f"## #{num} {NAME} v6 (posts {date})\n\n- Video: `{v6}` ({NOTE}). qc PASS; v6 checklist PASS.\n\n"
          f"- **Cover: the halving** (frame 24): `{R}_1_vs_10000_cuts_v6_cover_halving.jpg`.\n\n"
          f"- Title: as the v5 entry below.\n\n- Contact sheet: `output/previews/{R}_v6/final/contact_sheet.jpg`. Not posted.\n\n")

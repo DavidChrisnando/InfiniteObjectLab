@@ -6,7 +6,7 @@ Gate: one full video (72 to 75 s, six rounds) passes every check and I would pos
 ## Now (1 Dec 2026, 21:55): #033 scotch egg v6 done; the re-render chain is running
 
 - **#033 scotch egg v6 done 21:48:** `output/2026-12-01/033_scotch_egg_1_vs_10000_cuts_v6.mp4`, 37.1 s, -12.4 LUFS, -1.3 dBTP, qc PASS and v6 checklist PASS. Halving cover saved; final stills in `output/previews/033_scotch_egg_v6/final/`. POSTING Thu 3 Dec points at it (well before the Wed 8pm deadline).
-- **Chain results:** #031 rainbow cake v6 PASS (1 Dec 23:15, Fri 4 Dec), #035 pomegranate v6 PASS (2 Dec 00:35, Sat 5 Dec); both self-checked from contact sheets, POSTING updated (`scripts/post_v6.py`).
+- **Chain results:** #031 rainbow cake v6 PASS (1 Dec 23:15, Fri 4 Dec), #035 pomegranate v6 PASS (2 Dec 00:35, Sat 5 Dec), #036 candy cane (01:52, Sun 6), #037 golf ball (03:11, Mon 7), #038 television (04:36, Tue 8), all PASS. #030 geode v6 paused at frame 625 since 05:19 (on battery; resumes on AC); both self-checked from contact sheets, POSTING updated (`scripts/post_v6.py`).
 - **Running:** `scripts/v6_chain.sh` 031 → 035 → 036 → 037 → 038 → 030 (log `output/chain_v6.log`), then stills and renders of 039 to 043.
 
 ## Earlier (1 Dec 2026, 20:15): v6 corrected by David (DECISIONS.md, 1 Dec evening)
