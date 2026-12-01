@@ -175,6 +175,8 @@ def outer_from_recipe(name, spec):
         add_zbands(mat, spec["z_bands"])     # layer cake: bands first, the grain goes on top
     if spec.get("cane_stripes"):
         add_cane_stripes(mat, spec["cane_stripes"])   # candy cane (30 Nov 2026)
+    if spec.get("axis_bands"):
+        add_axis_bands(mat, spec["axis_bands"])       # gummy bear (1 Dec 2026)
     if spec.get("grain") and not spec.get("grain_after_spots"):
         add_grain(mat, spec["grain"])
     if spec.get("pressed_squares"):
@@ -954,6 +956,51 @@ def add_zbands(mat, g):
     return mat
 
 
+def add_axis_bands(mat, g):
+    """Colour bands along one axis, through the whole object (gummy bear, 1 Dec 2026): the same
+    stripes on the outside and on every cut face, like add_zbands but along x or y.
+        "axis_bands": {"axis": "Y", "from": -0.042, "bands": [{"until": -0.028, "color": [r, g, b]}, ...,
+                       {"color": [r, g, b]}], "soft": 0.0006}
+    "from" is where the first band starts (m), each "until" a band's far edge, the last band runs on.
+    "soft" blurs each edge a little (m) so it reads as gel, not paint."""
+    nt = mat.node_tree
+    b = _bsdf(mat)
+    attr = nt.nodes.new("ShaderNodeAttribute")
+    attr.attribute_name = "rest"
+    sep = nt.nodes.new("ShaderNodeSeparateXYZ")
+    nt.links.new(attr.outputs["Vector"], sep.inputs[0])
+    bands = g["bands"]
+    lo = g.get("from", 0.0)
+    hi = bands[-2]["until"] + (bands[-2]["until"] - lo) * 0.5 if len(bands) > 1 else lo + 1.0
+    span = hi - lo
+    v = _M(nt, "DIVIDE", _M(nt, "SUBTRACT", sep.outputs[g.get("axis", "Y").upper()], lo), span)
+    ramp = nt.nodes.new("ShaderNodeValToRGB")
+    soft = g.get("soft", 0.0)
+    ramp.color_ramp.interpolation = "EASE" if soft else "CONSTANT"
+    els = ramp.color_ramp.elements
+    pos = []
+    edge = lo
+    for i, band in enumerate(bands):
+        c = (*band["color"], 1)
+        if soft and i:
+            pos.append(((edge + soft / 2 - lo) / span, c))
+        else:
+            pos.append((max(0.0, (edge - lo) / span), c))
+        if "until" in band:
+            nxt = band["until"]
+            if soft:
+                pos.append(((nxt - soft / 2 - lo) / span, c))
+            edge = nxt
+    els[0].position, els[0].color = pos[0]
+    els[1].position, els[1].color = pos[1]
+    for p_, c in pos[2:]:
+        e = els.new(min(1.0, max(0.0, p_)))
+        e.color = c
+    nt.links.new(v, ramp.inputs["Fac"])
+    nt.links.new(ramp.outputs["Color"], b.inputs["Base Color"])
+    return mat
+
+
 def add_stem(mat, g):
     """A green stem patch at the +X end of a lying fruit (tomato, 23 Nov 2026): the skin turns
     to the stem colour, matte, from "from_x" (m, along the axis) outwards, with a soft edge.
@@ -1346,6 +1393,8 @@ def inside_from_recipe(name, spec, half_size, centre):
             add_zbands(mat, spec["z_bands"])
         if spec.get("cane_stripes"):         # candy cane (30 Nov 2026): stripes all through
             add_cane_stripes(mat, spec["cane_stripes"])
+        if spec.get("axis_bands"):           # gummy bear (1 Dec 2026): stripes all through
+            add_axis_bands(mat, spec["axis_bands"])
         if spec.get("grain"):                # one even colour all through (kinetic sand)
             add_grain(mat, spec["grain"])
         if spec.get("holes"):                # Swiss cheese (25 Nov 2026)

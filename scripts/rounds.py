@@ -1758,12 +1758,14 @@ def main():
         def _sil_normals(V, H=_H):
             # the rim is a half circle round the inset outline (depth R = H / 2): the normal points
             # from that circle's centre line out to the point; on the flat caps straight up or down
+            # (gummy bear, 1 Dec 2026: a half ellipse reaching "rim_r" in, H / 2 high)
             R = H / 2
+            Rr = silhouette.ACTIVE.get("rim_r", R)
             d = -silhouette.sdf(V[:, 0], V[:, 1])
             gx, gy = silhouette.grad(V[:, 0], V[:, 1])
-            out = np.clip(R - d, 0.0, None)
-            N = np.column_stack([gx * out, gy * out, V[:, 2] - H / 2])
-            cap = d >= R - 1e-6
+            out = np.clip(Rr - d, 0.0, None) / (Rr * Rr)
+            N = np.column_stack([gx * out, gy * out, (V[:, 2] - H / 2) / (R * R)])
+            cap = d >= Rr - 1e-6
             N[cap] = np.column_stack([np.zeros(cap.sum()), np.zeros(cap.sum()), np.sign(V[cap, 2] - H / 2)])
             return N / (np.linalg.norm(N, axis=1, keepdims=True) + 1e-12)
         FLAT_SKIN["fn"] = _sil_normals

@@ -40,7 +40,21 @@ CANDY_CANE = {
     "dy": -0.0125,                   # shift so the bounding box is centred
 }
 
-SPECS = {"gingerbread": GINGERBREAD, "candy_cane": CANDY_CANE}
+# Gummy bear (1 Dec 2026, #039): the same flat-outline family as the gingerbread man, plumper
+# (a thick round rim makes it a soft pillow), with round ears, a round belly and short stubby
+# limbs. Head toward +y. About 6.6 cm across the arms and 8.6 cm from ears to feet.
+GUMMY_BEAR = {
+    "head": ((0.0, 0.0255), 0.0148),
+    "ears": ((-0.0115, 0.0372), 0.0068),                    # left ear; the right one is mirrored
+    "body": ((0.0, -0.0145), (0.0, -0.0010), 0.0175),
+    "arms": ((-0.0135, 0.0030), (-0.0250, 0.0055), 0.0070),
+    "legs": ((-0.0105, -0.0290), (-0.0135, -0.0365), 0.0095),
+    "blend": 0.0022,
+    "rim_r": 0.0060,                                        # the rim reaches 6 mm in (the ears are 6.8 mm)
+    "dy": 0.0010,                                           # shift so the bounding box is centred
+}
+
+SPECS = {"gingerbread": GINGERBREAD, "candy_cane": CANDY_CANE, "gummy_bear": GUMMY_BEAR}
 SHAPES = set(SPECS)
 ACTIVE = GINGERBREAD
 
@@ -104,6 +118,9 @@ def sdf(x, y, spec=None):
     d = _smin(d, _capsule(-ax, y, a, b, r), k)
     a, b, r = spec["legs"]
     d = _smin(d, _capsule(-ax, y, a, b, r), k)
+    if "ears" in spec:                   # gummy bear
+        c, r = spec["ears"]
+        d = _smin(d, _circle(-ax, y, c, r), k * 0.6)
     return d
 
 
@@ -126,9 +143,12 @@ def bbox(spec=None, step=0.0002):
 
 # ---------------------------------------------------------------- the 3D cookie
 def half_height(d, H):
-    """Half the cookie's thickness at depth d inside the outline (0 outside)."""
+    """Half the cookie's thickness at depth d inside the outline (0 outside). The rim is a half
+    circle (radius H / 2), or a half ellipse when the outline sets "rim_r" (its reach inward):
+    the gummy bear is thicker than its arms are wide."""
     R = H / 2
-    u = np.clip(1 - np.asarray(d, dtype=float) / R, 0.0, 1.0)
+    Rr = ACTIVE.get("rim_r", R)
+    u = np.clip(1 - np.asarray(d, dtype=float) / Rr, 0.0, 1.0)
     hh = R * np.sqrt(np.clip(1 - u * u, 0.0, 1.0))
     return np.where(np.asarray(d) > 0, hh, 0.0)
 
@@ -154,7 +174,7 @@ def front_y(z, H, spec=None, step=0.0002):
     if hh_need >= R:
         return 0.0
     # depth inside the outline needed for that height: invert half_height
-    d_need = R * (1 - np.sqrt(max(0.0, 1 - (hh_need / R) ** 2)))
+    d_need = (spec or ACTIVE).get("rim_r", R) * (1 - np.sqrt(max(0.0, 1 - (hh_need / R) ** 2)))
     xs = np.arange(-0.07, 0.07, step)
     ys = np.arange(-0.07, 0.07, step)
     X, Y = np.meshgrid(xs, ys, indexing="ij")
@@ -263,10 +283,11 @@ def rings(H, n=720, steps=16, spec=None):
     a list of (n, 3) arrays. Ring k sits at angle th from -90 to +90 degrees round the rim."""
     P, _ = outline(n, spec)
     R = H / 2
+    Rr = (spec or ACTIVE).get("rim_r", R)
     out = []
     for k in range(steps + 1):
         th = -np.pi / 2 + np.pi * k / steps
-        d = R * (1 - np.cos(th))
+        d = Rr * (1 - np.cos(th))
         Q = inset(P, d, spec) if d > 1e-7 else P
         z = H / 2 + R * np.sin(th)
         out.append(np.column_stack([Q, np.full(len(Q), z)]))

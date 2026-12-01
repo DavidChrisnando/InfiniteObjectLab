@@ -38,6 +38,19 @@ The jawbreaker got 54% stayed-to-watch, our worst: viewers swipe when frame 0 is
 
 The geode (#030, already made) posts after 8 Dec (10 Dec). The golf ball moves to the end.
 
+**Added 1 Dec 2026 (chat Claude's notes, audience: YouTube 25–44 is 65%, 13–24 only 19%): all v6, after #038:**
+
+| # | Object | Posts | Notes |
+| --- | --- | --- | --- |
+| 039 | Giant gummy bear | Wed 9 Dec | glossy, slightly see-through, red/yellow/green stripes visible from outside; chewy: no particles |
+| 030 | Amethyst geode (v6 re-render) | Thu 10 Dec | added to the v6 re-render list |
+| 040 | Dubai chocolate bar | Fri 11 Dec | thick milk chocolate; bright green pistachio cream with crunchy golden kataifi strands inside; small crumbs only |
+| 041 | Pepperoni pizza slice | Sat 12 Dec | crust, red sauce, cheese, pepperoni; no cheese-stretch physics; light crumbs only |
+| 042 | Pink macaron | Sun 13 Dec | two shells and cream filling; small crumbs only |
+| 043 | Game controller | Mon 14 Dec | generic shape, no logos or brand look; inside circuit board, buttons, wires, vibration motors (same quality as the TV); hard: no particles |
+
+For all of them: frame 0 instantly recognisable, checklist PASS, previews self-checked, no new ElevenLabs credits.
+
 Rules for the queue:
 
 - **Viewer requests** David adds to REQUESTS.md jump the queue. Check it every morning.

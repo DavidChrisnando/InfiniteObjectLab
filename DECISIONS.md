@@ -282,3 +282,8 @@ New grain options: randomness, seed_from, seed_sharp, seed_raise. The full rende
 3. #038 television (Tue 8).
 
 **Calendar:** Wed 2 Dec chocolate Santa stays v5 66 s (the last baseline). From Thu 3 Dec all three platforms get v6. Claude self-checks each against the checklist and renders without waiting for David.
+
+## 1 Dec 2026: audience and the next objects (chat Claude's notes)
+
+- **Audience skews 25–44; pick objects younger viewers already watch online.** YouTube channel age, last 28 days: 13–17 9%, 18–24 10%, 25–44 65%. v6 pacing is the main fix.
+- Queue after #038, all v6: #039 giant gummy bear (Wed 9 Dec), #030 geode v6 re-render (Thu 10 Dec), #040 Dubai chocolate bar (Fri 11), #041 pepperoni pizza slice (Sat 12), #042 pink macaron (Sun 13), #043 game controller (Mon 14). Details in SCHEDULE.md. These replace the #039 ideas in the 1 Dec nightly report (Christmas pudding, red cabbage, cupcake).

@@ -4,7 +4,7 @@ Captions for videos ready to post. Claude never posts; you (or Claude in Chrome,
 
 Lengths: #001 and #002 70.3 s, #003 71.2 s, #005 to #007 68.2 s (no end scrape from #005, 24 Nov 2026), new renders about 69.3 s; all 1080 × 1920, 30 fps, with the @infiniteobjectlab tag burned in. The cover (`*_cover.jpg`, next to each video) is **frame 0** (CUTS 0, the whole uncut object with the knife above it); `scripts/covers.py` makes it (rule since 24 Nov 2026; the lime, kinetic sand, orange and cucumber covers were remade from frame 0 that day).
 
-## Posting calendar: 29 Nov to 10 Dec 2026 (SCHEDULE.md; queue changed 29 Nov: recognisable foods first)
+## Posting calendar: 29 Nov to 14 Dec 2026 (SCHEDULE.md; queue changed 29 Nov: recognisable foods first)
 
 Chat Claude posts and schedules everything; Claude Code never posts. Times are Melbourne.
 
@@ -32,8 +32,12 @@ Unused re-cuts, in fallback order:
 | Sun 6 Dec | **v6 short format test (all three platforms):** `output/2026-11-30/036_candy_cane_1_vs_10000_cuts_v6.mp4`, *being made* (status in PROGRESS.md). Until it passes, the 66 s v5 version below. **#036 Candy Cane (v5)** `output/2026-11-30/036_candy_cane_1_vs_10000_cuts.mp4`; cover `036_candy_cane_1_vs_10000_cuts_cover.jpg` (frame 0: the whole striped cane). qc PASS 30 Nov. | #026 Bread Loaf re-cut `output/2026-11-27/026_bread_loaf_vs_1000_cuts_recut_tp.mp4` |
 | Mon 7 Dec | **v6 short format test (all three platforms):** `output/2026-11-30/037_golf_ball_1_vs_10000_cuts_v6.mp4`, *being made* (status in PROGRESS.md). Until it passes, the 66 s v5 version below. **#037 Golf Ball (v5)** `output/2026-11-30/037_golf_ball_1_vs_10000_cuts.mp4`; cover `037_golf_ball_1_vs_10000_cuts_cover_halving.jpg` (the halving: blue, orange and yellow core rings). qc PASS 30 Nov. | #011 Egg re-cut `output/2026-11-24/011_egg_vs_1000_cuts_recut_tp.mp4` |
 | Tue 8 Dec | **v6 short format test (all three platforms):** `output/2026-12-01/038_television_1_vs_10000_cuts_v6.mp4`, *being made* (status in PROGRESS.md). Until it passes, the 66 s v5 version below. **#038 Television (v5), viewer request** (TikTok, usagijuhoonie, under the kiwi): `output/2026-12-01/038_television_1_vs_10000_cuts.mp4`; cover `038_television_1_vs_10000_cuts_cover_halving.jpg` (the halving: both screens still showing static, green board and red, yellow and blue wires inside). qc PASS 1 Dec. | #017 Swiss Cheese re-cut `output/2026-11-26/017_swiss_cheese_vs_1000_cuts_recut_tp.mp4` |
-| Wed 9 Dec | #007 Orange (v4, stays) `output/2026-11-23/007_orange_vs_1000_cuts.mp4` | |
-| Thu 10 Dec | **#030 Amethyst Geode (v5)** `output/2026-11-28/030_geode_1_vs_10000_cuts.mp4`; cover `030_geode_1_vs_10000_cuts_cover_halving.jpg` (halving). Moved from 1 Dec (29 Nov, your call: recognisable foods first). | |
+| Wed 9 Dec | **#039 Giant Gummy Bear (v6)**, *being made* (SCHEDULE.md, 1 Dec notes). Replaces #007 Orange (v4), which stays available. | |
+| Thu 10 Dec | **v6 short format test:** `030_geode_1_vs_10000_cuts_v6.mp4`, *being made*. Until it passes, the 66 s v5 version: **#030 Amethyst Geode (v5)** `output/2026-11-28/030_geode_1_vs_10000_cuts.mp4`; cover `030_geode_1_vs_10000_cuts_cover_halving.jpg` (halving). Moved from 1 Dec (29 Nov, your call: recognisable foods first). | |
+| Fri 11 Dec | **#040 Dubai Chocolate Bar (v6)**, *being made* | |
+| Sat 12 Dec | **#041 Pepperoni Pizza Slice (v6)**, *being made* | |
+| Sun 13 Dec | **#042 Pink Macaron (v6)**, *being made* | |
+| Mon 14 Dec | **#043 Game Controller (v6)**, *being made* | |
 
 The old one-a-day schedule of 28 Nov (re-cuts first, with open v5 slots) is replaced by this calendar. A copy of the old file is in `output/POSTING_backup_2026-11-28.md`.
 
