@@ -438,11 +438,15 @@ def build(rounds, fps, first_frame, n_frames, seed=4, flat_family=None):
 #   * the settle rattle and the falling sand sit low under the chops.
 V5_MIX = 2                      # audio_log "v5_mix": 2 = the 30 Nov 2026 rules (the v5 checklist reads it)
 V5_GAIN = {"explosion_whoomp": 1.05, "reverse_crunch": 0.35, "reverse_whoosh": 0.7}
-V5_UNDER_DB = {"collapse_chunks": 4.0, "collapse_cubes": 4.0, "collapse_fine": 4.0, "slump_sand": 4.0,
+# v6 (1 Dec 2026, short format test): the 10K powder pours straight down, so its sound is a soft
+# sandy pour (the library's sand_fall takes) over the drop and the short hold, 5 dB under the chops;
+# no whoomp, no whoosh and no reverse sound in the loop.
+V5_UNDER_DB = {"pour_sand": 5.0, "collapse_chunks": 4.0, "collapse_cubes": 4.0, "collapse_fine": 4.0, "slump_sand": 4.0,
                "settle_rattle": 14.0, "sand_fall": 9.0, "thud": 7.0}
 V5_PEAK_UNDER_DB = 4.0          # a collapse's peak stays at least this far under the chops' peak
 V5_TAIL_S = {"collapse_chunks": 0.7, "collapse_cubes": 0.8, "collapse_fine": 0.8, "slump_sand": 0.8}
 V5_HIGHPASS_HZ = 140            # takes the boom out of the collapses
+LIB_FAMILY = {"pour_sand": "sand_fall"}     # sound families that reuse another family's library takes
 THUD_FRAMES = 7                 # the halves land 7 frames after the cut (rounds.py, "halves")
 
 
@@ -504,6 +508,8 @@ def _chop_ref(x, rd, fps, first_frame):
 
 def _v5_family(rd):
     if rd.get("look") == "powder":
+        if rd.get("finale") == "pour":
+            return "pour_sand"
         return "explosion_whoomp" if rd.get("finale") == "explode" else "slump_sand"
     if rd.get("look") in ("grains", "fine", "fine_cubes"):
         return "collapse_fine"
@@ -515,8 +521,11 @@ def _v5_events(rd, fps):
     if rd["cuts"] == 1:
         # round 1, the halving: just the cut and a soft thud as the two halves land (30 Nov 2026)
         return [("thud", rd["burst"] + THUD_FRAMES, 5)]
-    ev = [(_v5_family(rd), rd["burst"], rd["burst_frames"])]
     end = rd.get("loop_start", rd["end"] + 1) - 1
+    if rd.get("finale") == "pour":
+        # one soft pour from the moment the powder lets go until the loop (drop + hold)
+        return [("pour_sand", rd["burst"], end - rd["burst"] + 1)]
+    ev = [(_v5_family(rd), rd["burst"], rd["burst_frames"])]
     if rd.get("finale") == "explode":
         # sand rains from just after the whoomp until the loop starts (covers the whole hold)
         ev.append(("sand_fall", rd["burst"] + 6, end - rd["burst"] - 6))
@@ -534,16 +543,16 @@ def _v5_events(rd, fps):
 def _v5_collapse(x, rd, lib, rnd, fps, first_frame, n_frames, log):
     ref_l, ref_pk = _chop_ref(x, rd, fps, first_frame)
     for fam, frame, span in _v5_events(rd, fps):
-        if (fam != "thud" and fam not in lib) or not (first_frame <= frame < first_frame + n_frames):
+        if (fam != "thud" and LIB_FAMILY.get(fam, fam) not in lib) or not (first_frame <= frame < first_frame + n_frames):
             continue
         if fam == "thud":
             path, src = "thud (made in audio_mix.py)", thud(rnd)
         else:
-            path = rnd.choice(lib[fam])
+            path = rnd.choice(lib[LIB_FAMILY.get(fam, fam)])
             src = load(path)
             src = src / (np.abs(src).max() or 1.0)
         want = int(span / fps * SR)
-        if fam in ("sand_fall", "settle_rattle") and len(src) < want:
+        if fam in ("sand_fall", "settle_rattle", "pour_sand") and len(src) < want:
             # long gaps: the take loops with a crossfade so the sound never drops out
             xf = int(0.3 * SR)
             seg = src.copy()

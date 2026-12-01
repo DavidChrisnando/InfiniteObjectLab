@@ -1955,7 +1955,7 @@ def main():
     global V5_KNIFE_Z1
     V5_KNIFE_Z1 = recipe.get("frame0_rest", {}).get("z", 0.97) if recipe.get("frame0_rest") else 0.8
     knife_keys(knife, rounds, size, roundness)
-    V5_SPOT["on"] = (str(recipe.get("template", "v4")).startswith("v5")
+    V5_SPOT["on"] = (str(recipe.get("template", "v4")).startswith(("v5", "v6"))
                      and recipe.get("lighting", {}).get("style") == "spot")
     if recipe.get("lighting"):            # lighting test variants only (26 Nov 2026, lighting.py)
         import lighting
@@ -1991,8 +1991,8 @@ def main():
                     kp.interpolation = "SINE"
                     kp.easing = "EASE_IN_OUT"
         scene.frame_set(1)
-    flecks = _flecks_setup(rounds, size, roundness, coll, recipe) if str(recipe.get("template", "v4")).startswith("v5") else None
-    if str(recipe.get("template", "v4")).startswith("v5") and cam.animation_data and cam.animation_data.action:
+    flecks = _flecks_setup(rounds, size, roundness, coll, recipe) if str(recipe.get("template", "v4")).startswith(("v5", "v6")) else None
+    if str(recipe.get("template", "v4")).startswith(("v5", "v6")) and cam.animation_data and cam.animation_data.action:
         _v5_camera_breathing(scene, cam, aim, rounds)
     loop_rd = rounds[-1] if rounds[-1].get("loop_start") and rounds[0].get("cut_in_frame0") else None
     if loop_rd:
@@ -2034,7 +2034,7 @@ def main():
         if loop_rd and f >= loop_rd["loop_start"] + loop_rd["loop_frames"] - 10:
             tr = 0                                   # the loop's last frames: back to round 1, as on frame 1
         bounce = 1.0
-        if rd.get("finale") == "explode":
+        if rd.get("finale") in ("explode", "pour"):
             # review 3: CUBES lands on its final count with a small scale-bounce (up 18%, settles)
             land = rd["burst"] + rd["burst_frames"] - 1
             a = f - land
@@ -2308,7 +2308,7 @@ def main():
                                                  recipe.get("flat_cut_sound")),
                                           overlay=({"tracker": recipe.get("tracker"),
                                                     "requested_by": recipe.get("requested_by")}
-                                                   if str(recipe.get("template", "v4")).startswith("v5") else None))
+                                                   if str(recipe.get("template", "v4")).startswith(("v5", "v6")) else None))
     if audio_log and audio_log.get("soundtrack") and os.path.exists(audio_log["soundtrack"]):
         import audio_mix                       # 28 Nov 2026: the mp4 itself under -1 dBTP after AAC
         audio_log["delivery_trim_db"] = audio_mix.fit_delivered(mp4, audio_log["soundtrack"])

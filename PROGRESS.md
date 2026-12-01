@@ -3,7 +3,14 @@
 Current phase: **Phase 1: Template and slicing prototype** (started 20 Nov 2026).
 Gate: one full video (72 to 75 s, six rounds) passes every check and I would post it.
 
-## Now (1 Dec 2026, 08:30): 10-day autonomous run (SCHEDULE.md)
+## Now (1 Dec 2026, 12:00): v6 short format test (chat Claude's notes; DECISIONS.md 1 Dec)
+
+- **Format change:** template v6 (`recipes/templates/v6_base.json`) replaces v5 for everything not yet posted: 32 to 38 s, rounds 1 / 10 / 50 / 100 / 10K, a straight-down powder "pour" instead of the explosion, no slow motion, holds under 1 s, quick reversed-drop loop, landings scaled to size, no booms or whooshes.
+- **Code:** `finale: "pour"` in `powder_round.py`; `pour_sand` sound in `audio_mix.py`; v6 in `rounds_plan.py`, `rounds.py`, `qc_rounds.py` (32 to 38 s) and `v5_checklist.py`; `scripts/to_v6.py` converts a v5 recipe.
+- **Re-render order:** #033 scotch egg (by Wed 2 Dec 8pm, else the 66 s version posts Thu), #031 rainbow cake, #035 pomegranate, #036 candy cane, #037 golf ball, #038 television. v6 files are named `<name>_v6.mp4`; the 66 s v5 files are kept.
+- **Status:** v6 code written, `033_scotch_egg_v6.json` made; pour preview running.
+
+## Earlier (1 Dec 2026, 08:30): 10-day autonomous run (SCHEDULE.md)
 
 - **The whole production queue is done.** #032 chocolate Santa, #033 scotch egg, #034 gingerbread man, #035 pomegranate, #036 candy cane and #037 golf ball are all v5, qc PASS, in `output/2026-11-30/`, and slotted in POSTING.md for 2 to 7 Dec. Nothing was posted (chat Claude posts).
 - New shape families: cookie-cutter outlines (`scripts/silhouette.py`: gingerbread, candy cane) and a pomegranate fruit kind.

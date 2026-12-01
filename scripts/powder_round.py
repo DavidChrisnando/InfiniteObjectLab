@@ -144,7 +144,11 @@ class PowderRound:
         else:
             self.rel = self.cross
         self.loop = (rd["loop_start"], rd["end"]) if rd.get("loop_start") else None
-        self.explode = self.slump and rd.get("finale") == "explode"
+        # v6 (1 Dec 2026, short format test): "pour" replaces the explosion. The object turns to
+        # powder from the top down and the powder falls straight down (real gravity, no slow motion)
+        # into a heap where it stood, like poured sugar. It reuses the explosion's grains and heap.
+        self.pour = self.slump and rd.get("finale") == "pour"
+        self.explode = self.slump and rd.get("finale") in ("explode", "pour")
         self.last = rd["cut_list"][-1]["frame"]
         self.look = powder.look_for(rd, recipe)
         self.seed = seed + self.r
@@ -419,15 +423,45 @@ class PowderRound:
                      "dur": rng.uniform(20, 42, m), "rot": rng.uniform(0, 2 * math.pi, (m, 3)),
                      "spin": rng.normal(0, 10, (m, 3)), "sc": rng.choice([0.7, 1.0, 1.0, 1.4, 2.2], m),
                      "gcol": self._colour(P0, rng)}
+        if self.pour:
+            self._pour_setup(P0, rng)
         self.dust_obj = _points_object(f"Dust{self.r}", max(self.grain, 0.00045), self.loose_mat, coll, shape="grain")
         d = self.dust
         self.tau_end = float(d["dur"].max()) + 2
+
+    def _pour_setup(self, P0, rng):
+        """v6 pour: grain i is released when the falling top edge passes its height (top first,
+        over pour_sweep() frames, a little ragged), then falls straight down under gravity, drifting
+        only slightly inward onto the heap. "dur" is its landing time, so the heap (built from the
+        landed share) rises exactly as the grains arrive."""
+        X, W, H = self.size
+        m = len(P0)
+        n = self.pour_sweep()
+        rel = (1 - P0[:, 2] / H) * n + rng.uniform(0, 1.5, m)
+        sa = min(1.0, 0.9 * self.a / (X / 2))
+        sb = min(1.0, 0.9 * self.b / (W / 2))
+        tx = P0[:, 0] * sa + rng.normal(0, 0.0015, m)
+        ty = P0[:, 1] * sb + rng.normal(0, 0.0015, m)
+        q = np.argsort(np.argsort(rel)) / max(1, m - 1)          # share of the grains released before it
+        h_land = self._lookup(self.cone, tx, ty) * q ** 0.7
+        t_land = np.sqrt(np.maximum(2 * (P0[:, 2] - h_land), 0.0) / G) * 30     # frames of free fall
+        self.dust.update({"x1": tx, "y1": ty, "rel": rel, "tland": t_land, "zland": h_land,
+                          "dur": rel + t_land, "spin": rng.normal(0, 6, (m, 3))})
+
+    def pour_sweep(self):
+        """Frames the falling top edge takes to go from the top of the object to the board."""
+        return max(6, self.rd["burst_frames"] - 4)
+
+    def pour_top(self, f):
+        """v6 pour: height of the object still standing at frame f (H = whole, 0 = all poured)."""
+        H = self.size[2]
+        return H * (1 - min(1.0, max(0.0, self._tau(f) / self.pour_sweep())))
 
     def _tau(self, f):
         """Explosion time (frames) at video frame f: slow motion at the burst, then real time; the loop
         runs it backwards, from the settled heap to the moment of the burst."""
         b = self.rd["burst"]
-        n, k = self.SLOWMO
+        n, k = (0, 1.0) if self.pour else self.SLOWMO        # v6: no slow motion anywhere
         if self.loop and f >= self.loop[0]:
             span = max(1, self.loop[1] - self.loop[0] + 1 - 10)
             u = min(1.0, (f - self.loop[0] + 1) / span)
@@ -446,6 +480,17 @@ class PowderRound:
         tau = self._tau(f)
         if tau <= 0:
             return None
+        if self.pour:
+            t = tau - d["rel"]                                   # frames since this grain let go
+            go = t > 0
+            u = np.clip(t / np.maximum(d["tland"], 1e-6), 0, 1)
+            ts = np.minimum(np.maximum(t, 0), d["tland"]) / 30
+            z = np.maximum(d["p0"][:, 2] - 0.5 * G * ts ** 2, d["zland"]) + self.fall_grain * 0.4
+            x = d["p0"][:, 0] + (d["x1"] - d["p0"][:, 0]) * u
+            y = d["p0"][:, 1] + (d["y1"] - d["p0"][:, 1]) * u
+            vis = go & (t - d["tland"] < 6)                      # 6 frames after landing it is part of the heap
+            rot = d["rot"] + d["spin"] * np.minimum(np.maximum(t, 0), d["tland"])[:, None] / 30
+            return np.column_stack([x, y, z])[vis], rot[vis], d["sc"][vis], d["gcol"][vis]
         s = np.clip(tau / d["dur"], 0, 1)
         su = 1 - (1 - s) ** 1.5                        # fast out of the burst, slowing at the top of the arc
         L = self._landed_share(tau)
@@ -699,13 +744,25 @@ class PowderRound:
         self.ridge.data.update()
         return bool((Hg > 0.0002).any())
 
-    def _rebuild_bar(self, k):
+    def _rebuild_bar(self, k, z_top=None):
         mesh = self.bar.data
         if k >= self.C:
             self.bar.hide_render = self.bar.hide_viewport = True
             return
         self.bar.hide_render = self.bar.hide_viewport = False
         bm = self.base.copy()
+        if z_top is not None:
+            # v6 pour: everything above z_top has turned to falling powder; the open top shows
+            # the inside layers (filled with the inside material, like a cut face)
+            bmesh.ops.bisect_plane(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:],
+                                   plane_co=(0, 0, z_top), plane_no=(0, 0, 1),
+                                   clear_inner=False, clear_outer=True)
+            edges = [e for e in bm.edges if e.is_boundary]
+            for e in edges:
+                e.smooth = False
+            for fc in bmesh.ops.holes_fill(bm, edges=edges, sides=0)["faces"]:
+                fc.material_index = 1
+                fc.smooth = False
         if k > 0:
             bmesh.ops.bisect_plane(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:],
                                    plane_co=(self.xs[k], 0, 0), plane_no=(1, 0, 0),
@@ -824,11 +881,25 @@ class PowderRound:
         # the loop: the object comes back whole and uncut (its cut lines go while it is under the heap)
         self.set_cut_lines(self.bar.data.materials[0].node_tree.nodes, rd, rd["start"] if in_loop else f)
         k = self.k_at(f)
-        if k != self.bar_k:
+        if k != self.bar_k and not self.pour:                 # (the pour rebuilds its own bar below)
             self._rebuild_bar(k)
             self.bar_k = k
         self.bar.hide_render = self.bar.hide_viewport = k >= self.C     # all freed: the bar is gone
-        if self.explode:
+        if self.pour:
+            zt = self.pour_top(f)
+            H = self.size[2]
+            if zt >= H:
+                if self.bar_k != 0:
+                    self._rebuild_bar(0)
+                    self.bar_k = 0
+                self._jiggle(f)
+            elif zt > 0.02 * H:
+                key = ("pour", round(zt, 5))
+                if self.bar_k != key:
+                    self._rebuild_bar(0, z_top=zt)
+                    self.bar_k = key
+            self.bar.hide_render = self.bar.hide_viewport = zt <= 0.02 * H
+        elif self.explode:
             tau = self._tau(f)
             whole = tau <= 0.0
             self.bar.hide_render = self.bar.hide_viewport = not whole

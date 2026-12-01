@@ -149,7 +149,9 @@ def plan(recipe, fps=30):
     obj = recipe["object"]
     X, W, H = obj["size"]
     rounds_spec = recipe["rounds"]
-    v5 = str(recipe.get("template", "v4")).startswith("v5")
+    # v6 (1 Dec 2026, short format test) is v5's "hold, then collapse" with shorter rounds and a
+    # pour finale instead of the explosion; everything v5 does applies to it
+    v5 = str(recipe.get("template", "v4")).startswith(("v5", "v6"))
     out, frame = [], 1
     for r, rs in enumerate(rounds_spec, start=1):
         N, D = rs["cuts"], rs["seconds"]

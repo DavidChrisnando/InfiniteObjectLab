@@ -33,20 +33,28 @@ def main():
     add = lambda name, ok, d: res.append(("PASS" if ok else "FAIL", name, d))
     look = lambda name, d: res.append(("LOOK", name, d))
     variant = r.get("variant", "")
-    add("template v5", str(r.get("template", "")).startswith("v5") and variant in ("v5", "v5_cubes"),
-        f"template {r.get('template')}, variant {variant}")
+    # v6 (1 Dec 2026, chat Claude's notes: the "v6 short format test"): 32 to 38 s, rounds
+    # 1 / 10 / 50 / 100 / 10K, no explosion or slow motion, the 10K powder pours straight down
+    v6 = variant == "v6"
+    add("template v5 / v6", (str(r.get("template", "")).startswith("v5") and variant in ("v5", "v5_cubes"))
+        or (r.get("template") == "v6" and v6), f"template {r.get('template')}, variant {variant}")
     rds = r["rounds"]
-    want = [1, 10, 50, 250, 10000] if variant == "v5" else [1, 5, 20, 50, 100]
+    want = [1, 10, 50, 100, 10000] if v6 else [1, 10, 50, 250, 10000] if variant == "v5" else [1, 5, 20, 50, 100]
     add("rounds", [x["cuts"] for x in rds] == want, f"{[x['cuts'] for x in rds]} (want {want})")
     r1 = rds[0]
     add("1. round 1 halving about 1.5 s, cut in frame 0",
         1.3 <= r1["seconds"] <= 1.7 and r1.get("cut_in_frame0") and r1.get("release") == "halves",
         f"{r1['seconds']} s, cut_in_frame0 {r1.get('cut_in_frame0')}, release {r1.get('release')}")
     total = sum(x["seconds"] for x in rds) + rds[-1].get("loop_s", 0)
-    add("length 66-70 s planned", 65.5 <= total <= 70.5, f"{total:.1f} s")
+    if v6:
+        add("length 32-38 s planned (v6)", 32 <= total <= 38, f"{total:.1f} s")
+        holds = [x.get("hold_s", 0) for x in rds]
+        add("v6: no hold over 1 s", max(holds) <= 1.0, f"holds {holds} s")
+    else:
+        add("length 66-70 s planned", 65.5 <= total <= 70.5, f"{total:.1f} s")
     src = open(os.path.join(HERE, "rounds.py")).read()
     add("2. no stroke flash in the 10K round (code)", '0.0 if ("burst" in rd and fine) else' in src,
-        "rounds.py: glow 0 in a v5 fine round" if variant == "v5" else "v5_cubes has no fine round")
+        "rounds.py: glow 0 in a v5 fine round" if variant in ("v5", "v6") else "v5_cubes has no fine round")
     look("2. 10K hold: tip and ends matte, no bright band", "the 10K push-in stills / preview")
     # 29 Nov 2026 (David): particles match the object instead of one spray for everything
     pm = r.get("particles")
@@ -59,34 +67,46 @@ def main():
             + " (juicy = juice, soft or crumbly food = crumbs, hard or solid = none)")
     # 1 Dec 2026 (chat Claude's notes): from #039 the cut lines open and show the inside colour, so
     # the 50 and 10K rounds never go more than about 6 s without visible change
-    if r.get("test_number", 0) >= 39:
+    if r.get("test_number", 0) >= 39 or v6:
         add("3c. score lines open to the inside colour (from #039)", bool(r.get("score_open")),
             f"score_open {r.get('score_open')!r}")
     look("3d. frame 0 reads as the object at phone size in under 0.5 s; no plain white or blank face to the camera",
          "the frame-0 still")
-    look("3b. jiggle and push-in during holds (plus the particles); never more than ~6 s without change",
+    look("3b. jiggle and push-in during holds (plus the particles); never more than ~6 s without change"
+         + (" (v6: 3 s)" if v6 else ""),
          "push-in and jiggle on for every v5 recipe in code (template v5); check the preview")
     add("4. vertical-only cut marks", not r.get("flat_cut_marks"), f"flat_cut_marks {r.get('flat_cut_marks', False)}")
-    if variant == "v5":
+    if variant in ("v5", "v6"):
         r4 = rds[3]
-        add("5. 250 round: real physics, crisp cubes",
+        add(f"5. {r4['cuts']} round: real physics, crisp cubes",
             r4.get("look") == "small_cubes" and r4.get("visual_cuts") and "restitution" in r4,
             f"look {r4.get('look')}, visual grid {r4.get('visual_cuts')}, restitution {r4.get('restitution')}")
         r5 = rds[4]
-        add("6. 10K explosion, ~0.5 s slow motion, 2-3 s hold",
-            r5.get("finale") == "explode" and 2.0 <= r5.get("hold_s", 0) <= 3.0 and r5.get("look") == "powder",
-            f"finale {r5.get('finale')}, hold {r5.get('hold_s')} s (slow motion: 15 frames at 0.3x in powder_round.py)")
+        if v6:
+            psrc = open(os.path.join(HERE, "powder_round.py")).read()
+            add("6. v6 10K: powder pours straight down, no explosion, hold at most 1 s",
+                r5.get("finale") == "pour" and r5.get("hold_s", 9) <= 1.0 and r5.get("look") == "powder",
+                f"finale {r5.get('finale')}, hold {r5.get('hold_s')} s")
+            add("6b. v6: no slow motion anywhere (code)", "(0, 1.0) if self.pour" in psrc, "powder_round._tau: real time in the pour")
+        else:
+            add("6. 10K explosion, ~0.5 s slow motion, 2-3 s hold",
+                r5.get("finale") == "explode" and 2.0 <= r5.get("hold_s", 0) <= 3.0 and r5.get("look") == "powder",
+                f"finale {r5.get('finale')}, hold {r5.get('hold_s')} s (slow motion: 15 frames at 0.3x in powder_round.py)")
     else:
         add("5. all readable cubes, no dust", all(x.get("look") in ("cubes", "small_cubes") for x in rds),
             ", ".join(x.get("look", "?") for x in rds))
         add("6. finale hold 2-3 s on the cube heap", 2.0 <= rds[-1].get("hold_s", 0) <= 3.0, f"hold {rds[-1].get('hold_s')} s")
-    add("7. loop: reversed finale back into frame 0", rds[-1].get("loop_s", 0) >= 1.5, f"loop {rds[-1].get('loop_s')} s")
+    if v6:
+        add("7. loop: the drop reversed quickly (~0.6 s) back into frame 0", 0.6 <= rds[-1].get("loop_s", 0) <= 1.2,
+            f"loop {rds[-1].get('loop_s')} s (the last 0.33 s is the knife dropping back in)")
+    else:
+        add("7. loop: reversed finale back into frame 0", rds[-1].get("loop_s", 0) >= 1.5, f"loop {rds[-1].get('loop_s')} s")
     add("8. no requested-by overlay", not r.get("requested_by"), f"requested_by {r.get('requested_by', '(none)')!r}")
     add("tracker labels", r.get("tracker") == [("10K" if c == 10000 else str(c)) for c in want], str(r.get("tracker")))
     import audio_mix as A
     add("9a. audio limiter -1.5 dBTP before encoding", A.CEILING_DBTP <= -1.5, f"CEILING_DBTP {A.CEILING_DBTP}")
     tpl = json.load(open(os.path.join(os.path.dirname(HERE), "recipes", "templates",
-                                      "v5_base.json" if variant == "v5" else "v5_cubes_base.json")))
+                                      "v6_base.json" if v6 else "v5_base.json" if variant == "v5" else "v5_cubes_base.json")))
     own = [k for k in ("board", "knife", "background") if k in r and r[k] != tpl.get(k)]
     for k, label in (("darken", "board tone"), ("darken_backdrop", "background tone")):
         if r.get("lighting", {}).get(k) != tpl.get("lighting", {}).get(k):
@@ -99,7 +119,10 @@ def main():
         add("9c. mp4 loudness", A.MP4_LUFS[0] <= m["lufs"] <= A.MP4_LUFS[1], f"{m['lufs']} LUFS")
         dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", mp4],
                                    capture_output=True, text=True).stdout)
-        add("mp4 length over 60 s", dur > 60.0, f"{dur:.2f} s")
+        if v6:
+            add("mp4 length 32-38 s (v6)", 32.0 <= dur <= 38.0, f"{dur:.2f} s")
+        else:
+            add("mp4 length over 60 s", dur > 60.0, f"{dur:.2f} s")
         fr = gray_frames(mp4)
         d = lambda a, b: sum(abs(x - y) for x, y in zip(a, b)) / len(a)
         seam, nxt, prev = d(fr[-1], fr[0]), d(fr[0], fr[1]), d(fr[-2], fr[-1])
@@ -128,6 +151,10 @@ def main():
                         if e["family"] not in ("explosion_whoomp", "reverse_whoosh", "reverse_crunch")
                         and e.get("vs_chops_db", 0) > -3.0]
                 add("9d. round 1: only the cut and a soft thud", r1 == ["thud"], ", ".join(r1) or "none")
+                if v6:
+                    bad = [e["family"] for e in snd if e["family"] in ("explosion_whoomp", "reverse_whoosh", "reverse_crunch", "whoosh")]
+                    add("9e. v6: no booms, whooshes or risers; the powder is a soft sandy pour",
+                        not bad and any(e["family"] == "pour_sand" for e in snd), ", ".join(bad) or "pour_sand only")
                 add("9d. collapse, rattle and sand at least 3 dB under the chops", not loud,
                     ", ".join(loud) or ", ".join(f"r{e['round']} {e['family']} {e['vs_chops_db']:+.1f}"
                                                 for e in snd if e["family"] != "thud"))

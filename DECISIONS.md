@@ -261,3 +261,24 @@ New grain options: randomness, seed_from, seed_sharp, seed_raise. The full rende
 - **Delivery fallback:** when the 15 kHz high-cut needs a big peak trim, 12 kHz is tried (the #038 television fell to -14.6 LUFS otherwise).
 
 - **`score_open` test result (golf ball, 1 Dec 10:35):** works on the first try, settings kept (width 2.2x, inside colour = the first layer under the skin). Compare `output/tests/score_open/compare.png` (top row new, bottom row the shipped #037 at the same frames). In the 50 round the lines read as bold blue rings instead of faint grey ones; in the 10K round the scored part of the ball turns blue as the band grows, so the ball visibly changes all through the round where before it stayed white. Next: use it on the #039 object once one is chosen.
+
+## 1 Dec 2026: v6 short format test (chat Claude's notes, pasted in Claude Code)
+
+**Why:** Shorts are stuck at 1.2K to 2.1K views. Stayed-to-watch is good (67 to 70%), but people watch only about 27 s of 67 s and most leave during the final hold. David doesn't like the explosion or the slow motion.
+
+**Template v6** (`recipes/templates/v6_base.json`, replaces v5 for everything not yet posted):
+- 32 to 38 s. Rounds 1 / 10 / 50 / 100 / 10K (tracker the same). 10, 50 and 100 end in readable cubes (100: real physics on the 80-cut visual grid, as v5's 250 round); 10K is powder. Planned 33.7 s: 1.5 + 6 + 8 + 9.5 + 7.5 s plus a 0.9 s loop.
+- Hook unchanged: frame 0 recognisable, cut at frame 0, inside visible by 0.3 s.
+- Pace: never more than 3 s without visible change. Cuts speed up inside each round, each round collapses straight into the next (holds 0.2 to 0.8 s), score lines open to the inside colour (`score_open` on for every v6 recipe).
+- **10K "pour" finale** (`powder_round.py`, `finale: "pour"`): fast cuts with vertical marks only, then the object turns to powder from the top down (the standing part shows its inside layers on top) and the powder falls straight down under real gravity into a heap where it stood, like poured sugar. No explosion, no slow motion, no slump or sliding. CUBES climbs to ≈X BILLION during the 0.9 s drop; 0.8 s hold.
+- **Loop:** the drop plays backwards in about 0.6 s, then the knife drops back in (0.33 s) into frame 0. If it looks unnatural, cut cleanly to frame 0 instead.
+- **Sound:** crisp chops; landings scaled to size (round 1 soft thud, chunk and cube collapses with a light patter, a soft sandy pour `pour_sand` from the library's sand_fall takes for the powder, 5 dB under the chops). No whoomp, whoosh or reverse sound. No new ElevenLabs credits. True peak ≤ −1 dBTP on the mp4.
+- Particles rule unchanged.
+- Tools: `scripts/to_v6.py` makes a v6 recipe from a v5 one (object, materials, camera and lighting kept); `scripts/v5_checklist.py` checks v6 too (rounds, 32 to 38 s, holds ≤ 1 s, pour, no slow motion, loop, no booms or whooshes); qc's length check is 32 to 38 s for a pour finale.
+
+**Order** (re-render; the 66 s v5 files are kept, the v6 files get `_v6` in their names):
+1. #033 scotch egg (Thu 3 Dec), must be done by Wed 2 Dec 8pm; if not, the 66 s version posts Thursday.
+2. #031 rainbow cake (Fri 4), #035 pomegranate (Sat 5), #036 candy cane (Sun 6), #037 golf ball (Mon 7).
+3. #038 television (Tue 8).
+
+**Calendar:** Wed 2 Dec chocolate Santa stays v5 66 s (the last baseline). From Thu 3 Dec all three platforms get v6. Claude self-checks each against the checklist and renders without waiting for David.
