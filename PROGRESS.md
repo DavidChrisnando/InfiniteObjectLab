@@ -9,6 +9,8 @@ Gate: one full video (72 to 75 s, six rounds) passes every check and I would pos
 - **Code:** `finale: "pour"` in `powder_round.py`; `pour_sand` sound in `audio_mix.py`; v6 in `rounds_plan.py`, `rounds.py`, `qc_rounds.py` (32 to 38 s) and `v5_checklist.py`; `scripts/to_v6.py` converts a v5 recipe.
 - **Re-render order:** #033 scotch egg (by Wed 2 Dec 8pm, else the 66 s version posts Thu), #031 rainbow cake, #035 pomegranate, #036 candy cane, #037 golf ball, #038 television. v6 files are named `<name>_v6.mp4`; the 66 s v5 files are kept.
 - **Status (19:05):** #033 scotch egg v6 done, qc PASS and v6 checklist PASS (`output/2026-12-01/033_scotch_egg_1_vs_10000_cuts_v6.mp4`, 33.7 s, -12.7 LUFS, -1.4 dBTP); POSTING Thu 3 Dec points at it. #031 rainbow cake v6 rendering. All six v6 recipes made.
+- **New queue (1 Dec evening notes, all v6):** #039 gummy bear (Wed 9), #030 geode v6 (Thu 10), #040 Dubai chocolate (Fri 11), #041 pizza slice (Sat 12), #042 macaron (Sun 13), #043 game controller (Mon 14). Recipes written and checklist PASS; new shapes in `silhouette.py` (gummy bear with an oval rim `rim_r`, pizza slice `pie`, controller) and materials (`axis_bands` stripes, `strands` kataifi, `zring` crust band). All five build in Blender.
+- **Running (one at a time):** #031 cake v6 → `scripts/v6_chain.sh` (035, 036, 037, 038, 030) → `scripts/stills_after_chain.sh` (round-1 stills of 039 to 043). Then the full renders of 039 to 043 in posting order, each self-checked from its stills and finished video.
 
 ## Earlier (1 Dec 2026, 08:30): 10-day autonomous run (SCHEDULE.md)
 
