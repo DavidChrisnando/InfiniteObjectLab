@@ -8,7 +8,7 @@ Gate: one full video (72 to 75 s, six rounds) passes every check and I would pos
 - **Format change:** template v6 (`recipes/templates/v6_base.json`) replaces v5 for everything not yet posted: 32 to 38 s, rounds 1 / 10 / 50 / 100 / 10K, a straight-down powder "pour" instead of the explosion, no slow motion, holds under 1 s, quick reversed-drop loop, landings scaled to size, no booms or whooshes.
 - **Code:** `finale: "pour"` in `powder_round.py`; `pour_sand` sound in `audio_mix.py`; v6 in `rounds_plan.py`, `rounds.py`, `qc_rounds.py` (32 to 38 s) and `v5_checklist.py`; `scripts/to_v6.py` converts a v5 recipe.
 - **Re-render order:** #033 scotch egg (by Wed 2 Dec 8pm, else the 66 s version posts Thu), #031 rainbow cake, #035 pomegranate, #036 candy cane, #037 golf ball, #038 television. v6 files are named `<name>_v6.mp4`; the 66 s v5 files are kept.
-- **Status:** v6 code written, `033_scotch_egg_v6.json` made; pour preview running.
+- **Status (19:05):** #033 scotch egg v6 done, qc PASS and v6 checklist PASS (`output/2026-12-01/033_scotch_egg_1_vs_10000_cuts_v6.mp4`, 33.7 s, -12.7 LUFS, -1.4 dBTP); POSTING Thu 3 Dec points at it. #031 rainbow cake v6 rendering. All six v6 recipes made.
 
 ## Earlier (1 Dec 2026, 08:30): 10-day autonomous run (SCHEDULE.md)
 
