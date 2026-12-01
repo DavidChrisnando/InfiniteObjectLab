@@ -3,7 +3,12 @@
 Current phase: **Phase 1: Template and slicing prototype** (started 20 Nov 2026).
 Gate: one full video (72 to 75 s, six rounds) passes every check and I would post it.
 
-## Now (1 Dec 2026, 20:15): v6 corrected by David (DECISIONS.md, 1 Dec evening)
+## Now (1 Dec 2026, 21:55): #033 scotch egg v6 done; the re-render chain is running
+
+- **#033 scotch egg v6 done 21:48:** `output/2026-12-01/033_scotch_egg_1_vs_10000_cuts_v6.mp4`, 37.1 s, -12.4 LUFS, -1.3 dBTP, qc PASS and v6 checklist PASS. Halving cover saved; final stills in `output/previews/033_scotch_egg_v6/final/`. POSTING Thu 3 Dec points at it (well before the Wed 8pm deadline).
+- **Running:** `scripts/v6_chain.sh` 031 → 035 → 036 → 037 → 038 → 030 (log `output/chain_v6.log`), then stills and renders of 039 to 043.
+
+## Earlier (1 Dec 2026, 20:15): v6 corrected by David (DECISIONS.md, 1 Dec evening)
 
 - v6 = rounds 1 / 10 / 50 / 250 / 10K (as v5), 35 to 42 s, the 10K "drop" (holds 0.3 s, collapses straight down, heap in 0.5 s, colour patches). Template `recipes/templates/v6_base.json`; all 12 v6 recipes regenerated (`scripts/to_v6.py`, `--refresh` for 039 to 043), checklist PASS.
 - Drop preview: 2 rounds on the scotch egg, self-checked (`output/previews/033_scotch_egg_v6/drop1`, `drop2`).

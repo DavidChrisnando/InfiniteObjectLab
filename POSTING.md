@@ -26,7 +26,7 @@ Unused re-cuts, in fallback order:
 | Mon 30 Nov | **#029 Jam Donut (v5_cubes)** on **YouTube and Instagram 9am** `output/2026-11-28/029_jam_donut_1_vs_100_cuts.mp4`; cover `029_jam_donut_1_vs_100_cuts_cover_halving.jpg` (halving). **TikTok 4pm: #016 Avocado re-cut** `output/2026-11-25/016_avocado_vs_1000_cuts_recut_tp.mp4` instead of the donut (test: does the old bright look still work on TikTok?). | #023 Coconut re-cut `output/2026-11-26/023_coconut_vs_1000_cuts_recut_tp.mp4` |
 | Tue 1 Dec | **#034 Gingerbread Man (v5)** `output/2026-11-30/034_gingerbread_man_1_vs_10000_cuts.mp4`; cover `034_gingerbread_man_1_vs_10000_cuts_cover.jpg` (frame 0: the whole iced man). qc PASS 30 Nov. **Scheduled by chat Claude (30 Nov): YouTube and Instagram 9am, TikTok 4pm** (TikTok uses the gingerbread, not the green apple). | #019 Peach re-cut `output/2026-11-26/019_peach_vs_1000_cuts_recut_tp.mp4` |
 | Wed 2 Dec | **#032 Chocolate Santa (v5)** `output/2026-11-30/032_chocolate_santa_1_vs_10000_cuts.mp4`; cover `032_chocolate_santa_1_vs_10000_cuts_cover_halving.jpg` (halving). qc PASS 30 Nov. | #016 Avocado re-cut `output/2026-11-25/016_avocado_vs_1000_cuts_recut_tp.mp4` |
-| Thu 3 Dec | **v6 (all three platforms): #033 Scotch Egg v6** `output/2026-12-0?/033_scotch_egg_1_vs_10000_cuts_v6.mp4`, *being made* (due Wed 2 Dec 8pm); cover: the halving. **If it isn't ready by Wed 8pm:** the first v6 `output/2026-12-01/033_scotch_egg_1_vs_10000_cuts_v6pour.mp4` (33.7 s, qc PASS); cover `033_scotch_egg_1_vs_10000_cuts_v6pour_cover_halving.jpg`. *The v5 below is kept but does not post:* **#033 Scotch Egg (v5)** `output/2026-11-30/033_scotch_egg_1_vs_10000_cuts.mp4`; cover `033_scotch_egg_1_vs_10000_cuts_cover_halving.jpg` (halving). Re-rendered with warmer colours 1 Dec, qc PASS. | #025 Sushi Roll re-cut `output/2026-11-27/025_sushi_roll_vs_1000_cuts_recut_tp.mp4` |
+| Thu 3 Dec | **v6 (all three platforms): #033 Scotch Egg v6** `output/2026-12-01/033_scotch_egg_1_vs_10000_cuts_v6.mp4` (37.1 s, done 1 Dec 21:48, qc PASS, v6 checklist PASS); cover `033_scotch_egg_1_vs_10000_cuts_v6_cover_halving.jpg` (the halving). *Not posting:* the first v6 `_v6pour.mp4` (replaced by David's correction) and the v5 `output/2026-11-30/033_scotch_egg_1_vs_10000_cuts.mp4`; both kept. | #025 Sushi Roll re-cut `output/2026-11-27/025_sushi_roll_vs_1000_cuts_recut_tp.mp4` |
 | Fri 4 Dec | **v6 short format test (all three platforms):** `output/2026-11-29/031_rainbow_cake_1_vs_10000_cuts_v6.mp4`, *being made* (status in PROGRESS.md). Until it passes, the 66 s v5 version below. **#031 Rainbow Layer Cake (v5)** `output/2026-11-29/031_rainbow_cake_1_vs_10000_cuts.mp4`; cover `031_rainbow_cake_1_vs_10000_cuts_cover_halving.jpg` (halving). qc PASS 29 Nov. Moved from 1 Dec (30 Nov notes: the gingerbread took 1 Dec). | #027 Layer Cake re-cut `output/2026-11-27/027_layer_cake_vs_1000_cuts_recut_tp.mp4` |
 | Sat 5 Dec | **v6 short format test (all three platforms):** `output/2026-11-30/035_pomegranate_1_vs_10000_cuts_v6.mp4`, *being made* (status in PROGRESS.md). Until it passes, the 66 s v5 version below. **#035 Pomegranate (v5)** `output/2026-11-30/035_pomegranate_1_vs_10000_cuts.mp4`; cover `035_pomegranate_1_vs_10000_cuts_cover_halving.jpg` (the halving: seeds in cream wedges). qc PASS 30 Nov. | #021 Banana re-cut `output/2026-11-26/021_banana_vs_1000_cuts_recut_tp.mp4` |
 | Sun 6 Dec | **v6 short format test (all three platforms):** `output/2026-11-30/036_candy_cane_1_vs_10000_cuts_v6.mp4`, *being made* (status in PROGRESS.md). Until it passes, the 66 s v5 version below. **#036 Candy Cane (v5)** `output/2026-11-30/036_candy_cane_1_vs_10000_cuts.mp4`; cover `036_candy_cane_1_vs_10000_cuts_cover.jpg` (frame 0: the whole striped cane). qc PASS 30 Nov. | #026 Bread Loaf re-cut `output/2026-11-27/026_bread_loaf_vs_1000_cuts_recut_tp.mp4` |
@@ -1151,7 +1151,19 @@ One hollow chocolate Santa filled with candy, cut 1, 10, 50, 250, then 10,000 ti
 What should we cut next? 👇
 ```
 
-## #033 Scotch Egg, first v6 (`_v6pour`, the fallback for Thu 3 Dec)
+## #033 Scotch Egg v6 (posts Thu 3 Dec)
+
+- Video: `output/2026-12-01/033_scotch_egg_1_vs_10000_cuts_v6.mp4` (37.1 s, 36 MB, -12.4 LUFS, -1.3 dBTP). qc PASS; v6 checklist PASS. Done 1 Dec 2026, 21:48. Rounds 1 / 10 / 50 / 250 / 10K; the 10K egg holds 0.3 s, then drops straight down into a patchy orange, brown and white heap (≈18.6 BILLION), and the drop plays backwards into frame 0 for the loop.
+
+- **Cover: the halving** (frame 24): `033_scotch_egg_1_vs_10000_cuts_v6_cover_halving.jpg`. Frame-0 cover: `033_scotch_egg_1_vs_10000_cuts_v6_cover.jpg`.
+
+- Title: 1 Cut vs 10,000 Cuts: Scotch Egg 🥚
+
+- Final frames: `output/previews/033_scotch_egg_v6/final/` (contact sheet, frame 0, halving, the hold, the heap, the last frame).
+
+- Scheduled: Thu 3 Dec, all three platforms. Not posted.
+
+## #033 Scotch Egg, first v6 (`_v6pour`, not posting: replaced by the corrected v6)
 
 - Video: `output/2026-12-01/033_scotch_egg_1_vs_10000_cuts_v6pour.mp4` (33.7 s, 33 MB, -12.7 LUFS, -1.4 dBTP). qc PASS; v6 checklist PASS. Done 1 Dec 2026, 18:58 (renamed `_v6pour` the same evening). Rounds 1 / 10 / 50 / 100 / 10K with the top-down pour, which David replaced; it posts Thu 3 Dec only if the corrected v6 isn't ready by Wed 8pm.
 - Title: 1 Cut vs 10,000 Cuts: Scotch Egg 🥚
