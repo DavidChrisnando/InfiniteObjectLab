@@ -148,7 +148,12 @@ class PowderRound:
         # powder from the top down and the powder falls straight down (real gravity, no slow motion)
         # into a heap where it stood, like poured sugar. It reuses the explosion's grains and heap.
         self.pour = self.slump and rd.get("finale") == "pour"
-        self.explode = self.slump and rd.get("finale") in ("explode", "pour")
+        # v6 corrected (1 Dec 2026, David): "drop". After the last cut the shape holds ~0.3 s (the
+        # burst delay), then the whole object collapses at once, straight down, and settles into a
+        # heap in ~0.5 s. Grains keep the colour of the layer they came from; no sinking from the top.
+        self.drop = self.slump and rd.get("finale") == "drop"
+        self.fall = self.pour or self.drop                    # grains fall straight down (no arcs)
+        self.explode = self.slump and rd.get("finale") in ("explode", "pour", "drop")
         self.last = rd["cut_list"][-1]["frame"]
         self.look = powder.look_for(rd, recipe)
         self.seed = seed + self.r
@@ -425,6 +430,8 @@ class PowderRound:
                      "gcol": self._colour(P0, rng)}
         if self.pour:
             self._pour_setup(P0, rng)
+        elif self.drop:
+            self._drop_setup(recipe, rng)
         self.dust_obj = _points_object(f"Dust{self.r}", max(self.grain, 0.00045), self.loose_mat, coll, shape="grain")
         d = self.dust
         self.tau_end = float(d["dur"].max()) + 2
@@ -448,6 +455,89 @@ class PowderRound:
         self.dust.update({"x1": tx, "y1": ty, "rel": rel, "tland": t_land, "zland": h_land,
                           "dur": rel + t_land, "spin": rng.normal(0, 6, (m, 3))})
 
+    DROP_SHELL, DROP_VOL = 34000, 18000
+
+    def _drop_setup(self, recipe, rng):
+        """v6 drop: dense grains on the object's skin (so the first frame of the collapse still
+        reads as the object) plus grains all through it, each coloured by the layer it came from.
+        All let go within 2 frames, fall straight down under gravity onto the rising heap (drifting
+        only slightly inward), then the heap settles (see _slump_field)."""
+        X, W, H = self.size
+        c0 = np.array([0.0, 0.0, H / 2])
+        shell, vol = [], []
+        for _ in range(12):
+            n = 200000
+            P = np.stack([rng.uniform(-X / 2, X / 2, n), rng.uniform(-W / 2, W / 2, n), rng.uniform(0, H, n)], 1)
+            ins = self._inside(P)
+            sh = ins & ~self._inside(c0 + (P - c0) * 1.045)
+            shell.append(P[sh])
+            vol.append(P[ins & ~sh])
+            if sum(len(a) for a in shell) >= self.DROP_SHELL and sum(len(a) for a in vol) >= self.DROP_VOL:
+                break
+        Ps = np.concatenate(shell)[:self.DROP_SHELL]
+        Pv = np.concatenate(vol)[:self.DROP_VOL]
+        P0 = np.concatenate([Ps, Pv])
+        m = len(P0)
+        is_skin = np.zeros(m, bool)
+        is_skin[:len(Ps)] = True
+        rel = rng.uniform(0, 2.0, m)
+        sa = min(1.0, 0.95 * self.a / (X / 2))
+        sb = min(1.0, 0.95 * self.b / (W / 2))
+        tx = P0[:, 0] * sa + rng.normal(0, 0.0012, m)
+        ty = P0[:, 1] * sb + rng.normal(0, 0.0012, m)
+        # lower grains land first and lowest, the top of the object lands on top of the heap
+        q = np.argsort(np.argsort(P0[:, 2])) / max(1, m - 1)
+        h_land = self._lookup(self.cone, tx, ty) * q ** 0.7
+        t_land = np.sqrt(np.maximum(2 * (P0[:, 2] - h_land), 0.0) / G) * 30
+        self.dust = {"p0": P0, "x1": tx, "y1": ty, "rel": rel, "tland": t_land, "zland": h_land,
+                     "dur": rel + t_land, "rot": rng.uniform(0, 2 * math.pi, (m, 3)),
+                     "spin": rng.normal(0, 6, (m, 3)), "sc": rng.choice([0.7, 1.0, 1.0, 1.4], m),
+                     "gcol": self._source_colour(recipe, P0, is_skin, rng)}
+
+    def _source_colour(self, recipe, P, is_skin, rng):
+        """Each grain's ramp value from where it sat: the skin colour on the skin, the inside's
+        layer or band colour inside (layers, z_bands or axis_bands), as the nearest powder colour.
+        Objects whose inside is mostly drawn spots (television) get a share of random grains too."""
+        X, W, H = self.size
+        mat = recipe["material"]
+        pcs = np.array(mat.get("powder_colors") or [])
+        vals = np.array(powder.pick_values(self.look))
+        if len(pcs) == 0 or len(pcs) != len(vals):
+            return self._colour(P, rng)
+
+        def bands(spec, coord, key):
+            out = np.tile(np.array(spec[-1]["color"], float), (len(coord), 1))
+            for band in reversed(spec[:-1]):
+                out[coord < band[key]] = band["color"]
+            return out
+
+        def colour_of(part, inside):
+            if part.get("axis_bands"):
+                ab = part["axis_bands"]
+                ax = {"X": 0, "Y": 1, "Z": 2}[ab.get("axis", "Y").upper()]
+                return bands(ab["bands"], P[:, ax], "until")
+            if part.get("z_bands"):
+                return bands(part["z_bands"], P[:, 2], "until_z")
+            if inside and len(part.get("layers", [])) > 1:
+                L = part["layers"]
+                hs = np.array([X / 2 * part.get("along_x", 3.0), W / 2, H / 2])
+                u = np.abs((P - np.array([0, 0, H / 2])) / hs)
+                pw = 2 if part.get("ring_power", 4) == 2 else 4
+                d = (u ** pw).sum(1) ** (1 / pw)
+                out = np.tile(np.array(L[-1]["color"], float), (len(P), 1))
+                for layer in reversed(L[:-1]):          # skin-first list: "until" = where it starts
+                    out[d >= layer["until"]] = layer["color"]
+                return out
+            c = part.get("color") or (part.get("layers") or [{"color": [0.5, 0.5, 0.5]}])[0]["color"]
+            return np.tile(np.array(c, float), (len(P), 1))
+        C = np.where(is_skin[:, None], colour_of(mat["outer"], False), colour_of(mat["inside"], True))
+        idx = ((C[:, None, :] - pcs[None, :, :]) ** 2).sum(-1).argmin(1)
+        g = vals[idx]
+        if mat["inside"].get("spot"):
+            mix = rng.random(len(P)) < 0.35
+            g[mix & ~is_skin] = self._colour(P[mix & ~is_skin], rng)
+        return g
+
     def pour_sweep(self):
         """Frames the falling top edge takes to go from the top of the object to the board."""
         return max(6, self.rd["burst_frames"] - 4)
@@ -461,7 +551,7 @@ class PowderRound:
         """Explosion time (frames) at video frame f: slow motion at the burst, then real time; the loop
         runs it backwards, from the settled heap to the moment of the burst."""
         b = self.rd["burst"]
-        n, k = (0, 1.0) if self.pour else self.SLOWMO        # v6: no slow motion anywhere
+        n, k = (0, 1.0) if self.fall else self.SLOWMO        # v6: no slow motion anywhere
         if self.loop and f >= self.loop[0]:
             span = max(1, self.loop[1] - self.loop[0] + 1 - 10)
             u = min(1.0, (f - self.loop[0] + 1) / span)
@@ -480,7 +570,7 @@ class PowderRound:
         tau = self._tau(f)
         if tau <= 0:
             return None
-        if self.pour:
+        if self.fall:
             t = tau - d["rel"]                                   # frames since this grain let go
             go = t > 0
             u = np.clip(t / np.maximum(d["tland"], 1e-6), 0, 1)
@@ -510,6 +600,20 @@ class PowderRound:
             L = self._landed_share(self._tau(f))
             if L <= 0:
                 return np.zeros_like(self.GX)
+            if self.drop:
+                # the heap lands a little tall and narrow, then settles out over ~9 frames
+                tau = self._tau(f)
+                s = min(1.0, max(0.0, (tau - self.tau_end + 2) / 9.0))
+                s = s * s * (3 - 2 * s)
+                k = round(s, 3)
+                if k < 1.0:
+                    key = ("settle", k)
+                    if key not in self._lam_cache:
+                        fx = 0.9 + 0.1 * k
+                        self._lam_cache[key] = powder.mound_heights(self.GX / fx, self.GY / fx, self.a, self.b,
+                                                                    self.H0 * (1.15 - 0.15 * k), self.seed,
+                                                                    self.look["lumps"])
+                    return self._lam_cache[key] * L ** 0.7
             return self.cone * L ** 0.7
         s = self.slump_share(f)
         if s < 0.93:

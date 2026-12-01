@@ -189,9 +189,12 @@ def check(out_dir, rounds, rows, hits, frames_dir, first, last, mp4, full, audio
     if whole_video and (first, last) == (1, rounds[-1]["end"]):
         secs = (last - first + 1) / 30
         # six rounds (10 to 1,000 cuts), no end scrape (24 Nov 2026): about 68 to 69 s, always over 60 s
-        if rounds[-1].get("finale") == "pour":
-            # v6 short format test (1 Dec 2026): 32 to 38 s
-            add("VIDEO length", 32 <= secs <= 38, f"{secs:.1f} s (v6: 32 to 38 s)")
+        if rounds[-1].get("finale") == "drop":
+            # v6 short format test, corrected (1 Dec 2026, David): 35 to 42 s
+            add("VIDEO length", 35 <= secs <= 42, f"{secs:.1f} s (v6: 35 to 42 s)")
+        elif rounds[-1].get("finale") == "pour":
+            # the first v6 (1 Dec 2026, replaced): 32 to 38 s
+            add("VIDEO length", 32 <= secs <= 38, f"{secs:.1f} s (first v6: 32 to 38 s)")
         else:
             add("VIDEO length", 60 < secs <= 75, f"{secs:.1f} s (needs over 60 s, at most 75)")
     else:

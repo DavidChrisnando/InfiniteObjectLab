@@ -508,7 +508,7 @@ def _chop_ref(x, rd, fps, first_frame):
 
 def _v5_family(rd):
     if rd.get("look") == "powder":
-        if rd.get("finale") == "pour":
+        if rd.get("finale") in ("pour", "drop"):
             return "pour_sand"
         return "explosion_whoomp" if rd.get("finale") == "explode" else "slump_sand"
     if rd.get("look") in ("grains", "fine", "fine_cubes"):
@@ -522,7 +522,7 @@ def _v5_events(rd, fps):
         # round 1, the halving: just the cut and a soft thud as the two halves land (30 Nov 2026)
         return [("thud", rd["burst"] + THUD_FRAMES, 5)]
     end = rd.get("loop_start", rd["end"] + 1) - 1
-    if rd.get("finale") == "pour":
+    if rd.get("finale") in ("pour", "drop"):
         # one soft pour from the moment the powder lets go until the loop (drop + hold)
         return [("pour_sand", rd["burst"], end - rd["burst"] + 1)]
     ev = [(_v5_family(rd), rd["burst"], rd["burst_frames"])]

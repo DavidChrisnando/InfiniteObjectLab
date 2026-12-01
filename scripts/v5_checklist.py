@@ -33,13 +33,14 @@ def main():
     add = lambda name, ok, d: res.append(("PASS" if ok else "FAIL", name, d))
     look = lambda name, d: res.append(("LOOK", name, d))
     variant = r.get("variant", "")
-    # v6 (1 Dec 2026, chat Claude's notes: the "v6 short format test"): 32 to 38 s, rounds
-    # 1 / 10 / 50 / 100 / 10K, no explosion or slow motion, the 10K powder pours straight down
+    # v6 (1 Dec 2026, the "v6 short format test", corrected by David the same day): 35 to 42 s,
+    # rounds 1 / 10 / 50 / 250 / 10K as v5, no explosion or slow motion, the 10K holds ~0.3 s and
+    # then drops straight down into a heap in ~0.5 s
     v6 = variant == "v6"
     add("template v5 / v6", (str(r.get("template", "")).startswith("v5") and variant in ("v5", "v5_cubes"))
         or (r.get("template") == "v6" and v6), f"template {r.get('template')}, variant {variant}")
     rds = r["rounds"]
-    want = [1, 10, 50, 100, 10000] if v6 else [1, 10, 50, 250, 10000] if variant == "v5" else [1, 5, 20, 50, 100]
+    want = [1, 10, 50, 250, 10000] if variant in ("v5", "v6") else [1, 5, 20, 50, 100]
     add("rounds", [x["cuts"] for x in rds] == want, f"{[x['cuts'] for x in rds]} (want {want})")
     r1 = rds[0]
     add("1. round 1 halving about 1.5 s, cut in frame 0",
@@ -47,7 +48,7 @@ def main():
         f"{r1['seconds']} s, cut_in_frame0 {r1.get('cut_in_frame0')}, release {r1.get('release')}")
     total = sum(x["seconds"] for x in rds) + rds[-1].get("loop_s", 0)
     if v6:
-        add("length 32-38 s planned (v6)", 32 <= total <= 38, f"{total:.1f} s")
+        add("length 35-42 s planned (v6)", 35 <= total <= 42, f"{total:.1f} s")
         holds = [x.get("hold_s", 0) for x in rds]
         add("v6: no hold over 1 s", max(holds) <= 1.0, f"holds {holds} s")
     else:
@@ -84,10 +85,12 @@ def main():
         r5 = rds[4]
         if v6:
             psrc = open(os.path.join(HERE, "powder_round.py")).read()
-            add("6. v6 10K: powder pours straight down, no explosion, hold at most 1 s",
-                r5.get("finale") == "pour" and r5.get("hold_s", 9) <= 1.0 and r5.get("look") == "powder",
-                f"finale {r5.get('finale')}, hold {r5.get('hold_s')} s")
-            add("6b. v6: no slow motion anywhere (code)", "(0, 1.0) if self.pour" in psrc, "powder_round._tau: real time in the pour")
+            add("6. v6 10K: holds ~0.3 s, then drops straight down into a heap in ~0.5 s, no explosion, hold at most 1 s",
+                r5.get("finale") == "drop" and r5.get("hold_s", 9) <= 1.0 and r5.get("look") == "powder"
+                and 6 <= r5.get("burst_delay", 0) <= 12 and 0.3 <= r5.get("burst_s", 0) <= 0.7,
+                f"finale {r5.get('finale')}, shape holds {r5.get('burst_delay')} frames, drop {r5.get('burst_s')} s, hold {r5.get('hold_s')} s")
+            add("6b. v6: no slow motion anywhere (code)", "(0, 1.0) if self.fall" in psrc, "powder_round._tau: real time in the drop")
+            look("6c. v6 heap: the layer colours in separate bands and patches, not one speckled beige", "the finale still")
         else:
             add("6. 10K explosion, ~0.5 s slow motion, 2-3 s hold",
                 r5.get("finale") == "explode" and 2.0 <= r5.get("hold_s", 0) <= 3.0 and r5.get("look") == "powder",
@@ -120,7 +123,7 @@ def main():
         dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", mp4],
                                    capture_output=True, text=True).stdout)
         if v6:
-            add("mp4 length 32-38 s (v6)", 32.0 <= dur <= 38.0, f"{dur:.2f} s")
+            add("mp4 length 35-42 s (v6)", 35.0 <= dur <= 42.0, f"{dur:.2f} s")
         else:
             add("mp4 length over 60 s", dur > 60.0, f"{dur:.2f} s")
         fr = gray_frames(mp4)

@@ -5,7 +5,7 @@
         "1",
         "10",
         "50",
-        "100",
+        "250",
         "10K"
     ],
     "rounds": [
@@ -31,7 +31,7 @@
         },
         {
             "cuts": 10,
-            "seconds": 6,
+            "seconds": 6.5,
             "collapse_s": 1.2,
             "hold_s": 0.3,
             "burst_s": 0.2,
@@ -43,7 +43,7 @@
         },
         {
             "cuts": 50,
-            "seconds": 8,
+            "seconds": 8.5,
             "collapse_s": 1.4,
             "hold_s": 0.3,
             "burst_s": 0.3,
@@ -54,9 +54,9 @@
             "substeps": 40
         },
         {
-            "cuts": 100,
-            "seconds": 9.5,
-            "collapse_s": 1.8,
+            "cuts": 250,
+            "seconds": 11,
+            "collapse_s": 2.0,
             "hold_s": 0.3,
             "burst_s": 0.5,
             "look": "small_cubes",
@@ -68,19 +68,19 @@
             "sim_cube_m": 0.25,
             "angular_damping": 0.96,
             "substeps": 20,
-            "_about": "100 round: real cube physics on an 80-cut visual grid (readable cubes on a phone); the knife and CUBES use the real 100-cut plan"
+            "_about": "250 round: real cube physics on an 80-cut visual grid (cubes ~1.7 mm, readable on a phone); the knife and CUBES use the real 250-cut plan"
         },
         {
             "cuts": 10000,
-            "seconds": 7.5,
-            "collapse_s": 1.0,
-            "hold_s": 0.8,
-            "burst_s": 0.9,
-            "burst_delay": 4,
+            "seconds": 8.5,
+            "collapse_s": 0.8,
+            "hold_s": 0.7,
+            "burst_s": 0.5,
+            "burst_delay": 9,
             "look": "powder",
-            "finale": "pour",
+            "finale": "drop",
             "loop_s": 0.9,
-            "_about": "10K finale (v6): fast cuts with vertical marks only, then the object turns to powder from the top down and it falls straight down into a heap (0.9 s, real gravity, no slow motion); 0.8 s hold on the heap with ≈X BILLION; the loop plays the drop backwards (0.6 s) and the knife drops back in (0.3 s) into frame 0"
+            "_about": "10K finale (v6, corrected 1 Dec 2026): fast cuts with vertical marks only; the shape holds 0.3 s after the last cut (burst_delay 9 frames), then the whole object collapses at once, straight down, and settles into a heap in 0.5 s (grains keep their layer's colour, the heap in colour patches); 0.7 s hold with ≈X BILLION; the loop plays the drop backwards (~0.6 s), then the knife drops back in (0.33 s) into frame 0"
         }
     ],
     "lighting": {
@@ -312,9 +312,9 @@
                 0.1
             ],
             "glint_rough": 0.3,
-            "patch_mix": 0.15,
-            "patch_scale": 260.0,
-            "grain_mix": 1.0,
+            "patch_mix": 5.0,
+            "patch_scale": 60.0,
+            "grain_mix": 0.15,
             "color_cell_mm": 0.6
         }
     },
@@ -369,5 +369,5 @@
     "score_open": {
         "width_x": 2.2
     },
-    "_about_v6": "v6 short format test (1 Dec 2026): made from 030_geode_v5.json by scripts/to_v6.py; rounds, tracker, finale and loop from recipes/templates/v6_base.json"
+    "_about_v6": "v6 short format test (1 Dec 2026, corrected by David): made from 030_geode_v5.json by scripts/to_v6.py; rounds, tracker, finale, loop and heap colouring from recipes/templates/v6_base.json"
 }

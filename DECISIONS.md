@@ -287,3 +287,12 @@ New grain options: randomness, seed_from, seed_sharp, seed_raise. The full rende
 
 - **Audience skews 25–44; pick objects younger viewers already watch online.** YouTube channel age, last 28 days: 13–17 9%, 18–24 10%, 25–44 65%. v6 pacing is the main fix.
 - Queue after #038, all v6: #039 giant gummy bear (Wed 9 Dec), #030 geode v6 re-render (Thu 10 Dec), #040 Dubai chocolate bar (Fri 11), #041 pepperoni pizza slice (Sat 12), #042 pink macaron (Sun 13), #043 game controller (Mon 14). Details in SCHEDULE.md. These replace the #039 ideas in the 1 Dec nightly report (Christmas pudding, red cabbage, cupcake).
+
+## 1 Dec 2026 (evening): v6 corrected by David (replaces the earlier v6 spec and the pour)
+
+- **v6 keeps v5's rounds 1 / 10 / 50 / 250 / 10K** (not 100). Round tracker and title as v5. Only the pace, the ending and the sound change.
+- **Length 35 to 42 s** (planned 36.9 to 37.1 s: 1.5 + 6.5 + 8.5 + 11 + 8.5 s plus a 0.9 s loop). Never more than 3 s without visible change; cuts speed up inside each round; each round collapses straight into the next (holds 0.2 to 0.7 s). Hook unchanged.
+- **10K "drop"** (`finale: "drop"`, `powder_round.py`): after the last cut the shape holds 0.3 s, then the whole object collapses at once, straight down, and settles into a heap in about 0.5 s. No top-down sinking or melting (the first v6's "pour" sank from the top; not used). Grains keep the colour of the layer they came from, and the heap is coloured in big patches and bands (`powder_look`: patch_mix 2.0, patch_scale 90, grain_mix 0.3), not one speckled beige. ≈X BILLION during the drop; hold 0.7 s.
+- **Loop:** the drop plays backwards (~0.6 s), then the knife drops back in; if it looks unnatural, a clean cut to frame 0.
+- **Sound** unchanged from the first v6: chops, thud, patter, a soft sandy pour; no booms, whooshes or risers; library only.
+- **Order:** the rainbow cake v6 render (round 100) was stopped. #033 scotch egg first (by Wed 8pm, posts Thu 3 Dec; if it isn't ready, the first v6, now `033_scotch_egg_1_vs_10000_cuts_v6pour.mp4` (33.7 s), posts Thursday, not the v5). Then #031, #035, #036, #037, #038, #030. #039 to #043 are built straight in this v6; their stills are kept for chat Claude.

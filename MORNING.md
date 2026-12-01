@@ -115,3 +115,4 @@ Nothing.
 - 2026-12-01 00:42: on battery (87%) at the end of the #038 television v4 preview (the preview itself ran on mains until about midnight). The #038 full render waits for AC.
 - 2026-12-01 06:01: back on AC power; #038 television full render started.
 - 2026-12-01 08:22: on AC; #033 scotch egg colour re-render started (chat notes item 4).
+- 2026-12-01 20:11: on battery (100%) after the v6 drop previews. The #033 scotch egg v6 (corrected) full render waits for AC and starts by itself when the Mac is plugged in.

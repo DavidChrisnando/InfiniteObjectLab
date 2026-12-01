@@ -14,9 +14,9 @@ David's brief of 28 Nov 2026, 21:00. Claude follows it.
 
 This brief replaces the 28 Nov rule "no third v5 object until the strawberry analytics are reviewed". The queue below is approved.
 
-## v6 short format test (1 Dec 2026, chat Claude's notes)
+## v6 short format test (1 Dec 2026, corrected by David the same evening)
 
-From Thu 3 Dec every main post is **v6**: 32 to 38 s, rounds 1 / 10 / 50 / 100 / 10K, no explosion or slow motion, the 10K powder pours straight down, a quick reversed-drop loop (full rules in DECISIONS.md, 1 Dec). Wed 2 Dec chocolate Santa stays v5 66 s as the last baseline. Re-render order: #033 scotch egg (by Wed 8pm, else the 66 s version posts Thu), #031 rainbow cake, #035 pomegranate, #036 candy cane, #037 golf ball, #038 television. The 66 s v5 files are kept.
+From Thu 3 Dec every main post is **v6**: rounds 1 / 10 / 50 / 250 / 10K as v5, 35 to 42 s, no explosion or slow motion; the 10K holds 0.3 s, then drops straight down into a heap in 0.5 s; a quick reversed-drop loop (full rules in DECISIONS.md, 1 Dec evening). Wed 2 Dec chocolate Santa stays v5 66 s as the last baseline. Re-render order: #033 scotch egg (by Wed 8pm; else the first v6, 33.7 s, posts Thu), #031 rainbow cake, #035 pomegranate, #036 candy cane, #037 golf ball, #038 television, #030 geode; then #039 to #043, built straight in v6. The 66 s v5 files are kept.
 
 ## Goal
 
