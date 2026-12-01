@@ -125,12 +125,12 @@
         "size": [
             0.056,
             0.056,
-            0.034
+            0.03
         ],
         "roundness": 1.0,
         "roundness_x": 1.0,
         "roundness_z": 0.55,
-        "_about": "5.6 cm across, 3.4 cm tall: round from above, domed top and bottom (cake shape, softer edge)"
+        "_about": "5.6 cm across, 3.0 cm tall: two domed shells with frilly feet and a thick cream filling (2 Dec: thicker filling, macaron proportions)"
     },
     "camera": {
         "yaw_deg": 12,
@@ -195,7 +195,7 @@
             },
             "z_bands": [
                 {
-                    "until_z": 0.0125,
+                    "until_z": 0.009,
                     "color": [
                         0.85,
                         0.26,
@@ -205,33 +205,33 @@
                     "_name": "bottom shell"
                 },
                 {
-                    "until_z": 0.0148,
+                    "until_z": 0.0112,
                     "color": [
                         0.93,
                         0.5,
                         0.56
                     ],
-                    "roughness": 0.85,
+                    "roughness": 0.9,
                     "_name": "foot"
                 },
                 {
-                    "until_z": 0.0192,
+                    "until_z": 0.0188,
                     "color": [
-                        0.95,
-                        0.88,
-                        0.78
+                        0.96,
+                        0.9,
+                        0.8
                     ],
                     "roughness": 0.5,
-                    "_name": "cream filling"
+                    "_name": "cream filling (7.6 mm)"
                 },
                 {
-                    "until_z": 0.0215,
+                    "until_z": 0.021,
                     "color": [
                         0.93,
                         0.5,
                         0.56
                     ],
-                    "roughness": 0.85,
+                    "roughness": 0.9,
                     "_name": "foot"
                 },
                 {
@@ -249,9 +249,9 @@
             "layers": [
                 {
                     "color": [
-                        0.92,
-                        0.56,
-                        0.6
+                        0.62,
+                        0.16,
+                        0.24
                     ]
                 }
             ],
@@ -259,50 +259,50 @@
             "specular": 0.3,
             "z_bands": [
                 {
-                    "until_z": 0.0125,
+                    "until_z": 0.009,
                     "color": [
-                        0.92,
-                        0.56,
-                        0.6
+                        0.62,
+                        0.16,
+                        0.24
                     ],
                     "roughness": 0.75,
                     "_name": "bottom shell"
                 },
                 {
-                    "until_z": 0.0148,
+                    "until_z": 0.0112,
                     "color": [
                         0.93,
                         0.5,
                         0.56
                     ],
-                    "roughness": 0.85,
+                    "roughness": 0.9,
                     "_name": "foot"
                 },
                 {
-                    "until_z": 0.0192,
+                    "until_z": 0.0188,
                     "color": [
-                        0.95,
-                        0.88,
-                        0.78
+                        0.96,
+                        0.9,
+                        0.8
                     ],
                     "roughness": 0.5,
-                    "_name": "cream filling"
+                    "_name": "cream filling (7.6 mm)"
                 },
                 {
-                    "until_z": 0.0215,
+                    "until_z": 0.021,
                     "color": [
                         0.93,
                         0.5,
                         0.56
                     ],
-                    "roughness": 0.85,
+                    "roughness": 0.9,
                     "_name": "foot"
                 },
                 {
                     "color": [
-                        0.92,
-                        0.56,
-                        0.6
+                        0.62,
+                        0.16,
+                        0.24
                     ],
                     "roughness": 0.75,
                     "_name": "top shell"
@@ -326,14 +326,14 @@
                 0.36
             ],
             [
-                0.92,
-                0.56,
-                0.6
+                0.62,
+                0.16,
+                0.24
             ],
             [
-                0.95,
-                0.88,
-                0.78
+                0.96,
+                0.9,
+                0.8
             ]
         ],
         "powder_look": {

@@ -220,9 +220,9 @@
                 },
                 {
                     "color": [
-                        0.22,
-                        0.5,
-                        0.04
+                        0.11,
+                        0.32,
+                        0.03
                     ],
                     "_name": "pistachio cream"
                 }
@@ -242,9 +242,9 @@
             },
             "strands": {
                 "color": [
-                    0.78,
-                    0.45,
-                    0.09
+                    0.66,
+                    0.36,
+                    0.06
                 ],
                 "core_half": [
                     0.0357,
@@ -256,12 +256,12 @@
                     0,
                     0.012
                 ],
-                "len_mm": 6.0,
-                "w_mm": 0.4,
-                "share": 0.25,
+                "len_mm": 8.0,
+                "w_mm": 0.9,
+                "share": 0.22,
                 "roughness": 0.4
             },
-            "_about": "shell 1.8 mm top and bottom, 3.3 mm at the sides; the cream full of thin golden strands"
+            "_about": "shell 1.8 mm top and bottom, 3.3 mm at the sides; deep green pistachio cream full of golden kataifi strands (2 Dec: greener, strands sized to read at phone size)"
         },
         "powder_colors": [
             [
@@ -270,9 +270,9 @@
                 0.022
             ],
             [
-                0.22,
-                0.5,
-                0.04
+                0.11,
+                0.32,
+                0.03
             ],
             [
                 0.78,

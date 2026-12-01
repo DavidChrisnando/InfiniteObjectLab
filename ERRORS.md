@@ -154,3 +154,8 @@ Problems we hit and how we fixed them. Newest at the bottom.
 - **Fix (try 1):** re-encoded only the audio from the saved soundtrack (picture copied): a 12 kHz high-cut plus a 1.5 dB peak trim gave -12.9 LUFS and -2.0 dBTP. Full qc re-run on the new mp4 (`qc_remix.py`): PASS; v5 checklist PASS.
 - **Template:** `audio_mix.fit_delivered` now tries the 15 kHz cut alone, then 12 kHz alone, and searches any extra trim at 12 kHz. Phone speakers barely play above 12 kHz.
 
+
+## 2 Dec 2026: #040 Dubai chocolate and #042 macaron stills self-check
+- **Dubai chocolate:** the cut face read pale yellow, and the kataifi strands were too thin to see. Try 1 (deeper green, strands 1.4 mm, share 0.6) made the strands cover the face, so it read beige. Try 2 (strands 0.9 mm, share 0.22, darker gold) reads green with golden strands. Kept.
+- **Macaron:** it read as a pink bun with a thin white line. Try 1 gave the filling 7.6 mm and macaron proportions (3.0 cm tall), but the inside shell washed out under the top light. Try 2 (inside shell 0.62/0.16/0.24) reads as pink shell, cream filling, pink shell. Kept.
+- Also: `stills_v6.sh` first ran without `--rounds 1,2,3,4,5` (rounds.py defaults to rounds 1 and 2), so it only saved 4 stills; fixed and rerun.
