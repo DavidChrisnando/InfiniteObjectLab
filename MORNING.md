@@ -117,3 +117,4 @@ Nothing.
 - 2026-12-01 08:22: on AC; #033 scotch egg colour re-render started (chat notes item 4).
 - 2026-12-01 20:11: on battery (100%) after the v6 drop previews. The #033 scotch egg v6 (corrected) full render waits for AC and starts by itself when the Mac is plugged in.
 - 2026-12-01 20:28: back on AC power; 033_scotch_egg_v6 full render started.
+- 2026-12-02 05:19: on battery (98%, from about 05:10); 030_geode_v6 full render paused (frames kept), resumes on AC.

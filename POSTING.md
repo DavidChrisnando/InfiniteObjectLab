@@ -29,9 +29,9 @@ Unused re-cuts, in fallback order:
 | Thu 3 Dec | **v6 (all three platforms): #033 Scotch Egg v6** `output/2026-12-01/033_scotch_egg_1_vs_10000_cuts_v6.mp4` (37.1 s, done 1 Dec 21:48, qc PASS, v6 checklist PASS); cover `033_scotch_egg_1_vs_10000_cuts_v6_cover_halving.jpg` (the halving). *Not posting:* the first v6 `_v6pour.mp4` (replaced by David's correction) and the v5 `output/2026-11-30/033_scotch_egg_1_vs_10000_cuts.mp4`; both kept. | #025 Sushi Roll re-cut `output/2026-11-27/025_sushi_roll_vs_1000_cuts_recut_tp.mp4` |
 | Fri 4 Dec | **v6 (all three platforms): #031 Rainbow Layer Cake v6** `output/2026-12-01/031_rainbow_cake_1_vs_10000_cuts_v6.mp4` (37.1 s, done 1 Dec 23:15, qc PASS, v6 checklist PASS); cover `031_rainbow_cake_1_vs_10000_cuts_v6_cover_halving.jpg` (the halving). *Kept, not posting:* the 66 s v5 `output/2026-11-29/031_rainbow_cake_1_vs_10000_cuts.mp4`. | #027 Layer Cake re-cut `output/2026-11-27/027_layer_cake_vs_1000_cuts_recut_tp.mp4` |
 | Sat 5 Dec | **v6 (all three platforms): #035 Pomegranate v6** `output/2026-12-01/035_pomegranate_1_vs_10000_cuts_v6.mp4` (37.1 s, -12.4 LUFS, -1.5 dBTP, done 2 Dec 00:35; heap in red and cream patches, ≈19.4 BILLION, qc PASS, v6 checklist PASS); cover `035_pomegranate_1_vs_10000_cuts_v6_cover_halving.jpg` (the halving). *Kept, not posting:* the 66 s v5 `output/2026-11-30/035_pomegranate_1_vs_10000_cuts.mp4`. | #021 Banana re-cut `output/2026-11-26/021_banana_vs_1000_cuts_recut_tp.mp4` |
-| Sun 6 Dec | **v6 short format test (all three platforms):** `output/2026-11-30/036_candy_cane_1_vs_10000_cuts_v6.mp4`, *being made* (status in PROGRESS.md). Until it passes, the 66 s v5 version below. **#036 Candy Cane (v5)** `output/2026-11-30/036_candy_cane_1_vs_10000_cuts.mp4`; cover `036_candy_cane_1_vs_10000_cuts_cover.jpg` (frame 0: the whole striped cane). qc PASS 30 Nov. | #026 Bread Loaf re-cut `output/2026-11-27/026_bread_loaf_vs_1000_cuts_recut_tp.mp4` |
-| Mon 7 Dec | **v6 short format test (all three platforms):** `output/2026-11-30/037_golf_ball_1_vs_10000_cuts_v6.mp4`, *being made* (status in PROGRESS.md). Until it passes, the 66 s v5 version below. **#037 Golf Ball (v5)** `output/2026-11-30/037_golf_ball_1_vs_10000_cuts.mp4`; cover `037_golf_ball_1_vs_10000_cuts_cover_halving.jpg` (the halving: blue, orange and yellow core rings). qc PASS 30 Nov. | #011 Egg re-cut `output/2026-11-24/011_egg_vs_1000_cuts_recut_tp.mp4` |
-| Tue 8 Dec | **v6 short format test (all three platforms):** `output/2026-12-01/038_television_1_vs_10000_cuts_v6.mp4`, *being made* (status in PROGRESS.md). Until it passes, the 66 s v5 version below. **#038 Television (v5), viewer request** (TikTok, usagijuhoonie, under the kiwi): `output/2026-12-01/038_television_1_vs_10000_cuts.mp4`; cover `038_television_1_vs_10000_cuts_cover_halving.jpg` (the halving: both screens still showing static, green board and red, yellow and blue wires inside). qc PASS 1 Dec. | #017 Swiss Cheese re-cut `output/2026-11-26/017_swiss_cheese_vs_1000_cuts_recut_tp.mp4` |
+| Sun 6 Dec | **v6 (all three platforms): #036 Candy Cane v6** `output/2026-12-02/036_candy_cane_1_vs_10000_cuts_v6.mp4` (37.1 s, -12.2 LUFS, -1.3 dBTP, done 2 Dec 01:52; red and white patchy heap, ≈5.4 BILLION, qc PASS, v6 checklist PASS); cover `036_candy_cane_1_vs_10000_cuts_v6_cover_halving.jpg` (the halving). *Kept, not posting:* the 66 s v5 `output/2026-11-30/036_candy_cane_1_vs_10000_cuts.mp4`. | #026 Bread Loaf re-cut `output/2026-11-27/026_bread_loaf_vs_1000_cuts_recut_tp.mp4` |
+| Mon 7 Dec | **v6 (all three platforms): #037 Golf Ball v6** `output/2026-12-02/037_golf_ball_1_vs_10000_cuts_v6.mp4` (37.1 s, -12.1 LUFS, -1.2 dBTP, done 2 Dec 03:11; orange, yellow and blue patchy heap, ≈19.4 BILLION, qc PASS, v6 checklist PASS); cover `037_golf_ball_1_vs_10000_cuts_v6_cover_halving.jpg` (the halving). *Kept, not posting:* the 66 s v5 `output/2026-11-30/037_golf_ball_1_vs_10000_cuts.mp4`. | #011 Egg re-cut `output/2026-11-24/011_egg_vs_1000_cuts_recut_tp.mp4` |
+| Tue 8 Dec | **v6 (all three platforms): #038 Television v6** `output/2026-12-02/038_television_1_vs_10000_cuts_v6.mp4` (37.1 s, -12.6 LUFS, -1.3 dBTP, done 2 Dec 04:36; circuit-green and white patchy heap, ≈34.9 BILLION, qc PASS, v6 checklist PASS); cover `038_television_1_vs_10000_cuts_v6_cover_halving.jpg` (the halving). *Kept, not posting:* the 66 s v5 `output/2026-12-01/038_television_1_vs_10000_cuts.mp4`. | #017 Swiss Cheese re-cut `output/2026-11-26/017_swiss_cheese_vs_1000_cuts_recut_tp.mp4` |
 | Wed 9 Dec | **#039 Giant Gummy Bear (v6)**, *being made* (SCHEDULE.md, 1 Dec notes). Replaces #007 Orange (v4), which stays available. | |
 | Thu 10 Dec | **v6 short format test:** `030_geode_1_vs_10000_cuts_v6.mp4`, *being made*. Until it passes, the 66 s v5 version: **#030 Amethyst Geode (v5)** `output/2026-11-28/030_geode_1_vs_10000_cuts.mp4`; cover `030_geode_1_vs_10000_cuts_cover_halving.jpg` (halving). Moved from 1 Dec (29 Nov, your call: recognisable foods first). | |
 | Fri 11 Dec | **#040 Dubai Chocolate Bar (v6)**, *being made* | |
@@ -1252,7 +1252,17 @@ What should we cut next? 👇
 1 pomegranate vs 10,000 cuts 💎🔪 wait for the end. What should we cut next? 👇 #satisfying #oddlysatisfying #asmr #pomegranate #satisfyingvideos
 ```
 
-## #036 Candy Cane (v5)
+## #036 Candy Cane v6 (posts Sun 6 Dec)
+
+- Video: `output/2026-12-02/036_candy_cane_1_vs_10000_cuts_v6.mp4` (37.1 s, -12.2 LUFS, -1.3 dBTP, done 2 Dec 01:52; red and white patchy heap, ≈5.4 BILLION). qc PASS; v6 checklist PASS.
+
+- **Cover: the halving** (frame 24): `036_candy_cane_1_vs_10000_cuts_v6_cover_halving.jpg`.
+
+- Title: as the v5 entry below.
+
+- Contact sheet: `output/previews/036_candy_cane_v6/final/contact_sheet.jpg`. Not posted.
+
+## #036 Candy Cane (v5, kept, not posting)
 
 - Video: `output/2026-11-30/036_candy_cane_1_vs_10000_cuts.mp4` (66.1 s, 54 MB, -12.2 LUFS, -1.2 dBTP; finale ≈5.4 billion cubes). qc PASS; v5 checklist PASS. Done 30 Nov 2026.
 - **Suggested cover: frame 0** (the whole striped cane; it reads better than the halving): `output/2026-11-30/036_candy_cane_1_vs_10000_cuts_cover.jpg`.
@@ -1272,7 +1282,17 @@ What should we cut next? 👇
 1 candy cane vs 10,000 cuts 🍬🔪 wait for the end. What should we cut next? 👇 #satisfying #oddlysatisfying #asmr #candycane #satisfyingvideos
 ```
 
-## #037 Golf Ball (v5)
+## #037 Golf Ball v6 (posts Mon 7 Dec)
+
+- Video: `output/2026-12-02/037_golf_ball_1_vs_10000_cuts_v6.mp4` (37.1 s, -12.1 LUFS, -1.2 dBTP, done 2 Dec 03:11; orange, yellow and blue patchy heap, ≈19.4 BILLION). qc PASS; v6 checklist PASS.
+
+- **Cover: the halving** (frame 24): `037_golf_ball_1_vs_10000_cuts_v6_cover_halving.jpg`.
+
+- Title: as the v5 entry below.
+
+- Contact sheet: `output/previews/037_golf_ball_v6/final/contact_sheet.jpg`. Not posted.
+
+## #037 Golf Ball (v5, kept, not posting)
 
 - Video: `output/2026-11-30/037_golf_ball_1_vs_10000_cuts.mp4` (66.1 s, 64 MB, -12.3 LUFS, -1.4 dBTP; finale ≈19.4 billion cubes). qc PASS; v5 checklist PASS. Done 30 Nov 2026.
 - **Suggested cover: the halving frame** (blue, orange and yellow core rings): `output/2026-11-30/037_golf_ball_1_vs_10000_cuts_cover_halving.jpg`. The frame-0 cover is also saved: `037_golf_ball_1_vs_10000_cuts_cover.jpg`.
@@ -1292,7 +1312,17 @@ What should we cut next? 👇
 1 golf ball vs 10,000 cuts ⛳🔪 wait for the end. What should we cut next? 👇 #satisfying #oddlysatisfying #asmr #golfball #satisfyingvideos
 ```
 
-## #038 Television (v5), viewer request
+## #038 Television v6 (posts Tue 8 Dec)
+
+- Video: `output/2026-12-02/038_television_1_vs_10000_cuts_v6.mp4` (37.1 s, -12.6 LUFS, -1.3 dBTP, done 2 Dec 04:36; circuit-green and white patchy heap, ≈34.9 BILLION). qc PASS; v6 checklist PASS.
+
+- **Cover: the halving** (frame 24): `038_television_1_vs_10000_cuts_v6_cover_halving.jpg`.
+
+- Title: as the v5 entry below.
+
+- Contact sheet: `output/previews/038_television_v6/final/contact_sheet.jpg`. Not posted.
+
+## #038 Television (v5, kept, not posting), viewer request
 
 - Video: `output/2026-12-01/038_television_1_vs_10000_cuts.mp4` (66.1 s, 52 MB, -12.9 LUFS, -2.0 dBTP; finale ≈34.9 billion cubes). qc PASS; v5 checklist PASS (including the 30 Nov sound fix: round 1 is the cut plus a soft thud). Done 1 Dec 2026.
 - Requested by **usagijuhoonie** on TikTok (reply under the kiwi). No requested-by overlay on the video; credit them in a comment or reply if you like: "You asked, we cut it 📺 thanks @usagijuhoonie".
@@ -1344,4 +1374,3 @@ Made from the finished mp4s with `scripts/make_short.py` (no re-render), for cha
 ```
 1 Cut vs 1,000 Cuts: Mango 🥭 #shorts #satisfying
 ```
-
