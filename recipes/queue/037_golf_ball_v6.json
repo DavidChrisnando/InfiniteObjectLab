@@ -1,0 +1,295 @@
+{
+    "template": "v6",
+    "variant": "v6",
+    "tracker": [
+        "1",
+        "10",
+        "50",
+        "100",
+        "10K"
+    ],
+    "rounds": [
+        {
+            "cuts": 1,
+            "seconds": 1.5,
+            "split": [
+                0,
+                0,
+                1
+            ],
+            "cut_in_frame0": true,
+            "release": "halves",
+            "burst_delay": 0,
+            "burst_s": 0.1,
+            "collapse_s": 1.2,
+            "hold_s": 0.2,
+            "look": "cubes",
+            "friction": 4.0,
+            "angular_damping": 0.9,
+            "substeps": 20,
+            "sim_cube_m": 0.25
+        },
+        {
+            "cuts": 10,
+            "seconds": 6,
+            "collapse_s": 1.2,
+            "hold_s": 0.3,
+            "burst_s": 0.2,
+            "look": "cubes",
+            "friction": 4.0,
+            "sim_cube_m": 0.25,
+            "angular_damping": 0.95,
+            "substeps": 20
+        },
+        {
+            "cuts": 50,
+            "seconds": 8,
+            "collapse_s": 1.4,
+            "hold_s": 0.3,
+            "burst_s": 0.3,
+            "look": "small_cubes",
+            "friction": 3.0,
+            "sim_cube_m": 0.25,
+            "angular_damping": 0.95,
+            "substeps": 40
+        },
+        {
+            "cuts": 100,
+            "seconds": 9.5,
+            "collapse_s": 1.8,
+            "hold_s": 0.3,
+            "burst_s": 0.5,
+            "look": "small_cubes",
+            "visual_cuts": 80,
+            "restitution": 0.12,
+            "top_first": 10,
+            "burst_push": 0.2,
+            "friction": 5.0,
+            "sim_cube_m": 0.25,
+            "angular_damping": 0.96,
+            "substeps": 20,
+            "_about": "100 round: real cube physics on an 80-cut visual grid (readable cubes on a phone); the knife and CUBES use the real 100-cut plan"
+        },
+        {
+            "cuts": 10000,
+            "seconds": 7.5,
+            "collapse_s": 1.0,
+            "hold_s": 0.8,
+            "burst_s": 0.9,
+            "burst_delay": 4,
+            "look": "powder",
+            "finale": "pour",
+            "loop_s": 0.9,
+            "_about": "10K finale (v6): fast cuts with vertical marks only, then the object turns to powder from the top down and it falls straight down into a heap (0.9 s, real gravity, no slow motion); 0.8 s hold on the heap with ≈X BILLION; the loop plays the drop backwards (0.6 s) and the knife drops back in (0.3 s) into frame 0"
+        }
+    ],
+    "lighting": {
+        "style": "spot",
+        "tilt_deg": 0,
+        "energy": 30.0,
+        "pool": 2.03,
+        "blend": 0.4,
+        "kelvin": 6000,
+        "world": 0.012,
+        "darken": [
+            0.3,
+            0.22,
+            0.17
+        ],
+        "rim": 0.12,
+        "exposure": 0.3,
+        "knife_dim": 0.65,
+        "_about": "standard lighting from 26 Nov 2026 (your pick: A + B's rim, 35% wider softer pool, +0.3 EV, knife 35% dimmer, no haze); pool sized to the screen (radius = 0.731 x the frame-0 camera width), matched to the approved 012 watermelon frame 0",
+        "darken_backdrop": [
+            0.14,
+            0.2,
+            0.06
+        ],
+        "no_knife_shadow_before_first_cut": true,
+        "pool_screen": 0.7312,
+        "_own": "own element: dark walnut board (darken tint instead of the standard 0.45 grey)"
+    },
+    "sound_profile": "soft",
+    "board": {
+        "grain_stretch": 2.5,
+        "fibre_mix": 0.3,
+        "bump": 0.14,
+        "fibre_stretch": 0.8,
+        "grey_fibres": true
+    },
+    "_about": "#037 golf ball v5 (30 Nov 2026), SCHEDULE.md queue item 6: white and dimpled outside, coloured rubber core layers inside. From the 028 jawbreaker v5 recipe (same 5 cm sphere and camera).",
+    "test_number": 37,
+    "title": "1 Cut vs 10,000 Cuts: Golf Ball",
+    "object": {
+        "shape": "sphere",
+        "size": [
+            0.05,
+            0.05,
+            0.05
+        ],
+        "roundness": 1.0,
+        "_about": "golf ball, 5 cm (a little bigger than a real 4.3 cm one, same knife path as the jawbreaker)"
+    },
+    "camera": {
+        "yaw_deg": 12,
+        "elevation_deg": 45,
+        "width_cm": 9.5,
+        "aim_z_cm": 2.4,
+        "aim_x_cm": 0.0,
+        "pull_back": {
+            "to_width_cm": 15.0,
+            "frames": [
+                28,
+                100
+            ],
+            "to_aim_x_cm": 0.3
+        },
+        "knife_start": {
+            "tilt_deg": -45,
+            "yaw_deg": 40,
+            "lift_cm": 0.8
+        }
+    },
+    "material": {
+        "_about": "golf ball",
+        "outer": {
+            "color": [
+                0.86,
+                0.86,
+                0.84
+            ],
+            "roughness": 0.28,
+            "coat": 0.6,
+            "coat_roughness": 0.15,
+            "specular": 0.5,
+            "grain": {
+                "scale_mm": 3.4,
+                "coarse_mm": 10.0,
+                "color_var": 0.015,
+                "coarse_var": 0.015,
+                "bump": 0.35,
+                "pits": 1.0,
+                "pit_depth": 0.1,
+                "pit_bump_only": true,
+                "randomness": 0.15,
+                "sparkle": 0.0
+            },
+            "_about": "glossy white cover, a dimple in every 3.4 mm cell"
+        },
+        "inside": {
+            "layers": [
+                {
+                    "color": [
+                        0.86,
+                        0.86,
+                        0.84
+                    ],
+                    "until": 0.955,
+                    "_name": "white cover"
+                },
+                {
+                    "color": [
+                        0.0,
+                        0.11,
+                        0.68
+                    ],
+                    "until": 0.84,
+                    "_name": "mantle"
+                },
+                {
+                    "color": [
+                        0.85,
+                        0.19,
+                        0.0
+                    ],
+                    "until": 0.6,
+                    "_name": "outer core"
+                },
+                {
+                    "color": [
+                        0.9,
+                        0.58,
+                        0.0
+                    ],
+                    "_name": "inner core"
+                }
+            ],
+            "roughness": 0.45,
+            "specular": 0.35,
+            "ring_power": 2,
+            "grain": {
+                "scale_mm": 0.5,
+                "coarse_mm": 2.0,
+                "color_var": 0.06,
+                "coarse_var": 0.05,
+                "bump": 0.15,
+                "pits": 0.03,
+                "pit_depth": 0.3,
+                "sparkle": 0.0
+            },
+            "_about": "rubber layers: white cover, blue mantle, orange core, yellow centre"
+        },
+        "powder_colors": [
+            [
+                0.86,
+                0.86,
+                0.84
+            ],
+            [
+                0.0,
+                0.11,
+                0.68
+            ],
+            [
+                0.85,
+                0.19,
+                0.0
+            ],
+            [
+                0.9,
+                0.58,
+                0.0
+            ]
+        ],
+        "powder_look": {
+            "sheen": 0.0,
+            "shares": [
+                0.2,
+                0.3,
+                0.3,
+                0.2
+            ],
+            "glint_rough": 0.4,
+            "patch_mix": 0.15,
+            "patch_scale": 260.0,
+            "grain_mix": 1.0,
+            "color_cell_mm": 1.0
+        }
+    },
+    "recipe_note": "Sphere family: golf ball. Own element: fairway olive-green background tone. Particles: none (hard).",
+    "_about_v5": "Second v5 video (STRATEGY.md part 3, 28 Nov 2026), from recipes/templates/v5_base.json.",
+    "flecks": {
+        "colors": [
+            [
+                0.86,
+                0.86,
+                0.84
+            ],
+            [
+                0.0,
+                0.11,
+                0.68
+            ]
+        ],
+        "juice": null,
+        "_about": "rubber chips"
+    },
+    "frame0_rest": {
+        "z": 0.97
+    },
+    "particles": "none",
+    "score_open": {
+        "width_x": 2.2
+    },
+    "_about_v6": "v6 short format test (1 Dec 2026): made from 037_golf_ball_v5.json by scripts/to_v6.py; rounds, tracker, finale and loop from recipes/templates/v6_base.json"
+}
