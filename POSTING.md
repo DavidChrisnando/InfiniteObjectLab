@@ -34,7 +34,7 @@ Unused re-cuts, in fallback order:
 | Tue 8 Dec | **v6 (all three platforms): #038 Television v6** `output/2026-12-02/038_television_1_vs_10000_cuts_v6.mp4` (37.1 s, -12.6 LUFS, -1.3 dBTP, done 2 Dec 04:36; circuit-green and white patchy heap, ≈34.9 BILLION, qc PASS, v6 checklist PASS); cover `038_television_1_vs_10000_cuts_v6_cover_halving.jpg` (the halving). *Kept, not posting:* the 66 s v5 `output/2026-12-01/038_television_1_vs_10000_cuts.mp4`. | #017 Swiss Cheese re-cut `output/2026-11-26/017_swiss_cheese_vs_1000_cuts_recut_tp.mp4` |
 | Wed 9 Dec | **#039 Giant Gummy Bear (v6)**, *being made* (SCHEDULE.md, 1 Dec notes). Replaces #007 Orange (v4), which stays available. | |
 | Thu 10 Dec | **v6 (all three platforms): #030 Amethyst Geode v6** `output/2026-12-02/030_geode_1_vs_10000_cuts_v6.mp4` (37.1 s, -12.6 LUFS, -1.5 dBTP, done 2 Dec 06:40; purple and grey patchy heap, ≈19.3 BILLION, qc PASS, v6 checklist PASS); cover `030_geode_1_vs_10000_cuts_v6_cover_halving.jpg` (the halving). *Kept, not posting:* the 66 s v5 `output/2026-11-28/030_geode_1_vs_10000_cuts.mp4`. | |
-| Fri 11 Dec | **#040 Dubai Chocolate Bar (v6)**, *being made* | |
+| Fri 11 Dec | **v6 (all three platforms): #040 Dubai Chocolate v6** `output/2026-12-02/040_dubai_chocolate_1_vs_10000_cuts_v6.mp4` (37.1 s, -12.4 LUFS, -1.6 dBTP, done 2 Dec 10:06; green pistachio and brown heap, ≈25.0 BILLION, qc PASS, v6 checklist PASS); cover `040_dubai_chocolate_1_vs_10000_cuts_v6_cover_halving.jpg` (the halving). | |
 | Sat 12 Dec | **#041 Pepperoni Pizza Slice (v6)**, *being made* | |
 | Sun 13 Dec | **#042 Pink Macaron (v6)**, *being made* | |
 | Mon 14 Dec | **#043 Game Controller (v6)**, *being made* | |
@@ -1383,4 +1383,23 @@ Made from the finished mp4s with `scripts/make_short.py` (no re-render), for cha
 
 ```
 1 Cut vs 1,000 Cuts: Mango 🥭 #shorts #satisfying
+```
+
+## #040 Dubai Chocolate v6 (posts Fri 11 Dec)
+
+- Video: `output/2026-12-02/040_dubai_chocolate_1_vs_10000_cuts_v6.mp4` (37.1 s, -12.4 LUFS, -1.6 dBTP, done 2 Dec 10:06; green pistachio and brown heap, ≈25.0 BILLION). qc PASS; v6 checklist PASS.
+- **Cover: the halving** (frame 24): `output/2026-12-02/040_dubai_chocolate_1_vs_10000_cuts_v6_cover_halving.jpg` (milk chocolate around green pistachio cream with golden strands). Frame-0 cover: `040_dubai_chocolate_1_vs_10000_cuts_v6_cover.jpg`.
+- Stills (all rounds, for chat Claude): `output/previews/040_dubai_chocolate_v6/v6stills/`. Contact sheet of the finished video: `output/previews/040_dubai_chocolate_v6/final/contact_sheet.jpg`.
+- Scheduled: Fri 11 Dec, all three platforms. Not posted.
+
+**Title (TikTok, Instagram, YouTube)**
+
+```
+1 Cut vs 10,000 Cuts: Dubai Chocolate 🍫
+```
+
+**Caption (TikTok and Instagram)**
+
+```
+1 dubai chocolate vs 10,000 cuts 🍫🔪 wait for the end. What should we cut next? 👇 #satisfying #oddlysatisfying #asmr #dubaichocolate #satisfyingvideos
 ```
