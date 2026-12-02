@@ -14,7 +14,7 @@ Chat Claude posts and schedules everything; Claude Code never posts. Times are M
 <!-- BRIGHT TABLE START -->
 | TikTok date | # | Bright option | Status |
 | --- | --- | --- | --- |
-| Fri 4 Dec | 031 | Rainbow cake | first render PASS 22:22 but the tracker and tag were faint on the light wall; re-rendering with dark text (replaces it only on PASS) |
+| Fri 4 Dec | 031 | Rainbow cake | re-render 03:18 failed one qc check (the tag check didn't know the dark tag yet; fixed); first bright file kept; cake re-rendered again after the chain (about 18:30 Thu) |
 | Sat 5 Dec | 035 | Pomegranate | queued |
 | Sun 6 Dec | 036 | Candy cane | queued |
 | Mon 7 Dec | 037 | Golf ball | queued |
