@@ -49,19 +49,22 @@ def _tag_checks(movie, frames_dir, first, last, full):
     else:
         k = fin.render.resolution_x / 1080
         gap = 13 / 34 * T["size_px"]
+        light = tuple(t.color[:3]) != (1, 1, 1)      # the bright-version dark tag
         problems = [p for p, ok in (
             ("text", t.text == T["text"]),
             ("font", os.path.basename(t.font.filepath) == os.path.basename(T["font"])),
             ("size", abs(t.font_size - T["size_px"] * k) < 0.01),
-            ("opacity", abs(t.color[3] - T["alpha"]) < 0.01 and tuple(t.color[:3]) == (1, 1, 1)),
+            # bright TikTok versions (2 Dec 2026): dark warm grey, no shadow (finish.DARK_ON_LIGHT)
+            ("opacity", (abs(t.color[3] - T["alpha"]) < 0.01 and tuple(t.color[:3]) == (1, 1, 1))
+             or (light and all(abs(a - b) < 0.01 for a, b in zip(t.color, _f.DARK_ON_LIGHT)))),
             ("position", abs(t.location[0] - 0.5) < 1e-6 and any(abs(t.location[1] - (1 - (top - gap) / 1920)) < 1e-6
                                                                 for top in (T["top_px"], V5_TAG_TOP))),
-            ("shadow", t.use_shadow and abs(t.shadow_color[3] - T["shadow_alpha"]) < 0.01
+            ("shadow", (light and not t.use_shadow) or t.use_shadow and abs(t.shadow_color[3] - T["shadow_alpha"]) < 0.01
              and abs(getattr(t, "shadow_angle", math.radians(90)) - math.radians(90)) < 0.01),
             ("whole video", t.frame_final_start == 1 and t.frame_final_end >= last - first + 2),
         ) if not ok]
         out.append(("TAG settings", not problems,
-                    f"{T['text']}, Poppins Medium {T['size_px']} px, white {int(T['alpha'] * 100)}%, top at y={T['top_px']}, "
+                    f"{T['text']}, Poppins Medium {T['size_px']} px, " + ("dark grey, no shadow (bright version)" if light else f"white {int(T['alpha'] * 100)}%") + f", top at y={T['top_px']}, "
                     "whole video" if not problems else "wrong: " + ", ".join(problems)))
     if not full:
         out.append(("TAG on screen", True, "not checked: preview size"))
