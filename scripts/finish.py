@@ -187,7 +187,12 @@ TAG = {
 }
 
 
-def _tag(strips, length, k):
+# TikTok bright versions (2 Dec 2026): the tracker's unlit labels and the @ tag in dark warm grey,
+# no shadow, so they read on the light wall (recipe "overlay_light_bg": true)
+DARK_ON_LIGHT = (0.16, 0.13, 0.11, 0.8)
+
+
+def _tag(strips, length, k, light_bg=False):
     """Adds the @infiniteobjectlab tag for the whole video. k = frame width / 1080."""
     if not os.path.isfile(TAG["font"]):
         raise SystemExit(f"finish: the tag font is missing: {TAG['font']}. "
@@ -198,7 +203,7 @@ def _tag(strips, length, k):
     t.text = TAG["text"]
     t.font = font
     t.font_size = TAG["size_px"] * k
-    t.color = (1.0, 1.0, 1.0, TAG["alpha"])
+    t.color = DARK_ON_LIGHT if light_bg else (1.0, 1.0, 1.0, TAG["alpha"])
     # Blender's TOP anchor leaves a gap above the letters (measured 13 px at 34 px, 22 Nov 2026),
     # so the box is moved up by that much and the top of the "@", "b", "f", "l" and "j" lands on top_px
     gap = 13 / 34 * TAG["size_px"]
@@ -207,7 +212,7 @@ def _tag(strips, length, k):
     t.anchor_x = "CENTER"
     t.anchor_y = "TOP"
     t.blend_type = "ALPHA_OVER"
-    t.use_shadow = True
+    t.use_shadow = not light_bg
     t.shadow_color = (0, 0, 0, TAG["shadow_alpha"])
     # shadow_offset is a fraction of the font size; angle 90 degrees = straight down
     for attr, val in (("shadow_offset", TAG["shadow_down_px"] / TAG["size_px"]),
@@ -249,11 +254,14 @@ def _v5_overlay(strips, shown, length, k, overlay):
         y = V5["tracker_y"]
         xs = [0.5 + (i - (n - 1) / 2) * V5["tracker_gap_px"] / 1080 for i in range(n)]
         dim = (1.0, 1.0, 1.0, V5["tracker_off_alpha"])
+        if overlay.get("light_bg"):    # TikTok bright versions (2 Dec 2026): white at 55% vanished on the light wall
+            dim = DARK_ON_LIGHT
         ch = 40
         for i in range(n - 1):                       # the dots between labels never change
             t = _text(strips, f"trk_dot{i}", "·", ch, 1, length + 1, (xs[i] + xs[i + 1]) / 2, y,
                       V5["tracker_size"] * k, dim, inter, bold=True)
-            _shadow(t, k)
+            if not overlay.get("light_bg"):
+                _shadow(t, k)
         ch += 1
         runs, start = [], 0
         for j in range(1, len(shown) + 1):
@@ -266,7 +274,8 @@ def _v5_overlay(strips, shown, length, k, overlay):
                 t = _text(strips, f"trk_{r}_{i}", lab, ch + i + (r % 2) * n, a, b, xs[i], y,
                           (V5["tracker_on_size"] if on else V5["tracker_size"]) * k, MINT if on else dim, inter,
                           bold=True)
-                _shadow(t, k)
+                if not (overlay.get("light_bg") and not on):
+                    _shadow(t, k)
     who = (overlay.get("requested_by") or "").strip().lstrip("@")
     if who:
         font = bpy.data.fonts.load(TAG["font"], check_existing=True)
@@ -329,7 +338,7 @@ def make_video_counter(frames_dir, first, last, fps, width, height, rows, mp4_pa
         _v5_overlay(strips, shown, length, k, overlay)
         TAG_TOP = TAG["top_px"]
         TAG["top_px"] = V5["tag_top_px"]
-        _tag(strips, length, k)
+        _tag(strips, length, k, light_bg=bool(overlay.get("light_bg")))
         TAG["top_px"] = TAG_TOP
     else:
         _tag(strips, length, k)

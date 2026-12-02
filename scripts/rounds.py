@@ -2313,7 +2313,8 @@ def main():
                                           audio=(rounds, recipe.get("sound_profile", "soft"),
                                                  recipe.get("flat_cut_sound")),
                                           overlay=({"tracker": recipe.get("tracker"),
-                                                    "requested_by": recipe.get("requested_by")}
+                                                    "requested_by": recipe.get("requested_by"),
+                                                    "light_bg": recipe.get("overlay_light_bg", False)}
                                                    if str(recipe.get("template", "v4")).startswith(("v5", "v6")) else None))
     if audio_log and audio_log.get("soundtrack") and os.path.exists(audio_log["soundtrack"]):
         import audio_mix                       # 28 Nov 2026: the mp4 itself under -1 dBTP after AAC

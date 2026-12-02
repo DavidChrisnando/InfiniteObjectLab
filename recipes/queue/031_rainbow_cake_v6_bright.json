@@ -345,5 +345,6 @@
         "width_x": 2.2
     },
     "_about_v6": "v6 short format test (1 Dec 2026, corrected by David): made from 031_rainbow_cake_v5.json by scripts/to_v6.py; rounds, tracker, finale, loop and heap colouring from recipes/templates/v6_base.json",
-    "_about_bright": "TikTok-only bright version (2 Dec 2026): made from 031_rainbow_cake_v6.json by scripts/make_bright.py, removed: lighting, board. Same animation, timing and audio."
+    "_about_bright": "TikTok-only bright version (2 Dec 2026): made from 031_rainbow_cake_v6.json by scripts/make_bright.py, removed: lighting, board. Same animation, timing and audio.",
+    "overlay_light_bg": true
 }
