@@ -1,0 +1,316 @@
+{
+    "template": "v6",
+    "variant": "v6",
+    "tracker": [
+        "1",
+        "10",
+        "50",
+        "250",
+        "10K"
+    ],
+    "rounds": [
+        {
+            "cuts": 1,
+            "seconds": 1.5,
+            "split": [
+                0,
+                0,
+                1
+            ],
+            "cut_in_frame0": true,
+            "release": "halves",
+            "burst_delay": 0,
+            "burst_s": 0.1,
+            "collapse_s": 1.2,
+            "hold_s": 0.2,
+            "look": "cubes",
+            "friction": 4.0,
+            "angular_damping": 0.9,
+            "substeps": 20,
+            "sim_cube_m": 0.25
+        },
+        {
+            "cuts": 10,
+            "seconds": 6.5,
+            "collapse_s": 1.2,
+            "hold_s": 0.3,
+            "burst_s": 0.2,
+            "look": "cubes",
+            "friction": 4.0,
+            "sim_cube_m": 0.25,
+            "angular_damping": 0.95,
+            "substeps": 20
+        },
+        {
+            "cuts": 50,
+            "seconds": 8.5,
+            "collapse_s": 1.4,
+            "hold_s": 0.3,
+            "burst_s": 0.3,
+            "look": "small_cubes",
+            "friction": 3.0,
+            "sim_cube_m": 0.25,
+            "angular_damping": 0.95,
+            "substeps": 40
+        },
+        {
+            "cuts": 250,
+            "seconds": 11,
+            "collapse_s": 2.0,
+            "hold_s": 0.3,
+            "burst_s": 0.5,
+            "look": "small_cubes",
+            "visual_cuts": 80,
+            "restitution": 0.12,
+            "top_first": 10,
+            "burst_push": 0.2,
+            "friction": 5.0,
+            "sim_cube_m": 0.25,
+            "angular_damping": 0.96,
+            "substeps": 20,
+            "_about": "250 round: real cube physics on an 80-cut visual grid (cubes ~1.7 mm, readable on a phone); the knife and CUBES use the real 250-cut plan"
+        },
+        {
+            "cuts": 10000,
+            "seconds": 8.5,
+            "collapse_s": 0.8,
+            "hold_s": 0.7,
+            "burst_s": 0.5,
+            "burst_delay": 9,
+            "look": "powder",
+            "finale": "drop",
+            "loop_s": 0.9,
+            "_about": "10K finale (v6, corrected 1 Dec 2026): fast cuts with vertical marks only; the shape holds 0.3 s after the last cut (burst_delay 9 frames), then the whole object collapses at once, straight down, and settles into a heap in 0.5 s (grains keep their layer's colour, the heap in colour patches); 0.7 s hold with ≈X BILLION; the loop plays the drop backwards (~0.6 s), then the knife drops back in (0.33 s) into frame 0"
+        }
+    ],
+    "sound_profile": "soft",
+    "_about": "#035 pomegranate v5 (30 Nov 2026), SCHEDULE.md queue item 4: jewel-red seeds inside. Built from the 033 scotch egg recipe.",
+    "test_number": 35,
+    "title": "1 Cut vs 10,000 Cuts: Pomegranate",
+    "object": {
+        "shape": "pomegranate",
+        "size": [
+            0.074,
+            0.08,
+            0.077
+        ],
+        "roundness": 1.0,
+        "v_segments": 192,
+        "facets": 6,
+        "facet_mm": 0.9,
+        "dent_mm": 0.6,
+        "crown_r": 0.3,
+        "crown_mm": 7.0,
+        "crown_tips": 6,
+        "tip_mm": 4.0,
+        "_about": "pomegranate lying on its side, crown at +X: round, softly faceted, a short crown tube with 6 pointed tips"
+    },
+    "camera": {
+        "yaw_deg": 12,
+        "elevation_deg": 45,
+        "width_cm": 15.0,
+        "aim_z_cm": 3.0,
+        "aim_x_cm": 0.0,
+        "pull_back": {
+            "to_width_cm": 22.0,
+            "frames": [
+                28,
+                100
+            ],
+            "to_aim_x_cm": 0.3
+        },
+        "knife_start": {
+            "tilt_deg": -45,
+            "yaw_deg": 40,
+            "lift_cm": 0.8
+        }
+    },
+    "material": {
+        "_about": "pomegranate: crimson skin, cream pith, jewel-red arils",
+        "outer": {
+            "color": [
+                0.26,
+                0.012,
+                0.02
+            ],
+            "roughness": 0.45,
+            "metallic": 0.0,
+            "coat": 0.15,
+            "specular": 0.4,
+            "grain": {
+                "scale_mm": 1.2,
+                "coarse_mm": 7.0,
+                "color_var": 0.1,
+                "coarse_var": 0.12,
+                "bump": 0.15,
+                "pits": 0.04,
+                "pit_depth": 0.1,
+                "sparkle": 0.0
+            },
+            "coat_roughness": 0.4,
+            "mottle": {
+                "scale_mm": 10.0,
+                "amount": 0.14,
+                "detail": 3
+            },
+            "spot": [
+                {
+                    "at": [
+                        0.044,
+                        0.0,
+                        0.0385
+                    ],
+                    "half": [
+                        0.008,
+                        0.013,
+                        0.013
+                    ],
+                    "color": [
+                        0.24,
+                        0.06,
+                        0.035
+                    ],
+                    "soft": 0.4
+                },
+                {
+                    "at": [
+                        0.0,
+                        -0.03,
+                        0.05
+                    ],
+                    "half": [
+                        0.014,
+                        0.012,
+                        0.014
+                    ],
+                    "color": [
+                        0.38,
+                        0.07,
+                        0.035
+                    ],
+                    "soft": 0.9,
+                    "wobble": 0.15
+                }
+            ]
+        },
+        "inside": {
+            "layers": [
+                {
+                    "color": [
+                        0.26,
+                        0.012,
+                        0.02
+                    ],
+                    "until": 0.985,
+                    "_name": "skin"
+                },
+                {
+                    "color": [
+                        0.85,
+                        0.7,
+                        0.45
+                    ],
+                    "_name": "pith"
+                }
+            ],
+            "roughness": 0.32,
+            "specular": 0.45,
+            "subsurface": 0.05,
+            "along_x": 1.0,
+            "ring_power": 2,
+            "segments": {
+                "count": 6,
+                "membrane": [
+                    0.85,
+                    0.7,
+                    0.45
+                ],
+                "membrane_w": 0.03,
+                "core": 0.12,
+                "until": 0.9,
+                "vesicle_mm": 1.0,
+                "vesicle_light": 0.0,
+                "seeds": {
+                    "mm": 3.2,
+                    "size": 0.62,
+                    "share": 1.0,
+                    "color": [
+                        0.42,
+                        0.0,
+                        0.02
+                    ],
+                    "from": 0.08,
+                    "to": 0.9
+                }
+            },
+            "_about": "thin red skin over cream pith; 6 cream membranes split the inside; packed jewel-red arils"
+        },
+        "powder_colors": [
+            [
+                0.42,
+                0.0,
+                0.02
+            ],
+            [
+                0.85,
+                0.7,
+                0.45
+            ],
+            [
+                0.26,
+                0.012,
+                0.02
+            ],
+            [
+                0.6,
+                0.02,
+                0.05
+            ]
+        ],
+        "powder_look": {
+            "sheen": 0.0,
+            "shares": [
+                0.5,
+                0.25,
+                0.1,
+                0.15
+            ],
+            "glint_rough": 0.4,
+            "patch_mix": 5.0,
+            "patch_scale": 60.0,
+            "grain_mix": 0.15,
+            "color_cell_mm": 1.0
+        }
+    },
+    "recipe_note": "Own element: dark teal background tone (pomegranate red on its complement). Particles: juice (half spray).",
+    "_about_v5": "SCHEDULE.md queue item 3 (29 Nov 2026), from the geode v5 recipe; frame0_rest on.",
+    "flecks": {
+        "colors": [
+            [
+                0.42,
+                0.0,
+                0.02
+            ],
+            [
+                0.6,
+                0.02,
+                0.05
+            ]
+        ],
+        "juice": [
+            0.4,
+            0.005,
+            0.02
+        ],
+        "_about": "aril flecks and red juice"
+    },
+    "frame0_rest": {
+        "z": 0.97
+    },
+    "particles": "juice",
+    "score_open": {
+        "width_x": 2.2
+    },
+    "_about_v6": "v6 short format test (1 Dec 2026, corrected by David): made from 035_pomegranate_v5.json by scripts/to_v6.py; rounds, tracker, finale, loop and heap colouring from recipes/templates/v6_base.json",
+    "_about_bright": "TikTok-only bright version (2 Dec 2026): made from 035_pomegranate_v6.json by scripts/make_bright.py, removed: lighting, board. Same animation, timing and audio."
+}
