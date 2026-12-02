@@ -305,4 +305,5 @@ New grain options: randomness, seed_from, seed_sharp, seed_raise. The full rende
 - **Chat Claude's TikTok test:** the bright avocado re-cut got 212 views; the last 8 dark posts got 1 to 47. Thu 3 Dec TikTok gets the bright 013 green apple re-cut.
 - **From Fri 4 Dec,** each v6 object also gets `_v6_bright.mp4`. It has the same animation, timing and sound, with the template's bright room and light wood board. It is the same recipe with the standard spotlight (`lighting`) and darker board (`board`) removed (`scripts/make_bright.py`).
 - **Platforms:** YouTube and Instagram keep the dark v6. Chat Claude picks TikTok's version each night.
-- **Test before rendering:** stills of the cake in all five rounds (`output/tests/bright_cake/sheet.jpg`) matched the apple re-cut's look.
+- **Test before rendering:** stills of the cake in all five rounds matched the apple re-cut's look. The test folder was cleared by cleanup.py after the full render, as designed, so the frame sheet is now `output/previews/031_rainbow_cake_v6_bright/final/contact_sheet.jpg`.
+- **Text on the light wall:** in bright versions, the tracker's unlit labels and the @ tag are dark warm grey with no shadow (`overlay_light_bg`). The white text at 55 to 65% almost vanished; compare `output/previews/031_rainbow_cake_v6_bright/overlay_test/compare.jpg`.

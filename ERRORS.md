@@ -159,3 +159,8 @@ Problems we hit and how we fixed them. Newest at the bottom.
 - **Dubai chocolate:** the cut face read pale yellow, and the kataifi strands were too thin to see. Try 1 (deeper green, strands 1.4 mm, share 0.6) made the strands cover the face, so it read beige. Try 2 (strands 0.9 mm, share 0.22, darker gold) reads green with golden strands. Kept.
 - **Macaron:** it read as a pink bun with a thin white line. Try 1 gave the filling 7.6 mm and macaron proportions (3.0 cm tall), but the inside shell washed out under the top light. Try 2 (inside shell 0.62/0.16/0.24) reads as pink shell, cream filling, pink shell. Kept.
 - Also: `stills_v6.sh` first ran without `--rounds 1,2,3,4,5` (rounds.py defaults to rounds 1 and 2), so it only saved 4 stills; fixed and rerun.
+
+## 2 Dec 2026, 22:30: bright TikTok versions, faint tracker and tag
+- **What happened:** the first bright cake (`031_…_v6_bright.mp4`) passed qc and the checklist, but its contact sheet showed the tracker labels (1 · 10 · 50 · 250 · 10K) and @infiniteobjectlab, in white at 55 to 65%, almost invisible on the light wall.
+- **Fix (try 1):** recipe key `overlay_light_bg` draws the tracker's unlit labels and the tag in dark warm grey with no shadow. The current round stays mint. Tested by drawing the counter over the bright cake's own frames: `output/previews/031_rainbow_cake_v6_bright/overlay_test/compare.jpg`. All 11 bright recipes have it, and the cake is being re-rendered.
+- **Side note:** `cleanup.py` deletes test folders under `output/tests/` with the same recipe after a full render, as designed. Keep test sheets in `output/previews/` instead.
