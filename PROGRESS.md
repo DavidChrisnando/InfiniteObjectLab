@@ -3,7 +3,7 @@
 Current phase: **Phase 1: Template and slicing prototype** (started 20 Nov 2026).
 Gate: one full video (72 to 75 s, six rounds) passes every check and I would post it.
 
-## Now (2 Dec 2026, 14:20): every v6 video in the queue is rendered
+## Now (2 Dec 2026, 15:40): every v6 video in the queue is rendered; the gummy bear re-render (striped 10K) passed at 15:27
 
 - **v6 re-renders, all qc PASS and v6 checklist PASS, POSTING updated:** #033 scotch egg (Thu 3), #031 rainbow cake (Fri 4), #035 pomegranate (Sat 5), #036 candy cane (Sun 6), #037 golf ball (Mon 7), #038 television (Tue 8), #030 geode (Thu 10).
 - **New objects, all qc PASS and v6 checklist PASS:** #039 gummy bear (Wed 9), #040 Dubai chocolate (Fri 11), #041 pizza slice (Sat 12), #042 macaron (Sun 13), #043 game controller (Mon 14). Stills of every round for chat Claude in `output/previews/<rec>/v6stills/`; contact sheets in `output/previews/<rec>/final/`.
