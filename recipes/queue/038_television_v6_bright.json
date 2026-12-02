@@ -345,9 +345,10 @@
                 "glow": 4.4,
                 "on_until": 33,
                 "flash_frames": 3,
-                "back_from": 1975,
-                "end": 1982,
-                "roughness": 0.05
+                "back_from": 1107,
+                "end": 1114,
+                "roughness": 0.05,
+                "_about_back": "3 Dec 2026: back_from/end moved from v5's 1975/1982 to the v6 length (1114 frames), so the static is back on for the last 8 frames and the loop joins frame 1 (v6 checklist 7b)"
             }
         },
         "inside": {
