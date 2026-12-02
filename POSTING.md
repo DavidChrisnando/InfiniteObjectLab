@@ -32,7 +32,7 @@ Unused re-cuts, in fallback order:
 | Sun 6 Dec | **v6 (all three platforms): #036 Candy Cane v6** `output/2026-12-02/036_candy_cane_1_vs_10000_cuts_v6.mp4` (37.1 s, -12.2 LUFS, -1.3 dBTP, done 2 Dec 01:52; red and white patchy heap, ≈5.4 BILLION, qc PASS, v6 checklist PASS); cover `036_candy_cane_1_vs_10000_cuts_v6_cover_halving.jpg` (the halving). *Kept, not posting:* the 66 s v5 `output/2026-11-30/036_candy_cane_1_vs_10000_cuts.mp4`. | #026 Bread Loaf re-cut `output/2026-11-27/026_bread_loaf_vs_1000_cuts_recut_tp.mp4` |
 | Mon 7 Dec | **v6 (all three platforms): #037 Golf Ball v6** `output/2026-12-02/037_golf_ball_1_vs_10000_cuts_v6.mp4` (37.1 s, -12.1 LUFS, -1.2 dBTP, done 2 Dec 03:11; orange, yellow and blue patchy heap, ≈19.4 BILLION, qc PASS, v6 checklist PASS); cover `037_golf_ball_1_vs_10000_cuts_v6_cover_halving.jpg` (the halving). *Kept, not posting:* the 66 s v5 `output/2026-11-30/037_golf_ball_1_vs_10000_cuts.mp4`. | #011 Egg re-cut `output/2026-11-24/011_egg_vs_1000_cuts_recut_tp.mp4` |
 | Tue 8 Dec | **v6 (all three platforms): #038 Television v6** `output/2026-12-02/038_television_1_vs_10000_cuts_v6.mp4` (37.1 s, -12.6 LUFS, -1.3 dBTP, done 2 Dec 04:36; circuit-green and white patchy heap, ≈34.9 BILLION, qc PASS, v6 checklist PASS); cover `038_television_1_vs_10000_cuts_v6_cover_halving.jpg` (the halving). *Kept, not posting:* the 66 s v5 `output/2026-12-01/038_television_1_vs_10000_cuts.mp4`. | #017 Swiss Cheese re-cut `output/2026-11-26/017_swiss_cheese_vs_1000_cuts_recut_tp.mp4` |
-| Wed 9 Dec | **#039 Giant Gummy Bear (v6)**, *being made* (SCHEDULE.md, 1 Dec notes). Replaces #007 Orange (v4), which stays available. | |
+| Wed 9 Dec | **v6 (all three platforms): #039 Giant Gummy Bear v6** `output/2026-12-02/039_gummy_bear_1_vs_10000_cuts_v6.mp4` (37.1 s, re-rendered 15:27 with striped cut lines in the 10K round, qc PASS, v6 checklist PASS); cover `039_gummy_bear_1_vs_10000_cuts_v6_cover_halving.jpg` (the halving). | |
 | Thu 10 Dec | **v6 (all three platforms): #030 Amethyst Geode v6** `output/2026-12-02/030_geode_1_vs_10000_cuts_v6.mp4` (37.1 s, -12.6 LUFS, -1.5 dBTP, done 2 Dec 06:40; purple and grey patchy heap, ≈19.3 BILLION, qc PASS, v6 checklist PASS); cover `030_geode_1_vs_10000_cuts_v6_cover_halving.jpg` (the halving). *Kept, not posting:* the 66 s v5 `output/2026-11-28/030_geode_1_vs_10000_cuts.mp4`. | |
 | Fri 11 Dec | **v6 (all three platforms): #040 Dubai Chocolate v6** `output/2026-12-02/040_dubai_chocolate_1_vs_10000_cuts_v6.mp4` (37.1 s, -12.4 LUFS, -1.6 dBTP, done 2 Dec 10:06; green pistachio and brown heap, ≈25.0 BILLION, qc PASS, v6 checklist PASS); cover `040_dubai_chocolate_1_vs_10000_cuts_v6_cover_halving.jpg` (the halving). | |
 | Sat 12 Dec | **v6 (all three platforms): #041 Pizza Slice v6** `output/2026-12-02/041_pizza_slice_1_vs_10000_cuts_v6.mp4` (37.1 s, -12.3 LUFS, -1.4 dBTP, done 2 Dec 11:28; cream, red and golden heap, ≈8.0 BILLION, qc PASS, v6 checklist PASS); cover `041_pizza_slice_1_vs_10000_cuts_v6_cover_halving.jpg` (the halving). | |
@@ -1459,4 +1459,23 @@ Made from the finished mp4s with `scripts/make_short.py` (no re-render), for cha
 
 ```
 1 game controller vs 10,000 cuts 🎮🔪 wait for the end. What should we cut next? 👇 #satisfying #oddlysatisfying #asmr #gaming #satisfyingvideos
+```
+
+## #039 Giant Gummy Bear v6 (posts Wed 9 Dec)
+
+- Video: `output/2026-12-02/039_gummy_bear_1_vs_10000_cuts_v6.mp4` (37.1 s, re-rendered 15:27 with striped cut lines in the 10K round). qc PASS; v6 checklist PASS.
+- **Cover: the halving** (frame 24): `output/2026-12-02/039_gummy_bear_1_vs_10000_cuts_v6_cover_halving.jpg` (the bear in two halves, stripes showing inside). Frame-0 cover: `039_gummy_bear_1_vs_10000_cuts_v6_cover.jpg`.
+- Stills (all rounds, for chat Claude): `output/previews/039_gummy_bear_v6/v6stills/`. Contact sheet of the finished video: `output/previews/039_gummy_bear_v6/final/contact_sheet.jpg`.
+- Scheduled: Wed 9 Dec, all three platforms. Not posted.
+
+**Title (TikTok, Instagram, YouTube)**
+
+```
+1 Cut vs 10,000 Cuts: Giant Gummy Bear 🧸
+```
+
+**Caption (TikTok and Instagram)**
+
+```
+1 giant gummy bear vs 10,000 cuts 🧸🔪 wait for the end. What should we cut next? 👇 #satisfying #oddlysatisfying #asmr #gummybear #satisfyingvideos
 ```
