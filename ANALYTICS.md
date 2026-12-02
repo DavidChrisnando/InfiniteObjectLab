@@ -57,3 +57,35 @@ Notes:
 - Gingerbread is the closest yet to 70% stayed (69.9%) but got only ~630 views before the feed stopped pushing it.
 - TikTok: gingerbread 1 view and jawbreaker 4 views after hours on For You; only the avocado got distribution (99.6% For You). Most viewers leave at 0:01 to 0:02.
 - Wed 2 Dec chocolate Santa is already scheduled on YouTube (9am) and TikTok (4pm).
+
+## Snapshot Wed 2 Dec 2026, about 20:45 Melbourne (chat Claude, nightly)
+
+Lifetime numbers. YouTube average view duration = watch time / views.
+
+| Video | Variant | Platform | Posted | Views | Stayed-to-watch % | Avg view duration | Avg % viewed | Likes | Comments |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| #032 chocolate Santa | v5 | YouTube | 2 Dec 9:00 | 1,415 (12 h) | 64.8% | ~29 s (11.4 h) | ~44% | 9 | 0 |
+| #034 gingerbread man | v5 | YouTube | 1 Dec 9:00 | 1,241 (36 h) | **71.8%** | ~29 s (9.9 h) | ~43% | 15 | 1 |
+| #029 jam donut | v5_cubes | YouTube | 30 Nov 9:00 | 1,708 (60 h) | 64.1% | ~25 s (12.0 h) | ~38% | 18 | 1 |
+| #032 chocolate Santa | v5 | TikTok | 2 Dec 16:00 | 8 | n/a | 2.5 s | full watch 0% | 0 | 0 |
+| #034 gingerbread man | v5 | TikTok | 1 Dec 16:00 | 1 | n/a | 1.8 s | full watch 0% | 0 | 0 |
+| #016 avocado (v4 original) | v4 | TikTok | 30 Nov 16:00 | 212 | n/a | 10.8 s | full watch 2.7% | 6 | 0 |
+
+Notes:
+- Gingerbread is the first Short over 70% stayed-to-watch (71.8%, up from 69.9% yesterday). Its average viewed is ~43%, so the decision rule (70% and 60% viewed) is still not met by any variant.
+- Santa (surprise inside, v5) 64.8% at 12 h; its average view duration (~29 s) is the best so far, tied with gingerbread.
+- Still no v4_recut on YouTube: no 12pm extra has ever been uploaded, so there is no re-cut data.
+- TikTok: every v5 post since 29 Nov gets single-digit views and viewers leave at 0:02. Only the v4 avocado got For You distribution (99.2%).
+- Views cap at ~1.2k to 1.7k on every Short regardless of variant.
+
+Instagram (added from David's note, 2 Dec 20:35; views only):
+
+| Video | Variant | Platform | Views | Note |
+| --- | --- | --- | --- | --- |
+| #032 chocolate Santa | v5 | Instagram | 179 | the only one of the last four without an uploaded cover |
+| #034 gingerbread man | v5 | Instagram | 595 | |
+| #029 jam donut | v5_cubes | Instagram | 617 | |
+| #028 jawbreaker | v5 | Instagram | 479 | |
+
+- David's summary: YouTube Santa 1,415 views in 11.5 h, 64.8% stayed, ~28 s avg view, +2 subs; gingerbread 1,241 in 36 h, 71.8% stayed, ~28 s avg view, +4 subs. TikTok: Santa 8, gingerbread 1, avocado (bright re-cut) 212.
+- TikTok test: the bright avocado re-cut got 212 views; the last 8 dark posts got 1 to 47. Next TikTok test: the bright green apple re-cut.
