@@ -15,8 +15,8 @@ Chat Claude posts and schedules everything; Claude Code never posts. Times are M
 | TikTok date | # | Bright option | Status |
 | --- | --- | --- | --- |
 | Fri 4 Dec | 031 | Rainbow cake | re-render 03:18 failed one qc check (the tag check didn't know the dark tag yet; fixed); first bright file kept; cake re-rendered again after the chain (about 18:30 Thu) |
-| Sat 5 Dec | 035 | Pomegranate | queued |
-| Sun 6 Dec | 036 | Candy cane | queued |
+| Sat 5 Dec | 035 | Pomegranate | **ready** `output/2026-12-03/035_pomegranate_1_vs_10000_cuts_v6_bright.mp4` (37.1 s, qc PASS, v6 checklist PASS), cover `_v6_bright_cover_halving.jpg` |
+| Sun 6 Dec | 036 | Candy cane | rendering |
 | Mon 7 Dec | 037 | Golf ball | queued |
 | Tue 8 Dec | 038 | Television | queued |
 | Wed 9 Dec | 039 | Giant gummy bear | queued |
