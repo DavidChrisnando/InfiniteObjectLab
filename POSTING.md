@@ -9,6 +9,24 @@ Lengths: #001 and #002 70.3 s, #003 71.2 s, #005 to #007 68.2 s (no end scrape f
 Chat Claude posts and schedules everything; Claude Code never posts. Times are Melbourne.
 
 **v6 short format test (1 Dec 2026, corrected by David; DECISIONS.md):** from Thu 3 Dec every main post on all three platforms is the 35 to 42 s v6 version (`_v6.mp4`: rounds 1 / 10 / 50 / 250 / 10K, the 10K drops straight down). Wed 2 Dec chocolate Santa stays v5 66 s, the last baseline. If the new scotch egg v6 isn't done by Wed 2 Dec 8pm, the first v6 (`033_scotch_egg_1_vs_10000_cuts_v6pour.mp4`, 33.7 s) posts Thursday, not the v5. The 66 s v5 files are kept.
+**TikTok bright versions (2 Dec 2026, chat Claude's TikTok test: the bright avocado re-cut got 212 views, the last 8 dark posts 1 to 47):** Thu 3 Dec TikTok posts the bright 013 green apple re-cut (`output/2026-11-25/013_green_apple_vs_1000_cuts_recut_tp.mp4`). From Fri 4 Dec each v6 object also gets a **TikTok-only bright option**, `<name>_v6_bright.mp4` with `_v6_bright_cover_halving.jpg`: the same v6 animation, timing and sound, lit like the re-cuts (light wood board, bright room). **YouTube and Instagram keep the dark `_v6.mp4`. Chat Claude picks TikTok's version each night.** Same title and caption as the dark v6.
+
+<!-- BRIGHT TABLE START -->
+| TikTok date | # | Bright option | Status |
+| --- | --- | --- | --- |
+| Fri 4 Dec | 031 | Rainbow cake | rendering |
+| Sat 5 Dec | 035 | Pomegranate | queued |
+| Sun 6 Dec | 036 | Candy cane | queued |
+| Mon 7 Dec | 037 | Golf ball | queued |
+| Tue 8 Dec | 038 | Television | queued |
+| Wed 9 Dec | 039 | Giant gummy bear | queued |
+| Thu 10 Dec | 030 | Geode | queued |
+| Fri 11 Dec | 040 | Dubai chocolate bar | queued |
+| Sat 12 Dec | 041 | Pepperoni pizza slice | queued |
+| Sun 13 Dec | 042 | Pink macaron | queued |
+| Mon 14 Dec | 043 | Game controller | queued |
+<!-- BRIGHT TABLE END -->
+
 - **Main post:** YouTube 9am, Instagram 9am, TikTok 4pm.
 - **Extra YouTube:** 12pm.
 
