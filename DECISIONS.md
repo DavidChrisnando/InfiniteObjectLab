@@ -300,3 +300,9 @@ New grain options: randomness, seed_from, seed_sharp, seed_raise. The full rende
 ## 2 Dec 2026: score lines on striped objects
 - For an object whose inside is the same stripes as its outside (the #039 gummy bear), the opened cut lines keep each stripe's own colour (`score_open: {"color": "outer"}`). A single inside colour turned the whole bear cream-white in the 10K round, so it stopped reading as a gummy bear.
 
+
+## 2 Dec 2026 (evening): TikTok-only bright v6 versions
+- **Chat Claude's TikTok test:** the bright avocado re-cut got 212 views; the last 8 dark posts got 1 to 47. Thu 3 Dec TikTok gets the bright 013 green apple re-cut.
+- **From Fri 4 Dec,** each v6 object also gets `_v6_bright.mp4`. It has the same animation, timing and sound, with the template's bright room and light wood board. It is the same recipe with the standard spotlight (`lighting`) and darker board (`board`) removed (`scripts/make_bright.py`).
+- **Platforms:** YouTube and Instagram keep the dark v6. Chat Claude picks TikTok's version each night.
+- **Test before rendering:** stills of the cake in all five rounds (`output/tests/bright_cake/sheet.jpg`) matched the apple re-cut's look.
