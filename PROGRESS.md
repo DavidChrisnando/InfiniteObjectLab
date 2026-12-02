@@ -3,7 +3,14 @@
 Current phase: **Phase 1: Template and slicing prototype** (started 20 Nov 2026).
 Gate: one full video (72 to 75 s, six rounds) passes every check and I would post it.
 
-## Now (1 Dec 2026, 21:55): #033 scotch egg v6 done; the re-render chain is running
+## Now (2 Dec 2026, 14:20): every v6 video in the queue is rendered
+
+- **v6 re-renders, all qc PASS and v6 checklist PASS, POSTING updated:** #033 scotch egg (Thu 3), #031 rainbow cake (Fri 4), #035 pomegranate (Sat 5), #036 candy cane (Sun 6), #037 golf ball (Mon 7), #038 television (Tue 8), #030 geode (Thu 10).
+- **New objects, all qc PASS and v6 checklist PASS:** #039 gummy bear (Wed 9), #040 Dubai chocolate (Fri 11), #041 pizza slice (Sat 12), #042 macaron (Sun 13), #043 game controller (Mon 14). Stills of every round for chat Claude in `output/previews/<rec>/v6stills/`; contact sheets in `output/previews/<rec>/final/`.
+- **Fixes from the self-checks:** Dubai chocolate and macaron insides (2 tries each, ERRORS.md); the gummy bear's 10K round went cream-white, so `score_open` now takes `"color": "outer"` (cut lines keep each stripe's colour). **Running:** the #039 bear re-render with it (replaces the file only on PASS).
+- Covers: the halving frame (`_v6_cover_halving.jpg`) for every v6 video.
+
+## Earlier (1 Dec 2026, 21:55): #033 scotch egg v6 done; the re-render chain is running
 
 - **#033 scotch egg v6 done 21:48:** `output/2026-12-01/033_scotch_egg_1_vs_10000_cuts_v6.mp4`, 37.1 s, -12.4 LUFS, -1.3 dBTP, qc PASS and v6 checklist PASS. Halving cover saved; final stills in `output/previews/033_scotch_egg_v6/final/`. POSTING Thu 3 Dec points at it (well before the Wed 8pm deadline).
 - **Chain results:** #031 rainbow cake v6 PASS (1 Dec 23:15, Fri 4 Dec), #035 pomegranate v6 PASS (2 Dec 00:35, Sat 5 Dec), #036 candy cane (01:52, Sun 6), #037 golf ball (03:11, Mon 7), #038 television (04:36, Tue 8), all PASS. #030 geode v6 PASS (paused 05:19 to 06:06 on battery, done 06:40, Thu 10 Dec). **CHAIN DONE.** All-round stills of 039 to 043 done 07:17 (`output/previews/<rec>/v6stills/`, kept for chat Claude) and self-checked; Dubai chocolate and macaron insides fixed in 2 tries (ERRORS.md). **Running from 07:25:** full renders 039 → 040 → 041 → 042 → 043 (`output/chain_v6b.log`), about 85 min each; both self-checked from contact sheets, POSTING updated (`scripts/post_v6.py`).

@@ -296,3 +296,7 @@ New grain options: randomness, seed_from, seed_sharp, seed_raise. The full rende
 - **Loop:** the drop plays backwards (~0.6 s), then the knife drops back in; if it looks unnatural, a clean cut to frame 0.
 - **Sound** unchanged from the first v6: chops, thud, patter, a soft sandy pour; no booms, whooshes or risers; library only.
 - **Order:** the rainbow cake v6 render (round 100) was stopped. #033 scotch egg first (by Wed 8pm, posts Thu 3 Dec; if it isn't ready, the first v6, now `033_scotch_egg_1_vs_10000_cuts_v6pour.mp4` (33.7 s), posts Thursday, not the v5). Then #031, #035, #036, #037, #038, #030. #039 to #043 are built straight in this v6; their stills are kept for chat Claude.
+
+## 2 Dec 2026: score lines on striped objects
+- For an object whose inside is the same stripes as its outside (the #039 gummy bear), the opened cut lines keep each stripe's own colour (`score_open: {"color": "outer"}`). A single inside colour turned the whole bear cream-white in the 10K round, so it stopped reading as a gummy bear.
+
