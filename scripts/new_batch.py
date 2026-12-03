@@ -118,7 +118,7 @@ def lasagna():
     S = [0.084, 0.05, 0.04]
     r["object"] = {"shape": "rounded_box", "size": S, "roundness": 0.08,
                    "_about": "a neat lasagna slice: 8.4 x 5 cm, 4 cm tall, softly rounded edges"}
-    PASTA, RAGU, BECH, CHEESE = [0.88, 0.68, 0.3], [0.42, 0.05, 0.015], [0.9, 0.84, 0.66], [0.82, 0.46, 0.1]
+    PASTA, RAGU, BECH, CHEESE = [0.88, 0.68, 0.3], [0.42, 0.05, 0.015], [0.9, 0.84, 0.66], [0.62, 0.27, 0.04]   # preview 2: deeper golden cheese
     bands = []
     z = 0.0
     for i in range(3):
@@ -130,9 +130,14 @@ def lasagna():
     rng = random.Random(45)
     for _ in range(16):
         x, y = rng.uniform(-0.036, 0.036), rng.uniform(-0.02, 0.02)
-        h = rng.uniform(0.0028, 0.0048)
+        h = rng.uniform(0.0035, 0.006)
         spots.append({"at": [round(x, 4), round(y, 4), S[2]], "half": [h, h * rng.uniform(0.7, 1.0), 0.003],
-                      "color": [0.36, 0.13, 0.03], "soft": 0.6, "wobble": 0.25, "roughness": 0.5, "_name": "browned bubble"})
+                      "color": [0.26, 0.08, 0.02], "soft": 0.6, "wobble": 0.25, "roughness": 0.5, "_name": "browned bubble"})
+    for _ in range(9):   # preview 2 (4 Dec): red ragu peeking through the cheese, the signature from outside
+        x, y = rng.uniform(-0.034, 0.034), rng.uniform(-0.019, 0.019)
+        h = rng.uniform(0.003, 0.0055)
+        spots.append({"at": [round(x, 4), round(y, 4), S[2]], "half": [h * 1.4, h, 0.003],
+                      "color": RAGU, "soft": 0.5, "wobble": 0.35, "roughness": 0.35, "_name": "ragu peeking through"})
     r["material"] = {
         "_about": "lasagna: pasta, ragu and bechamel stripes; golden cheese top with browned bubbles",
         "outer": {"color": CHEESE, "roughness": 0.4, "coat": 0.2, "coat_roughness": 0.3, "specular": 0.45,
@@ -152,7 +157,7 @@ def lasagna():
     r["particles"] = "crumbs"
     r["flecks"] = {"colors": [RAGU, PASTA, CHEESE], "juice": None, "_about": "small bits of ragu and pasta"}
     r["sound_profile"] = "soft"
-    r["camera"].update({"width_cm": 12.5, "aim_z_cm": 2.0})
+    r["camera"].update({"width_cm": 12.5, "aim_z_cm": 2.0, "elevation_deg": 40})   # preview 2: more of the layered front
     tone(r, [0.1, 0.12, 0.05], "olive green")
     return r
 
