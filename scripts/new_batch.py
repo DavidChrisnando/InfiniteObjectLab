@@ -263,7 +263,7 @@ def pudding():
     rng = random.Random(54)
     for i in range(14):                                     # drips of icing hanging below its edge
         a = 2 * math.pi * i / 14 + rng.uniform(-0.12, 0.12)
-        rr = 0.0285
+        rr = 0.026   # preview 2: drips hang from the smaller cap edge (z 0.047 at r 0.027)
         z = dome_z(rr * math.cos(a), rr * math.sin(a), S, rz)
         spots.append({"kind": "ellipsoid", "at": [round(rr * math.cos(a), 5), round(rr * math.sin(a), 5), round(z - 0.004, 5)],
                       "half": [0.0042, 0.0042, rng.uniform(0.006, 0.0095)], "color": ICE, "soft": 0.15,
@@ -275,13 +275,13 @@ def pudding():
         z = rng.uniform(0.006, max(0.007, zt - 0.012))
         spots.append({"kind": "ellipsoid", "at": [round(x, 5), round(y, 5), round(z, 5)], "half": [0.0016, 0.0016, 0.0016],
                       "color": rng.choice(FRUIT), "soft": 0.3, "roughness": 0.5, "_name": "raisin / peel"})
-    for k, (x, y) in enumerate(((-0.006, 0.0), (0.006, 0.0015))):
-        spots.append({"kind": "ellipsoid", "at": [x, y, S[2]], "half": [0.0085, 0.0038, 0.004], "color": LEAF, "soft": 0.1,
+    for k, (x, y) in enumerate(((-0.0095, 0.0), (0.0095, 0.0022))):   # preview 2: holly about 1.6x bigger
+        spots.append({"kind": "ellipsoid", "at": [x, y, S[2]], "half": [0.0135, 0.006, 0.004], "color": LEAF, "soft": 0.1,
                       "roughness": 0.25, "_name": "holly leaf"})
-    for x, y in ((0.0, -0.0035), (-0.0032, -0.0055), (0.0034, -0.0058)):
-        spots.append({"kind": "ellipsoid", "at": [x, y, S[2]], "half": [0.0024, 0.0024, 0.004], "color": BERRY, "soft": 0.1,
+    for x, y in ((0.0, -0.0055), (-0.005, -0.0088), (0.0054, -0.0092)):
+        spots.append({"kind": "ellipsoid", "at": [x, y, S[2]], "half": [0.0036, 0.0036, 0.004], "color": BERRY, "soft": 0.1,
                       "roughness": 0.15, "_name": "holly berry"})
-    bands = [(round(S[2] - 0.0145, 4), BODY, 0.6, "pudding"), (None, ICE, 0.3, "icing")]
+    bands = [(round(S[2] - 0.009, 4), BODY, 0.6, "pudding"), (None, ICE, 0.3, "icing")]   # preview 2: a smaller icing cap, more dark pudding showing
     r["material"] = {
         "_about": "Christmas pudding: dark fruity dome, white icing poured over the top with drips, holly on top",
         "outer": {"color": BODY, "roughness": 0.55, "coat": 0.15, "coat_roughness": 0.3, "specular": 0.4,
@@ -291,9 +291,9 @@ def pudding():
                   "mottle": {"scale_mm": 4.0, "amount": 0.25, "detail": 3},
                   "spot": spots},
         "inside": {"layers": [{"color": BODY}], "roughness": 0.65,
-                   "z_bands": zband_list([(round(S[2] - 0.0145, 4), [0.11, 0.04, 0.018], 0.65, "pudding"), (None, ICE, 0.35, "icing")]),
+                   "z_bands": zband_list([(round(S[2] - 0.009, 4), [0.11, 0.04, 0.018], 0.65, "pudding"), (None, ICE, 0.35, "icing")]),
                    "strands": {"color": [0.6, 0.3, 0.05], "core_half": [0.034, 0.034, 0.02], "core_centre": [0, 0, 0.02],
-                               "len_mm": 3.0, "w_mm": 1.6, "share": 0.12, "roughness": 0.4},
+                               "len_mm": 2.6, "w_mm": 1.8, "share": 0.3, "roughness": 0.4},   # preview 2: fruit pieces you can see
                    "grain": {"scale_mm": 0.4, "coarse_mm": 1.5, "color_var": 0.18, "coarse_var": 0.12, "bump": 0.4,
                              "pits": 0.1, "pit_depth": 0.4}},
         "powder_colors": [[0.11, 0.04, 0.018], ICE, [0.6, 0.3, 0.05], LEAF, BERRY],

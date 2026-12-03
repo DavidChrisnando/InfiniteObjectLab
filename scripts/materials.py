@@ -1468,6 +1468,8 @@ def inside_from_recipe(name, spec, half_size, centre):
             add_holes(mat, spec["holes"])
         if spec.get("spot"):                 # pizza (1 Dec 2026): the crust's dough at the back
             add_spot(mat, spec["spot"])
+        if spec.get("strands"):          # 4 Dec 2026: before, a one-colour inside silently dropped its strands
+            add_strands(mat, spec["strands"])
         return mat
     nt = mat.node_tree
     b = _bsdf(mat)
