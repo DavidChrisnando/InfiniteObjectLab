@@ -21,8 +21,8 @@ Chat Claude posts and schedules everything; Claude Code never posts. Times are M
 | Tue 8 Dec | 038 | Television | first render 08:19: qc PASS but v6 checklist 7b FAIL (loop seam: the screen static never came back on; its frames were still v5's 1975-1982). Fixed; re-rendering after the chain (about 19:40 Thu) |
 | Wed 9 Dec | 039 | Giant gummy bear | **ready** `output/2026-12-03/039_gummy_bear_1_vs_10000_cuts_v6_bright.mp4` (37.1 s, qc PASS, v6 checklist PASS), cover `_v6_bright_cover_halving.jpg` |
 | Thu 10 Dec | 030 | Geode | **ready** `output/2026-12-03/030_geode_1_vs_10000_cuts_v6_bright.mp4` (37.1 s, qc PASS, v6 checklist PASS), cover `_v6_bright_cover_halving.jpg` |
-| Fri 11 Dec | 040 | Dubai chocolate bar | rendering |
-| Sat 12 Dec | 041 | Pepperoni pizza slice | queued |
+| Fri 11 Dec | 040 | Dubai chocolate bar | **ready** `output/2026-12-03/040_dubai_chocolate_1_vs_10000_cuts_v6_bright.mp4` (37.1 s, qc PASS, v6 checklist PASS), cover `_v6_bright_cover_halving.jpg`. The pistachio reads a little paler, olive-green, under the bright light |
+| Sat 12 Dec | 041 | Pepperoni pizza slice | rendering |
 | Sun 13 Dec | 042 | Pink macaron | queued |
 | Mon 14 Dec | 043 | Game controller | queued |
 <!-- BRIGHT TABLE END -->
