@@ -24,7 +24,7 @@ Chat Claude posts and schedules everything; Claude Code never posts. Times are M
 | Fri 11 Dec | 040 | Dubai chocolate bar | **ready** `output/2026-12-03/040_dubai_chocolate_1_vs_10000_cuts_v6_bright.mp4` (37.1 s, qc PASS, v6 checklist PASS), cover `_v6_bright_cover_halving.jpg`. The pistachio reads a little paler, olive-green, under the bright light |
 | Sat 12 Dec | 041 | Pepperoni pizza slice | **ready** `output/2026-12-03/041_pizza_slice_1_vs_10000_cuts_v6_bright.mp4` (37.1 s, qc PASS, v6 checklist PASS), cover `_v6_bright_cover_halving.jpg`. **Weakest of the bright set:** the beige dough sits on a beige board, so the slice and its heaps have little contrast; the dark v6 reads better |
 | Sun 13 Dec | 042 | Pink macaron | **ready** `output/2026-12-03/042_macaron_1_vs_10000_cuts_v6_bright.mp4` (37.1 s, qc PASS, v6 checklist PASS, -12.2 LUFS, -1.2 dBTP), cover `042_macaron_1_vs_10000_cuts_v6_bright_cover_halving.jpg` |
-| Mon 14 Dec | 043 | Game controller | rendering (started 14:28) |
+| Mon 14 Dec | 043 | Game controller | **ready** `output/2026-12-03/043_controller_1_vs_10000_cuts_v6_bright.mp4` (37.1 s, qc PASS, v6 checklist PASS, -13.1 LUFS, -1.3 dBTP), cover `043_controller_1_vs_10000_cuts_v6_bright_cover_halving.jpg` |
 <!-- BRIGHT TABLE END -->
 
 - **Main post:** YouTube 9am, Instagram 9am, TikTok 4pm.
