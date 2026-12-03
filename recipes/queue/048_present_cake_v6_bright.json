@@ -117,7 +117,7 @@
         }
     },
     "material": {
-        "_about": "present cake: glossy red fondant, gold ribbon and bow; rainbow sponge inside, a red fondant shell",
+        "_about": "present cake: glossy red fondant, gold ribbon and bow; rainbow sponge inside, red fondant on the top and bottom",
         "outer": {
             "color": [
                 0.58,
@@ -253,15 +253,6 @@
         },
         "inside": {
             "layers": [
-                {
-                    "color": [
-                        0.58,
-                        0.012,
-                        0.02
-                    ],
-                    "until": 0.95,
-                    "_name": "fondant"
-                },
                 {
                     "color": [
                         0.92,

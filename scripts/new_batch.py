@@ -228,12 +228,12 @@ def present():
         zb.append(b)
     zb[0]["color"] = zb[-1]["color"] = RED
     r["material"] = {
-        "_about": "present cake: glossy red fondant, gold ribbon and bow; rainbow sponge inside, a red fondant shell",
+        "_about": "present cake: glossy red fondant, gold ribbon and bow; rainbow sponge inside, red fondant on the top and bottom",
         "outer": {"color": RED, "roughness": 0.3, "coat": 0.3, "coat_roughness": 0.2, "specular": 0.5,
                   "grain": {"scale_mm": 0.8, "coarse_mm": 3.0, "color_var": 0.02, "coarse_var": 0.03, "bump": 0.06,
                             "pits": 0.0, "pit_depth": 0.0, "sparkle": 0.0},
                   "spot": spots},
-        "inside": {"layers": [{"color": RED, "until": 0.95, "_name": "fondant"}, {"color": [0.92, 0.9, 0.88]}],
+        "inside": {"layers": [{"color": [0.92, 0.9, 0.88]}],   # preview 2 (4 Dec): one layer, or the rainbow z_bands are skipped (materials.py)
                    "roughness": 0.7, "ring_power": 6, "z_bands": zb, "grain": cake["grain"]},
         "powder_colors": [[0.8, 0.02, 0.02], [0.95, 0.25, 0.0], [0.95, 0.72, 0.02], [0.06, 0.55, 0.08],
                           [0.02, 0.2, 0.85], [0.32, 0.04, 0.62], RED],
