@@ -179,6 +179,8 @@ def outer_from_recipe(name, spec):
         add_swirl(mat, spec["swirl"])                 # peppermint swirl (4 Dec 2026)
     if spec.get("spiral"):
         add_spiral(mat, spec["spiral"])               # Swiss roll (4 Dec 2026)
+    if spec.get("diamonds"):
+        add_diamonds(mat, spec["diamonds"])           # pineapple skin (4 Dec 2026)
     if spec.get("axis_bands"):
         add_axis_bands(mat, spec["axis_bands"])       # gummy bear (1 Dec 2026)
     if spec.get("grain") and not spec.get("grain_after_spots"):
@@ -992,6 +994,47 @@ def add_spiral(mat, g):
     mx.inputs[7].default_value = (*g.get("cream", [0.95, 0.92, 0.85]), 1)
     nt.links.new(cream, mx.inputs["Factor"])
     nt.links.new(mx.outputs[2], b.inputs["Base Color"])
+    return mat
+
+
+def add_diamonds(mat, g):
+    """Pineapple skin (4 Dec 2026, #055): a diamond grid of dark grooves wound round a body lying
+    along x, with a darker 'eye' in the middle of every diamond and a lighter golden ridge.
+        "diamonds": {"pitch_mm": 9, "line": 0.1, "eye": 0.22, "groove": [r,g,b], "eye_color": [r,g,b],
+                     "centre": [y, z], "radius": 0.03, "until_x": 0.045}
+    Only for |x| < "until_x" (the crown end keeps its own colours)."""
+    import math
+    nt = mat.node_tree
+    b = _bsdf(mat)
+    M = lambda *a: _M(nt, *a)
+    attr = nt.nodes.new("ShaderNodeAttribute")
+    attr.attribute_name = "rest"
+    sep = nt.nodes.new("ShaderNodeSeparateXYZ")
+    nt.links.new(attr.outputs["Vector"], sep.inputs[0])
+    cy, cz = g.get("centre", [0.0, 0.03])
+    arc = M("MULTIPLY", M("ARCTAN2", M("SUBTRACT", sep.outputs["Z"], cz), M("SUBTRACT", sep.outputs["Y"], cy)),
+            g.get("radius", 0.03))                     # distance round the body (m)
+    p = g.get("pitch_mm", 9.0) / 1000
+    u = M("DIVIDE", M("ADD", sep.outputs["X"], arc), p)
+    v = M("DIVIDE", M("SUBTRACT", sep.outputs["X"], arc), p)
+    fu = M("ABSOLUTE", M("SUBTRACT", M("FRACT", u), 0.5))     # 0.5 on a groove, 0 mid-diamond
+    fv = M("ABSOLUTE", M("SUBTRACT", M("FRACT", v), 0.5))
+    groove = M("MAXIMUM", M("GREATER_THAN", fu, 0.5 - g.get("line", 0.1) / 2), M("GREATER_THAN", fv, 0.5 - g.get("line", 0.1) / 2))
+    eye = M("LESS_THAN", M("ADD", fu, fv), g.get("eye", 0.22))
+    on = M("LESS_THAN", M("ABSOLUTE", sep.outputs["X"]), g.get("until_x", 1.0))
+    old = b.inputs["Base Color"].links[0].from_socket if b.inputs["Base Color"].is_linked else None
+    out = old
+    for mask, col in ((groove, g.get("groove", [0.2, 0.1, 0.02])), (eye, g.get("eye_color", [0.3, 0.16, 0.04]))):
+        mx = nt.nodes.new("ShaderNodeMix")
+        mx.data_type = "RGBA"
+        if out is not None:
+            nt.links.new(out, mx.inputs[6])
+        else:
+            mx.inputs[6].default_value = b.inputs["Base Color"].default_value
+        mx.inputs[7].default_value = (*col, 1)
+        nt.links.new(M("MULTIPLY", mask, on), mx.inputs["Factor"])
+        out = mx.outputs[2]
+    nt.links.new(out, b.inputs["Base Color"])
     return mat
 
 

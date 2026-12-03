@@ -535,12 +535,105 @@ def bauble():
     return r
 
 
+# ------------------------------------------------------------------ 052 mince pie (4 Dec 2026)
+def mince_pie():
+    r = base_from("031_rainbow_cake_v6", 52, "1 Cut vs 10,000 Cuts: Mince Pie",
+                  "#052 mince pie (4 Dec 2026): a golden crimped pastry case, dark fruity mincemeat showing on top "
+                  "under a golden pastry star, dusted with icing sugar; pastry base and mincemeat in every cut.")
+    S = [0.072, 0.072, 0.03]
+    H = S[2]
+    r["object"] = {"shape": "cake", "size": S, "roundness": 1.0, "roundness_x": 1.0, "roundness_z": 0.35,
+                   "_about": "a round pie 7.2 cm across and 3 cm tall, softly rounded top edge"}
+    PASTRY, CRIMP, MINCE, STAR, SUGAR = [0.78, 0.48, 0.17], [0.55, 0.28, 0.08], [0.12, 0.03, 0.015], [0.85, 0.56, 0.2], [0.95, 0.94, 0.92]
+    FRUIT = [0.55, 0.22, 0.05]
+    sp = [{"at": [0.0, 0.0, H], "half": [0.0265, 0.0265, 0.004], "color": MINCE, "soft": 0.08, "wobble": 0.12,
+           "roughness": 0.3, "_name": "mincemeat showing on top"}]
+    for k in range(28):     # crimped rim: darker baked ridges all round the top edge
+        a = 2 * math.pi * k / 28
+        sp.append({"at": [round(0.031 * math.cos(a), 5), round(0.031 * math.sin(a), 5), round(H - 0.001, 5)],
+                   "half": [0.0024, 0.0024, 0.004], "color": CRIMP, "soft": 0.5, "roughness": 0.6, "_name": "crimp"})
+    for arm in range(5):    # the pastry star: five arms of tapering dots (spots can't rotate)
+        a = math.pi / 2 + 2 * math.pi * arm / 5
+        for j, (d, rad) in enumerate(((0.0, 0.0075), (0.007, 0.0058), (0.012, 0.0043), (0.016, 0.003), (0.0192, 0.0018))):
+            sp.append({"at": [round(d * math.cos(a), 5), round(d * math.sin(a) - 0.001, 5), H], "half": [rad, rad, 0.0045],
+                       "color": STAR, "soft": 0.1, "roughness": 0.55, "_name": "pastry star"})
+    rng = random.Random(52)
+    for _ in range(40):     # icing sugar on the star and the rim
+        a, rr = rng.uniform(0, 2 * math.pi), rng.choice([rng.uniform(0.0, 0.012), rng.uniform(0.028, 0.034)])
+        sp.append({"at": [round(rr * math.cos(a), 5), round(rr * math.sin(a), 5), H], "half": [0.0008, 0.0008, 0.005],
+                   "color": SUGAR, "soft": 0.5, "roughness": 0.8, "_name": "icing sugar"})
+    bands = [(0.005, PASTRY, 0.7, "pastry base"), (None, MINCE, 0.4, "mincemeat")]
+    r["material"] = {
+        "_about": "mince pie: golden crimped pastry, dark mincemeat top with a pastry star, icing sugar",
+        "outer": {"color": PASTRY, "roughness": 0.65, "coat": 0.05, "specular": 0.35,
+                  "grain": {"scale_mm": 0.7, "coarse_mm": 4.0, "color_var": 0.07, "coarse_var": 0.12, "bump": 0.35,
+                            "pits": 0.15, "pit_depth": 0.3, "sparkle": 0.0},
+                  "mottle": {"scale_mm": 4.0, "amount": 0.25, "detail": 3},
+                  "spot": sp},
+        "inside": {"layers": [{"color": MINCE}], "roughness": 0.5, "z_bands": zband_list(bands),
+                   "strands": {"color": FRUIT, "core_half": [0.033, 0.033, 0.011], "core_centre": [0, 0, 0.017],
+                               "len_mm": 2.4, "w_mm": 1.4, "share": 0.18, "roughness": 0.4},
+                   "grain": {"scale_mm": 0.35, "coarse_mm": 1.2, "color_var": 0.14, "coarse_var": 0.1, "bump": 0.4,
+                             "pits": 0.08, "pit_depth": 0.4}},
+        "powder_colors": [MINCE, PASTRY, FRUIT, SUGAR],
+        "powder_look": {"sheen": 0.0, "shares": [0.45, 0.38, 0.12, 0.05], "glint_rough": 0.5,
+                        "patch_mix": 5.0, "patch_scale": 60.0, "grain_mix": 0.15, "color_cell_mm": 1.0}}
+    r["score_open"] = {"width_x": 2.2, "color": "outer", "_about": "the cut lines keep the pastry golden"}
+    r["particles"] = "crumbs"
+    r["flecks"] = {"colors": [PASTRY, MINCE, SUGAR], "juice": None, "_about": "pastry crumbs"}
+    r["sound_profile"] = "soft"
+    r["camera"].update({"width_cm": 11.5, "aim_z_cm": 1.5, "elevation_deg": 52})
+    tone(r, [0.16, 0.05, 0.05], "deep cranberry")
+    return r
+
+
+# ------------------------------------------------------------------ 055 pineapple (4 Dec 2026)
+def pineapple():
+    r = base_from("035_pomegranate_v6", 55, "1 Cut vs 10,000 Cuts: Pineapple",
+                  "#055 pineapple (4 Dec 2026): a golden pineapple lying on its side, a diamond-grid skin with dark "
+                  "eyes and a spiky green crown at +X; juicy yellow flesh with a paler core inside.")
+    X, D = 0.096, 0.064
+    r["object"] = {"shape": "pomegranate", "size": [X, D, D], "roundness": 1.0, "v_segments": 192, "facets": 8,
+                   "facet_mm": 0.4, "dent_mm": 0.2, "crown_r": 0.42, "crown_mm": 7.0, "crown_tips": 9, "tip_mm": 9.0,
+                   "_about": "the pomegranate's body, longer (9.6 x 6.4 cm), with a wide crown of 9 spiky leaf tips at +X"}
+    GOLD, GROOVE, EYE, GREEN = [0.72, 0.42, 0.08], [0.22, 0.1, 0.02], [0.32, 0.17, 0.04], [0.08, 0.32, 0.07]
+    FLESH, CORE, RIND = [0.95, 0.75, 0.12], [0.95, 0.85, 0.45], [0.62, 0.42, 0.08]
+    sp = [{"kind": "box", "at": [round(X / 2 + 0.004, 5), 0.0, round(D / 2, 5)], "half": [0.0085, 0.05, 0.05],
+           "color": GREEN, "soft": 0.03, "roughness": 0.45, "_name": "green crown leaves"},
+          {"kind": "box", "at": [round(-X / 2, 5), 0.0, round(D / 2, 5)], "half": [0.003, 0.05, 0.05],
+           "color": [0.4, 0.24, 0.06], "soft": 0.2, "roughness": 0.7, "_name": "the cut-off base"}]
+    r["material"] = {
+        "_about": "pineapple: golden skin with a diamond grid and dark eyes, green crown; yellow flesh, paler core",
+        "outer": {"color": GOLD, "roughness": 0.55, "metallic": 0.0, "coat": 0.1, "specular": 0.4,
+                  "diamonds": {"pitch_mm": 10.0, "line": 0.12, "eye": 0.24, "groove": GROOVE, "eye_color": EYE,
+                               "centre": [0.0, D / 2], "radius": D / 2, "until_x": X / 2 - 0.004},
+                  "grain": {"scale_mm": 0.8, "coarse_mm": 4.0, "color_var": 0.08, "coarse_var": 0.12, "bump": 0.4,
+                            "pits": 0.12, "pit_depth": 0.35, "sparkle": 0.0},
+                  "spot": sp},
+        "inside": {"layers": [{"color": RIND, "until": 0.96, "_name": "rind"}, {"color": FLESH, "until": 0.3, "_name": "flesh"},
+                              {"color": CORE, "_name": "core"}],
+                   "roughness": 0.35, "specular": 0.45, "subsurface": 0.05, "along_x": 1.0, "ring_power": 2,
+                   "grain": {"scale_mm": 0.3, "coarse_mm": 1.5, "color_var": 0.06, "coarse_var": 0.05, "bump": 0.3,
+                             "pits": 0.05, "pit_depth": 0.3}},
+        "powder_colors": [FLESH, CORE, GOLD, GREEN],
+        "powder_look": {"sheen": 0.2, "shares": [0.55, 0.2, 0.17, 0.08], "glint_rough": 0.35,
+                        "patch_mix": 5.0, "patch_scale": 60.0, "grain_mix": 0.15, "color_cell_mm": 1.0}}
+    r["score_open"] = {"width_x": 2.2, "color": "outer", "_about": "the cut lines keep the golden skin"}
+    r["particles"] = "juice"
+    r["flecks"] = {"colors": [FLESH, CORE], "juice": [0.85, 0.62, 0.08], "_about": "flesh flecks and pale yellow juice"}
+    r["sound_profile"] = "soft"
+    r["camera"].update({"width_cm": 16.0, "aim_z_cm": 2.8})
+    tone(r, [0.04, 0.1, 0.12], "deep teal")
+    return r
+
+
 BUILD = {"044": ("044_cheeseburger", burger), "045": ("045_lasagna_slice", lasagna),
          "047": ("047_strawberry_cheesecake", cheesecake), "048": ("048_present_cake", present),
          "054": ("054_christmas_pudding", pudding),
          "046": ("046_tree_cookie", tree_cookie), "053": ("053_stocking_cookie", stocking_cookie),
          "049": ("049_peppermint_swirl", peppermint), "050": ("050_swiss_roll", swiss_roll),
-         "051": ("051_chocolate_bauble", bauble)}
+         "051": ("051_chocolate_bauble", bauble), "052": ("052_mince_pie", mince_pie),
+         "055": ("055_pineapple", pineapple)}
 
 
 def bright(r, stem):
