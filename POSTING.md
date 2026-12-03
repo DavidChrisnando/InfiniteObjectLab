@@ -23,8 +23,8 @@ Chat Claude posts and schedules everything; Claude Code never posts. Times are M
 | Thu 10 Dec | 030 | Geode | **ready** `output/2026-12-03/030_geode_1_vs_10000_cuts_v6_bright.mp4` (37.1 s, qc PASS, v6 checklist PASS), cover `_v6_bright_cover_halving.jpg` |
 | Fri 11 Dec | 040 | Dubai chocolate bar | **ready** `output/2026-12-03/040_dubai_chocolate_1_vs_10000_cuts_v6_bright.mp4` (37.1 s, qc PASS, v6 checklist PASS), cover `_v6_bright_cover_halving.jpg`. The pistachio reads a little paler, olive-green, under the bright light |
 | Sat 12 Dec | 041 | Pepperoni pizza slice | **ready** `output/2026-12-03/041_pizza_slice_1_vs_10000_cuts_v6_bright.mp4` (37.1 s, qc PASS, v6 checklist PASS), cover `_v6_bright_cover_halving.jpg`. **Weakest of the bright set:** the beige dough sits on a beige board, so the slice and its heaps have little contrast; the dark v6 reads better |
-| Sun 13 Dec | 042 | Pink macaron | rendering |
-| Mon 14 Dec | 043 | Game controller | queued |
+| Sun 13 Dec | 042 | Pink macaron | **ready** `output/2026-12-03/042_macaron_1_vs_10000_cuts_v6_bright.mp4` (37.1 s, qc PASS, v6 checklist PASS, -12.2 LUFS, -1.2 dBTP), cover `042_macaron_1_vs_10000_cuts_v6_bright_cover_halving.jpg` |
+| Mon 14 Dec | 043 | Game controller | rendering (started 14:28) |
 <!-- BRIGHT TABLE END -->
 
 - **Main post:** YouTube 9am, Instagram 9am, TikTok 4pm.
