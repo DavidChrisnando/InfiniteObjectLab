@@ -80,21 +80,15 @@
             "look": "powder",
             "finale": "drop",
             "loop_s": 0.9,
-            "_about": "10K finale (v6, corrected 1 Dec 2026): fast cuts with vertical marks only; the shape holds 0.3 s after the last cut (burst_delay 9 frames), then the whole object collapses at once, straight down, and settles into a heap in 0.5 s (grains keep their layer's colour, the heap in colour patches); 0.7 s hold with ≈X BILLION; the loop plays the drop backwards (~0.6 s), then the knife drops back in (0.33 s) into frame 0"
+            "_about": "10K finale (v6, corrected 1 Dec 2026): fast cuts with vertical marks only; the shape holds 0.3 s after the last cut (burst_delay 9 frames), then the whole object collapses at once, straight down, and settles into a heap in 0.5 s (grains keep their layer's colour, the heap in colour patches); 0.7 s hold with \u2248X BILLION; the loop plays the drop backwards (~0.6 s), then the knife drops back in (0.33 s) into frame 0"
         }
     ],
     "sound_profile": "soft",
     "_about": "#040 Dubai chocolate bar v6 (1 Dec 2026, chat Claude's notes): a thick milk chocolate bar with chunky pressed squares (generic, no brand marks); inside bright green pistachio cream full of crunchy golden kataifi strands.",
     "_about_particles": "Set \"particles\" in every new recipe (29 Nov 2026): \"juice\" (juicy, needs flecks.juice), \"crumbs\" (soft or crumbly food) or \"none\" (hard or solid). The v5 checklist fails without it.",
     "score_open": {
-        "width_x": 0.8,
-        "band_cover": 0.25,
-        "color": [
-            0.06,
-            0.17,
-            0.02
-        ],
-        "_about": "3 Dec try 2 (chat Claude): the bar went solid pistachio from the 250 round because sub-pixel lines blend and the pistachio is ~8x brighter than the chocolate. Thinner, darker-green lines and a light 10K band keep the outside brown, green-tinted where it's cut; bright green stays on the cut faces and in the heaps"
+        "width_x": 2.2,
+        "_about": "3 Dec: two tries at keeping the outside brown in the 250 and 10K rounds (thinner/darker lines, lighter 10K band) did not work, so the original lines stay (ERRORS.md)."
     },
     "test_number": 40,
     "title": "1 Cut vs 10,000 Cuts: Dubai Chocolate Bar",
