@@ -166,7 +166,7 @@ Problems we hit and how we fixed them. Newest at the bottom.
 - **Side note:** `cleanup.py` deletes test folders under `output/tests/` with the same recipe after a full render, as designed. Keep test sheets in `output/previews/` instead.
 - **3 Dec 03:18, try 2 of the cake:** qc failed one check, "TAG settings: wrong: opacity, shadow", because qc still expected the white tag with a shadow. Every other check passed. qc now accepts the dark grey tag without a shadow on bright versions (`qc_rounds.py`). The cake renders once more after the chain finishes; the other 10 already get the fixed qc. Its first bright file (faint text, PASS) stays as a fallback.
 
-## 3 Dec 2026, 08:20: television loop seam (v6) (fixed for bright)
+## 3 Dec 2026, 08:20: television loop seam (v6) (fixed)
 - **What happened:** the bright TV failed v6 checklist 7b, the loop seam: a 7.4 jump against a limit of 6.4. The screen's static is meant to come back on for the last 8 frames so the loop joins frame 1. Its `back_from`/`end` were still v5's 1975/1982, but the v6 video ends at frame 1114, so the static never came back. The dark v6 TV has the same flaw; it only just passed (5.3 against 6.6) because the dark room hides more of the pop.
 - **Fix (try 1):** `back_from` 1107 and `end` 1114 in both TV v6 recipes. After the bright chain, the bright TV and then the dark TV are re-rendered; each replaces its file only on PASS. `to_v6.py` doesn't rescale screen frames, so check this when another object with a screen gets a v6.
-- **Result:** the bright TV re-render (18:24) passes: seam 5.61 against 6.41, and the static is back on the last frame. Dark TV re-render follows.
+- **Result:** the bright TV re-render (18:24) passes: seam 5.61 against 6.41, and the static is back on the last frame. The dark TV re-render (19:47) passes too: seam 4.81 (was 5.30), v6 checklist 0 fails; it replaced the old file and its halving cover was remade.
