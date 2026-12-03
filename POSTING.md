@@ -18,7 +18,7 @@ Chat Claude posts and schedules everything; Claude Code never posts. Times are M
 | Sat 5 Dec | 035 | Pomegranate | **ready** `output/2026-12-03/035_pomegranate_1_vs_10000_cuts_v6_bright.mp4` (37.1 s, qc PASS, v6 checklist PASS), cover `_v6_bright_cover_halving.jpg` |
 | Sun 6 Dec | 036 | Candy cane | **ready** `output/2026-12-03/036_candy_cane_1_vs_10000_cuts_v6_bright.mp4` (37.1 s, qc PASS, v6 checklist PASS), cover `_v6_bright_cover_halving.jpg` |
 | Mon 7 Dec | 037 | Golf ball | **ready** `output/2026-12-03/037_golf_ball_1_vs_10000_cuts_v6_bright.mp4` (37.1 s, qc PASS, v6 checklist PASS), cover `_v6_bright_cover_halving.jpg`. Note: a white ball on a light board has less contrast at frame 0 than the dark version |
-| Tue 8 Dec | 038 | Television | re-rendering with the static timed for 37.1 s (about 18:15) |
+| Tue 8 Dec | 038 | Television | **ready** `output/2026-12-03/038_television_1_vs_10000_cuts_v6_bright.mp4` (37.1 s, qc PASS, v6 checklist PASS incl. loop seam 5.61 after the static fix, -12.6 LUFS, -1.3 dBTP), cover `038_television_1_vs_10000_cuts_v6_bright_cover_halving.jpg` |
 | Wed 9 Dec | 039 | Giant gummy bear | **ready** `output/2026-12-03/039_gummy_bear_1_vs_10000_cuts_v6_bright.mp4` (37.1 s, qc PASS, v6 checklist PASS), cover `_v6_bright_cover_halving.jpg` |
 | Thu 10 Dec | 030 | Geode | **ready** `output/2026-12-03/030_geode_1_vs_10000_cuts_v6_bright.mp4` (37.1 s, qc PASS, v6 checklist PASS), cover `_v6_bright_cover_halving.jpg` |
 | Fri 11 Dec | 040 | Dubai chocolate bar | **ready** `output/2026-12-03/040_dubai_chocolate_1_vs_10000_cuts_v6_bright.mp4` (37.1 s, qc PASS, v6 checklist PASS), cover `_v6_bright_cover_halving.jpg`. The pistachio reads a little paler, olive-green, under the bright light |
