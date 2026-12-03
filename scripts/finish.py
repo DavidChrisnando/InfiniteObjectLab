@@ -24,6 +24,9 @@ import math
 import numpy as np
 
 MINT = (0.36, 0.92, 0.78, 1.0)
+# TikTok bright versions (3 Dec 2026, chat Claude): mint labels and the lit tracker round were hard
+# to read on the light wall, so bright versions use a deep teal with no shadow instead
+TEAL_ON_LIGHT = (0.0, 0.36, 0.33, 1.0)
 WHITE = (1.0, 1.0, 1.0, 1.0)
 PANEL = {
     "box_color": (0.0, 0.004, 0.008),  # near-black (saved as raw values, so keep these tiny)
@@ -272,9 +275,10 @@ def _v5_overlay(strips, shown, length, k, overlay):
             for i, lab in enumerate(labels):
                 on = i == cur
                 t = _text(strips, f"trk_{r}_{i}", lab, ch + i + (r % 2) * n, a, b, xs[i], y,
-                          (V5["tracker_on_size"] if on else V5["tracker_size"]) * k, MINT if on else dim, inter,
+                          (V5["tracker_on_size"] if on else V5["tracker_size"]) * k,
+                          (TEAL_ON_LIGHT if overlay.get("light_bg") else MINT) if on else dim, inter,
                           bold=True)
-                if not (overlay.get("light_bg") and not on):
+                if not overlay.get("light_bg"):
                     _shadow(t, k)
     who = (overlay.get("requested_by") or "").strip().lstrip("@")
     if who:
@@ -315,9 +319,11 @@ def make_video_counter(frames_dir, first, last, fps, width, height, rows, mp4_pa
     inter, mono = _fonts()
     L = COUNTER
     for nm, label, y in (("cuts_label", "CUTS", L["cuts_label_y"]), ("cubes_label", "CUBES", L["cubes_label_y"])):
+        light_bg = bool((overlay or {}).get("light_bg"))
         t = _text(strips, nm, label, 2 if nm == "cuts_label" else 3, 1, length + 1, 0.5, y,
-                  L["label_size"] * k, MINT, inter, bold=True)
-        _shadow(t, k)
+                  L["label_size"] * k, TEAL_ON_LIGHT if light_bg else MINT, inter, bold=True)
+        if not light_bg:
+            _shadow(t, k)
     shown = rows[first - 1:last]
 
     def runs(key):

@@ -86,7 +86,9 @@ V5_SPOT = {"on": False}
 # "score_open": {"color": [r, g, b], "width_x": 2.2}: each cut line opens to about 2.2 times its
 # width and shows the inside colour instead of a dark groove, and the 10K scored band takes the
 # inside colour too, so every cut visibly changes the object. Off unless the recipe asks for it.
-SCORE_OPEN = {"on": False, "color": None, "width_x": 2.2}
+SCORE_OPEN = {"on": False, "color": None, "width_x": 2.2, "band_cover": 0.8}
+# 3 Dec 2026 (the Dubai bar went solid pistachio from the 250 round): "band_cover" sets how strongly
+# the 10K scored band shows the inside colour (default 0.8); lower keeps the outside colour showing
 FLAT_MARKS = {"on": False}  # v5: marks of the flat cuts on a round skin (recipe "flat_cut_marks")  # v5 with the standard spotlight: the powder rounds keep the spot only
 
 
@@ -333,6 +335,19 @@ def _board_look(g):
         nt = m.node_tree
         if g.get("crisp", True):
             _crisp_wood(nt, g)
+        if g.get("tone"):
+            # 3 Dec 2026 (bright pizza: beige on beige): "tone": [r, g, b] multiplies the wood's colour,
+            # so a pale object stands out on a darker board
+            b = next(n for n in nt.nodes if n.type == "BSDF_PRINCIPLED")
+            mul = nt.nodes.new("ShaderNodeMix")
+            mul.data_type, mul.blend_type = "RGBA", "MULTIPLY"
+            mul.inputs["Factor"].default_value = 1.0
+            mul.inputs[7].default_value = (*g["tone"], 1)
+            if b.inputs["Base Color"].is_linked:
+                nt.links.new(b.inputs["Base Color"].links[0].from_socket, mul.inputs[6])
+            else:
+                mul.inputs[6].default_value = b.inputs["Base Color"].default_value
+            nt.links.new(mul.outputs[2], b.inputs["Base Color"])
         for n in nt.nodes:
             # the fibres were coloured noise (pink/green tints in the wood): grey from now on
             if n.type == "MIX" and n.data_type == "RGBA" and n.inputs[7].is_linked:
@@ -625,7 +640,7 @@ def lines_material(name, outer_spec, rd, size):
     fine = cell < 0.0005
     COVER = 0.45                                     # how strongly the scored band shows (seams and groove: full)
     if SCORE_OPEN["on"] and "burst" in rd:
-        COVER = 0.8                                  # score_open: the band shows the inside colour clearly
+        COVER = SCORE_OPEN["band_cover"]             # score_open: the band shows the inside colour clearly
 
     def M(op, a, bval=None):
         node = nt.nodes.new("ShaderNodeMath")
@@ -1784,6 +1799,7 @@ def main():
             recipe["material"].get("powder_colors", [[0.8, 0.8, 0.8]])[0]
         SCORE_OPEN["color"] = (so.get("color") if isinstance(so, dict) else None) or default
         SCORE_OPEN["width_x"] = (so.get("width_x") if isinstance(so, dict) else None) or 2.2
+        SCORE_OPEN["band_cover"] = (so.get("band_cover") if isinstance(so, dict) else None) or 0.8
     X, W, H = size
     plan = rounds_plan.plan(recipe, FPS)
     wanted = [int(r) for r in args.rounds.split(",") if r]

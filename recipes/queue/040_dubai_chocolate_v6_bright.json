@@ -87,7 +87,14 @@
     "_about": "#040 Dubai chocolate bar v6 (1 Dec 2026, chat Claude's notes): a thick milk chocolate bar with chunky pressed squares (generic, no brand marks); inside bright green pistachio cream full of crunchy golden kataifi strands.",
     "_about_particles": "Set \"particles\" in every new recipe (29 Nov 2026): \"juice\" (juicy, needs flecks.juice), \"crumbs\" (soft or crumbly food) or \"none\" (hard or solid). The v5 checklist fails without it.",
     "score_open": {
-        "width_x": 2.2
+        "width_x": 0.8,
+        "band_cover": 0.25,
+        "color": [
+            0.06,
+            0.17,
+            0.02
+        ],
+        "_about": "3 Dec try 2 (chat Claude): the bar went solid pistachio from the 250 round because sub-pixel lines blend and the pistachio is ~8x brighter than the chocolate. Thinner, darker-green lines and a light 10K band keep the outside brown, green-tinted where it's cut; bright green stays on the cut faces and in the heaps"
     },
     "test_number": 40,
     "title": "1 Cut vs 10,000 Cuts: Dubai Chocolate Bar",
@@ -191,9 +198,9 @@
                 },
                 {
                     "color": [
-                        0.11,
-                        0.32,
-                        0.03
+                        0.16,
+                        0.5,
+                        0.05
                     ],
                     "_name": "pistachio cream"
                 }
@@ -241,9 +248,9 @@
                 0.022
             ],
             [
-                0.11,
-                0.32,
-                0.03
+                0.16,
+                0.5,
+                0.05
             ],
             [
                 0.78,
@@ -268,5 +275,6 @@
     "recipe_note": "Bar family: Dubai chocolate. Own element: warm cocoa background tone. Particles: crumbs (small).",
     "_about_v6": "v6 short format test (1 Dec 2026, corrected by David): refreshed by scripts/to_v6.py; rounds, tracker, finale, loop and heap colouring from recipes/templates/v6_base.json",
     "_about_bright": "TikTok-only bright version (2 Dec 2026): made from 040_dubai_chocolate_v6.json by scripts/make_bright.py, removed: lighting, board. Same animation, timing and audio.",
-    "overlay_light_bg": true
+    "overlay_light_bg": true,
+    "_about_pistachio": "3 Dec (chat Claude): the bright room made the pistachio read olive; brighter green for the bright version only"
 }

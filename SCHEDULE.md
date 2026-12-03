@@ -51,6 +51,27 @@ The geode (#030, already made) posts after 8 Dec (10 Dec). The golf ball moves t
 
 For all of them: frame 0 instantly recognisable, checklist PASS, previews self-checked, no new ElevenLabs credits.
 
+**Added 3 Dec 2026 (chat Claude, David approved): the 15 to 26 Dec batch, all v6, a dark and a bright (TikTok) version of each.** Picked for frame 0 first, then Christmas food. Generic, no brands. **Frame 0 rule** (v6 checklist 3e, from #044): identifiable at phone size within 0.3 s; no plain white, grey or brown face toward the camera; a signature feature visible from outside.
+
+| # | Object | Posts | Signature at frame 0 | Inside |
+| --- | --- | --- | --- | --- |
+| 044 | Cheeseburger | Tue 15 Dec | sesame bun on top; lettuce, melted cheese, patty and tomato layers facing the camera | the same layers in every cut |
+| 045 | Lasagna slice | Wed 16 Dec | stripes of pasta, red ragù and white béchamel on the front face; browned cheese top | the layers all through |
+| 046 | Christmas tree cookie | Thu 17 Dec | flat tree outline, green icing, coloured sweet dots, a yellow star (the gingerbread man's family, our best stayed-to-watch) | shortbread under the icing |
+| 047 | Strawberry cheesecake slice | Fri 18 Dec | wedge with glossy red strawberry top, cream body, biscuit base | the three layers |
+| 048 | Present cake | Sat 19 Dec | red box with a gold ribbon cross over the top and sides | rainbow sponge layers |
+| 049 | Peppermint swirl sweet | Sun 20 Dec | flat disc with red and white swirl stripes | the swirl goes all the way through |
+| 050 | Swiss roll | Mon 21 Dec | lying log with the cut end facing the camera: sponge and jam spiral | the spiral in every cross cut |
+| 051 | Chocolate bauble | Tue 22 Dec | glossy red ball with a gold cap | a chocolate shell around a gold-and-cream centre |
+| 052 | Mince pie | Wed 23 Dec | golden tart with a pastry star on top and an icing-sugar dusting; dark fruit showing round the star | dark fruit filling in pastry |
+| 053 | Christmas stocking cookie | Thu 24 Dec | flat stocking outline: red icing, white cuff, green heel | shortbread |
+| 054 | Christmas pudding | Fri 25 Dec | dark dome with white icing poured over the top and a holly sprig (green leaves, red berries) | dark fruit pudding, fruit flecks |
+| 055 | Pineapple | Sat 26 Dec | diamond skin and a spiky green crown (summer Boxing Day in Melbourne) | yellow flesh, pale core |
+
+Snow globe: left out for now. Glass with a little scene inside doesn't cut or render reliably in Eevee at our settings; it's the first swap if one of these fails its 2 preview rounds.
+
+Render order: the fixes and bright text re-renders of the 4 to 14 Dec videos first (posting order), then these in posting order, a dark and a bright version each, a preview and a self-check before each full render.
+
 Rules for the queue:
 
 - **Viewer requests** David adds to REQUESTS.md jump the queue. Check it every morning.

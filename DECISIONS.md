@@ -307,3 +307,12 @@ New grain options: randomness, seed_from, seed_sharp, seed_raise. The full rende
 - **Platforms:** YouTube and Instagram keep the dark v6. Chat Claude picks TikTok's version each night.
 - **Test before rendering:** stills of the cake in all five rounds matched the apple re-cut's look. The test folder was cleared by cleanup.py after the full render, as designed, so the frame sheet is now `output/previews/031_rainbow_cake_v6_bright/final/contact_sheet.jpg`.
 - **Text on the light wall:** in bright versions, the tracker's unlit labels and the @ tag are dark warm grey with no shadow (`overlay_light_bg`). The white text at 55 to 65% almost vanished; compare `output/previews/031_rainbow_cake_v6_bright/overlay_test/compare.jpg`.
+
+## 3 Dec 2026 (evening, chat Claude, David approved): frame 0 rule, score-line colours, bright text
+
+- **Frame 0 rule (every new object from #044):** at phone size the object is identifiable within 0.3 s. No plain white, grey or brown face toward the camera, and a signature feature visible from outside. v6 checklist LOOK check 3e. Why: stayed-to-watch follows how recognisable frame 0 is (gingerbread man 71.8%; the scotch egg, which reads as a bread roll, 54.4%; jawbreaker 55%).
+- **Score lines keep the skin's colour** (`score_open: {"color": "outer"}`) on any object whose skin colour is its identity: pomegranate, candy cane and pizza (the pepperoni), after the gummy bear. A single inside colour turned them cream-white in the 10K round.
+- **`score_open.band_cover`** (default 0.8) sets how strongly the 10K scored band shows the inside colour. The Dubai bar uses 0.3 with `width_x` 1.3, so the outside stays milk-chocolate brown and the green shows in the lines and the heaps.
+- **`board.tone`** ([r, g, b]) multiplies the board's wood colour. The bright pizza uses a darker walnut tone, because beige on light wood didn't stand out.
+- **Bright (TikTok) text:** the CUTS and CUBES labels and the lit tracker round are deep teal (`finish.TEAL_ON_LIGHT`) with no shadow. The numbers stay white with their shadow. Unlit tracker labels and the @ tag stay dark grey (2 Dec).
+- **Next batch (15 to 26 Dec):** 12 objects in SCHEDULE.md, frame 0 first, then Christmas food, each with a dark and a bright version. The snow globe is held back (glass and an inner scene in Eevee) and is the first swap.

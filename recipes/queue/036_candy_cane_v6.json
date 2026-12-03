@@ -291,7 +291,9 @@
     },
     "particles": "none",
     "score_open": {
-        "width_x": 2.2
+        "width_x": 2.2,
+        "color": "outer",
+        "_about": "3 Dec (chat Claude): the cut lines keep the skin's own colours, a little shaded; the single inside colour washed the skin out in the 10K round"
     },
     "_about_v6": "v6 short format test (1 Dec 2026, corrected by David): made from 036_candy_cane_v5.json by scripts/to_v6.py; rounds, tracker, finale, loop and heap colouring from recipes/templates/v6_base.json"
 }

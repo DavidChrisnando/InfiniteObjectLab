@@ -73,6 +73,10 @@ def main():
             f"score_open {r.get('score_open')!r}")
     look("3d. frame 0 reads as the object at phone size in under 0.5 s; no plain white or blank face to the camera",
          "the frame-0 still")
+    if r.get("test_number", 0) >= 44:
+        # 3 Dec 2026 (chat Claude, from the data: stayed-to-watch follows how recognisable frame 0 is)
+        look("3e. FRAME 0 RULE: identifiable at phone size within 0.3 s; no plain white, grey or brown face toward the "
+             "camera; a signature feature visible from outside", "the frame-0 still at 270 px wide, dark and bright")
     look("3b. jiggle and push-in during holds (plus the particles); never more than ~6 s without change"
          + (" (v6: 3 s)" if v6 else ""),
          "push-in and jiggle on for every v5 recipe in code (template v5); check the preview")
