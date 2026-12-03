@@ -89,7 +89,7 @@
     "object": {
         "shape": "pomegranate",
         "size": [
-            0.072,
+            0.068,
             0.05,
             0.05
         ],
@@ -101,8 +101,8 @@
         "crown_r": 0.42,
         "crown_mm": 6.0,
         "crown_tips": 9,
-        "tip_mm": 6.0,
-        "_about": "the pomegranate's body, longer (7.2 x 5 cm, 9.6 cm with the crown), with a wide crown of 9 spiky leaf tips at +X"
+        "tip_mm": 8.0,
+        "_about": "the pomegranate's body, longer (6.8 x 5 cm, 9.6 cm with the crown), with a wide crown of 9 spiky leaf tips at +X"
     },
     "camera": {
         "yaw_deg": 12,
@@ -128,9 +128,9 @@
         "_about": "pineapple: golden skin with a diamond grid and dark eyes, green crown; yellow flesh, paler core",
         "outer": {
             "color": [
-                0.72,
-                0.42,
-                0.08
+                0.78,
+                0.4,
+                0.04
             ],
             "roughness": 0.55,
             "metallic": 0.0,
@@ -141,21 +141,21 @@
                 "line": 0.12,
                 "eye": 0.24,
                 "groove": [
-                    0.22,
-                    0.1,
-                    0.02
+                    0.2,
+                    0.08,
+                    0.01
                 ],
                 "eye_color": [
-                    0.32,
-                    0.17,
-                    0.04
+                    0.28,
+                    0.13,
+                    0.02
                 ],
                 "centre": [
                     0.0,
                     0.025
                 ],
                 "radius": 0.025,
-                "until_x": 0.032
+                "until_x": 0.030000000000000002
             },
             "grain": {
                 "scale_mm": 0.8,
@@ -171,7 +171,7 @@
                 {
                     "kind": "box",
                     "at": [
-                        0.04,
+                        0.038,
                         0.0,
                         0.025
                     ],
@@ -181,9 +181,9 @@
                         0.05
                     ],
                     "color": [
-                        0.08,
-                        0.32,
-                        0.07
+                        0.1,
+                        0.45,
+                        0.06
                     ],
                     "soft": 0.03,
                     "roughness": 0.45,
@@ -192,7 +192,7 @@
                 {
                     "kind": "box",
                     "at": [
-                        -0.036,
+                        -0.034,
                         0.0,
                         0.025
                     ],
@@ -217,8 +217,8 @@
                 {
                     "color": [
                         0.62,
-                        0.42,
-                        0.08
+                        0.38,
+                        0.05
                     ],
                     "until": 0.96,
                     "_name": "rind"
@@ -226,8 +226,8 @@
                 {
                     "color": [
                         0.95,
-                        0.75,
-                        0.12
+                        0.6,
+                        0.03
                     ],
                     "until": 0.3,
                     "_name": "flesh"
@@ -235,8 +235,8 @@
                 {
                     "color": [
                         0.95,
-                        0.85,
-                        0.45
+                        0.78,
+                        0.3
                     ],
                     "_name": "core"
                 }
@@ -259,23 +259,23 @@
         "powder_colors": [
             [
                 0.95,
-                0.75,
-                0.12
+                0.6,
+                0.03
             ],
             [
                 0.95,
-                0.85,
-                0.45
+                0.78,
+                0.3
             ],
             [
-                0.72,
-                0.42,
-                0.08
+                0.78,
+                0.4,
+                0.04
             ],
             [
-                0.08,
-                0.32,
-                0.07
+                0.1,
+                0.45,
+                0.06
             ]
         ],
         "powder_look": {
@@ -297,13 +297,13 @@
         "colors": [
             [
                 0.95,
-                0.75,
-                0.12
+                0.6,
+                0.03
             ],
             [
                 0.95,
-                0.85,
-                0.45
+                0.78,
+                0.3
             ]
         ],
         "juice": [

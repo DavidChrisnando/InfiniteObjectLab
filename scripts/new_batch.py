@@ -593,12 +593,12 @@ def pineapple():
     r = base_from("035_pomegranate_v6", 55, "1 Cut vs 10,000 Cuts: Pineapple",
                   "#055 pineapple (4 Dec 2026): a golden pineapple lying on its side, a diamond-grid skin with dark "
                   "eyes and a spiky green crown at +X; juicy yellow flesh with a paler core inside.")
-    X, D = 0.072, 0.05   # with the crown the whole length must stay under about 9.6 cm (the knife handle check)
+    X, D = 0.068, 0.05   # preview 2: shorter body, longer crown tips; with the crown the whole length must stay under about 9.6 cm (the knife handle check)
     r["object"] = {"shape": "pomegranate", "size": [X, D, D], "roundness": 1.0, "v_segments": 192, "facets": 8,
-                   "facet_mm": 0.4, "dent_mm": 0.2, "crown_r": 0.42, "crown_mm": 6.0, "crown_tips": 9, "tip_mm": 6.0,
-                   "_about": "the pomegranate's body, longer (7.2 x 5 cm, 9.6 cm with the crown), with a wide crown of 9 spiky leaf tips at +X"}
-    GOLD, GROOVE, EYE, GREEN = [0.72, 0.42, 0.08], [0.22, 0.1, 0.02], [0.32, 0.17, 0.04], [0.08, 0.32, 0.07]
-    FLESH, CORE, RIND = [0.95, 0.75, 0.12], [0.95, 0.85, 0.45], [0.62, 0.42, 0.08]
+                   "facet_mm": 0.4, "dent_mm": 0.2, "crown_r": 0.42, "crown_mm": 6.0, "crown_tips": 9, "tip_mm": 8.0,
+                   "_about": "the pomegranate's body, longer (6.8 x 5 cm, 9.6 cm with the crown), with a wide crown of 9 spiky leaf tips at +X"}
+    GOLD, GROOVE, EYE, GREEN = [0.78, 0.4, 0.04], [0.2, 0.08, 0.01], [0.28, 0.13, 0.02], [0.1, 0.45, 0.06]   # preview 2: more golden, brighter crown
+    FLESH, CORE, RIND = [0.95, 0.6, 0.03], [0.95, 0.78, 0.3], [0.62, 0.38, 0.05]   # preview 2: deeper yellow (preview 1 read cream)
     sp = [{"kind": "box", "at": [round(X / 2 + 0.004, 5), 0.0, round(D / 2, 5)], "half": [0.0085, 0.05, 0.05],
            "color": GREEN, "soft": 0.03, "roughness": 0.45, "_name": "green crown leaves"},
           {"kind": "box", "at": [round(-X / 2, 5), 0.0, round(D / 2, 5)], "half": [0.003, 0.05, 0.05],
