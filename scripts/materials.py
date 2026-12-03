@@ -175,6 +175,8 @@ def outer_from_recipe(name, spec):
         add_zbands(mat, spec["z_bands"])     # layer cake: bands first, the grain goes on top
     if spec.get("cane_stripes"):
         add_cane_stripes(mat, spec["cane_stripes"])   # candy cane (30 Nov 2026)
+    if spec.get("swirl"):
+        add_swirl(mat, spec["swirl"])                 # peppermint swirl (4 Dec 2026)
     if spec.get("axis_bands"):
         add_axis_bands(mat, spec["axis_bands"])       # gummy bear (1 Dec 2026)
     if spec.get("grain") and not spec.get("grain_after_spots"):
@@ -922,6 +924,38 @@ def add_cane_stripes(mat, g):
     return mat
 
 
+def add_swirl(mat, g):
+    """Peppermint swirl (4 Dec 2026, #049): red and white arms twisting out from the centre, the
+    same all the way through the sweet, so every cut face shows the pinwheel too.
+        "swirl": {"arms": 8, "twist": 60.0, "share": 0.5, "red": [r,g,b], "white": [r,g,b],
+                  "centre": [x, y], "core_mm": 2.5}
+    "twist" is how many radians an arm turns per metre out from the centre (60 = about 1/2 turn
+    across a 7 cm sweet's radius); "core_mm" a plain white dot in the middle."""
+    import math
+    nt = mat.node_tree
+    b = _bsdf(mat)
+    M = lambda *a: _M(nt, *a)
+    attr = nt.nodes.new("ShaderNodeAttribute")
+    attr.attribute_name = "rest"
+    sep = nt.nodes.new("ShaderNodeSeparateXYZ")
+    nt.links.new(attr.outputs["Vector"], sep.inputs[0])
+    cx, cy = g.get("centre", [0.0, 0.0])
+    dx = M("SUBTRACT", sep.outputs["X"], cx)
+    dy = M("SUBTRACT", sep.outputs["Y"], cy)
+    r = M("SQRT", M("ADD", M("MULTIPLY", dx, dx), M("MULTIPLY", dy, dy)))
+    ang = M("ARCTAN2", dy, dx)
+    t = M("MULTIPLY", M("ADD", ang, M("MULTIPLY", r, g.get("twist", 60.0))), g.get("arms", 8) / (2 * math.pi))
+    red = M("LESS_THAN", M("FRACT", t), g.get("share", 0.5))
+    red = M("MULTIPLY", red, M("GREATER_THAN", r, g.get("core_mm", 2.5) / 1000))
+    mx = nt.nodes.new("ShaderNodeMix")
+    mx.data_type = "RGBA"
+    mx.inputs[6].default_value = (*g.get("white", [0.92, 0.9, 0.88]), 1)
+    mx.inputs[7].default_value = (*g.get("red", [0.75, 0.01, 0.02]), 1)
+    nt.links.new(red, mx.inputs["Factor"])
+    nt.links.new(mx.outputs[2], b.inputs["Base Color"])
+    return mat
+
+
 def add_zbands(mat, g):
     """Horizontal colour bands by height (layer-stack family, 26 Nov 2026): a layer cake's sponge,
     cream and ganache layers, the same on its sides and on every cut face.
@@ -1460,6 +1494,8 @@ def inside_from_recipe(name, spec, half_size, centre):
             add_zbands(mat, spec["z_bands"])
         if spec.get("cane_stripes"):         # candy cane (30 Nov 2026): stripes all through
             add_cane_stripes(mat, spec["cane_stripes"])
+        if spec.get("swirl"):                # peppermint swirl (4 Dec 2026): the pinwheel all through
+            add_swirl(mat, spec["swirl"])
         if spec.get("axis_bands"):           # gummy bear (1 Dec 2026): stripes all through
             add_axis_bands(mat, spec["axis_bands"])
         if spec.get("grain"):                # one even colour all through (kinetic sand)

@@ -420,10 +420,40 @@ def stocking_cookie():
     return r
 
 
+# ------------------------------------------------------------------ 049 peppermint swirl (4 Dec 2026)
+def peppermint():
+    r = base_from("031_rainbow_cake_v6", 49, "1 Cut vs 10,000 Cuts: Peppermint Swirl",
+                  "#049 giant peppermint swirl (4 Dec 2026): a round, pillowy hard sweet with glossy red and white "
+                  "pinwheel arms; the swirl runs all the way through, so every cut shows it.")
+    S = [0.07, 0.07, 0.02]
+    r["object"] = {"shape": "cake", "size": S, "roundness": 1.0, "roundness_x": 1.0, "roundness_z": 0.75,
+                   "_about": "a round sweet 7 cm across and 2 cm thick, softly domed top and bottom edges"}
+    RED, WHITE = [0.68, 0.006, 0.015], [0.9, 0.88, 0.85]
+    sw = {"arms": 8, "twist": 55.0, "share": 0.5, "red": RED, "white": WHITE, "centre": [0.0, 0.0], "core_mm": 2.5}
+    r["material"] = {
+        "_about": "peppermint swirl: glossy hard candy, red and white pinwheel arms all through",
+        "outer": {"color": WHITE, "roughness": 0.14, "metallic": 0.0, "coat": 0.55, "coat_roughness": 0.1,
+                  "specular": 0.5, "swirl": sw,
+                  "grain": {"scale_mm": 1.5, "coarse_mm": 8.0, "color_var": 0.02, "coarse_var": 0.02, "bump": 0.04,
+                            "pits": 0.0, "pit_depth": 0.0, "sparkle": 0.0}},
+        "inside": {"layers": [{"color": WHITE}], "roughness": 0.3, "swirl": sw},
+        "powder_colors": [WHITE, RED, [0.75, 0.03, 0.05]],
+        "powder_look": {"sheen": 0.0, "shares": [0.5, 0.42, 0.08], "glint_rough": 0.4,
+                        "patch_mix": 5.0, "patch_scale": 60.0, "grain_mix": 0.15, "color_cell_mm": 1.0}}
+    r["score_open"] = {"width_x": 2.2, "color": "outer", "_about": "the cut lines keep the red and white arms"}
+    r["particles"] = "none"
+    r["flecks"] = {"colors": [WHITE, RED], "juice": None, "_about": "candy chips"}
+    r["sound_profile"] = "soft"
+    r["camera"].update({"width_cm": 11.5, "aim_z_cm": 1.0, "elevation_deg": 55})
+    tone(r, [0.04, 0.12, 0.07], "Christmas-tree green")
+    return r
+
+
 BUILD = {"044": ("044_cheeseburger", burger), "045": ("045_lasagna_slice", lasagna),
          "047": ("047_strawberry_cheesecake", cheesecake), "048": ("048_present_cake", present),
          "054": ("054_christmas_pudding", pudding),
-         "046": ("046_tree_cookie", tree_cookie), "053": ("053_stocking_cookie", stocking_cookie)}
+         "046": ("046_tree_cookie", tree_cookie), "053": ("053_stocking_cookie", stocking_cookie),
+         "049": ("049_peppermint_swirl", peppermint)}
 
 
 def bright(r, stem):
