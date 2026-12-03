@@ -489,11 +489,58 @@ def swiss_roll():
     return r
 
 
+# ------------------------------------------------------------------ 051 chocolate bauble (4 Dec 2026)
+def bauble():
+    r = base_from("035_pomegranate_v6", 51, "1 Cut vs 10,000 Cuts: Chocolate Bauble",
+                  "#051 chocolate bauble (4 Dec 2026): a glossy red chocolate Christmas bauble lying on its side, a gold "
+                  "cap and a gold band with white snow dots; inside a red shell, dark chocolate, then a milk truffle "
+                  "and a white chocolate heart.")
+    X, D = 0.072, 0.07
+    r["object"] = {"shape": "pomegranate", "size": [X, D, D], "roundness": 1.0, "v_segments": 192, "facets": 6,
+                   "facet_mm": 0.0, "dent_mm": 0.0, "crown_r": 0.24, "crown_mm": 6.0, "crown_tips": 6, "tip_mm": 0.0,
+                   "_about": "the pomegranate's round body with no facets, dents or tips: a smooth ball and a short "
+                             "cap tube at +X (toward the camera side)"}
+    RED, GOLD, DARK, MILK, WHITE = [0.5, 0.01, 0.025], [0.85, 0.55, 0.12], [0.1, 0.035, 0.015], [0.38, 0.17, 0.06], [0.92, 0.88, 0.78]
+    sp = [{"kind": "box", "at": [round(X / 2, 5), 0.0, round(D / 2, 5)], "half": [0.0085, 0.012, 0.012], "color": GOLD,
+           "soft": 0.03, "roughness": 0.22, "metallic": 0.8, "_name": "gold cap"},
+          {"kind": "box", "at": [0.004, 0.0, round(D / 2, 5)], "half": [0.003, 0.05, 0.05], "color": GOLD,
+           "soft": 0.03, "roughness": 0.25, "metallic": 0.7, "_name": "gold band round the middle"}]
+    rng = random.Random(51)
+    for _ in range(26):     # white snow dots, off the band
+        a, x = rng.uniform(-2.6, 2.6), rng.choice([rng.uniform(-0.03, -0.006), rng.uniform(0.012, 0.026)])
+        rad = (D / 2) * max(0.2, (1 - (2 * x / X) ** 2)) ** 0.5
+        sp.append({"at": [round(x, 5), round(rad * math.sin(a), 5), round(D / 2 + rad * math.cos(a), 5)],
+                   "half": [0.0014, 0.0014, 0.0014], "color": WHITE, "soft": 0.1, "roughness": 0.4, "_name": "snow dot"})
+    r["material"] = {
+        "_about": "chocolate bauble: glossy red shell, gold cap and band, white dots; layers of chocolate inside",
+        "outer": {"color": RED, "roughness": 0.12, "metallic": 0.0, "coat": 0.7, "coat_roughness": 0.08,
+                  "specular": 0.55,
+                  "grain": {"scale_mm": 1.5, "coarse_mm": 8.0, "color_var": 0.02, "coarse_var": 0.02, "bump": 0.03,
+                            "pits": 0.0, "pit_depth": 0.0, "sparkle": 0.0},
+                  "spot": sp},
+        "inside": {"layers": [{"color": RED, "until": 0.97, "_name": "red shell"}, {"color": DARK, "until": 0.8, "_name": "dark chocolate"},
+                              {"color": MILK, "until": 0.35, "_name": "milk truffle"}, {"color": WHITE, "_name": "white chocolate heart"}],
+                   "roughness": 0.45, "specular": 0.4, "along_x": 1.0, "ring_power": 2,
+                   "grain": {"scale_mm": 0.3, "coarse_mm": 1.0, "color_var": 0.05, "coarse_var": 0.05, "bump": 0.25,
+                             "pits": 0.04, "pit_depth": 0.3}},
+        "powder_colors": [DARK, MILK, RED, WHITE, GOLD],
+        "powder_look": {"sheen": 0.1, "shares": [0.36, 0.3, 0.16, 0.12, 0.06], "glint_rough": 0.4,
+                        "patch_mix": 5.0, "patch_scale": 60.0, "grain_mix": 0.15, "color_cell_mm": 1.0}}
+    r["score_open"] = {"width_x": 2.2, "color": "outer", "_about": "the cut lines keep the red shell red"}
+    r["particles"] = "crumbs"
+    r["flecks"] = {"colors": [DARK, RED, MILK], "juice": None, "_about": "chocolate shards"}
+    r["sound_profile"] = "soft"
+    r["camera"].update({"width_cm": 14.0, "aim_z_cm": 3.0})
+    tone(r, [0.04, 0.12, 0.07], "Christmas-tree green")
+    return r
+
+
 BUILD = {"044": ("044_cheeseburger", burger), "045": ("045_lasagna_slice", lasagna),
          "047": ("047_strawberry_cheesecake", cheesecake), "048": ("048_present_cake", present),
          "054": ("054_christmas_pudding", pudding),
          "046": ("046_tree_cookie", tree_cookie), "053": ("053_stocking_cookie", stocking_cookie),
-         "049": ("049_peppermint_swirl", peppermint), "050": ("050_swiss_roll", swiss_roll)}
+         "049": ("049_peppermint_swirl", peppermint), "050": ("050_swiss_roll", swiss_roll),
+         "051": ("051_chocolate_bauble", bauble)}
 
 
 def bright(r, stem):
