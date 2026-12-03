@@ -14,11 +14,11 @@ Chat Claude posts and schedules everything; Claude Code never posts. Times are M
 <!-- BRIGHT TABLE START -->
 | TikTok date | # | Bright option | Status |
 | --- | --- | --- | --- |
-| Fri 4 Dec | 031 | Rainbow cake | re-render 03:18 failed one qc check (the tag check didn't know the dark tag yet; fixed); first bright file kept; cake re-rendered again after the chain (about 18:30 Thu) |
+| Fri 4 Dec | 031 | Rainbow cake | **ready** `output/2026-12-02/031_rainbow_cake_1_vs_10000_cuts_v6_bright.mp4` (37.1 s, qc PASS, v6 checklist PASS, dark-grey tracker and tag; re-rendered 3 Dec 17:00), cover `031_rainbow_cake_1_vs_10000_cuts_v6_bright_cover_halving.jpg` |
 | Sat 5 Dec | 035 | Pomegranate | **ready** `output/2026-12-03/035_pomegranate_1_vs_10000_cuts_v6_bright.mp4` (37.1 s, qc PASS, v6 checklist PASS), cover `_v6_bright_cover_halving.jpg` |
 | Sun 6 Dec | 036 | Candy cane | **ready** `output/2026-12-03/036_candy_cane_1_vs_10000_cuts_v6_bright.mp4` (37.1 s, qc PASS, v6 checklist PASS), cover `_v6_bright_cover_halving.jpg` |
 | Mon 7 Dec | 037 | Golf ball | **ready** `output/2026-12-03/037_golf_ball_1_vs_10000_cuts_v6_bright.mp4` (37.1 s, qc PASS, v6 checklist PASS), cover `_v6_bright_cover_halving.jpg`. Note: a white ball on a light board has less contrast at frame 0 than the dark version |
-| Tue 8 Dec | 038 | Television | first render 08:19: qc PASS but v6 checklist 7b FAIL (loop seam: the screen static never came back on; its frames were still v5's 1975-1982). Fixed; re-rendering after the chain (about 19:40 Thu) |
+| Tue 8 Dec | 038 | Television | re-rendering with the static timed for 37.1 s (about 18:15) |
 | Wed 9 Dec | 039 | Giant gummy bear | **ready** `output/2026-12-03/039_gummy_bear_1_vs_10000_cuts_v6_bright.mp4` (37.1 s, qc PASS, v6 checklist PASS), cover `_v6_bright_cover_halving.jpg` |
 | Thu 10 Dec | 030 | Geode | **ready** `output/2026-12-03/030_geode_1_vs_10000_cuts_v6_bright.mp4` (37.1 s, qc PASS, v6 checklist PASS), cover `_v6_bright_cover_halving.jpg` |
 | Fri 11 Dec | 040 | Dubai chocolate bar | **ready** `output/2026-12-03/040_dubai_chocolate_1_vs_10000_cuts_v6_bright.mp4` (37.1 s, qc PASS, v6 checklist PASS), cover `_v6_bright_cover_halving.jpg`. The pistachio reads a little paler, olive-green, under the bright light |
