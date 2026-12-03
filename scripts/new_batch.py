@@ -484,7 +484,8 @@ def swiss_roll():
     r["particles"] = "crumbs"
     r["flecks"] = {"colors": [SPONGE, CREAM, SKIN], "juice": None, "_about": "sponge crumbs"}
     r["sound_profile"] = "soft"
-    r["camera"].update({"yaw_deg": 30, "width_cm": 12.5, "aim_z_cm": 2.2, "elevation_deg": 40})
+    r["camera"].update({"yaw_deg": 18, "width_cm": 13.5, "aim_z_cm": 2.2, "elevation_deg": 40,
+                        "pull_back": {"to_width_cm": 20.0, "frames": [28, 100], "to_aim_x_cm": 0.3}})   # 30 put the blade out of frame on cross cuts (preview 1)
     tone(r, [0.12, 0.05, 0.1], "plum")
     return r
 
@@ -592,10 +593,10 @@ def pineapple():
     r = base_from("035_pomegranate_v6", 55, "1 Cut vs 10,000 Cuts: Pineapple",
                   "#055 pineapple (4 Dec 2026): a golden pineapple lying on its side, a diamond-grid skin with dark "
                   "eyes and a spiky green crown at +X; juicy yellow flesh with a paler core inside.")
-    X, D = 0.096, 0.064
+    X, D = 0.072, 0.05   # with the crown the whole length must stay under about 9.6 cm (the knife handle check)
     r["object"] = {"shape": "pomegranate", "size": [X, D, D], "roundness": 1.0, "v_segments": 192, "facets": 8,
-                   "facet_mm": 0.4, "dent_mm": 0.2, "crown_r": 0.42, "crown_mm": 7.0, "crown_tips": 9, "tip_mm": 9.0,
-                   "_about": "the pomegranate's body, longer (9.6 x 6.4 cm), with a wide crown of 9 spiky leaf tips at +X"}
+                   "facet_mm": 0.4, "dent_mm": 0.2, "crown_r": 0.42, "crown_mm": 6.0, "crown_tips": 9, "tip_mm": 6.0,
+                   "_about": "the pomegranate's body, longer (7.2 x 5 cm, 9.6 cm with the crown), with a wide crown of 9 spiky leaf tips at +X"}
     GOLD, GROOVE, EYE, GREEN = [0.72, 0.42, 0.08], [0.22, 0.1, 0.02], [0.32, 0.17, 0.04], [0.08, 0.32, 0.07]
     FLESH, CORE, RIND = [0.95, 0.75, 0.12], [0.95, 0.85, 0.45], [0.62, 0.42, 0.08]
     sp = [{"kind": "box", "at": [round(X / 2 + 0.004, 5), 0.0, round(D / 2, 5)], "half": [0.0085, 0.05, 0.05],
@@ -605,7 +606,7 @@ def pineapple():
     r["material"] = {
         "_about": "pineapple: golden skin with a diamond grid and dark eyes, green crown; yellow flesh, paler core",
         "outer": {"color": GOLD, "roughness": 0.55, "metallic": 0.0, "coat": 0.1, "specular": 0.4,
-                  "diamonds": {"pitch_mm": 10.0, "line": 0.12, "eye": 0.24, "groove": GROOVE, "eye_color": EYE,
+                  "diamonds": {"pitch_mm": 8.0, "line": 0.12, "eye": 0.24, "groove": GROOVE, "eye_color": EYE,
                                "centre": [0.0, D / 2], "radius": D / 2, "until_x": X / 2 - 0.004},
                   "grain": {"scale_mm": 0.8, "coarse_mm": 4.0, "color_var": 0.08, "coarse_var": 0.12, "bump": 0.4,
                             "pits": 0.12, "pit_depth": 0.35, "sparkle": 0.0},
@@ -622,7 +623,7 @@ def pineapple():
     r["particles"] = "juice"
     r["flecks"] = {"colors": [FLESH, CORE], "juice": [0.85, 0.62, 0.08], "_about": "flesh flecks and pale yellow juice"}
     r["sound_profile"] = "soft"
-    r["camera"].update({"width_cm": 16.0, "aim_z_cm": 2.8})
+    r["camera"].update({"width_cm": 13.5, "aim_z_cm": 2.2})
     tone(r, [0.04, 0.1, 0.12], "deep teal")
     return r
 

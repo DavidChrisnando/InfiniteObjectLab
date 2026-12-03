@@ -121,13 +121,13 @@
         "_about": "a log lying along x: round cross-section 4.6 cm, 8.6 cm long, flat ends with soft edges"
     },
     "camera": {
-        "yaw_deg": 30,
+        "yaw_deg": 18,
         "elevation_deg": 40,
-        "width_cm": 12.5,
+        "width_cm": 13.5,
         "aim_z_cm": 2.2,
         "aim_x_cm": 0.0,
         "pull_back": {
-            "to_width_cm": 18.5,
+            "to_width_cm": 20.0,
             "frames": [
                 28,
                 100

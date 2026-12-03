@@ -111,9 +111,9 @@
     "object": {
         "shape": "pomegranate",
         "size": [
-            0.096,
-            0.064,
-            0.064
+            0.072,
+            0.05,
+            0.05
         ],
         "roundness": 1.0,
         "v_segments": 192,
@@ -121,16 +121,16 @@
         "facet_mm": 0.4,
         "dent_mm": 0.2,
         "crown_r": 0.42,
-        "crown_mm": 7.0,
+        "crown_mm": 6.0,
         "crown_tips": 9,
-        "tip_mm": 9.0,
-        "_about": "the pomegranate's body, longer (9.6 x 6.4 cm), with a wide crown of 9 spiky leaf tips at +X"
+        "tip_mm": 6.0,
+        "_about": "the pomegranate's body, longer (7.2 x 5 cm, 9.6 cm with the crown), with a wide crown of 9 spiky leaf tips at +X"
     },
     "camera": {
         "yaw_deg": 12,
         "elevation_deg": 45,
-        "width_cm": 16.0,
-        "aim_z_cm": 2.8,
+        "width_cm": 13.5,
+        "aim_z_cm": 2.2,
         "aim_x_cm": 0.0,
         "pull_back": {
             "to_width_cm": 22.0,
@@ -159,7 +159,7 @@
             "coat": 0.1,
             "specular": 0.4,
             "diamonds": {
-                "pitch_mm": 10.0,
+                "pitch_mm": 8.0,
                 "line": 0.12,
                 "eye": 0.24,
                 "groove": [
@@ -174,10 +174,10 @@
                 ],
                 "centre": [
                     0.0,
-                    0.032
+                    0.025
                 ],
-                "radius": 0.032,
-                "until_x": 0.044
+                "radius": 0.025,
+                "until_x": 0.032
             },
             "grain": {
                 "scale_mm": 0.8,
@@ -193,9 +193,9 @@
                 {
                     "kind": "box",
                     "at": [
-                        0.052,
+                        0.04,
                         0.0,
-                        0.032
+                        0.025
                     ],
                     "half": [
                         0.0085,
@@ -214,9 +214,9 @@
                 {
                     "kind": "box",
                     "at": [
-                        -0.048,
+                        -0.036,
                         0.0,
-                        0.032
+                        0.025
                     ],
                     "half": [
                         0.003,

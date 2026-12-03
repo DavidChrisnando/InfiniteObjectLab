@@ -17,6 +17,7 @@ for rec in "$@"; do
     until pmset -g batt | grep -q "AC Power"; do sleep 60; done
     echo "- $(date '+%Y-%m-%d %H:%M'): back on AC power; fix chain continues with $rec." >> MORNING.md
   fi
+  while pgrep -f "Blender.*(produce|rounds)\.py" >/dev/null; do sleep 30; done   # a preview may have started while waiting for AC
   num=${rec%%_*}; rest=${rec#*_}; obj=${rest%_v6*}; suf=${rec#*_v6}
   name=${num}_${obj}_1_vs_10000_cuts_v6${suf}
   scripts/full_render.sh $rec $name
