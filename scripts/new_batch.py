@@ -449,11 +449,51 @@ def peppermint():
     return r
 
 
+# ------------------------------------------------------------------ 050 Swiss roll (4 Dec 2026)
+def swiss_roll():
+    r = base_from("031_rainbow_cake_v6", 50, "1 Cut vs 10,000 Cuts: Swiss Roll",
+                  "#050 Swiss roll (4 Dec 2026): a golden sponge log dusted with sugar, the cream and raspberry jam "
+                  "spiral showing on its end; the spiral in every cut.")
+    X, D = 0.086, 0.046
+    r["object"] = {"shape": "cake", "size": [X, D, D], "roundness": 1.0, "roundness_x": 0.12, "roundness_z": 1.0,
+                   "_about": "a log lying along x: round cross-section 4.6 cm, 8.6 cm long, flat ends with soft edges"}
+    SPONGE, SKIN, CREAM, JAM = [0.85, 0.56, 0.24], [0.55, 0.26, 0.07], [0.95, 0.92, 0.84], [0.62, 0.03, 0.06]
+    spiral = {"pitch_mm": 7.5, "share": 0.34, "cream": CREAM, "sponge": SPONGE, "centre": [0.0, D / 2]}
+    rng = random.Random(50)
+    sugar = []
+    for _ in range(70):      # icing-sugar dusting on the top of the log
+        x, a = rng.uniform(-X / 2 + 0.004, X / 2 - 0.004), rng.uniform(-1.0, 1.0)
+        sugar.append({"at": [round(x, 5), round(D / 2 * math.sin(a), 5), round(D / 2 + D / 2 * math.cos(a), 5)],
+                      "half": [0.0011, 0.0011, 0.0011], "color": [0.95, 0.94, 0.92], "soft": 0.5, "roughness": 0.8,
+                      "_name": "icing sugar"})
+    r["material"] = {
+        "_about": "Swiss roll: baked golden skin, sponge and cream spiral (jam on the cream's edge), sugar dusting",
+        "outer": {"color": SKIN, "roughness": 0.7, "coat": 0.05, "specular": 0.35,
+                  "spiral": dict(spiral, ends_mm=2.5, half_x=X / 2),
+                  "grain": {"scale_mm": 0.6, "coarse_mm": 4.0, "color_var": 0.06, "coarse_var": 0.1, "bump": 0.3,
+                            "pits": 0.15, "pit_depth": 0.3, "sparkle": 0.0},
+                  "mottle": {"scale_mm": 5.0, "amount": 0.2, "detail": 3},
+                  "spot": sugar},
+        "inside": {"layers": [{"color": SPONGE}], "roughness": 0.75, "spiral": spiral,
+                   "grain": {"scale_mm": 0.35, "coarse_mm": 1.2, "color_var": 0.08, "coarse_var": 0.06, "bump": 0.4,
+                             "pits": 0.15, "pit_depth": 0.4}},
+        "powder_colors": [SPONGE, CREAM, SKIN, JAM],
+        "powder_look": {"sheen": 0.0, "shares": [0.52, 0.3, 0.12, 0.06], "glint_rough": 0.5,
+                        "patch_mix": 5.0, "patch_scale": 60.0, "grain_mix": 0.15, "color_cell_mm": 1.0}}
+    r["score_open"] = {"width_x": 2.2, "color": "outer", "_about": "the cut lines keep the baked skin's colour"}
+    r["particles"] = "crumbs"
+    r["flecks"] = {"colors": [SPONGE, CREAM, SKIN], "juice": None, "_about": "sponge crumbs"}
+    r["sound_profile"] = "soft"
+    r["camera"].update({"yaw_deg": 30, "width_cm": 12.5, "aim_z_cm": 2.2, "elevation_deg": 40})
+    tone(r, [0.12, 0.05, 0.1], "plum")
+    return r
+
+
 BUILD = {"044": ("044_cheeseburger", burger), "045": ("045_lasagna_slice", lasagna),
          "047": ("047_strawberry_cheesecake", cheesecake), "048": ("048_present_cake", present),
          "054": ("054_christmas_pudding", pudding),
          "046": ("046_tree_cookie", tree_cookie), "053": ("053_stocking_cookie", stocking_cookie),
-         "049": ("049_peppermint_swirl", peppermint)}
+         "049": ("049_peppermint_swirl", peppermint), "050": ("050_swiss_roll", swiss_roll)}
 
 
 def bright(r, stem):
