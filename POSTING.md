@@ -15,7 +15,7 @@ Chat Claude posts and schedules everything; Claude Code never posts. Times are M
 | TikTok date | # | Bright option | Status |
 | --- | --- | --- | --- |
 | Fri 4 Dec | 031 | Rainbow cake | **ready** `output/2026-12-02/031_rainbow_cake_1_vs_10000_cuts_v6_bright.mp4` (37.1 s, qc PASS, v6 checklist PASS, dark-grey tracker and tag; re-rendered 3 Dec 17:00), cover `031_rainbow_cake_1_vs_10000_cuts_v6_bright_cover_halving.jpg` |
-| Sat 5 Dec | 035 | Pomegranate | **ready** `output/2026-12-03/035_pomegranate_1_vs_10000_cuts_v6_bright.mp4` (37.1 s, qc PASS, v6 checklist PASS), cover `_v6_bright_cover_halving.jpg` |
+| Sat 5 Dec | 035 | Pomegranate | **ready** `output/2026-12-03/035_pomegranate_1_vs_10000_cuts_v6_bright.mp4` (37.1 s, re-rendered 4 Dec 08:32: cut lines keep the red skin, teal text; qc PASS, v6 checklist PASS), cover `_v6_bright_cover_halving.jpg` |
 | Sun 6 Dec | 036 | Candy cane | **ready** `output/2026-12-03/036_candy_cane_1_vs_10000_cuts_v6_bright.mp4` (37.1 s, qc PASS, v6 checklist PASS), cover `_v6_bright_cover_halving.jpg` |
 | Mon 7 Dec | 037 | Golf ball | **ready** `output/2026-12-03/037_golf_ball_1_vs_10000_cuts_v6_bright.mp4` (37.1 s, qc PASS, v6 checklist PASS), cover `_v6_bright_cover_halving.jpg`. Note: a white ball on a light board has less contrast at frame 0 than the dark version |
 | Tue 8 Dec | 038 | Television | **ready** `output/2026-12-03/038_television_1_vs_10000_cuts_v6_bright.mp4` (37.1 s, qc PASS, v6 checklist PASS incl. loop seam 5.61 after the static fix, -12.6 LUFS, -1.3 dBTP), cover `038_television_1_vs_10000_cuts_v6_bright_cover_halving.jpg` |
