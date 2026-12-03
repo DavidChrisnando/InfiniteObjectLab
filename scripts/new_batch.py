@@ -15,6 +15,7 @@ import math
 import os
 import random
 import sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 Q = os.path.join(HERE, "recipes", "queue")
@@ -308,9 +309,121 @@ def pudding():
     return r
 
 
+# ------------------------------------------------------------------ 046 / 053 iced cookies (4 Dec 2026)
+COOKIE, COOKIE_IN = [0.42, 0.2, 0.06], [0.62, 0.36, 0.13]
+ICE_W = [0.95, 0.94, 0.9]
+
+
+def _cookie_material(top, spots, powder, shares, about):
+    """An iced cookie: baked biscuit sides, a 2.2 mm flood of coloured icing on top, piped details."""
+    H = 0.012
+    bands = [(round(H - 0.0022, 4), COOKIE, 0.72, "baked cookie"), (None, top, 0.3, "icing flood")]
+    return {
+        "_about": about,
+        "outer": {"color": COOKIE, "roughness": 0.6, "coat": 0.15, "coat_roughness": 0.3, "specular": 0.4,
+                  "z_bands": zband_list(bands),
+                  "grain": {"scale_mm": 0.8, "coarse_mm": 5.0, "color_var": 0.06, "coarse_var": 0.1, "bump": 0.3,
+                            "pits": 0.12, "pit_depth": 0.3, "sparkle": 0.0},
+                  "mottle": {"scale_mm": 5.0, "amount": 0.12, "detail": 3},
+                  "spot": spots},
+        "inside": {"layers": [{"color": COOKIE_IN}], "roughness": 0.75,
+                   "z_bands": zband_list([(round(H - 0.0022, 4), COOKIE_IN, 0.75, "ginger crumb"), (None, top, 0.35, "icing")]),
+                   "grain": {"scale_mm": 0.35, "coarse_mm": 1.2, "color_var": 0.1, "coarse_var": 0.08, "bump": 0.4,
+                             "pits": 0.12, "pit_depth": 0.4}},
+        "powder_colors": powder,
+        "powder_look": {"sheen": 0.0, "shares": shares, "glint_rough": 0.5,
+                        "patch_mix": 5.0, "patch_scale": 60.0, "grain_mix": 0.15, "color_cell_mm": 1.0}}
+
+
+def _dot(x, y, r, col, rough=0.3, name="piped dot", metallic=None):
+    d = {"at": [round(x, 5), round(y, 5), 0.012], "half": [r, r, 0.0025], "color": col, "soft": 0.05,
+         "roughness": rough, "_name": name}
+    if metallic:
+        d["metallic"] = metallic
+    return d
+
+
+def _cookie_recipe(num, title, about, shape, size, tone_rgb, tone_name):
+    r = base_from("041_pizza_slice_v6", num, title, about)
+    r["object"] = {"shape": shape, "size": size, "roundness": 0.2,
+                   "_about": f"a 1.2 cm iced cookie lying flat, the {shape} outline in silhouette.py (4 Dec 2026)"}
+    r["score_open"] = {"width_x": 2.2, "color": "outer", "_about": "the cut lines keep the icing's colour"}
+    r["particles"] = "crumbs"
+    r["sound_profile"] = "soft"
+    tone(r, tone_rgb, tone_name)
+    return r
+
+
+def tree_cookie():
+    r = _cookie_recipe(46, "1 Cut vs 10,000 Cuts: Christmas Tree Cookie",
+                       "#046 Christmas tree cookie (4 Dec 2026): a three-tier tree cut-out flooded with green icing, "
+                       "white piped garlands, red, gold and blue bauble dots, a gold star on top and a bare cookie trunk; "
+                       "ginger crumb inside under a green icing layer.",
+                       "tree_cookie", [0.0796, 0.0874, 0.012], [0.16, 0.05, 0.05], "deep cranberry")
+    import silhouette
+    tip_y = max(p[1] for p in silhouette.TREE["pts"])
+    trunk_y = min(p[1] for p in silhouette.TREE["pts"])
+    GREEN, RED, GOLD, BLUE = [0.04, 0.36, 0.1], [0.8, 0.03, 0.03], [0.9, 0.6, 0.12], [0.05, 0.25, 0.85]
+    sp = [{"kind": "box", "at": [0.0, round(trunk_y + 0.0075, 5), 0.006], "half": [0.0085, 0.0082, 0.01],
+           "color": COOKIE, "soft": 0.02, "roughness": 0.72, "_name": "bare cookie trunk (no icing)"}]
+    # white garlands: rows of small piped dots sagging across each tier
+    for y0, half_w in ((tip_y - 0.016, 0.011), (tip_y - 0.035, 0.019), (tip_y - 0.057, 0.027)):
+        for k in range(11):
+            t = -1 + 2 * k / 10
+            sp.append(_dot(t * half_w, y0 - 0.0035 * (1 - t * t) + 0.002 * t, 0.0011, ICE_W, 0.4, "garland dot"))
+    rng = random.Random(46)
+    for (x, y), col in zip(((-0.006, tip_y - 0.022), (0.008, tip_y - 0.027), (-0.014, tip_y - 0.043),
+                            (0.0, tip_y - 0.046), (0.015, tip_y - 0.041), (-0.022, tip_y - 0.065),
+                            (-0.007, tip_y - 0.068), (0.009, tip_y - 0.066), (0.024, tip_y - 0.063)),
+                           (RED, BLUE, GOLD, RED, BLUE, RED, GOLD, BLUE, RED)):
+        sp.append(_dot(x + rng.uniform(-0.001, 0.001), y, 0.0026, col, 0.15, "bauble", 0.3 if col == GOLD else None))
+    sp.append({"at": [0.0, round(tip_y - 0.0045, 5), 0.012], "half": [0.0055, 0.0055, 0.003], "color": GOLD,
+               "soft": 0.03, "roughness": 0.2, "metallic": 0.6, "_name": "gold star on the tip"})
+    r["material"] = _cookie_material(GREEN, sp, [GREEN, COOKIE_IN, ICE_W, RED, GOLD],
+                                     [0.42, 0.34, 0.1, 0.08, 0.06],
+                                     "Christmas tree cookie: green icing flood, white garlands, bauble dots, a gold star")
+    r["flecks"] = {"colors": [GREEN, COOKIE_IN, RED], "juice": None, "_about": "cookie crumbs and icing bits"}
+    return r
+
+
+def stocking_cookie():
+    r = _cookie_recipe(53, "1 Cut vs 10,000 Cuts: Stocking Cookie",
+                       "#053 Christmas stocking cookie (4 Dec 2026): a stocking cut-out flooded with red icing, a fluffy "
+                       "white cuff, white heel and toe, a green holly sprig; ginger crumb inside under a red icing layer.",
+                       "stocking_cookie", [0.0648, 0.0928, 0.012], [0.04, 0.12, 0.07], "Christmas-tree green")
+    import silhouette
+    P = silhouette.STOCKING["pts"]
+    top_y = max(p[1] for p in P)
+    RED, GREEN, BERRY = [0.62, 0.02, 0.03], [0.04, 0.36, 0.1], [0.85, 0.03, 0.03]
+    xs = [p[0] for p in P]
+    cuff_cx = (P[0][0] + P[1][0]) / 2
+    sp = [{"kind": "box", "at": [round(cuff_cx, 5), round(top_y - 0.0068, 5), 0.0121], "half": [0.03, 0.0066, 0.0022],
+           "color": ICE_W, "soft": 0.03, "roughness": 0.7, "_name": "fluffy white cuff"},
+          {"at": [round(min(xs) + 0.007, 5), round(min(p[1] for p in P) + 0.009, 5), 0.012], "half": [0.0075, 0.0075, 0.0025],
+           "color": ICE_W, "soft": 0.05, "roughness": 0.6, "_name": "white heel"},
+          {"at": [round(max(xs) - 0.0065, 5), round(P[6][1], 5), 0.012], "half": [0.0072, 0.0095, 0.0025],
+           "color": ICE_W, "soft": 0.05, "roughness": 0.6, "_name": "white toe"}]
+    cy = top_y - 0.0068
+    for dx in (-0.0035, 0.0035):
+        sp.append({"at": [round(cuff_cx + dx * 1.6, 5), round(cy - 0.0005, 5), 0.0122], "half": [0.004, 0.0022, 0.0026],
+                   "color": GREEN, "soft": 0.05, "roughness": 0.25, "_name": "holly leaf"})
+    for dx, dy in ((0.0, -0.0022), (-0.0024, -0.0006), (0.0024, -0.0006)):
+        sp.append({"at": [round(cuff_cx + dx, 5), round(cy + dy, 5), 0.0123], "half": [0.0016, 0.0016, 0.0027],
+                   "color": BERRY, "soft": 0.05, "roughness": 0.15, "_name": "holly berry"})
+    rng = random.Random(53)
+    for _ in range(10):      # little white snowflake dots on the red leg
+        sp.append(_dot(rng.uniform(-0.014, 0.008), rng.uniform(-0.02, 0.022), 0.0009, ICE_W, 0.4, "snow dot"))
+    r["material"] = _cookie_material(RED, sp, [RED, COOKIE_IN, ICE_W, GREEN],
+                                     [0.42, 0.34, 0.18, 0.06],
+                                     "stocking cookie: red icing flood, white cuff, heel and toe, a holly sprig")
+    r["flecks"] = {"colors": [RED, COOKIE_IN, ICE_W], "juice": None, "_about": "cookie crumbs and icing bits"}
+    return r
+
+
 BUILD = {"044": ("044_cheeseburger", burger), "045": ("045_lasagna_slice", lasagna),
          "047": ("047_strawberry_cheesecake", cheesecake), "048": ("048_present_cake", present),
-         "054": ("054_christmas_pudding", pudding)}
+         "054": ("054_christmas_pudding", pudding),
+         "046": ("046_tree_cookie", tree_cookie), "053": ("053_stocking_cookie", stocking_cookie)}
 
 
 def bright(r, stem):

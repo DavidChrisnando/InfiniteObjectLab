@@ -77,7 +77,45 @@ CONTROLLER = {
     "dy": 0.0030,                                           # shift so the bounding box is centred
 }
 
-SPECS = {"gingerbread": GINGERBREAD, "candy_cane": CANDY_CANE, "gummy_bear": GUMMY_BEAR, "pizza_slice": PIZZA_SLICE, "controller": CONTROLLER}
+
+
+def _centred(pts):
+    """Shift outline points so their bounding box is centred on the origin."""
+    xs, ys = [p[0] for p in pts], [p[1] for p in pts]
+    cx, cy = (min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2
+    return [(round(x - cx, 5), round(y - cy, 5)) for x, y in pts]
+
+
+def _mirror(right):
+    """A left-right symmetric outline from its right half, listed top to bottom (x >= 0)."""
+    return right + [(-x, y) for x, y in reversed(right) if x > 0]
+
+
+# Christmas tree cookie (4 Dec 2026, #046): three stacked tiers and a short trunk, a rounded
+# polygon. Head (the tip) toward +y. About 7.6 cm across the bottom tier and 8.6 cm tall.
+TREE = {
+    "kind": "poly",
+    "pts": _centred(_mirror([(0.0, 0.045), (0.019, 0.022), (0.010, 0.022), (0.029, 0.001), (0.018, 0.001),
+                             (0.038, -0.024), (0.0075, -0.024), (0.0075, -0.039), (0.0, -0.039)])),
+    "rc": 0.0018,                       # corner rounding: soft baked edges, the tips still read
+    "rim_r": 0.0035,
+    "dy": 0.0,
+}
+
+# Christmas stocking cookie (4 Dec 2026, #053): a straight leg with a wide cuff at the top and
+# the foot pointing to +x at the bottom, a rounded polygon. About 6.6 cm across, 8.6 cm tall.
+STOCKING = {
+    "kind": "poly",
+    "pts": _centred([(-0.020, 0.043), (0.014, 0.043), (0.014, 0.030), (0.011, 0.030), (0.011, -0.010),
+                     (0.030, -0.015), (0.038, -0.027), (0.032, -0.039), (0.004, -0.043), (-0.014, -0.038),
+                     (-0.018, -0.026), (-0.017, 0.030), (-0.020, 0.030)]),
+    "rc": 0.0035,
+    "rim_r": 0.0040,
+    "dy": 0.0,
+}
+
+SPECS = {"gingerbread": GINGERBREAD, "candy_cane": CANDY_CANE, "gummy_bear": GUMMY_BEAR, "pizza_slice": PIZZA_SLICE,
+         "controller": CONTROLLER, "tree_cookie": TREE, "stocking_cookie": STOCKING}
 SHAPES = set(SPECS)
 ACTIVE = GINGERBREAD
 
@@ -143,6 +181,25 @@ def _capsule(x, y, a, b, r):
     return np.hypot(px - vx * t, py - vy * t) - r
 
 
+def _poly(x, y, pts):
+    """Exact signed distance to a closed polygon (any shape, convex or not; Inigo Quilez's method)."""
+    P = np.asarray(pts, dtype=float)
+    d = np.full(np.shape(x), np.inf)
+    sgn = np.ones(np.shape(x))
+    n = len(P)
+    for i in range(n):
+        ax, ay = P[i - 1]
+        bx, by = P[i]
+        ex, ey = ax - bx, ay - by
+        wx, wy = x - bx, y - by
+        t = np.clip((wx * ex + wy * ey) / (ex * ex + ey * ey), 0.0, 1.0)
+        d = np.minimum(d, np.hypot(wx - ex * t, wy - ey * t))
+        c1, c2, c3 = y >= by, y < ay, ex * wy > ey * wx
+        flip = (c1 & c2 & c3) | (~c1 & ~c2 & ~c3)
+        sgn = np.where(flip, -sgn, sgn)
+    return sgn * d
+
+
 def _smin(a, b, k):
     """Smooth union (polynomial smooth minimum): rounds the inside corners where parts meet."""
     h = np.clip(0.5 + 0.5 * (b - a) / k, 0.0, 1.0)
@@ -157,6 +214,8 @@ def sdf(x, y, spec=None):
         return _cane(x, y, spec)
     if spec.get("kind") == "pie":
         return _pie(x, y, spec)
+    if spec.get("kind") == "poly":
+        return _poly(x, y, spec["pts"]) - spec.get("rc", 0.0)
     if spec.get("kind") == "controller":
         d = _capsule(x, y, *spec["body"])
         a, b, r = spec["grip"]
