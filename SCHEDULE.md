@@ -61,7 +61,7 @@ For all of them: frame 0 instantly recognisable, checklist PASS, previews self-c
 | 047 | Strawberry cheesecake slice | Fri 18 Dec | wedge with glossy red strawberry top, cream body, biscuit base | the three layers |
 | 048 | Present cake | Sat 19 Dec | red box with a gold ribbon cross over the top and sides | rainbow sponge layers |
 | 049 | Peppermint swirl sweet | Sun 20 Dec | flat disc with red and white swirl stripes | the swirl goes all the way through |
-| 050 | Swiss roll | Mon 21 Dec | lying log with the cut end facing the camera: sponge and jam spiral | the spiral in every cross cut |
+| ~~050~~ 056 | ~~Swiss roll~~ **Star cookie** (swapped 4 Dec: the Swiss roll failed the frame-0 rule twice, see ERRORS.md) | Mon 21 Dec | five-point star, golden-yellow icing, white dotted outline, silver sugar balls | shortbread under the icing |
 | 051 | Chocolate bauble | Tue 22 Dec | glossy red ball with a gold cap | a chocolate shell around a gold-and-cream centre |
 | 052 | Mince pie | Wed 23 Dec | golden tart with a pastry star on top and an icing-sugar dusting; dark fruit showing round the star | dark fruit filling in pastry |
 | 053 | Christmas stocking cookie | Thu 24 Dec | flat stocking outline: red icing, white cuff, green heel | shortbread |

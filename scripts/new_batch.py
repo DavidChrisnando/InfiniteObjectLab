@@ -588,6 +588,32 @@ def mince_pie():
     return r
 
 
+def star_cookie():
+    r = _cookie_recipe(56, "1 Cut vs 10,000 Cuts: Star Cookie",
+                       "#056 star cookie (4 Dec 2026, the swap for the Swiss roll, which failed the frame-0 rule twice): a "
+                       "plump five-point star flooded with golden-yellow icing, a white piped dotted outline inset from the "
+                       "edge, a silver sugar ball in each point; ginger crumb inside under a yellow icing layer.",
+                       "star_cookie", [0.0799, 0.076, 0.012], [0.03, 0.05, 0.16], "midnight blue")
+    import silhouette
+    P = silhouette.STAR["pts"]
+    YELLOW, SILVER = [0.95, 0.62, 0.04], [0.85, 0.85, 0.88]
+    sp = []
+    # the white piped outline: dots along the star's edges, 0.74 of the way out
+    k_in = 0.74
+    for i in range(len(P)):
+        (x0, y0), (x1, y1) = P[i], P[(i + 1) % len(P)]
+        for t in (0.0, 0.25, 0.5, 0.75):
+            sp.append(_dot(k_in * (x0 + t * (x1 - x0)), k_in * (y0 + t * (y1 - y0)), 0.0012, ICE_W, 0.4, "piped outline dot"))
+    for x, y in P[0::2]:                                     # the five points
+        sp.append(_dot(0.5 * x, 0.5 * y, 0.0023, SILVER, 0.15, "silver sugar ball", 0.8))
+    sp.append(_dot(0.0, 0.0, 0.0034, ICE_W, 0.35, "white centre dot"))
+    r["material"] = _cookie_material(YELLOW, sp, [YELLOW, COOKIE_IN, ICE_W, SILVER],
+                                     [0.5, 0.34, 0.11, 0.05],
+                                     "star cookie: golden-yellow icing flood, white dotted outline, silver sugar balls")
+    r["flecks"] = {"colors": [YELLOW, COOKIE_IN, ICE_W], "juice": None, "_about": "cookie crumbs and icing bits"}
+    return r
+
+
 # ------------------------------------------------------------------ 055 pineapple (4 Dec 2026)
 def pineapple():
     r = base_from("035_pomegranate_v6", 55, "1 Cut vs 10,000 Cuts: Pineapple",
@@ -634,7 +660,7 @@ BUILD = {"044": ("044_cheeseburger", burger), "045": ("045_lasagna_slice", lasag
          "046": ("046_tree_cookie", tree_cookie), "053": ("053_stocking_cookie", stocking_cookie),
          "049": ("049_peppermint_swirl", peppermint), "050": ("050_swiss_roll", swiss_roll),
          "051": ("051_chocolate_bauble", bauble), "052": ("052_mince_pie", mince_pie),
-         "055": ("055_pineapple", pineapple)}
+         "055": ("055_pineapple", pineapple), "056": ("056_star_cookie", star_cookie)}
 
 
 def bright(r, stem):

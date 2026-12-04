@@ -114,8 +114,25 @@ STOCKING = {
     "dy": 0.0,
 }
 
+# Star cookie (4 Dec 2026, #056, the swap for the Swiss roll): a plump five-point star, one point
+# toward +y, rounded tips. About 8.6 cm across and 8.2 cm tall (rounding included).
+def _star(R, r, n=5):
+    import math
+    return [(round((R if k % 2 == 0 else r) * math.cos(math.pi / 2 + k * math.pi / n), 5),
+             round((R if k % 2 == 0 else r) * math.sin(math.pi / 2 + k * math.pi / n), 5)) for k in range(2 * n)]
+
+
+STAR = {
+    "kind": "poly",
+    "pts": _centred(_star(0.042, 0.0205)),
+    "rc": 0.003,                        # rounded tips, like a real cutter
+    "rim_r": 0.004,
+    "dy": 0.0,
+}
+
 SPECS = {"gingerbread": GINGERBREAD, "candy_cane": CANDY_CANE, "gummy_bear": GUMMY_BEAR, "pizza_slice": PIZZA_SLICE,
-         "controller": CONTROLLER, "tree_cookie": TREE, "stocking_cookie": STOCKING}
+         "controller": CONTROLLER, "tree_cookie": TREE, "stocking_cookie": STOCKING,
+         "star_cookie": STAR}
 SHAPES = set(SPECS)
 ACTIVE = GINGERBREAD
 
