@@ -24,7 +24,7 @@ Chat Claude posts and schedules everything; Claude Code never posts. Times are M
 | Fri 11 Dec | 040 | Dubai chocolate bar | **ready** `output/2026-12-03/040_dubai_chocolate_1_vs_10000_cuts_v6_bright.mp4` (37.1 s, re-rendered 4 Dec 19:07 with teal text; loop check passes; qc PASS, v6 checklist PASS), cover `_v6_bright_cover_halving.jpg` |
 | Sat 12 Dec | 041 | Pepperoni pizza slice | **ready** `output/2026-12-03/041_pizza_slice_1_vs_10000_cuts_v6_bright.mp4` (37.1 s, re-rendered 4 Dec 22:14: darker walnut board, cut lines keep the pepperoni red, teal text; loop check passes; qc PASS, v6 checklist PASS), cover `_v6_bright_cover_halving.jpg` |
 | Sun 13 Dec | 042 | Pink macaron | **ready** `output/2026-12-03/042_macaron_1_vs_10000_cuts_v6_bright.mp4` (37.1 s, re-rendered 4 Dec 23:41 with teal text; loop check passes; qc PASS, v6 checklist PASS, -12.2 LUFS, -1.2 dBTP), cover `_v6_bright_cover_halving.jpg` |
-| Mon 14 Dec | 043 | Game controller | **ready** `output/2026-12-03/043_controller_1_vs_10000_cuts_v6_bright.mp4` (37.1 s, qc PASS, v6 checklist PASS, -13.1 LUFS, -1.3 dBTP), cover `043_controller_1_vs_10000_cuts_v6_bright_cover_halving.jpg` |
+| Mon 14 Dec | 043 | Game controller | **ready** `output/2026-12-03/043_controller_1_vs_10000_cuts_v6_bright.mp4` (37.1 s, re-rendered 5 Dec 00:55 with teal text; loop check passes; qc PASS, v6 checklist PASS, -13.1 LUFS, -1.3 dBTP), cover `_v6_bright_cover_halving.jpg` |
 | Tue 15 Dec | 044 | Cheeseburger | queued: full render after the fixes; not ready yet |
 | Wed 16 Dec | 045 | Lasagna Slice | queued: full render after the fixes; not ready yet |
 | Thu 17 Dec | 046 | Christmas Tree Cookie | queued: full render after the fixes; not ready yet |
