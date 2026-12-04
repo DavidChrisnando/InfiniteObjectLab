@@ -316,3 +316,9 @@ New grain options: randomness, seed_from, seed_sharp, seed_raise. The full rende
 - **`board.tone`** ([r, g, b]) multiplies the board's wood colour. The bright pizza uses a darker walnut tone, because beige on light wood didn't stand out.
 - **Bright (TikTok) text:** the CUTS and CUBES labels and the lit tracker round are deep teal (`finish.TEAL_ON_LIGHT`) with no shadow. The numbers stay white with their shadow. Unlit tracker labels and the @ tag stay dark grey (2 Dec).
 - **Next batch (15 to 26 Dec):** 12 objects in SCHEDULE.md, frame 0 first, then Christmas food, each with a dark and a bright version. The snow globe is held back (glass and an inner scene in Eevee) and is the first swap.
+
+## 4 Dec 2026 (evening, chat Claude): YouTube times, v6 length kept, golf ball score lines
+
+- **YouTube posting times, from Sat 5 Dec:** the main video goes up at 12pm and the re-cut at 9am. Instagram stays at 9am and TikTok at 4pm. Why: the 12pm layer cake re-cut had 2.4K views in 8 h and was still climbing (438 in the last hour), while the 9am rainbow cake had 1.4K. Our previous best, the strawberry, went up at 11:20am.
+- **Shorter cutting is on hold:** the 3 Dec idea of cutting faster or shorter is not used for now. The rainbow cake v6 holds 49% of viewers to the end of its 37 s, so v6 stays as it is.
+- **Bright golf ball (TikTok, Mon 7 Dec):** score lines keep the skin colour (`"color": "outer"`), like the pomegranate and candy cane. In the 10K round the blue inside layer turned the white top blue. It's re-rendered before the new objects.
