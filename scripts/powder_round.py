@@ -144,6 +144,12 @@ class PowderRound:
         else:
             self.rel = self.cross
         self.loop = (rd["loop_start"], rd["end"]) if rd.get("loop_start") else None
+        # "follow" (4 Dec 2026, chat Claude's "fall as you cut" test): the drop finale, but each slab
+        # turns to powder and drops the moment the knife frees it, so the heap builds behind the knife
+        # while the bar shrinks; the loop is the drop's usual loop
+        self.follow = self.slump and bool(rd.get("follow"))
+        if self.follow:
+            self.rel = self.cross
         # v6 (1 Dec 2026, short format test): "pour" replaces the explosion. The object turns to
         # powder from the top down and the powder falls straight down (real gravity, no slow motion)
         # into a heap where it stood, like poured sugar. It reuses the explosion's grains and heap.
@@ -324,7 +330,7 @@ class PowderRound:
     # ------------------------------------------------------------ timing helpers
     def k_at(self, f):
         """Slabs freed by frame f (v4: cross cuts done; v5: released by the burst wave)."""
-        if self.slump:
+        if self.slump and not self.follow:
             return 0
         return sum(1 for c in self.rel if c <= f)
 
@@ -481,6 +487,10 @@ class PowderRound:
         is_skin = np.zeros(m, bool)
         is_skin[:len(Ps)] = True
         rel = rng.uniform(0, 2.0, m)
+        if self.follow:
+            # each grain lets go when the cross cut that frees its slab lands
+            i = np.clip(np.ceil((X / 2 - P0[:, 0]) / (X / (self.C + 1))), 1, self.C).astype(int)
+            rel = rel + (np.array(self.cross, dtype=float)[i - 1] - self.rd["burst"])
         sa = min(1.0, 0.95 * self.a / (X / 2))
         sb = min(1.0, 0.95 * self.b / (W / 2))
         tx = P0[:, 0] * sa + rng.normal(0, 0.0012, m)
@@ -493,6 +503,22 @@ class PowderRound:
                      "dur": rel + t_land, "rot": rng.uniform(0, 2 * math.pi, (m, 3)),
                      "spin": rng.normal(0, 6, (m, 3)), "sc": rng.choice([0.7, 1.0, 1.0, 1.4], m),
                      "gcol": self._source_colour(recipe, P0, is_skin, rng)}
+        if self.follow:
+            # landing times of the grains in each column of the grid, for a heap that grows column by column
+            ix = np.clip(np.round((tx - self.gx[0]) / self.step).astype(int), 0, len(self.gx) - 1)
+            dur = self.dust["dur"]
+            self._col = [(j, np.sort(dur[ix == j])) for j in range(len(self.gx)) if (ix == j).any()]
+
+    def _follow_share(self, f, tau):
+        """follow: the heap's height share in each grid column (its grains landed so far), shaped (nx, 1).
+        Columns still under the standing bar stay empty until the knife has passed them."""
+        js = np.array([j for j, _ in self._col], dtype=float)
+        v = np.array([np.searchsorted(d, tau, side="right") / len(d) for _, d in self._col])
+        share = np.interp(np.arange(len(self.gx)), js, v) ** 0.7
+        k = self.k_at(f)
+        if k < self.C and not (self.loop and f >= self.loop[0]):
+            share = np.where(self.gx >= self.face_x(k), share, 0.0)
+        return share[:, None]
 
     def _source_colour(self, recipe, P, is_skin, rng):
         """Each grain's ramp value from where it sat: the skin colour on the skin, the inside's
@@ -613,8 +639,8 @@ class PowderRound:
                         self._lam_cache[key] = powder.mound_heights(self.GX / fx, self.GY / fx, self.a, self.b,
                                                                     self.H0 * (1.15 - 0.15 * k), self.seed,
                                                                     self.look["lumps"])
-                    return self._lam_cache[key] * L ** 0.7
-            return self.cone * L ** 0.7
+                    return self._lam_cache[key] * (self._follow_share(f, tau) if self.follow else L ** 0.7)
+            return self.cone * (self._follow_share(f, self._tau(f)) if self.follow else L ** 0.7)
         s = self.slump_share(f)
         if s < 0.93:
             return np.zeros_like(self.GX)
@@ -985,6 +1011,8 @@ class PowderRound:
         # the loop: the object comes back whole and uncut (its cut lines go while it is under the heap)
         self.set_cut_lines(self.bar.data.materials[0].node_tree.nodes, rd, rd["start"] if in_loop else f)
         k = self.k_at(f)
+        if self.follow and in_loop:
+            k = 0 if self._tau(f) <= 0.0 else self.C          # the loop: the object comes back whole at the end
         if k != self.bar_k and not self.pour:                 # (the pour rebuilds its own bar below)
             self._rebuild_bar(k)
             self.bar_k = k
@@ -1003,6 +1031,10 @@ class PowderRound:
                     self._rebuild_bar(0, z_top=zt)
                     self.bar_k = key
             self.bar.hide_render = self.bar.hide_viewport = zt <= 0.02 * H
+        elif self.follow:
+            self.bar.hide_render = self.bar.hide_viewport = k >= self.C
+            if k == 0:
+                self._jiggle(f)
         elif self.explode:
             tau = self._tau(f)
             whole = tau <= 0.0

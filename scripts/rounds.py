@@ -1430,9 +1430,15 @@ def _release_plan(rd, pieces):
         # v5 (28 Nov 2026): nothing falls during the cutting; everything goes at the burst,
         # each piece tipping away from the middle (the right half to the right, the left to the left)
         return [(rd["burst"], 1 if p["verts"][:, 0].mean() >= 0 else -1) for p in pieces]
+    Cr = len(cross)
     for p in pieces:
         k = p["slab"]
-        if k < C:
+        if Cr != C:
+            # a coarser visual grid (the 250 round's 80-cut cubes, 4 Dec 2026 "fall as you cut"): a visual
+            # row is freed by the first real cut at or past its left face
+            i = min(Cr, -(-(k + 1) * (Cr + 1) // (C + 1)))
+            out.append((cross[i - 1]["frame"], 1))
+        elif k < C:
             out.append((cross[k]["frame"], 1))
         else:                                   # the last cut frees the last two rows: both fall onto the pile
             out.append((cross[C - 1]["frame"], 1))

@@ -235,7 +235,10 @@ def plan(recipe, fps=30):
         elif r == len(rounds_spec) and not v5:
             end = last + collapse + round(rs.get("end_hold_s", 1.0) * fps)
         v5_keys = {}
-        if v5:
+        # "fall as you cut" (4 Dec 2026, chat Claude, #039 test): "release": "rows" turns a v5/v6 cube
+        # round back into v4's rows-fall-as-freed (no hold, no burst), so a pile grows beside the
+        # shrinking object while it is cut
+        if v5 and rs.get("release") != "rows":
             # v5 "hold, then collapse" (STRATEGY.md, 28 Nov 2026): the object keeps its shape through
             # every cut of the round; one burst a few frames after the last cut (the knife lifting
             # away) collapses it all at once. CUBES stays 0 until then and counts up over the burst.
@@ -243,6 +246,12 @@ def plan(recipe, fps=30):
             nb = max(1, round(rs.get("burst_s", 0.3) * fps))
             end = max(frame + total - 1, burst + nb + hold)
             v5_keys = {"burst": burst, "burst_frames": nb, "release": rs.get("release", "burst")}
+            if rs.get("follow"):
+                # "follow" (10K drop finale, 4 Dec 2026): the round keeps its length, but the powder lets
+                # go slab by slab as the knife frees it (powder_round), from the first cross cut on;
+                # CUBES climbs over the cross pass and lands as the last slab settles
+                fb = frames[L]
+                v5_keys.update({"burst": fb, "burst_frames": max(1, burst + nb - fb), "follow": True})
             if rs.get("loop_s"):
                 # the loop (62-66 s): the heap reassembles into the whole object and the knife comes
                 # back down into its frame-1 pose, so the last frame leads straight into frame 1
@@ -258,7 +267,7 @@ def plan(recipe, fps=30):
                     "cell_mm": [round(dx * 1000, 3), round(dy * 1000, 3), round(dz * 1000, 3)],
                     "start": frame, "end": end, "cut_list": cuts,
                     "collapse_start": last + 2, "collapse_frames": collapse,
-                    "fall_start": v5_keys["burst"] if v5 else frames[L],   # rows (v5: everything) start falling
+                    "fall_start": v5_keys.get("burst", frames[L]),   # rows (v5: everything) start falling
                     "slab_cubes": slabs, "cubes_after_cross": cubes_after,
                     "cubes_final": cubes_after[-1], "mean_interval": round(mean, 2), "pause": pause,
                     "look": rs.get("look", "cubes"), "scrape": scrape, **v5_keys,
