@@ -25,7 +25,7 @@ Chat Claude posts and schedules everything; Claude Code never posts. Times are M
 | Sat 12 Dec | 041 | Pepperoni pizza slice | **ready** `output/2026-12-03/041_pizza_slice_1_vs_10000_cuts_v6_bright.mp4` (37.1 s, re-rendered 4 Dec 22:14: darker walnut board, cut lines keep the pepperoni red, teal text; loop check passes; qc PASS, v6 checklist PASS), cover `_v6_bright_cover_halving.jpg` |
 | Sun 13 Dec | 042 | Pink macaron | **ready** `output/2026-12-03/042_macaron_1_vs_10000_cuts_v6_bright.mp4` (37.1 s, re-rendered 4 Dec 23:41 with teal text; loop check passes; qc PASS, v6 checklist PASS, -12.2 LUFS, -1.2 dBTP), cover `_v6_bright_cover_halving.jpg` |
 | Mon 14 Dec | 043 | Game controller | **ready** `output/2026-12-03/043_controller_1_vs_10000_cuts_v6_bright.mp4` (37.1 s, re-rendered 5 Dec 00:55 with teal text; loop check passes; qc PASS, v6 checklist PASS, -13.1 LUFS, -1.3 dBTP), cover `_v6_bright_cover_halving.jpg` |
-| Tue 15 Dec | 044 | Cheeseburger | queued: full render after the fixes; not ready yet |
+| Tue 15 Dec | 044 | Cheeseburger | full render queued, waiting for AC power (the dark one passed 5 Dec 06:16); not ready yet |
 | Wed 16 Dec | 045 | Lasagna Slice | queued: full render after the fixes; not ready yet |
 | Thu 17 Dec | 046 | Christmas Tree Cookie | queued: full render after the fixes; not ready yet |
 | Fri 18 Dec | 047 | Strawberry Cheesecake | queued: full render after the fixes; not ready yet |
@@ -68,7 +68,7 @@ Unused re-cuts, in fallback order:
 | Sat 12 Dec | **v6 (all three platforms): #041 Pizza Slice v6** `output/2026-12-02/041_pizza_slice_1_vs_10000_cuts_v6.mp4` (37.1 s, -12.3 LUFS, -1.4 dBTP, re-rendered 4 Dec 20:34 so the cut lines keep the pepperoni red in the 250 and 10K rounds; cream, red and golden heap, ≈8.0 BILLION, qc PASS, v6 checklist PASS); cover `041_pizza_slice_1_vs_10000_cuts_v6_cover_halving.jpg` (the halving). | |
 | Sun 13 Dec | **v6 (all three platforms): #042 Macaron v6** `output/2026-12-02/042_macaron_1_vs_10000_cuts_v6.mp4` (37.1 s, -12.2 LUFS, -1.2 dBTP, done 2 Dec 12:46; pink and cream heap, ≈20.3 BILLION, qc PASS, v6 checklist PASS); cover `042_macaron_1_vs_10000_cuts_v6_cover_halving.jpg` (the halving). | |
 | Mon 14 Dec | **v6 (all three platforms): #043 Game Controller v6** `output/2026-12-02/043_controller_1_vs_10000_cuts_v6.mp4` (37.1 s, -13.1 LUFS, -1.3 dBTP, done 2 Dec 14:06; blue and circuit-green heap, ≈15.6 BILLION, qc PASS, v6 checklist PASS); cover `043_controller_1_vs_10000_cuts_v6_cover_halving.jpg` (the halving). | |
-| Tue 15 Dec | **#044 Cheeseburger v6**: preview passed 4 Dec; full render queued (dark and bright). Not ready yet. | none |
+| Tue 15 Dec | **v6 (all three platforms): #044 Cheeseburger v6** `output/2026-12-05/044_cheeseburger_1_vs_10000_cuts_v6.mp4` (37.1 s, -12.8 LUFS, -1.4 dBTP, done 5 Dec 06:16; bun, patty, cheese, tomato and lettuce heap, ≈22.0 BILLION, qc PASS, v6 checklist PASS); cover `044_cheeseburger_1_vs_10000_cuts_v6_cover_halving.jpg` (the halving). | none |
 | Wed 16 Dec | **#045 Lasagna Slice v6**: preview passed 4 Dec; full render queued (dark and bright). Not ready yet. | none |
 | Thu 17 Dec | **#046 Christmas Tree Cookie v6**: preview passed 4 Dec; full render queued (dark and bright). Not ready yet. | none |
 | Fri 18 Dec | **#047 Strawberry Cheesecake v6**: preview passed 4 Dec; full render queued (dark and bright). Not ready yet. | none |
@@ -1521,4 +1521,23 @@ Made from the finished mp4s with `scripts/make_short.py` (no re-render), for cha
 
 ```
 1 giant gummy bear vs 10,000 cuts 🧸🔪 wait for the end. What should we cut next? 👇 #satisfying #oddlysatisfying #asmr #gummybear #satisfyingvideos
+```
+
+## #044 Cheeseburger v6 (posts Tue 15 Dec)
+
+- Video: `output/2026-12-05/044_cheeseburger_1_vs_10000_cuts_v6.mp4` (37.1 s, -12.8 LUFS, -1.4 dBTP, done 5 Dec 06:16; bun, patty, cheese, tomato and lettuce heap, ≈22.0 BILLION). qc PASS; v6 checklist PASS.
+- **Cover: the halving** (frame 24): `output/2026-12-05/044_cheeseburger_1_vs_10000_cuts_v6_cover_halving.jpg` (the burger in two halves, bun, patty, cheese, tomato and lettuce stripes showing). Frame-0 cover: `044_cheeseburger_1_vs_10000_cuts_v6_cover.jpg`.
+- Stills (all rounds, for chat Claude): `output/previews/044_cheeseburger_v6/v6stills/`. Contact sheet of the finished video: `output/previews/044_cheeseburger_v6/final/contact_sheet.jpg`.
+- Scheduled: Tue 15 Dec, all three platforms. Not posted.
+
+**Title (TikTok, Instagram, YouTube)**
+
+```
+1 Cut vs 10,000 Cuts: Cheeseburger 🍔
+```
+
+**Caption (TikTok and Instagram)**
+
+```
+1 cheeseburger vs 10,000 cuts 🍔🔪 wait for the end. What should we cut next? 👇 #satisfying #oddlysatisfying #asmr #cheeseburger #satisfyingvideos
 ```
