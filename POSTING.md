@@ -39,8 +39,8 @@ Chat Claude posts and schedules everything; Claude Code never posts. Times are M
 | Sat 26 Dec | 055 | Pineapple | queued: full render after the fixes; not ready yet |
 <!-- BRIGHT TABLE END -->
 
-- **Main post:** YouTube 9am, Instagram 9am, TikTok 4pm.
-- **Extra YouTube:** 12pm.
+- **Up to Fri 4 Dec:** main post YouTube 9am, Instagram 9am, TikTok 4pm; extra YouTube (re-cut) 12pm.
+- **From Sat 5 Dec (chat Claude, 4 Dec, YouTube timing test):** the **main post goes on YouTube at 12pm** and the **re-cut at 9am**. Instagram stays 9am and TikTok 4pm. Why: the 12pm layer cake re-cut had 2.4K views in 8 h and was still climbing, against 1.4K for the 9am rainbow cake; our previous best, the strawberry, went up at 11:20am.
 
 Titles, captions and cover choice are in each video's entry below. A main slot with no finished video gets the next unused re-cut, and NIGHTLY.md says so.
 
@@ -50,7 +50,7 @@ Unused re-cuts, in fallback order:
 3. 015 lemon
 4. 020 butter
 
-| Date | Main post (YT 9am, IG 9am, TikTok 4pm) | Extra YouTube 12pm |
+| Date | Main post (IG 9am, TikTok 4pm; YouTube 9am to 4 Dec, **12pm from 5 Dec**) | Extra YouTube re-cut (12pm to 4 Dec, **9am from 5 Dec**) |
 | --- | --- | --- |
 | Sun 29 Nov | **#028 Rainbow Jawbreaker (v5)** `output/2026-11-28/028_jawbreaker_1_vs_10000_cuts.mp4`; cover `028_jawbreaker_1_vs_10000_cuts_cover_halving.jpg` (halving) | #022 Dragon Fruit re-cut `output/2026-11-26/022_dragon_fruit_vs_1000_cuts_recut_tp.mp4` |
 | Mon 30 Nov | **#029 Jam Donut (v5_cubes)** on **YouTube and Instagram 9am** `output/2026-11-28/029_jam_donut_1_vs_100_cuts.mp4`; cover `029_jam_donut_1_vs_100_cuts_cover_halving.jpg` (halving). **TikTok 4pm: #016 Avocado re-cut** `output/2026-11-25/016_avocado_vs_1000_cuts_recut_tp.mp4` instead of the donut (test: does the old bright look still work on TikTok?). | #023 Coconut re-cut `output/2026-11-26/023_coconut_vs_1000_cuts_recut_tp.mp4` |
