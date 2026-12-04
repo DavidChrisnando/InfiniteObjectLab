@@ -3,7 +3,15 @@
 Current phase: **Phase 1: Template and slicing prototype** (started 20 Nov 2026).
 Gate: one full video (72 to 75 s, six rounds) passes every check and I would post it.
 
-## Now (3 Dec 2026, 19:55): all 11 TikTok bright versions done; dark TV re-rendered with the loop fix
+## Now (4 Dec 2026, 19:40): 12 new objects for 15 to 26 Dec previewed; fix re-renders 9 of 13 done
+
+- **Chat Claude's 3 Dec note (David approved):** score-line fixes (035, 036, 040 bright, 041) and teal text on bright versions from 035. **Done and in POSTING.md** (all qc PASS, v6 checklist 0 fails): 035 and 036 dark and bright, plus 037, 038, 039, 030 and 040 bright. **Left:** 041 dark (rendering), 041 bright, 042 bright and 043 bright, by about 00:30 Sat. The dark 040 stays as is (two tries; ERRORS.md).
+- **Frame-0 rule (LOOK 3e)** is in the v6 checklist for objects from #044.
+- **New objects 044 to 056 (SCHEDULE.md):** every recipe (dark and bright) passed its preview. #050 Swiss roll failed twice and was swapped for #056 star cookie (ERRORS.md). New shape code: `silhouette.py` (tree, stocking and star outlines), plus pinwheel, diamond-grid and crown patterns in `new_batch.py`. The knife checks in `rounds.py` now stop previews before rendering if the blade leaves the frame or the object is too long for the handle.
+- **Queued:** 24 full renders after the fixes, in posting order (044, 045, 047, 048, 054, 046, 053, 049, 056, 051, 052, 055), by about Sun morning. Calendar rows for 15 to 26 Dec are in POSTING.md, marked "queued"; `scripts/post_new_v6.py` fills each one when it passes.
+- **fix_chain.sh** reads each render's own JOB DONE line (not the last log line), and checks again for a running Blender after waiting for mains power.
+
+## Earlier (3 Dec 2026, 19:55): all 11 TikTok bright versions done; dark TV re-rendered with the loop fix
 
 - **TikTok-only bright v6 versions (chat Claude, 2 Dec):** 031, 035, 036, 037, 038, 039, 030, 040, 041, 042, 043, all `*_v6_bright.mp4`, 37.1 s, qc PASS, v6 checklist 0 fails, halving covers. Made by `scripts/make_bright.py` (drops the dark `lighting`/`board` blocks) and `scripts/bright_chain.sh`; POSTING.md's bright table (`scripts/post_bright.py`) lists them. YouTube and Instagram keep the dark v6; chat Claude picks TikTok's each night. Weakest: 041 pizza (beige on beige).
 - **Text on the light wall:** bright recipes set `"overlay_light_bg": true`, so the tracker and tag are dark grey with no shadow (finish.py, qc_rounds.py; DECISIONS.md).
