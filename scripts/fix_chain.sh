@@ -20,10 +20,13 @@ for rec in "$@"; do
   while pgrep -f "Blender.*(produce|rounds)\.py" >/dev/null; do sleep 30; done   # a preview may have started while waiting for AC
   num=${rec%%_*}; rest=${rec#*_}; obj=${rest%_v6*}; suf=${rec#*_v6}
   name=${num}_${obj}_1_vs_10000_cuts_v6${suf}
+  n0=$(wc -l < output/queue.log)
   scripts/full_render.sh $rec $name
   rm -f output/cache/fall_*.npz
   M=$(ls -t output/*/${name}.mp4 2>/dev/null | head -1)
-  if tail -1 output/queue.log | grep -q "JOB DONE.*PASS" && [[ -n $M ]]; then
+  # this render's own JOB DONE line (other notes may land in the log after it, 4 Dec 2026)
+  res=$(tail -n +$((n0+1)) output/queue.log | grep "JOB DONE ${rec} " | tail -1)
+  if [[ $res == *PASS* ]] && [[ -n $M ]]; then
     ffmpeg -y -loglevel error -i $M -vf "select=eq(n\,24)" -frames:v 1 -q:v 2 ${M%.mp4}_cover_halving.jpg
     D=output/previews/$rec/final; mkdir -p $D
     ffmpeg -y -loglevel error -i $M -vf "select='eq(n,0)+eq(n,9)+eq(n,24)+eq(n,200)+eq(n,480)+eq(n,800)+eq(n,1040)+eq(n,1049)+eq(n,1056)+eq(n,1066)+eq(n,1080)+eq(n,1112)',scale=270:480,tile=6x2" -frames:v 1 -fps_mode vfr $D/contact_sheet.jpg
@@ -33,7 +36,7 @@ for rec in "$@"; do
     fails=$(grep -c "^FAIL" $D/checklist.txt)
     log "FIX: $rec done, checklist fails $fails -> $M"
   else
-    log "FIX: $rec did not pass ($(tail -1 output/queue.log | cut -c18-))"
+    log "FIX: $rec did not pass (${res:-no JOB DONE line}; last line: $(tail -1 output/queue.log | cut -c18-))"
   fi
 done
 log "FIX DONE"
