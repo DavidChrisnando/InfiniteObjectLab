@@ -124,8 +124,8 @@ def _star(R, r, n=5):
 
 STAR = {
     "kind": "poly",
-    "pts": _centred(_star(0.042, 0.0205)),
-    "rc": 0.003,                        # rounded tips, like a real cutter
+    "pts": _centred(_star(0.0405, 0.0198)),
+    "rc": 0.005,                        # well-rounded tips (preview 1 at 3 mm showed shading streaks on a point)
     "rim_r": 0.004,
     "dy": 0.0,
 }

@@ -593,10 +593,10 @@ def star_cookie():
                        "#056 star cookie (4 Dec 2026, the swap for the Swiss roll, which failed the frame-0 rule twice): a "
                        "plump five-point star flooded with golden-yellow icing, a white piped dotted outline inset from the "
                        "edge, a silver sugar ball in each point; ginger crumb inside under a yellow icing layer.",
-                       "star_cookie", [0.0856, 0.0816, 0.012], [0.03, 0.05, 0.16], "midnight blue")
+                       "star_cookie", [0.0868, 0.0832, 0.012], [0.03, 0.05, 0.16], "midnight blue")
     import silhouette
     P = silhouette.STAR["pts"]
-    YELLOW, SILVER = [0.95, 0.62, 0.04], [0.85, 0.85, 0.88]
+    YELLOW, SILVER = [0.98, 0.5, 0.02], [0.85, 0.85, 0.88]   # preview 2: deeper gold (preview 1 read pale butter)
     sp = []
     # the white piped outline: dots along the star's edges, 0.74 of the way out
     k_in = 0.74
