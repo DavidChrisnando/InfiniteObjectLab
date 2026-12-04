@@ -4,7 +4,7 @@ Captions for videos ready to post. Claude never posts; you (or Claude in Chrome,
 
 Lengths: #001 and #002 70.3 s, #003 71.2 s, #005 to #007 68.2 s (no end scrape from #005, 24 Nov 2026), new renders about 69.3 s; all 1080 × 1920, 30 fps, with the @infiniteobjectlab tag burned in. The cover (`*_cover.jpg`, next to each video) is **frame 0** (CUTS 0, the whole uncut object with the knife above it); `scripts/covers.py` makes it (rule since 24 Nov 2026; the lime, kinetic sand, orange and cucumber covers were remade from frame 0 that day).
 
-## Posting calendar: 29 Nov to 14 Dec 2026 (SCHEDULE.md; queue changed 29 Nov: recognisable foods first)
+## Posting calendar: 29 Nov to 26 Dec 2026 (SCHEDULE.md; queue changed 29 Nov: recognisable foods first)
 
 Chat Claude posts and schedules everything; Claude Code never posts. Times are Melbourne.
 
@@ -25,6 +25,18 @@ Chat Claude posts and schedules everything; Claude Code never posts. Times are M
 | Sat 12 Dec | 041 | Pepperoni pizza slice | **ready** `output/2026-12-03/041_pizza_slice_1_vs_10000_cuts_v6_bright.mp4` (37.1 s, qc PASS, v6 checklist PASS), cover `_v6_bright_cover_halving.jpg`. **Weakest of the bright set:** the beige dough sits on a beige board, so the slice and its heaps have little contrast; the dark v6 reads better |
 | Sun 13 Dec | 042 | Pink macaron | **ready** `output/2026-12-03/042_macaron_1_vs_10000_cuts_v6_bright.mp4` (37.1 s, qc PASS, v6 checklist PASS, -12.2 LUFS, -1.2 dBTP), cover `042_macaron_1_vs_10000_cuts_v6_bright_cover_halving.jpg` |
 | Mon 14 Dec | 043 | Game controller | **ready** `output/2026-12-03/043_controller_1_vs_10000_cuts_v6_bright.mp4` (37.1 s, qc PASS, v6 checklist PASS, -13.1 LUFS, -1.3 dBTP), cover `043_controller_1_vs_10000_cuts_v6_bright_cover_halving.jpg` |
+| Tue 15 Dec | 044 | Cheeseburger | queued: full render after the fixes; not ready yet |
+| Wed 16 Dec | 045 | Lasagna Slice | queued: full render after the fixes; not ready yet |
+| Thu 17 Dec | 046 | Christmas Tree Cookie | queued: full render after the fixes; not ready yet |
+| Fri 18 Dec | 047 | Strawberry Cheesecake | queued: full render after the fixes; not ready yet |
+| Sat 19 Dec | 048 | Present Cake | queued: full render after the fixes; not ready yet |
+| Sun 20 Dec | 049 | Peppermint Swirl | queued: full render after the fixes; not ready yet |
+| Mon 21 Dec | 056 | Star Cookie | queued: full render after the fixes; not ready yet |
+| Tue 22 Dec | 051 | Chocolate Bauble | queued: full render after the fixes; not ready yet |
+| Wed 23 Dec | 052 | Mince Pie | queued: full render after the fixes; not ready yet |
+| Thu 24 Dec | 053 | Stocking Cookie | queued: full render after the fixes; not ready yet |
+| Fri 25 Dec | 054 | Christmas Pudding | queued: full render after the fixes; not ready yet |
+| Sat 26 Dec | 055 | Pineapple | queued: full render after the fixes; not ready yet |
 <!-- BRIGHT TABLE END -->
 
 - **Main post:** YouTube 9am, Instagram 9am, TikTok 4pm.
@@ -56,6 +68,18 @@ Unused re-cuts, in fallback order:
 | Sat 12 Dec | **v6 (all three platforms): #041 Pizza Slice v6** `output/2026-12-02/041_pizza_slice_1_vs_10000_cuts_v6.mp4` (37.1 s, -12.3 LUFS, -1.4 dBTP, done 2 Dec 11:28; cream, red and golden heap, ≈8.0 BILLION, qc PASS, v6 checklist PASS); cover `041_pizza_slice_1_vs_10000_cuts_v6_cover_halving.jpg` (the halving). | |
 | Sun 13 Dec | **v6 (all three platforms): #042 Macaron v6** `output/2026-12-02/042_macaron_1_vs_10000_cuts_v6.mp4` (37.1 s, -12.2 LUFS, -1.2 dBTP, done 2 Dec 12:46; pink and cream heap, ≈20.3 BILLION, qc PASS, v6 checklist PASS); cover `042_macaron_1_vs_10000_cuts_v6_cover_halving.jpg` (the halving). | |
 | Mon 14 Dec | **v6 (all three platforms): #043 Game Controller v6** `output/2026-12-02/043_controller_1_vs_10000_cuts_v6.mp4` (37.1 s, -13.1 LUFS, -1.3 dBTP, done 2 Dec 14:06; blue and circuit-green heap, ≈15.6 BILLION, qc PASS, v6 checklist PASS); cover `043_controller_1_vs_10000_cuts_v6_cover_halving.jpg` (the halving). | |
+| Tue 15 Dec | **#044 Cheeseburger v6**: preview passed 4 Dec; full render queued (dark and bright). Not ready yet. | none |
+| Wed 16 Dec | **#045 Lasagna Slice v6**: preview passed 4 Dec; full render queued (dark and bright). Not ready yet. | none |
+| Thu 17 Dec | **#046 Christmas Tree Cookie v6**: preview passed 4 Dec; full render queued (dark and bright). Not ready yet. | none |
+| Fri 18 Dec | **#047 Strawberry Cheesecake v6**: preview passed 4 Dec; full render queued (dark and bright). Not ready yet. | none |
+| Sat 19 Dec | **#048 Present Cake v6**: preview passed 4 Dec; full render queued (dark and bright). Not ready yet. | none |
+| Sun 20 Dec | **#049 Peppermint Swirl v6**: preview passed 4 Dec; full render queued (dark and bright). Not ready yet. | none |
+| Mon 21 Dec | **#056 Star Cookie v6**: preview passed 4 Dec; full render queued (dark and bright). Not ready yet. | none |
+| Tue 22 Dec | **#051 Chocolate Bauble v6**: preview passed 4 Dec; full render queued (dark and bright). Not ready yet. | none |
+| Wed 23 Dec | **#052 Mince Pie v6**: preview passed 4 Dec; full render queued (dark and bright). Not ready yet. | none |
+| Thu 24 Dec | **#053 Stocking Cookie v6**: preview passed 4 Dec; full render queued (dark and bright). Not ready yet. | none |
+| Fri 25 Dec | **#054 Christmas Pudding v6**: preview passed 4 Dec; full render queued (dark and bright). Not ready yet. | none |
+| Sat 26 Dec | **#055 Pineapple v6**: preview passed 4 Dec; full render queued (dark and bright). Not ready yet. | none |
 
 The old one-a-day schedule of 28 Nov (re-cuts first, with open v5 slots) is replaced by this calendar. A copy of the old file is in `output/POSTING_backup_2026-11-28.md`.
 
