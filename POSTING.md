@@ -26,7 +26,7 @@ Chat Claude posts and schedules everything; Claude Code never posts. Times are M
 | Sun 13 Dec | 042 | Pink macaron | **ready** `output/2026-12-03/042_macaron_1_vs_10000_cuts_v6_bright.mp4` (37.1 s, re-rendered 4 Dec 23:41 with teal text; loop check passes; qc PASS, v6 checklist PASS, -12.2 LUFS, -1.2 dBTP), cover `_v6_bright_cover_halving.jpg` |
 | Mon 14 Dec | 043 | Game controller | **ready** `output/2026-12-03/043_controller_1_vs_10000_cuts_v6_bright.mp4` (37.1 s, re-rendered 5 Dec 00:55 with teal text; loop check passes; qc PASS, v6 checklist PASS, -13.1 LUFS, -1.3 dBTP), cover `_v6_bright_cover_halving.jpg` |
 | Tue 15 Dec | 044 | Cheeseburger | **ready** `output/2026-12-05/044_cheeseburger_1_vs_10000_cuts_v6_bright.mp4` (37.1 s, rendered 5 Dec 07:45, teal text; loop check passes; qc PASS, v6 checklist PASS, -12.8 LUFS, -1.4 dBTP), cover `_v6_bright_cover_halving.jpg` |
-| Wed 16 Dec | 045 | Lasagna Slice | full render running (the dark one passed 5 Dec 09:20); not ready yet |
+| Wed 16 Dec | 045 | Lasagna Slice | **ready** `output/2026-12-05/045_lasagna_slice_1_vs_10000_cuts_v6_bright.mp4` (37.1 s, rendered 5 Dec 10:51, teal text; loop check passes; qc PASS, v6 checklist PASS, -12.2 LUFS, -1.2 dBTP), cover `_v6_bright_cover_halving.jpg` |
 | Thu 17 Dec | 046 | Christmas Tree Cookie | queued: full render after the fixes; not ready yet |
 | Fri 18 Dec | 047 | Strawberry Cheesecake | queued: full render after the fixes; not ready yet |
 | Sat 19 Dec | 048 | Present Cake | queued: full render after the fixes; not ready yet |
