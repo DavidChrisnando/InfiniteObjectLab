@@ -332,6 +332,10 @@ class PowderRound:
         """Slabs freed by frame f (v4: cross cuts done; v5: released by the burst wave)."""
         if self.slump and not self.follow:
             return 0
+        if self.follow and self.loop and f >= self.loop[0]:
+            # the loop rewinds the cut: a slab is whole again once all its grains are back home
+            tau = self._tau(f)
+            return sum(1 for c in self.cross if c - self.rd["burst"] < tau)
         return sum(1 for c in self.rel if c <= f)
 
     def slump_share(self, f):
@@ -516,7 +520,7 @@ class PowderRound:
         v = np.array([np.searchsorted(d, tau, side="right") / len(d) for _, d in self._col])
         share = np.interp(np.arange(len(self.gx)), js, v) ** 0.7
         k = self.k_at(f)
-        if k < self.C and not (self.loop and f >= self.loop[0]):
+        if k < self.C:
             share = np.where(self.gx >= self.face_x(k), share, 0.0)
         return share[:, None]
 
@@ -1011,8 +1015,6 @@ class PowderRound:
         # the loop: the object comes back whole and uncut (its cut lines go while it is under the heap)
         self.set_cut_lines(self.bar.data.materials[0].node_tree.nodes, rd, rd["start"] if in_loop else f)
         k = self.k_at(f)
-        if self.follow and in_loop:
-            k = 0 if self._tau(f) <= 0.0 else self.C          # the loop: the object comes back whole at the end
         if k != self.bar_k and not self.pour:                 # (the pour rebuilds its own bar below)
             self._rebuild_bar(k)
             self.bar_k = k
