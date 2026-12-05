@@ -30,7 +30,7 @@ Chat Claude posts and schedules everything; Claude Code never posts. Times are M
 | Thu 17 Dec | 046 | Christmas Tree Cookie | ready: `output/2026-12-06/046_tree_cookie_1_vs_10000_cuts_v6_bright.mp4` (37.1 s, -12.3 LUFS, -1.3 dBTP, done 6 Dec 02:54; qc PASS, v6 checklist 0 fails; teal text and teal end card) |
 | Fri 18 Dec | 047 | Strawberry Cheesecake | **ready** `output/2026-12-05/047_strawberry_cheesecake_1_vs_10000_cuts_v6_bright.mp4` (37.1 s, rendered 5 Dec 14:45, teal text; loop check passes; qc PASS, v6 checklist PASS, -12.2 LUFS, -1.2 dBTP), cover `_v6_bright_cover_halving.jpg` |
 | Sat 19 Dec | 048 | Present Cake | **ready** `output/2026-12-05/048_present_cake_1_vs_10000_cuts_v6_bright.mp4` (37.1 s, rendered 5 Dec 17:41, teal text; loop check passes; qc PASS, v6 checklist PASS, -12.6 LUFS, -1.4 dBTP), cover `_v6_bright_cover_halving.jpg` |
-| Sun 20 Dec | 049 | Peppermint Swirl | queued: full render after the fixes; not ready yet |
+| Sun 20 Dec | 049 | Peppermint Swirl | ready: `output/2026-12-06/049_peppermint_swirl_1_vs_10000_cuts_v6_bright.mp4` (37.1 s, -12.3 LUFS, -1.3 dBTP, done 6 Dec 09:08; qc PASS, v6 checklist 0 fails; teal text and teal end card) |
 | Mon 21 Dec | 056 | Star Cookie | queued: full render after the fixes; not ready yet |
 | Tue 22 Dec | 051 | Chocolate Bauble | queued: full render after the fixes; not ready yet |
 | Wed 23 Dec | 052 | Mince Pie | queued: full render after the fixes; not ready yet |
