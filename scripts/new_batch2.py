@@ -63,7 +63,8 @@ def red_velvet():
                   "spot": spots},
         "inside": {"layers": [{"color": RED}], "roughness": 0.75, "z_bands": zband_list(bands), "grain": SOFT_GRAIN},
         **_look([RED, FROST, CRUMB], [0.62, 0.3, 0.08])}
-    r["score_open"] = {"width_x": 2.2, "color": "outer", "_about": "the cut lines keep the red and white bands"}
+    r["score_open"] = {"width_x": 1.3, "color": "outer", "band_cover": 0.3,
+                       "_about": "the cut lines keep the red and white bands; band_cover 0.3 (preview 1, 5 Dec: the 10K band turned the sides muddy grey-brown)"}
     r["particles"] = "crumbs"
     r["flecks"] = {"colors": [RED, FROST], "juice": None, "_about": "sponge crumbs and frosting"}
     r["sound_profile"] = "soft"
@@ -116,24 +117,22 @@ def club_sandwich():
     H = 0.054
     r["object"] = {"shape": "pizza_slice", "size": [0.0664, 0.0898, H], "roundness": 0.1,
                    "_about": "the pizza slice's sector outline as a sandwich triangle, 5.4 cm tall"}
-    TOAST, CRUST, HAM, LET, TOM, CHEESE, EGG = ([0.85, 0.62, 0.3], [0.5, 0.25, 0.07], [0.88, 0.45, 0.45],
-                                                [0.18, 0.55, 0.05], [0.7, 0.05, 0.02], [0.95, 0.65, 0.05],
-                                                [0.95, 0.9, 0.72])
-    out = [(0.011, CRUST, 0.7, "bottom toast"), (0.016, HAM, 0.5, "ham"), (0.0195, LET, 0.4, "lettuce"),
-           (0.0235, TOM, 0.35, "tomato"), (0.034, CRUST, 0.7, "middle toast"), (0.0375, CHEESE, 0.35, "cheese"),
-           (0.042, EGG, 0.45, "egg"), (0.0455, LET, 0.4, "lettuce"), (None, CRUST, 0.65, "top toast")]
-    ins = [(0.0015, CRUST, 0.7, "crust"), (0.011, TOAST, 0.8, "bread"), (0.016, HAM, 0.5, "ham"), (0.0195, LET, 0.45, "lettuce"),
-           (0.0235, TOM, 0.4, "tomato"), (0.034, TOAST, 0.8, "bread"), (0.0375, CHEESE, 0.4, "cheese"), (0.042, EGG, 0.5, "egg"),
-           (0.0455, LET, 0.45, "lettuce"), (0.0525, TOAST, 0.8, "bread"), (None, CRUST, 0.7, "crust")]
+    # preview 2 (5 Dec): stronger fillings and a darker toasted crust (preview 1 read as a beige wedge with faint stripes)
+    TOAST, CRUST, HAM, LET, TOM, CHEESE, EGG = ([0.85, 0.62, 0.3], [0.6, 0.32, 0.08], [0.95, 0.45, 0.5],
+                                                [0.2, 0.68, 0.04], [0.85, 0.05, 0.02], [1.0, 0.62, 0.02],
+                                                [0.97, 0.93, 0.75])
+    out = [(0.009, CRUST, 0.7, "bottom toast"), (0.0155, HAM, 0.5, "ham"), (0.0205, LET, 0.4, "lettuce"),
+           (0.0255, TOM, 0.35, "tomato"), (0.0325, CRUST, 0.7, "middle toast"), (0.0375, CHEESE, 0.35, "cheese"),
+           (0.0425, EGG, 0.45, "egg"), (0.0475, LET, 0.4, "lettuce"), (None, CRUST, 0.65, "top toast")]
+    ins = [(0.0015, CRUST, 0.7, "crust"), (0.009, TOAST, 0.8, "bread"), (0.0155, HAM, 0.5, "ham"), (0.0205, LET, 0.45, "lettuce"),
+           (0.0255, TOM, 0.4, "tomato"), (0.0325, TOAST, 0.8, "bread"), (0.0375, CHEESE, 0.4, "cheese"), (0.0425, EGG, 0.5, "egg"),
+           (0.0475, LET, 0.45, "lettuce"), (0.0525, TOAST, 0.8, "bread"), (None, CRUST, 0.7, "crust")]
     rng = random.Random(59)
     spots = []
     for k in range(6):       # grill stripes on the top toast
-        spots.append({"kind": "box", "at": [round(-0.025 + k * 0.01, 5), 0.0, H], "half": [0.0018, 0.05, 0.0012],
-                      "color": [0.3, 0.13, 0.03], "soft": 0.4, "roughness": 0.7, "_name": "grill stripe"})
-    spots.append({"kind": "ellipsoid", "at": [0.0, 0.004, H + 0.004], "half": [0.0062, 0.0062, 0.0055],
-                  "color": [0.3, 0.45, 0.04], "soft": 0.1, "roughness": 0.2, "_name": "green olive"})
-    spots.append({"kind": "ellipsoid", "at": [0.0, 0.004, H + 0.0082], "half": [0.0024, 0.0024, 0.0016],
-                  "color": [0.75, 0.08, 0.04], "soft": 0.1, "roughness": 0.3, "_name": "olive's red centre"})
+        spots.append({"kind": "box", "at": [round(-0.025 + k * 0.01, 5), 0.0, H], "half": [0.0028, 0.05, 0.0012],
+                      "color": [0.2, 0.08, 0.02], "soft": 0.3, "roughness": 0.7, "_name": "grill stripe"})
+    # preview 2: the olive is gone (a flat green dot on the top read as a mark, not an olive)
     for _ in range(14):      # toasted speckle
         x, y = rng.uniform(-0.02, 0.02), rng.uniform(-0.03, 0.035)
         spots.append({"at": [round(x, 5), round(y, 5), H], "half": [0.0015, 0.0015, 0.001], "color": [0.42, 0.2, 0.05],
@@ -152,7 +151,7 @@ def club_sandwich():
     r["particles"] = "crumbs"
     r["flecks"] = {"colors": [TOAST, LET, TOM], "juice": None, "_about": "toast crumbs and bits of lettuce"}
     r["sound_profile"] = "soft"
-    r["camera"].update({"width_cm": 12.5, "aim_z_cm": 2.6, "elevation_deg": 36})
+    r["camera"].update({"width_cm": 12.5, "aim_z_cm": 2.6, "elevation_deg": 28})   # preview 2: lower, more of the layered side
     tone(r, [0.04, 0.1, 0.06], "deli green")
     return r
 
@@ -163,11 +162,13 @@ def papaya():
                   "#060 papaya half (5 Dec 2026): a long papaya half lying cut side up, bright orange flesh with a "
                   "hollow full of glossy black seeds, green-yellow skin underneath; orange flesh and black seeds in "
                   "every cut.")
-    S = [0.1, 0.064, 0.032]
+    # preview 2 (5 Dec): preview 1 read as a peach-coloured pancake with chocolate chips: deeper coral-orange
+    # flesh, a taller, longer half with green-yellow skin showing on the sides, a darker sunken seed hollow
+    S = [0.1, 0.062, 0.038]   # 10 cm long passed the knife-path check in preview 1
     H = S[2]
-    r["object"] = {"shape": "cake", "size": S, "roundness": 1.0, "roundness_x": 1.0, "roundness_z": 0.3,
-                   "_about": "an oval half 10 x 6.4 cm, 3.2 cm tall, a flat cut face on top, rounded skin below"}
-    SKIN, SKIN2, FLESH, SEED, GEL = [0.25, 0.45, 0.05], [0.85, 0.6, 0.05], [0.95, 0.35, 0.05], [0.02, 0.015, 0.01], [0.9, 0.55, 0.25]
+    r["object"] = {"shape": "cake", "size": S, "roundness": 1.0, "roundness_x": 1.0, "roundness_z": 0.6,
+                   "_about": "an oval half 10 x 6.2 cm, 3.8 cm tall, a flat cut face on top, rounded skin below"}
+    SKIN, SKIN2, FLESH, SEED, GEL = [0.18, 0.42, 0.04], [0.8, 0.62, 0.04], [0.95, 0.22, 0.02], [0.015, 0.01, 0.008], [0.45, 0.12, 0.02]
     rng = random.Random(60)
     spots = [{"kind": "ellipsoid", "at": [0.0, 0.0, H], "half": [0.028, 0.0135, 0.007], "color": GEL, "soft": 0.15,
               "roughness": 0.25, "_name": "seed hollow"}]
@@ -175,10 +176,10 @@ def papaya():
         x, y = rng.uniform(-0.025, 0.025), rng.uniform(-0.012, 0.012)
         if (x / 0.026) ** 2 + (y / 0.0125) ** 2 > 1:
             continue
-        spots.append({"kind": "ellipsoid", "at": [round(x, 5), round(y, 5), H], "half": [0.0021, 0.0021, 0.0026],
+        spots.append({"kind": "ellipsoid", "at": [round(x, 5), round(y, 5), H], "half": [0.0024, 0.0024, 0.0026],
                       "color": SEED, "soft": 0.1, "roughness": 0.12, "_name": "black seed"})
-    bands = [(0.009, SKIN, 0.5, "green skin"), (0.022, SKIN2, 0.45, "ripening yellow skin"), (round(H - 0.0025, 4), FLESH, 0.4, "orange skin blush"),
-             (None, FLESH, 0.35, "cut flesh")]
+    bands = [(0.017, SKIN, 0.5, "green skin"), (0.03, SKIN2, 0.45, "ripening yellow skin"), (round(H - 0.003, 4), [0.9, 0.45, 0.05], 0.4, "orange skin blush"),
+             (None, FLESH, 0.3, "cut flesh")]
     r["material"] = {
         "_about": "papaya: green-to-yellow skin, a glossy bright orange cut face, black seeds in the hollow",
         "outer": {"color": FLESH, "roughness": 0.35, "coat": 0.25, "coat_roughness": 0.2, "specular": 0.45,
@@ -198,7 +199,7 @@ def papaya():
     r["particles"] = "juice"
     r["flecks"] = {"colors": [FLESH, SEED], "juice": [0.95, 0.45, 0.1], "_about": "flesh flecks and orange juice"}
     r["sound_profile"] = "soft"
-    r["camera"].update({"width_cm": 14.0, "aim_z_cm": 1.5, "elevation_deg": 55})   # high enough to see into the hollow
+    r["camera"].update({"width_cm": 14.5, "aim_z_cm": 1.8, "elevation_deg": 45})   # preview 2: lower, the skin shows on the side
     tone(r, [0.03, 0.1, 0.08], "tropical green")
     return r
 
@@ -242,21 +243,21 @@ def candy_bar():
                   "#062 chocolate caramel bar (5 Dec 2026, generic, no brand look): a thick milk chocolate bar with "
                   "a wavy drizzle on top; its sides show the layers, a nougat base, golden caramel full of peanuts "
                   "and a chocolate coat; the layers in every cut.")
-    S = [0.1, 0.034, 0.03]
+    S = [0.09, 0.036, 0.03]   # preview 1 (5 Dec): 10 cm stopped the run (the knife handle passes over anything longer than about 9.4 cm)
     H = S[2]
     r["object"] = {"shape": "rounded_box", "size": S, "roundness": 0.12,
-                   "_about": "a 10 x 3.4 cm bar, 3 cm tall, softly rounded edges"}
+                   "_about": "a 9 x 3.6 cm bar, 3 cm tall, softly rounded edges"}
     CHOC, NOUGAT, CARAMEL, PEANUT, DRIZZLE = [0.2, 0.08, 0.03], [0.85, 0.68, 0.45], [0.75, 0.38, 0.05], [0.68, 0.45, 0.2], [0.08, 0.03, 0.012]
     bands = [(0.003, CHOC, 0.35, "chocolate base"), (0.016, NOUGAT, 0.6, "nougat"), (0.025, CARAMEL, 0.25, "caramel and peanuts"),
              (None, CHOC, 0.3, "chocolate top")]
     rng = random.Random(62)
     spots = []
     for k in range(9):          # the wavy drizzle: a zig-zag of dark lines over the top
-        x = -0.044 + k * 0.011
+        x = -0.04 + k * 0.01
         spots.append({"kind": "ellipsoid", "at": [round(x, 5), 0.0, H], "half": [0.0016, 0.019, 0.0012],
                       "color": DRIZZLE, "soft": 0.2, "wobble": 0.3, "roughness": 0.2, "_name": "drizzle line"})
     for _ in range(26):         # peanuts in the caramel band, showing on the sides
-        x, side = rng.uniform(-0.046, 0.046), rng.choice([-1, 1])
+        x, side = rng.uniform(-0.041, 0.041), rng.choice([-1, 1])
         spots.append({"kind": "ellipsoid", "at": [round(x, 5), round(side * S[1] / 2, 5), round(rng.uniform(0.0175, 0.0235), 5)],
                       "half": [0.0028, 0.002, 0.0022], "color": PEANUT, "soft": 0.2, "roughness": 0.5, "_name": "peanut"})
     r["material"] = {
@@ -267,7 +268,7 @@ def candy_bar():
                             "pits": 0.04, "pit_depth": 0.2, "sparkle": 0.0},
                   "spot": spots},
         "inside": {"layers": [{"color": NOUGAT}], "roughness": 0.55, "z_bands": zband_list(bands),
-                   "strands": {"color": PEANUT, "core_half": [0.048, 0.016, 0.0045], "core_centre": [0, 0, 0.0205],
+                   "strands": {"color": PEANUT, "core_half": [0.043, 0.017, 0.0045], "core_centre": [0, 0, 0.0205],
                                "len_mm": 3.0, "w_mm": 2.2, "share": 0.3, "roughness": 0.5},
                    "grain": SOFT_GRAIN},
         **_look([NOUGAT, CARAMEL, CHOC, PEANUT], [0.36, 0.26, 0.28, 0.1])}
@@ -289,7 +290,9 @@ def honeycomb():
     H = S[2]
     r["object"] = {"shape": "rounded_box", "size": S, "roundness": 0.1,
                    "_about": "an 8 x 5.5 cm block of comb, 3.5 cm tall"}
-    WAX, HONEY, DEEP = [0.95, 0.72, 0.25], [0.8, 0.42, 0.02], [0.5, 0.2, 0.01]
+    # preview 2 (5 Dec): preview 1 read as a checkered box with pale cut faces. Bigger round amber cells
+    # with thin wax walls (a staggered grid of cells), deeper amber all through
+    WAX, HONEY, DEEP = [0.95, 0.72, 0.25], [0.62, 0.26, 0.01], [0.42, 0.14, 0.005]
     spots = []
     rng = random.Random(63)
     for k in range(9):           # honey drips over the front edge
@@ -299,16 +302,16 @@ def honeycomb():
                       "roughness": 0.05, "_name": "honey drip"})
     r["material"] = {
         "_about": "honeycomb: a grid of glossy amber cells in pale golden wax, honey drips on the front",
-        "outer": {"color": HONEY, "roughness": 0.1, "coat": 0.8, "coat_roughness": 0.05, "specular": 0.6,
+        "outer": {"color": WAX, "roughness": 0.1, "coat": 0.8, "coat_roughness": 0.05, "specular": 0.6,
                   "subsurface": 0.3,
-                  "diamonds": {"pitch_mm": 5.5, "line": 0.2, "eye": 0.5, "groove": WAX, "eye_color": DEEP,
+                  "diamonds": {"pitch_mm": 8.0, "line": 0.06, "eye": 0.62, "groove": [0.98, 0.8, 0.35], "eye_color": DEEP,
                                "centre": [0.0, -1.0], "radius": 1.0, "until_x": 1.0},
                   "grain": {"scale_mm": 0.8, "coarse_mm": 4.0, "color_var": 0.04, "coarse_var": 0.06, "bump": 0.1,
                             "pits": 0.0, "pit_depth": 0.0, "sparkle": 0.0},
                   "spot": spots},
         "inside": {"layers": [{"color": HONEY}], "roughness": 0.15, "specular": 0.55, "subsurface": 0.3,
                    "strands": {"color": WAX, "core_half": [0.04, 0.027, 0.017], "core_centre": [0, 0, 0.0175],
-                               "len_mm": 4.0, "w_mm": 0.8, "share": 0.35, "roughness": 0.5}},
+                               "len_mm": 4.0, "w_mm": 0.7, "share": 0.18, "roughness": 0.5}},
         **_look([HONEY, WAX, DEEP], [0.5, 0.35, 0.15])}
     r["material"]["powder_look"]["sheen"] = 0.3
     r["score_open"] = {"width_x": 2.2, "color": "outer", "_about": "the cut lines keep the amber and wax"}

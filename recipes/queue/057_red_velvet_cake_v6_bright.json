@@ -1060,9 +1060,10 @@
     "end_card": true,
     "_about_end_card": "5 Dec 2026 (chat Claude growth plan, point 4): 1.0 s 'Follow for tomorrow's object' card before the loop point (finish.END_CARD).",
     "score_open": {
-        "width_x": 2.2,
+        "width_x": 1.3,
         "color": "outer",
-        "_about": "the cut lines keep the red and white bands"
+        "band_cover": 0.3,
+        "_about": "the cut lines keep the red and white bands; band_cover 0.3 (preview 1, 5 Dec: the 10K band turned the sides muddy grey-brown)"
     },
     "overlay_light_bg": true,
     "_about_bright": "TikTok bright version: made from 057_red_velvet_cake_v6.json by scripts/new_batch.py, removed: lighting, board. Same animation, timing and audio."
