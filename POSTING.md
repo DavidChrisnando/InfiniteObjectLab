@@ -81,7 +81,7 @@ Unused re-cuts, in fallback order:
 | Fri 18 Dec | **v6 (all three platforms): #047 Strawberry Cheesecake v6** `output/2026-12-05/047_strawberry_cheesecake_1_vs_10000_cuts_v6.mp4` (37.1 s, -12.2 LUFS, -1.2 dBTP, done 5 Dec 12:16; strawberry red and cream heap, ≈13.7 BILLION, qc PASS, v6 checklist PASS); cover `047_strawberry_cheesecake_1_vs_10000_cuts_v6_cover_halving.jpg` (the halving). | none |
 | Sat 19 Dec | **v6 (all three platforms): #048 Present Cake v6** `output/2026-12-05/048_present_cake_1_vs_10000_cuts_v6.mp4` (37.1 s, -12.6 LUFS, -1.4 dBTP, done 5 Dec 16:14; red wrapping outside, rainbow layers inside, rainbow heap ≈35.8 BILLION, qc PASS, v6 checklist PASS); cover `048_present_cake_1_vs_10000_cuts_v6_cover_halving.jpg` (the halving). | none |
 | Sun 20 Dec | **v6 (all three platforms): #049 Peppermint Swirl v6** `output/2026-12-06/049_peppermint_swirl_1_vs_10000_cuts_v6.mp4` (37.1 s, -12.3 LUFS, -1.3 dBTP, done 6 Dec 07:49; red and white heap, ≈13.7 BILLION; end card, qc PASS, v6 checklist PASS); cover `049_peppermint_swirl_1_vs_10000_cuts_v6_cover_halving.jpg` (the halving). | none |
-| Mon 21 Dec | **#056 Star Cookie v6**: preview passed 4 Dec; full render queued (dark and bright). Not ready yet. | none |
+| Mon 21 Dec | **v6 (all three platforms): #056 Star Cookie v6** `output/2026-12-06/056_star_cookie_1_vs_10000_cuts_v6.mp4` (37.1 s, -12.1 LUFS, -1.2 dBTP, done 6 Dec 10:34; golden sugar-cookie heap, ≈7.0 BILLION; end card, qc PASS, v6 checklist PASS); cover `056_star_cookie_1_vs_10000_cuts_v6_cover_halving.jpg` (the halving). | none |
 | Tue 22 Dec | **#051 Chocolate Bauble v6**: preview passed 4 Dec; full render queued (dark and bright). Not ready yet. | none |
 | Wed 23 Dec | **#052 Mince Pie v6**: preview passed 4 Dec; full render queued (dark and bright). Not ready yet. | none |
 | Thu 24 Dec | **v6 (all three platforms): #053 Christmas Stocking Cookie v6** `output/2026-12-06/053_stocking_cookie_1_vs_10000_cuts_v6.mp4` (37.1 s, -12.3 LUFS, -1.4 dBTP, done 6 Dec 04:15; red icing and gingerbread heap, ≈9.4 BILLION; end card, qc PASS, v6 checklist PASS); cover `053_stocking_cookie_1_vs_10000_cuts_v6_cover_halving.jpg` (the halving). | none |
@@ -1687,4 +1687,23 @@ Made from the finished mp4s with `scripts/make_short.py` (no re-render), for cha
 
 ```
 1 peppermint swirl vs 10,000 cuts 🍬🔪 wait for the end. What should we cut next? 👇 #satisfying #oddlysatisfying #asmr #peppermint #satisfyingvideos
+```
+
+## #056 Star Cookie v6 (posts Mon 21 Dec)
+
+- Video: `output/2026-12-06/056_star_cookie_1_vs_10000_cuts_v6.mp4` (37.1 s, -12.1 LUFS, -1.2 dBTP, done 6 Dec 10:34; golden sugar-cookie heap, ≈7.0 BILLION; end card). qc PASS; v6 checklist PASS.
+- **Cover: the halving** (frame 24): `output/2026-12-06/056_star_cookie_1_vs_10000_cuts_v6_cover_halving.jpg` (the star cookie split in two, golden cookie with white piped dots and silver dragées). Frame-0 cover: `056_star_cookie_1_vs_10000_cuts_v6_cover.jpg`.
+- Stills (all rounds, for chat Claude): `output/previews/056_star_cookie_v6/v6stills/`. Contact sheet of the finished video: `output/previews/056_star_cookie_v6/final/contact_sheet.jpg`.
+- Scheduled: Mon 21 Dec, all three platforms. Not posted.
+
+**Title (TikTok, Instagram, YouTube)**
+
+```
+1 Cut vs 10,000 Cuts: Star Cookie ⭐
+```
+
+**Caption (TikTok and Instagram)**
+
+```
+1 star cookie vs 10,000 cuts ⭐🔪 wait for the end. What should we cut next? 👇 #satisfying #oddlysatisfying #asmr #christmascookies #satisfyingvideos
 ```
