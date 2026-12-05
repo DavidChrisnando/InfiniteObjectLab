@@ -28,7 +28,7 @@ Chat Claude posts and schedules everything; Claude Code never posts. Times are M
 | Tue 15 Dec | 044 | Cheeseburger | **ready** `output/2026-12-05/044_cheeseburger_1_vs_10000_cuts_v6_bright.mp4` (37.1 s, rendered 5 Dec 07:45, teal text; loop check passes; qc PASS, v6 checklist PASS, -12.8 LUFS, -1.4 dBTP), cover `_v6_bright_cover_halving.jpg` |
 | Wed 16 Dec | 045 | Lasagna Slice | **ready** `output/2026-12-05/045_lasagna_slice_1_vs_10000_cuts_v6_bright.mp4` (37.1 s, rendered 5 Dec 10:51, teal text; loop check passes; qc PASS, v6 checklist PASS, -12.2 LUFS, -1.2 dBTP), cover `_v6_bright_cover_halving.jpg` |
 | Thu 17 Dec | 046 | Christmas Tree Cookie | queued: full render after the fixes; not ready yet |
-| Fri 18 Dec | 047 | Strawberry Cheesecake | queued: full render after the fixes; not ready yet |
+| Fri 18 Dec | 047 | Strawberry Cheesecake | full render queued, waiting for AC power (the dark one passed 5 Dec 12:16); not ready yet |
 | Sat 19 Dec | 048 | Present Cake | queued: full render after the fixes; not ready yet |
 | Sun 20 Dec | 049 | Peppermint Swirl | queued: full render after the fixes; not ready yet |
 | Mon 21 Dec | 056 | Star Cookie | queued: full render after the fixes; not ready yet |
@@ -71,7 +71,7 @@ Unused re-cuts, in fallback order:
 | Tue 15 Dec | **v6 (all three platforms): #044 Cheeseburger v6** `output/2026-12-05/044_cheeseburger_1_vs_10000_cuts_v6.mp4` (37.1 s, -12.8 LUFS, -1.4 dBTP, done 5 Dec 06:16; bun, patty, cheese, tomato and lettuce heap, ≈22.0 BILLION, qc PASS, v6 checklist PASS); cover `044_cheeseburger_1_vs_10000_cuts_v6_cover_halving.jpg` (the halving). | none |
 | Wed 16 Dec | **v6 (all three platforms): #045 Lasagna Slice v6** `output/2026-12-05/045_lasagna_slice_1_vs_10000_cuts_v6.mp4` (37.1 s, -12.2 LUFS, -1.2 dBTP, done 5 Dec 09:20; pasta, sauce and cheese heap, ≈31.7 BILLION, qc PASS, v6 checklist PASS); cover `045_lasagna_slice_1_vs_10000_cuts_v6_cover_halving.jpg` (the halving). | none |
 | Thu 17 Dec | **#046 Christmas Tree Cookie v6**: preview passed 4 Dec; full render queued (dark and bright). Not ready yet. | none |
-| Fri 18 Dec | **#047 Strawberry Cheesecake v6**: preview passed 4 Dec; full render queued (dark and bright). Not ready yet. | none |
+| Fri 18 Dec | **v6 (all three platforms): #047 Strawberry Cheesecake v6** `output/2026-12-05/047_strawberry_cheesecake_1_vs_10000_cuts_v6.mp4` (37.1 s, -12.2 LUFS, -1.2 dBTP, done 5 Dec 12:16; strawberry red and cream heap, ≈13.7 BILLION, qc PASS, v6 checklist PASS); cover `047_strawberry_cheesecake_1_vs_10000_cuts_v6_cover_halving.jpg` (the halving). | none |
 | Sat 19 Dec | **#048 Present Cake v6**: preview passed 4 Dec; full render queued (dark and bright). Not ready yet. | none |
 | Sun 20 Dec | **#049 Peppermint Swirl v6**: preview passed 4 Dec; full render queued (dark and bright). Not ready yet. | none |
 | Mon 21 Dec | **#056 Star Cookie v6**: preview passed 4 Dec; full render queued (dark and bright). Not ready yet. | none |
@@ -1559,4 +1559,23 @@ Made from the finished mp4s with `scripts/make_short.py` (no re-render), for cha
 
 ```
 1 lasagna slice vs 10,000 cuts 🍝🔪 wait for the end. What should we cut next? 👇 #satisfying #oddlysatisfying #asmr #lasagna #satisfyingvideos
+```
+
+## #047 Strawberry Cheesecake v6 (posts Fri 18 Dec)
+
+- Video: `output/2026-12-05/047_strawberry_cheesecake_1_vs_10000_cuts_v6.mp4` (37.1 s, -12.2 LUFS, -1.2 dBTP, done 5 Dec 12:16; strawberry red and cream heap, ≈13.7 BILLION). qc PASS; v6 checklist PASS.
+- **Cover: the halving** (frame 24): `output/2026-12-05/047_strawberry_cheesecake_1_vs_10000_cuts_v6_cover_halving.jpg` (the slice in two halves, red strawberry top over the cream filling and biscuit base). Frame-0 cover: `047_strawberry_cheesecake_1_vs_10000_cuts_v6_cover.jpg`.
+- Stills (all rounds, for chat Claude): `output/previews/047_strawberry_cheesecake_v6/v6stills/`. Contact sheet of the finished video: `output/previews/047_strawberry_cheesecake_v6/final/contact_sheet.jpg`.
+- Scheduled: Fri 18 Dec, all three platforms. Not posted.
+
+**Title (TikTok, Instagram, YouTube)**
+
+```
+1 Cut vs 10,000 Cuts: Strawberry Cheesecake 🍓
+```
+
+**Caption (TikTok and Instagram)**
+
+```
+1 strawberry cheesecake vs 10,000 cuts 🍓🔪 wait for the end. What should we cut next? 👇 #satisfying #oddlysatisfying #asmr #cheesecake #satisfyingvideos
 ```
