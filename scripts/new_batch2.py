@@ -5,7 +5,7 @@ batch (scripts/new_batch.py, whose helpers this uses), dark and bright, end card
 
     python3 scripts/new_batch2.py 057 058 ...
 
-Backups if a preview fails twice: croissant, then burrito (not built yet).
+Backups if a preview fails twice: croissant (built 6 Dec as 063c, replacing the honeycomb), then burrito (not built yet).
 """
 import json
 import math
@@ -323,10 +323,45 @@ def honeycomb():
     return r
 
 
+# ------------------------------------------------------------------ 063 croissant (backup 1, 6 Dec 2026)
+def croissant():
+    r = base_from("050_swiss_roll_v6", 63, "1 Cut vs 10,000 Cuts: Croissant",
+                  "#063 croissant (6 Dec 2026, backup 1 after the honeycomb failed two previews): a plump golden "
+                  "croissant lying along x, glossy egg-washed crust with deep curved ridges, tapering to both "
+                  "tips; inside, a spiral of pale buttery layers with golden lines, in every cut.")
+    S = [0.09, 0.05, 0.04]
+    H = S[2]
+    r["object"] = {"shape": "cucumber", "size": S, "roundness": 1.0, "roundness_x": 0.9, "bow_mm": 6.0,
+                   "ridge_mm": 3.0, "ridges": 7,
+                   "_about": "cylinder family: a 9 cm body tapering to both tips, seven deep ridges (inward only, a slight "
+                             "twist), a gentle 6 mm bow away from the camera (the knife's model can't follow a croissant's "
+                             "full crescent, so it reads as a straight croissant)"}
+    CRUST, DARK, CRUMB, LINE = [0.62, 0.29, 0.05], [0.36, 0.14, 0.02], [0.96, 0.82, 0.5], [0.78, 0.48, 0.12]
+    spiral = {"pitch_mm": 5.0, "share": 0.26, "cream": LINE, "sponge": CRUMB, "centre": [0.0, H / 2]}
+    r["material"] = {
+        "_about": "croissant: glossy golden-brown egg-washed crust, darker in the ridges; pale buttery crumb rolled in a spiral",
+        "outer": {"color": CRUST, "roughness": 0.4, "coat": 0.4, "coat_roughness": 0.25, "specular": 0.45,
+                  "grain": {"scale_mm": 0.6, "coarse_mm": 4.0, "color_var": 0.07, "coarse_var": 0.12, "bump": 0.3,
+                            "pits": 0.1, "pit_depth": 0.3, "pit_color": DARK, "sparkle": 0.0},
+                  "mottle": {"scale_mm": 6.0, "amount": 0.25, "detail": 3}},
+        "inside": {"layers": [{"color": CRUMB}], "roughness": 0.75, "spiral": spiral,
+                   "grain": {"scale_mm": 0.35, "coarse_mm": 1.2, "color_var": 0.08, "coarse_var": 0.06, "bump": 0.4,
+                             "pits": 0.2, "pit_depth": 0.45}},
+        **_look([CRUMB, CRUST, LINE], [0.55, 0.3, 0.15])}
+    r["score_open"] = {"width_x": 2.2, "color": "outer", "_about": "the cut lines keep the golden crust"}
+    r["particles"] = "crumbs"
+    r["flecks"] = {"colors": [CRUST, CRUMB], "juice": None, "_about": "flaky pastry crumbs"}
+    r["sound_profile"] = "soft"
+    r["camera"].update({"width_cm": 14.0, "aim_z_cm": 2.0, "elevation_deg": 38})
+    tone(r, [0.05, 0.06, 0.12], "slate blue")
+    return r
+
+
 BUILD = {"057": ("057_red_velvet_cake", red_velvet), "058": ("058_neapolitan_ice_cream", neapolitan),
          "059": ("059_club_sandwich", club_sandwich), "060": ("060_papaya", papaya),
          "061": ("061_rainbow_jelly", rainbow_jelly), "062": ("062_caramel_bar", candy_bar),
-         "063": ("063_honeycomb", honeycomb)}
+         "063": ("063_honeycomb", honeycomb),
+         "063c": ("063_croissant", croissant)}
 
 if __name__ == "__main__":
     for num in sys.argv[1:]:

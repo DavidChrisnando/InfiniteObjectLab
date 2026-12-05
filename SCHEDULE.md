@@ -101,7 +101,7 @@ Snow globe: left out for now. Glass with a little scene inside doesn't cut or re
 | 060 | Papaya half | Wed 30 Dec |
 | 061 | Rainbow jelly | Thu 31 Dec |
 | 062 | Chocolate caramel bar (generic, no brand look) | Fri 1 Jan |
-| 063 | Honeycomb chunk | Sat 2 Jan |
+| 063 | ~~Honeycomb chunk~~ **Croissant** (backup 1, 6 Dec: the honeycomb failed two previews, ERRORS.md) | Sat 2 Jan |
 
 Backups if a preview fails twice: the croissant, then the burrito.
 

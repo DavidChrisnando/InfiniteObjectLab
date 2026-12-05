@@ -183,3 +183,9 @@ Problems we hit and how we fixed them. Newest at the bottom.
 - **Preview 2** (turned 18°, pulling back to 20 cm): the knife stayed in shot, but frame 0 failed LOOK check 3e. From outside it's a plain beige log that could be a cork or a sponge. The spiral shows only once it's cut, and at 18° the end faces away from the camera. Stills: `output/previews/050_swiss_roll_v6{,_bright}/preview2/`.
 - **Decision:** two rounds used, so it isn't rendered. Mon 21 Dec gets **#056 star cookie** instead: the cookie-cutter family, which is reliable and our best for watch time. The snow globe, the listed first swap, was passed over because glass doesn't render reliably here.
 - **For a later fix:** the spiral end has to face the camera, but the knife's path needs the roll lying across the frame. A short, fat roll standing on its end (spiral on top, cut like the peppermint) would show the spiral on frame 0. The skin also needs to be a darker baked brown.
+
+## 6 Dec 2026, 00:30: #063 honeycomb fails the frame-0 rule (two preview rounds, swapped out)
+- **Preview 1** (a diamond grid of cells): it read as a checkered orange box with pale cut faces.
+- **Preview 2** (8 mm cells with thin wax walls, deep amber eyes, darker honey inside): it still read as an orange checkered box. The halves were plain amber with no cells, because the inside has no cell pattern. Stills: `output/previews/063_honeycomb_v6{,_bright}/p1/` and `output/previews/063_honeycomb_v6/p2/`.
+- **Decision:** two rounds used, so it isn't rendered. Sat 2 Jan gets **#063 croissant** (chat Claude's backup 1), built 6 Dec in scripts/new_batch2.py.
+- **For a later fix:** honeycomb needs real hexagon cells, both on top and right through the inside (a hexagon pattern in materials.py, not the diamonds), and probably a glossy see-through amber.
