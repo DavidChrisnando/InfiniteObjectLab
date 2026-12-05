@@ -70,6 +70,26 @@ For all of them: frame 0 instantly recognisable, checklist PASS, previews self-c
 
 Snow globe: left out for now. Glass with a little scene inside doesn't cut or render reliably in Eevee at our settings; it's the first swap if one of these fails its 2 preview rounds.
 
+
+**Added 5 Dec 2026 (chat Claude, David approved): candidates for the batch from 27 Dec, for chat Claude to pick from.** These are objects people know instantly, with a striking inside (like the pomegranate, geode, jawbreaker and layered desserts). The frame-0 rule stays strict. None of them has been made before. All are generic, with no brands. Nothing is queued until chat Claude picks.
+
+| # | Candidate | Signature at frame 0 | Inside (the reveal) | Risk / note |
+| --- | --- | --- | --- | --- |
+| 1 | Red velvet cake slice | deep red sponge layers and white cream-cheese frosting on the front face | red and white bands all through | low: like the layer cakes that did well |
+| 2 | Neapolitan ice cream block | pink, white and brown bands on the front | the three bands all through; the heap in three colours | low; no melting, it cuts like cake |
+| 3 | Tiramisu slice | cocoa-dusted top over cream and coffee-soaked layers on the front face | cream and coffee sponge layers | medium: the cocoa top is brown, so the layers must face the camera |
+| 4 | Cupcake | swirl of pink frosting with sprinkles, in a striped paper case | sponge with a jam or cream centre | low |
+| 5 | Croissant | golden crescent with flaky ridges | spiral layers of pastry | medium: the inside is pale, so the flakes have to read |
+| 6 | Club sandwich (triangle) | toast triangle stood up, lettuce, tomato, ham, cheese and egg layers facing the camera | the same layers in every cut | low: same build as the cheeseburger |
+| 7 | Burrito (cut in half) | foil-wrapped wrap, open end showing the filling | rice, beans, meat, salsa and greens in rings | medium: a mixed inside, so the heap colours need care |
+| 8 | Papaya (half) | orange flesh and a hollow of black seeds, green-yellow skin | orange flesh with black seeds | low: like the dragon fruit and pomegranate |
+| 9 | Baseball | white leather with red stitching | cork centre, black rubber layers, wound yarn | low: same build as the golf ball (use `"outer"` score lines) |
+| 10 | Colour puzzle cube (generic, no logo) | six bright colours in a 3×3 grid | the plastic core and centre mechanism | medium: a mechanical inside, like the controller; no brand look |
+| 11 | Smartphone (generic, no logo) | dark glass screen with a bright wallpaper, coloured back | battery, circuit board, camera module | medium: same family as the TV and controller |
+| 12 | Honeycomb chunk | golden hexagon cells dripping honey | wax cells all through, golden heap | medium: the drip has to read without fluid physics |
+| 13 | Chocolate caramel candy bar (generic, no brand) | chocolate bar with one end bitten, so the layers show | nougat, caramel and peanut layers | low: like the Dubai bar |
+| 14 | Rainbow jelly | wobbly dome with clear rainbow layers you can see from outside | rainbow layers all through | medium: see-through, like the gummy bear, which worked |
+
 Render order: the fixes and bright text re-renders of the 4 to 14 Dec videos first (posting order), then these in posting order, a dark and a bright version each, a preview and a self-check before each full render.
 
 Rules for the queue:

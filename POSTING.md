@@ -35,7 +35,7 @@ Chat Claude posts and schedules everything; Claude Code never posts. Times are M
 | Tue 22 Dec | 051 | Chocolate Bauble | queued: full render after the fixes; not ready yet |
 | Wed 23 Dec | 052 | Mince Pie | queued: full render after the fixes; not ready yet |
 | Thu 24 Dec | 053 | Stocking Cookie | queued: full render after the fixes; not ready yet |
-| Fri 25 Dec | 054 | Christmas Pudding | queued: full render after the fixes; not ready yet |
+| Fri 25 Dec | 054 | Christmas Pudding | full render running with the new end card (the dark one passed 5 Dec 19:13, without the card); not ready yet |
 | Sat 26 Dec | 055 | Pineapple | queued: full render after the fixes; not ready yet |
 <!-- BRIGHT TABLE END -->
 
@@ -78,7 +78,7 @@ Unused re-cuts, in fallback order:
 | Tue 22 Dec | **#051 Chocolate Bauble v6**: preview passed 4 Dec; full render queued (dark and bright). Not ready yet. | none |
 | Wed 23 Dec | **#052 Mince Pie v6**: preview passed 4 Dec; full render queued (dark and bright). Not ready yet. | none |
 | Thu 24 Dec | **#053 Stocking Cookie v6**: preview passed 4 Dec; full render queued (dark and bright). Not ready yet. | none |
-| Fri 25 Dec | **#054 Christmas Pudding v6**: preview passed 4 Dec; full render queued (dark and bright). Not ready yet. | none |
+| Fri 25 Dec | **v6 (all three platforms): #054 Christmas Pudding v6** `output/2026-12-05/054_christmas_pudding_1_vs_10000_cuts_v6.mp4` (37.1 s, -12.4 LUFS, -1.3 dBTP, done 5 Dec 19:13; dark fruit pudding and white icing heap, ≈19.7 BILLION, qc PASS, v6 checklist PASS); cover `054_christmas_pudding_1_vs_10000_cuts_v6_cover_halving.jpg` (the halving). | none |
 | Sat 26 Dec | **#055 Pineapple v6**: preview passed 4 Dec; full render queued (dark and bright). Not ready yet. | none |
 
 The old one-a-day schedule of 28 Nov (re-cuts first, with open v5 slots) is replaced by this calendar. A copy of the old file is in `output/POSTING_backup_2026-11-28.md`.
@@ -1597,4 +1597,23 @@ Made from the finished mp4s with `scripts/make_short.py` (no re-render), for cha
 
 ```
 1 present cake vs 10,000 cuts 🎁🔪 wait for the end. What should we cut next? 👇 #satisfying #oddlysatisfying #asmr #christmascake #satisfyingvideos
+```
+
+## #054 Christmas Pudding v6 (posts Fri 25 Dec)
+
+- Video: `output/2026-12-05/054_christmas_pudding_1_vs_10000_cuts_v6.mp4` (37.1 s, -12.4 LUFS, -1.3 dBTP, done 5 Dec 19:13; dark fruit pudding and white icing heap, ≈19.7 BILLION). qc PASS; v6 checklist PASS.
+- **Cover: the halving** (frame 24): `output/2026-12-05/054_christmas_pudding_1_vs_10000_cuts_v6_cover_halving.jpg` (the pudding in two halves, white icing and holly on top, fruit-flecked inside). Frame-0 cover: `054_christmas_pudding_1_vs_10000_cuts_v6_cover.jpg`.
+- Stills (all rounds, for chat Claude): `output/previews/054_christmas_pudding_v6/v6stills/`. Contact sheet of the finished video: `output/previews/054_christmas_pudding_v6/final/contact_sheet.jpg`.
+- Scheduled: Fri 25 Dec, all three platforms. Not posted.
+
+**Title (TikTok, Instagram, YouTube)**
+
+```
+1 Cut vs 10,000 Cuts: Christmas Pudding 🎄
+```
+
+**Caption (TikTok and Instagram)**
+
+```
+1 christmas pudding vs 10,000 cuts 🎄🔪 wait for the end. What should we cut next? 👇 #satisfying #oddlysatisfying #asmr #christmaspudding #satisfyingvideos
 ```

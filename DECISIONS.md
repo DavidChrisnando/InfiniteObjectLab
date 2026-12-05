@@ -322,3 +322,13 @@ New grain options: randomness, seed_from, seed_sharp, seed_raise. The full rende
 - **YouTube posting times, from Sat 5 Dec:** the main video goes up at 12pm and the re-cut at 9am. Instagram stays at 9am and TikTok at 4pm. Why: the 12pm layer cake re-cut had 2.4K views in 8 h and was still climbing (438 in the last hour), while the 9am rainbow cake had 1.4K. Our previous best, the strawberry, went up at 11:20am.
 - **Shorter cutting is on hold:** the 3 Dec idea of cutting faster or shorter is not used for now. The rainbow cake v6 holds 49% of viewers to the end of its 37 s, so v6 stays as it is.
 - **Bright golf ball (TikTok, Mon 7 Dec):** score lines keep the skin colour (`"color": "outer"`), like the pomegranate and candy cane. In the 10K round the blue inside layer turned the white top blue. It's re-rendered before the new objects.
+
+## 5 Dec 2026 (chat Claude, David approved): growth plan toward YPP
+
+YouTube Partner Program target: from 1 Feb 2027, new channels need 20M Shorts views in 90 days plus 1,000 subscribers.
+
+- **Main YouTube post stays the dark v6 at 12pm. Bright versions stay TikTok only.** Why: both 12pm posts broke out. The pomegranate v6 (our first v6 breakout, 58% stayed) and the layer cake re-cut both passed 4K views on day one. The 9am posts stall at 1.2K to 1.9K (the banana re-cut reached about 1.5K with 64% stayed).
+- **New decision rule (STRATEGY.md part 4):** a Short is judged by its views in the first 6 hours and its average % viewed. Stayed-to-watch is tracked, not the gate.
+- **Objects:** the frame-0 rule stays strict. From the 27 Dec batch on, favour objects people know instantly that have a striking inside (like the pomegranate, geode, jawbreaker, and layered cakes and desserts). There are 14 candidates in SCHEDULE.md for chat Claude to pick from.
+- **End card for subscribers:** new v6 renders from #044 that weren't final on 5 Dec get a 1.0 s "Follow for tomorrow's object" card just before the loop point (recipe `"end_card": true`, `finish.END_CARD`). It uses the tracker font, sits in the empty band under the @ tag, fades in and out, has no sound, and is gone by the last frame, so the loop seam is unchanged. Finished videos are not re-rendered. Chat Claude judges it on subscribers per 1,000 views and average % viewed, against the last v6 videos without it (#044, #045, #047, #048 and #054 dark).
+- **Render order is unchanged.**

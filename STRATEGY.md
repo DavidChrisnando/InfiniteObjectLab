@@ -5,7 +5,7 @@ Your brief of 27–28 Nov 2026. Template v4 (six rounds, 10 to 1,000 cuts) keeps
 ## Why
 
 - Our Shorts stall at about 1k views.
-- Stayed-to-watch is 63–67%; the target is 70%+.
+- Stayed-to-watch is 63–67%; the target was 70%+ (from 5 Dec 2026 it is tracked, not the gate: see Part 4, point 3).
 - Viewers watch about 20 s of 69 s (about 30%). Retention halves in the first 15 s, during the slow early rounds.
 - The top channels run the same ~72 s length (Cut Count lime 13M, InfiniteSlice chicken 9.1M), so length isn't the problem. Pacing, payoff timing and the missing twist are.
 - Past about 100–150 cuts, the cubes are smaller than a pixel on a phone, so the higher rounds all look like the same dust. **Every round must look visibly different.**
@@ -114,7 +114,9 @@ Each video has at least one element of its own (board surface, knife style or ba
    - v5_cubes title: "1 Cut vs 100 Cuts: <Object> <emoji>"
    - Hashtags: #satisfying #oddlysatisfying #asmr
    - Captions end with "What should we cut next? 👇"
-3. **Decision rule:** a variant becomes the default when it reaches 70%+ stayed-to-watch **and** 60%+ average viewed on 2 of its 3 videos.
+3. **Decision rule (changed 5 Dec 2026, chat Claude, David approved):** judge a Short by its **views in the first 6 hours** and its **average % viewed**. Stayed-to-watch is still tracked in ANALYTICS.md, but it is no longer the gate.
+   - Why: the pomegranate v6 (58% stayed) and the layer cake re-cut both passed 4K views on day one, while the banana re-cut stalled at about 1.5K with 64% stayed. A higher stayed-to-watch didn't predict the breakout.
+   - *(Replaced: "a variant becomes the default when it reaches 70%+ stayed-to-watch and 60%+ average viewed on 2 of its 3 videos.")*
 
 ## Ideas backlog (not scheduled; don't render without a go-ahead)
 

@@ -297,6 +297,47 @@ def _v5_overlay(strips, shown, length, k, overlay):
         t.shadow_color = (0, 0, 0, TAG["shadow_alpha"])
 
 
+# End card (5 Dec 2026, chat Claude, growth plan point 4): "Follow for tomorrow's object" for the last
+# second before the loop point, in the tracker font, in the empty band between the @ tag and the
+# object. Fades in and out, no sound, fully gone on the last frame so the loop seam stays clean.
+# Recipe "end_card": true (new v6 renders from #044 that weren't final on 5 Dec).
+END_CARD = {
+    "text": "Follow for tomorrow's object",
+    "y": 528,                  # centre, px from the top (tag ends about 475, objects start about 560+)
+    "size": 44,
+    "frames": 30,              # 1.0 s at 30 fps, ending on the last frame
+    "fade": 8,                 # frames of fade in, and of fade out
+}
+
+
+def _end_card_alpha(i, n=None, fade=None):
+    """Opacity on card frame i (0 .. n-1): ramps up, holds, ramps down to 0 on the last frame."""
+    n = n or END_CARD["frames"]
+    fade = fade or END_CARD["fade"]
+    up = min(1.0, (i + 1) / fade)
+    down = min(1.0, (n - 1 - i) / fade)
+    return max(0.0, min(up, down))
+
+
+def _end_card(strips, length, k, light_bg=False):
+    inter, _ = _fonts()
+    n = min(END_CARD["frames"], length)
+    s0 = length - n + 1
+    base = TEAL_ON_LIGHT if light_bg else WHITE
+    for i in range(n):
+        a = _end_card_alpha(i, n)
+        if a <= 0:
+            continue
+        t = _text(strips, f"end_card_{i}", END_CARD["text"], 70 + (i % 2), s0 + i, s0 + i + 1, 0.5,
+                  END_CARD["y"], END_CARD["size"] * k, (base[0], base[1], base[2], base[3] * a), inter, bold=True)
+        if not light_bg:
+            _shadow(t, k)
+            try:
+                t.shadow_color = (0, 0, 0, 0.55 * a)
+            except (AttributeError, TypeError):
+                pass
+
+
 def make_video_counter(frames_dir, first, last, fps, width, height, rows, mp4_path, audio=None, overlay=None):
     """Joins the PNG frames and lays the counter over them: CUTS at the top, CUBES at the
     bottom, two big white numbers with mint labels, no box. rows[i] is what frame i+1 shows
@@ -346,6 +387,8 @@ def make_video_counter(frames_dir, first, last, fps, width, height, rows, mp4_pa
         TAG["top_px"] = V5["tag_top_px"]
         _tag(strips, length, k, light_bg=bool(overlay.get("light_bg")))
         TAG["top_px"] = TAG_TOP
+        if overlay.get("end_card"):
+            _end_card(strips, length, k, light_bg=bool(overlay.get("light_bg")))
     else:
         _tag(strips, length, k)
     # sounds from the cut log (audio_mix.py); audio = (rounds, sound profile)
