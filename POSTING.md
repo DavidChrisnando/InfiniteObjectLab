@@ -35,7 +35,7 @@ Chat Claude posts and schedules everything; Claude Code never posts. Times are M
 | Tue 22 Dec | 051 | Chocolate Bauble | queued: full render after the fixes; not ready yet |
 | Wed 23 Dec | 052 | Mince Pie | queued: full render after the fixes; not ready yet |
 | Thu 24 Dec | 053 | Stocking Cookie | queued: full render after the fixes; not ready yet |
-| Fri 25 Dec | 054 | Christmas Pudding | full render running with the new end card (the dark one passed 5 Dec 19:13, without the card); not ready yet |
+| Fri 25 Dec | 054 | Christmas Pudding | **ready** `output/2026-12-05/054_christmas_pudding_1_vs_10000_cuts_v6_bright.mp4` (37.1 s, rendered 5 Dec 20:53, teal text, **the first video with the "Follow for tomorrow's object" end card**; loop check passes; qc PASS, v6 checklist PASS, -12.4 LUFS, -1.3 dBTP), cover `_v6_bright_cover_halving.jpg` |
 | Sat 26 Dec | 055 | Pineapple | queued: full render after the fixes; not ready yet |
 | Sun 27 Dec | 057 | Red velvet cake slice | queued: preview first, full render after the 15 to 26 Dec videos; not ready yet |
 | Mon 28 Dec | 058 | Neapolitan ice cream block | queued: preview first, full render after the 15 to 26 Dec videos; not ready yet |
