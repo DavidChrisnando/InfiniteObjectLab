@@ -84,7 +84,7 @@ Unused re-cuts, in fallback order:
 | Mon 21 Dec | **#056 Star Cookie v6**: preview passed 4 Dec; full render queued (dark and bright). Not ready yet. | none |
 | Tue 22 Dec | **#051 Chocolate Bauble v6**: preview passed 4 Dec; full render queued (dark and bright). Not ready yet. | none |
 | Wed 23 Dec | **#052 Mince Pie v6**: preview passed 4 Dec; full render queued (dark and bright). Not ready yet. | none |
-| Thu 24 Dec | **#053 Stocking Cookie v6**: preview passed 4 Dec; full render queued (dark and bright). Not ready yet. | none |
+| Thu 24 Dec | **v6 (all three platforms): #053 Christmas Stocking Cookie v6** `output/2026-12-06/053_stocking_cookie_1_vs_10000_cuts_v6.mp4` (37.1 s, -12.3 LUFS, -1.4 dBTP, done 6 Dec 04:15; red icing and gingerbread heap, ≈9.4 BILLION; end card, qc PASS, v6 checklist PASS); cover `053_stocking_cookie_1_vs_10000_cuts_v6_cover_halving.jpg` (the halving). | none |
 | Fri 25 Dec | **v6 (all three platforms): #054 Christmas Pudding v6** `output/2026-12-05/054_christmas_pudding_1_vs_10000_cuts_v6.mp4` (37.1 s, -12.4 LUFS, -1.3 dBTP, done 5 Dec 19:13; dark fruit pudding and white icing heap, ≈19.7 BILLION, qc PASS, v6 checklist PASS); cover `054_christmas_pudding_1_vs_10000_cuts_v6_cover_halving.jpg` (the halving). | none |
 | Sat 26 Dec | **#055 Pineapple v6**: preview passed 4 Dec; full render queued (dark and bright). Not ready yet. | none |
 | Sun 27 Dec | **#057 Red velvet cake slice v6** (chat Claude's pick, 5 Dec): preview stills first for chat Claude, then the full render (dark and bright, end card) after the 15 to 26 Dec videos. Not ready yet. | none |
@@ -1649,4 +1649,23 @@ Made from the finished mp4s with `scripts/make_short.py` (no re-render), for cha
 
 ```
 1 christmas tree cookie vs 10,000 cuts 🎄🔪 wait for the end. What should we cut next? 👇 #satisfying #oddlysatisfying #asmr #christmascookies #satisfyingvideos
+```
+
+## #053 Christmas Stocking Cookie v6 (posts Thu 24 Dec)
+
+- Video: `output/2026-12-06/053_stocking_cookie_1_vs_10000_cuts_v6.mp4` (37.1 s, -12.3 LUFS, -1.4 dBTP, done 6 Dec 04:15; red icing and gingerbread heap, ≈9.4 BILLION; end card). qc PASS; v6 checklist PASS.
+- **Cover: the halving** (frame 24): `output/2026-12-06/053_stocking_cookie_1_vs_10000_cuts_v6_cover_halving.jpg` (the stocking cookie split down the middle, red icing with a white cuff and holly, gingerbread edge). Frame-0 cover: `053_stocking_cookie_1_vs_10000_cuts_v6_cover.jpg`.
+- Stills (all rounds, for chat Claude): `output/previews/053_stocking_cookie_v6/v6stills/`. Contact sheet of the finished video: `output/previews/053_stocking_cookie_v6/final/contact_sheet.jpg`.
+- Scheduled: Thu 24 Dec, all three platforms. Not posted.
+
+**Title (TikTok, Instagram, YouTube)**
+
+```
+1 Cut vs 10,000 Cuts: Christmas Stocking Cookie 🧦
+```
+
+**Caption (TikTok and Instagram)**
+
+```
+1 christmas stocking cookie vs 10,000 cuts 🧦🔪 wait for the end. What should we cut next? 👇 #satisfying #oddlysatisfying #asmr #christmascookies #satisfyingvideos
 ```
