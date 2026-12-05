@@ -90,6 +90,21 @@ Snow globe: left out for now. Glass with a little scene inside doesn't cut or re
 | 13 | Chocolate caramel candy bar (generic, no brand) | chocolate bar with one end bitten, so the layers show | nougat, caramel and peanut layers | low: like the Dubai bar |
 | 14 | Rainbow jelly | wobbly dome with clear rainbow layers you can see from outside | rainbow layers all through | medium: see-through, like the gummy bear, which worked |
 
+
+**Picked 5 Dec 2026 (chat Claude): the 27 Dec to 2 Jan batch.** All v6, dark and bright, with the end card. Previews come first, with stills for chat Claude to review. The full renders go after the 15 to 26 Dec videos. The recipes are built by `scripts/new_batch2.py`.
+
+| # | Object | Posts |
+| --- | --- | --- |
+| 057 | Red velvet cake slice | Sun 27 Dec |
+| 058 | Neapolitan ice cream block | Mon 28 Dec |
+| 059 | Club sandwich (triangle) | Tue 29 Dec |
+| 060 | Papaya half | Wed 30 Dec |
+| 061 | Rainbow jelly | Thu 31 Dec |
+| 062 | Chocolate caramel bar (generic, no brand look) | Fri 1 Jan |
+| 063 | Honeycomb chunk | Sat 2 Jan |
+
+Backups if a preview fails twice: the croissant, then the burrito.
+
 Render order: the fixes and bright text re-renders of the 4 to 14 Dec videos first (posting order), then these in posting order, a dark and a bright version each, a preview and a self-check before each full render.
 
 Rules for the queue:

@@ -4,7 +4,7 @@ Captions for videos ready to post. Claude never posts; you (or Claude in Chrome,
 
 Lengths: #001 and #002 70.3 s, #003 71.2 s, #005 to #007 68.2 s (no end scrape from #005, 24 Nov 2026), new renders about 69.3 s; all 1080 × 1920, 30 fps, with the @infiniteobjectlab tag burned in. The cover (`*_cover.jpg`, next to each video) is **frame 0** (CUTS 0, the whole uncut object with the knife above it); `scripts/covers.py` makes it (rule since 24 Nov 2026; the lime, kinetic sand, orange and cucumber covers were remade from frame 0 that day).
 
-## Posting calendar: 29 Nov to 26 Dec 2026 (SCHEDULE.md; queue changed 29 Nov: recognisable foods first)
+## Posting calendar: 29 Nov 2026 to 2 Jan 2027 (SCHEDULE.md; queue changed 29 Nov: recognisable foods first)
 
 Chat Claude posts and schedules everything; Claude Code never posts. Times are Melbourne.
 
@@ -37,6 +37,13 @@ Chat Claude posts and schedules everything; Claude Code never posts. Times are M
 | Thu 24 Dec | 053 | Stocking Cookie | queued: full render after the fixes; not ready yet |
 | Fri 25 Dec | 054 | Christmas Pudding | full render running with the new end card (the dark one passed 5 Dec 19:13, without the card); not ready yet |
 | Sat 26 Dec | 055 | Pineapple | queued: full render after the fixes; not ready yet |
+| Sun 27 Dec | 057 | Red velvet cake slice | queued: preview first, full render after the 15 to 26 Dec videos; not ready yet |
+| Mon 28 Dec | 058 | Neapolitan ice cream block | queued: preview first, full render after the 15 to 26 Dec videos; not ready yet |
+| Tue 29 Dec | 059 | Club sandwich | queued: preview first, full render after the 15 to 26 Dec videos; not ready yet |
+| Wed 30 Dec | 060 | Papaya half | queued: preview first, full render after the 15 to 26 Dec videos; not ready yet |
+| Thu 31 Dec | 061 | Rainbow jelly | queued: preview first, full render after the 15 to 26 Dec videos; not ready yet |
+| Fri 1 Jan | 062 | Chocolate caramel bar | queued: preview first, full render after the 15 to 26 Dec videos; not ready yet |
+| Sat 2 Jan | 063 | Honeycomb chunk | queued: preview first, full render after the 15 to 26 Dec videos; not ready yet |
 <!-- BRIGHT TABLE END -->
 
 - **Up to Fri 4 Dec:** main post YouTube 9am, Instagram 9am, TikTok 4pm; extra YouTube (re-cut) 12pm.
@@ -80,6 +87,13 @@ Unused re-cuts, in fallback order:
 | Thu 24 Dec | **#053 Stocking Cookie v6**: preview passed 4 Dec; full render queued (dark and bright). Not ready yet. | none |
 | Fri 25 Dec | **v6 (all three platforms): #054 Christmas Pudding v6** `output/2026-12-05/054_christmas_pudding_1_vs_10000_cuts_v6.mp4` (37.1 s, -12.4 LUFS, -1.3 dBTP, done 5 Dec 19:13; dark fruit pudding and white icing heap, ≈19.7 BILLION, qc PASS, v6 checklist PASS); cover `054_christmas_pudding_1_vs_10000_cuts_v6_cover_halving.jpg` (the halving). | none |
 | Sat 26 Dec | **#055 Pineapple v6**: preview passed 4 Dec; full render queued (dark and bright). Not ready yet. | none |
+| Sun 27 Dec | **#057 Red velvet cake slice v6** (chat Claude's pick, 5 Dec): preview stills first for chat Claude, then the full render (dark and bright, end card) after the 15 to 26 Dec videos. Not ready yet. | none |
+| Mon 28 Dec | **#058 Neapolitan ice cream block v6** (chat Claude's pick, 5 Dec): preview stills first for chat Claude, then the full render (dark and bright, end card) after the 15 to 26 Dec videos. Not ready yet. | none |
+| Tue 29 Dec | **#059 Club sandwich v6** (chat Claude's pick, 5 Dec): preview stills first for chat Claude, then the full render (dark and bright, end card) after the 15 to 26 Dec videos. Not ready yet. | none |
+| Wed 30 Dec | **#060 Papaya half v6** (chat Claude's pick, 5 Dec): preview stills first for chat Claude, then the full render (dark and bright, end card) after the 15 to 26 Dec videos. Not ready yet. | none |
+| Thu 31 Dec | **#061 Rainbow jelly v6** (chat Claude's pick, 5 Dec): preview stills first for chat Claude, then the full render (dark and bright, end card) after the 15 to 26 Dec videos. Not ready yet. | none |
+| Fri 1 Jan | **#062 Chocolate caramel bar v6** (chat Claude's pick, 5 Dec): preview stills first for chat Claude, then the full render (dark and bright, end card) after the 15 to 26 Dec videos. Not ready yet. | none |
+| Sat 2 Jan | **#063 Honeycomb chunk v6** (chat Claude's pick, 5 Dec): preview stills first for chat Claude, then the full render (dark and bright, end card) after the 15 to 26 Dec videos. Not ready yet. | none |
 
 The old one-a-day schedule of 28 Nov (re-cuts first, with open v5 slots) is replaced by this calendar. A copy of the old file is in `output/POSTING_backup_2026-11-28.md`.
 
