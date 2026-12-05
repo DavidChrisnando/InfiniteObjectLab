@@ -80,7 +80,7 @@ Unused re-cuts, in fallback order:
 | Thu 17 Dec | **v6 (all three platforms): #046 Christmas Tree Cookie v6** `output/2026-12-06/046_tree_cookie_1_vs_10000_cuts_v6.mp4` (37.1 s, -12.3 LUFS, -1.3 dBTP, done 6 Dec 01:38; green icing and gingerbread heap, ≈6.8 BILLION; end card, qc PASS, v6 checklist PASS); cover `046_tree_cookie_1_vs_10000_cuts_v6_cover_halving.jpg` (the halving). | none |
 | Fri 18 Dec | **v6 (all three platforms): #047 Strawberry Cheesecake v6** `output/2026-12-05/047_strawberry_cheesecake_1_vs_10000_cuts_v6.mp4` (37.1 s, -12.2 LUFS, -1.2 dBTP, done 5 Dec 12:16; strawberry red and cream heap, ≈13.7 BILLION, qc PASS, v6 checklist PASS); cover `047_strawberry_cheesecake_1_vs_10000_cuts_v6_cover_halving.jpg` (the halving). | none |
 | Sat 19 Dec | **v6 (all three platforms): #048 Present Cake v6** `output/2026-12-05/048_present_cake_1_vs_10000_cuts_v6.mp4` (37.1 s, -12.6 LUFS, -1.4 dBTP, done 5 Dec 16:14; red wrapping outside, rainbow layers inside, rainbow heap ≈35.8 BILLION, qc PASS, v6 checklist PASS); cover `048_present_cake_1_vs_10000_cuts_v6_cover_halving.jpg` (the halving). | none |
-| Sun 20 Dec | **#049 Peppermint Swirl v6**: preview passed 4 Dec; full render queued (dark and bright). Not ready yet. | none |
+| Sun 20 Dec | **v6 (all three platforms): #049 Peppermint Swirl v6** `output/2026-12-06/049_peppermint_swirl_1_vs_10000_cuts_v6.mp4` (37.1 s, -12.3 LUFS, -1.3 dBTP, done 6 Dec 07:49; red and white heap, ≈13.7 BILLION; end card, qc PASS, v6 checklist PASS); cover `049_peppermint_swirl_1_vs_10000_cuts_v6_cover_halving.jpg` (the halving). | none |
 | Mon 21 Dec | **#056 Star Cookie v6**: preview passed 4 Dec; full render queued (dark and bright). Not ready yet. | none |
 | Tue 22 Dec | **#051 Chocolate Bauble v6**: preview passed 4 Dec; full render queued (dark and bright). Not ready yet. | none |
 | Wed 23 Dec | **#052 Mince Pie v6**: preview passed 4 Dec; full render queued (dark and bright). Not ready yet. | none |
@@ -1668,4 +1668,23 @@ Made from the finished mp4s with `scripts/make_short.py` (no re-render), for cha
 
 ```
 1 christmas stocking cookie vs 10,000 cuts 🧦🔪 wait for the end. What should we cut next? 👇 #satisfying #oddlysatisfying #asmr #christmascookies #satisfyingvideos
+```
+
+## #049 Peppermint Swirl v6 (posts Sun 20 Dec)
+
+- Video: `output/2026-12-06/049_peppermint_swirl_1_vs_10000_cuts_v6.mp4` (37.1 s, -12.3 LUFS, -1.3 dBTP, done 6 Dec 07:49; red and white heap, ≈13.7 BILLION; end card). qc PASS; v6 checklist PASS.
+- **Cover: the halving** (frame 24): `output/2026-12-06/049_peppermint_swirl_1_vs_10000_cuts_v6_cover_halving.jpg` (the peppermint split in two, the red and white swirl running right through both halves). Frame-0 cover: `049_peppermint_swirl_1_vs_10000_cuts_v6_cover.jpg`.
+- Stills (all rounds, for chat Claude): `output/previews/049_peppermint_swirl_v6/v6stills/`. Contact sheet of the finished video: `output/previews/049_peppermint_swirl_v6/final/contact_sheet.jpg`.
+- Scheduled: Sun 20 Dec, all three platforms. Not posted.
+
+**Title (TikTok, Instagram, YouTube)**
+
+```
+1 Cut vs 10,000 Cuts: Peppermint Swirl 🍬
+```
+
+**Caption (TikTok and Instagram)**
+
+```
+1 peppermint swirl vs 10,000 cuts 🍬🔪 wait for the end. What should we cut next? 👇 #satisfying #oddlysatisfying #asmr #peppermint #satisfyingvideos
 ```
