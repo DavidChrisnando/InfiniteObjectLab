@@ -332,3 +332,14 @@ YouTube Partner Program target: from 1 Feb 2027, new channels need 20M Shorts vi
 - **Objects:** the frame-0 rule stays strict. From the 27 Dec batch on, favour objects people know instantly that have a striking inside (like the pomegranate, geode, jawbreaker, and layered cakes and desserts). There are 14 candidates in SCHEDULE.md for chat Claude to pick from.
 - **End card for subscribers:** new v6 renders from #044 that weren't final on 5 Dec get a 1.0 s "Follow for tomorrow's object" card just before the loop point (recipe `"end_card": true`, `finish.END_CARD`). It uses the tracker font, sits in the empty band under the @ tag, fades in and out, has no sound, and is gone by the last frame, so the loop seam is unchanged. Finished videos are not re-rendered. Chat Claude judges it on subscribers per 1,000 views and average % viewed, against the last v6 videos without it (#044, #045, #047, #048 and #054 dark).
 - **Render order is unchanged.**
+
+## 6 Dec 2026 (chat Claude, David approved from his phone): v6.2
+- **Why:** in every v6 round the object sits whole for most of the round and then drops, and the 10K round ends in the same small painted dome, which reads as a default sand pile (candy cane 0 cubes at 9,645 cuts; pomegranate; gummy v6fall whole until about 7,000). Halves on flat objects tip up and stand on edge, which looks pulled up. The 10K knife moves at about the 250 round's speed, and objects fill only 30 to 40% of the frame width.
+- **v6.2, every video not rendered yet** (CHAT_NOTES.md, 6 Dec 13:30 plus addenda 1 to 3):
+  1. Pieces fall right behind the knife in every round; nothing looks unchanged for more than 1 s; in the 10K round from the first sweep.
+  2. 10K heap: low and wide, keeping the object's footprint (no dome or cone), made of fine visible grains, each grain in its own inside colour (no painted surface, no white haze).
+  3. Round 1: pieces never move up or float. Flat objects' halves stay flat and slide apart 1 to 2 cm with a tiny wobble; round or tall objects' halves fall open onto their backs.
+  4. 10K knife at least 3 times faster than the 250 round, a motion-blurred smear, the round about 5 to 6 s, the taps speeding into a fast natural patter.
+  5. Camera closer: the object fills about 60 to 70% of the frame width at frame 0, heaps similar, all clear of the text bands.
+  6. Everything else stays v6: rounds 1/10/50/250/10K, 35 to 42 s, sound, loop, counter, end card; the 1/10/50/250 heaps keep their look.
+- **Order:** gummy bear v6.2 preview first (stills in `output/previews/039_gummy_v62/`), chat Claude reviews; if it passes, gummy dark and bright for Wed 9 Dec, then v6.2 for everything not yet rendered (pineapple, the 27 Dec batch), then the finished unposted videos from Thu 10 Dec (geode onward), each ready the day before it posts. Golf ball (Mon 7) and TV (Tue 8) stay as they are.
