@@ -34,6 +34,7 @@ print("HEAP=%d" % heap)
 print("ROUNDS=(" + " ".join(f"{rd['start']}:{rd['end']}" for rd in pl) + ")")
 EOF
 )
+if [[ -z $SHEETS_ONLY ]]; then      # SHEETS_ONLY=1: rebuild the sheets from stills already rendered
 echo "$(date '+%Y-%m-%d %H:%M') NOTE v6.2 preview $rec: ${#${(s:,:)ALL}} stills" >> output/queue.log
 /Applications/Blender.app/Contents/MacOS/Blender -b template/lab_template.blend --python scripts/rounds.py -- \
    recipes/queue/$rec.json --rounds 1,2,3,4,5 --stills $ALL --out $D > $D/stills.log 2>&1
@@ -41,6 +42,7 @@ code=$?
 rm -rf $D/frames $D/scene.blend $D/scene.blend1
 rm -f output/cache/fall_*.npz
 echo "$(date '+%Y-%m-%d %H:%M') NOTE v6.2 preview $rec exit $code" >> output/queue.log
+fi
 S() { printf "$D/still_%04d.png" $1; }
 # one sheet per round (stills every 0.5 s)
 n=1
@@ -48,13 +50,13 @@ for rr in $ROUNDS; do
   a=${rr%:*}; b=${rr#*:}
   args=(); for f in $HALF; do (( f >= a && f <= b )) && [[ -f $(S $f) ]] && args+=(-i $(S $f)); done
   k=$(( ${#args} / 2 ))
-  (( k > 0 )) && ffmpeg -loglevel error -y $args -filter_complex "$(for i in $(seq 0 $((k-1))); do printf "[$i]scale=270:480[s$i];"; done)$(for i in $(seq 0 $((k-1))); do printf "[s$i]"; done)xstack=inputs=$k:layout=$(for i in $(seq 0 $((k-1))); do c=$((i%8)); rr2=$((i/8)); printf "%s_%s" "$((c*270))" "$((rr2*480))"; (( i < k-1 )) && printf "|"; done):fill=black" $D/sheet_round${n}_every0.5s.jpg
+  (( k > 0 )) && ffmpeg -loglevel error -y $args -filter_complex "$(for i in $(seq 0 $((k-1))); do printf "[$i]scale=270:480[s$i];"; done)$(for i in $(seq 0 $((k-1))); do printf "[s$i]"; done)xstack=inputs=${k}:layout=$(for i in $(seq 0 $((k-1))); do c=$((i%8)); rr2=$((i/8)); printf "%s_%s" "$((c*270))" "$((rr2*480))"; (( i < k-1 )) && printf "|"; done):fill=black" $D/sheet_round${n}_every0.5s.jpg
   n=$((n+1))
 done
 strip() {
   local name=$1; shift; local args=(); for f in "$@"; do [[ -f $(S $f) ]] && args+=(-i $(S $f)); done
   local k=$(( ${#args} / 2 ))
-  ffmpeg -loglevel error -y $args -filter_complex "$(for i in $(seq 0 $((k-1))); do printf "[$i]scale=216:384[s$i];"; done)$(for i in $(seq 0 $((k-1))); do printf "[s$i]"; done)xstack=inputs=$k:layout=$(for i in $(seq 0 $((k-1))); do c=$((i%10)); rr2=$((i/10)); printf "%s_%s" "$((c*216))" "$((rr2*384))"; (( i < k-1 )) && printf "|"; done):fill=black" $D/$name
+  ffmpeg -loglevel error -y $args -filter_complex "$(for i in $(seq 0 $((k-1))); do printf "[$i]scale=216:384[s$i];"; done)$(for i in $(seq 0 $((k-1))); do printf "[s$i]"; done)xstack=inputs=${k}:layout=$(for i in $(seq 0 $((k-1))); do c=$((i%10)); rr2=$((i/10)); printf "%s_%s" "$((c*216))" "$((rr2*384))"; (( i < k-1 )) && printf "|"; done):fill=black" $D/$name
 }
 strip strip_first2s_10fps.jpg $FIRST
 strip strip_10k_mid2s_10fps.jpg $MID
