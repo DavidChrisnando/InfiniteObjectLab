@@ -359,11 +359,40 @@ def croissant():
     return r
 
 
+# ------------------------------------------------------------------ 064 mango (viewer request, 7 Dec 2026)
+def mango():
+    """Viewer request (@itz.zuni_9, CHAT_NOTES.md 7 Dec 2026): v6.2 mango. The halving shows deep orange
+    flesh around the flat white stone; the cubes are deep orange with a green-red skin edge. Object and
+    skin from the v4 mango (#024, 26 Nov 2026), on the pomegranate's v6 rounds."""
+    r = base_from("035_pomegranate_v6", 64, "1 Cut vs 10,000 Cuts: Mango",
+                  "#064 mango (7 Dec 2026, viewer request): a whole mango lying on its flatter side, green skin with "
+                  "a red blush and a yellow flush; inside deep orange flesh around a large flat white stone.")
+    r.pop("frame0_rest", None)
+    old = load("024_mango")
+    r["object"] = old["object"]
+    m = json.loads(json.dumps(old["material"]))
+    FLESH, STONE, SKIN, BLUSH = [0.98, 0.42, 0.01], [0.9, 0.86, 0.72], [0.22, 0.42, 0.05], [0.62, 0.06, 0.05]
+    m["_about"] = ("Mango v6.2 (7 Dec 2026, from v1 of 26 Nov): satin green skin, red blush, yellow flush; deep orange "
+                   "flesh, a thin green-red skin edge, a large flat pale stone.")
+    m["inside"]["layers"] = [{"color": [0.3, 0.32, 0.04], "until": 0.975, "_name": "green-red skin edge"},
+                             {"color": FLESH, "_name": "flesh"}]
+    m["inside"]["spot"][0]["color"] = STONE
+    m.update(_look([FLESH, STONE, SKIN, BLUSH], [0.78, 0.1, 0.07, 0.05]))
+    r["material"] = m
+    r["score_open"] = {"width_x": 2.2, "color": "outer", "_about": "the cut lines keep the skin's own colours"}
+    r["particles"] = "juice"
+    r["flecks"] = {"colors": [FLESH, [0.9, 0.5, 0.05]], "juice": [0.95, 0.5, 0.05], "_about": "flesh flecks and orange juice"}
+    r["sound_profile"] = "soft"
+    r["camera"].update({"width_cm": 12.5, "aim_z_cm": 2.8})
+    tone(r, [0.03, 0.1, 0.08], "tropical green")
+    return r
+
+
 BUILD = {"057": ("057_red_velvet_cake", red_velvet), "058": ("058_neapolitan_ice_cream", neapolitan),
          "059": ("059_club_sandwich", club_sandwich), "060": ("060_papaya", papaya),
          "061": ("061_rainbow_jelly", rainbow_jelly), "062": ("062_caramel_bar", candy_bar),
          "063": ("063_honeycomb", honeycomb),
-         "063c": ("063_croissant", croissant)}
+         "063c": ("063_croissant", croissant), "064": ("064_mango", mango)}
 
 if __name__ == "__main__":
     for num in sys.argv[1:]:
