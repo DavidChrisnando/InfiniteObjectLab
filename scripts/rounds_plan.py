@@ -145,6 +145,10 @@ def cut_frames(n_cuts, mean, start, gaps_extra):
     return fr
 
 
+LW_TURN_VH = 5     # v6.2 squeezed passes: frames for the knife to turn from upright to flat (out of frame)
+LW_TURN_X = 10     # ... and from the flat pass round into the cross pass
+
+
 def cross_led_share(n, x_done, C):
     """v6.2 cross-led rounds: lengthwise (or flat) cuts done once x_done of C cross cuts are done."""
     return round(n * x_done / C)
@@ -179,6 +183,7 @@ def plan(recipe, fps=30):
         if rs.get("cut_in_frame0"):            # v5 (28 Nov 2026): the first cut is already happening on frame 1
             lead = 2
         cross_led = rs.get("order") == "cross_led"
+        lw = None
         if cross_led:
             # v6.2 (6 Dec 2026, chat Claude): the knife only makes cross strokes, so slabs come off
             # (and fall as dust) from the very first stroke. No turn-around pauses.
@@ -187,6 +192,27 @@ def plan(recipe, fps=30):
             mean = window / (N - 1 + 1.35 + 0.35)
             lead = 2 if rs.get("cut_in_frame0") else max(6, round(1.35 * mean))
         frames = cut_frames(N, mean, frame + lead, {} if cross_led else {v: pause, v + h: pause})
+        lw = rs.get("lengthwise_s")
+        if lw and not cross_led and L > 0 and C > 0:
+            # v6.2 (6 Dec 2026, chat Claude's review): the lengthwise and flat passes squeezed into
+            # about the first "lengthwise_s" seconds as a fast blurred smear (rounds.knife_keys adds
+            # in-between strokes), so rows start falling behind the knife after about a second; the
+            # time freed goes to the cross pass, where the cubes fall
+            pV = LW_TURN_VH if (v and h) else 0
+            pX = LW_TURN_X
+            Lf = round(lw * fps)
+            lead = 2 if rs.get("cut_in_frame0") else 6          # straight in: no slow lead-in
+            meanL = max(0.05, (Lf - lead - pV - pX) / L)
+            fr, t = [], float(frame + lead)
+            for k in range(L):
+                if k:
+                    t += meanL + (pV if k == v else 0)
+                fr.append(int(round(t)))
+            x0 = fr[-1] + pX
+            cut_end = frame + total - collapse - hold
+            mean = max(1.0, (cut_end - x0) / max(1, C - 1 + 0.35))
+            frames = fr + cut_frames(C, mean, x0, {})
+            pause = pX
         # The knife needs 2 frames per stroke (down, then up and over to the next plane).
         # Cuts closer than that are done in the same stroke as the one before: the fast
         # rounds then show a motion-blurred knife cutting several planes per frame.
@@ -195,7 +221,8 @@ def plan(recipe, fps=30):
         sfr = rs.get("stroke_frames", 2)
         contact = None
         for k in range(N):
-            if contact is not None and frames[k] < contact + sfr and (cross_led or k not in (v, v + h)):
+            sp = 1 if (lw and not cross_led and k < L) else sfr      # (squeezed passes: a stroke every frame)
+            if contact is not None and frames[k] < contact + sp and (cross_led or k not in (v, v + h)):
                 frames[k] = contact
             else:
                 contact = frames[k]
@@ -316,7 +343,7 @@ def plan(recipe, fps=30):
                     **{k: rs[k] for k in ("friction", "tip", "sim_cube_m", "substeps", "angular_damping", "slide_cells",
                                           "cut_in_frame0", "visual_cuts", "restitution", "top_first", "burst_push", "clear_core",
                                           "finale", "static_hiss", "crunch", "halves_lean_deg", "halves_push_mm",
-                                          "order", "stroke_frames", "smear", "heap", "halves_flat") if k in rs}})
+                                          "order", "stroke_frames", "smear", "heap", "halves_flat", "lengthwise_s") if k in rs}})
         frame = end + 1
     return out
 

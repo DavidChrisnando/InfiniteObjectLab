@@ -31,7 +31,7 @@
   },
   {
    "cuts": 10,
-   "seconds": 6.5,
+   "seconds": 6.0,
    "collapse_s": 1.2,
    "hold_s": 0.3,
    "look": "cubes",
@@ -39,7 +39,8 @@
    "sim_cube_m": 0.25,
    "angular_damping": 0.95,
    "substeps": 20,
-   "release": "rows"
+   "release": "rows",
+   "lengthwise_s": 1.0
   },
   {
    "cuts": 50,
@@ -51,11 +52,12 @@
    "sim_cube_m": 0.25,
    "angular_damping": 0.95,
    "substeps": 40,
-   "release": "rows"
+   "release": "rows",
+   "lengthwise_s": 1.0
   },
   {
    "cuts": 250,
-   "seconds": 11.5,
+   "seconds": 11.0,
    "collapse_s": 2.0,
    "hold_s": 0.3,
    "look": "small_cubes",
@@ -66,13 +68,14 @@
    "angular_damping": 0.96,
    "substeps": 20,
    "_about": "250 round: real cube physics on an 80-cut visual grid (cubes ~1.7 mm, readable on a phone); the knife and CUBES use the real 250-cut plan",
-   "release": "rows"
+   "release": "rows",
+   "lengthwise_s": 1.0
   },
   {
    "cuts": 10000,
    "seconds": 6.0,
-   "collapse_s": 0.8,
-   "hold_s": 1.5,
+   "collapse_s": 0.6,
+   "hold_s": 1.0,
    "burst_s": 0.5,
    "burst_delay": 9,
    "look": "powder",
@@ -359,5 +362,10 @@
  },
  "recipe_note": "Flat-outline family: gummy bear. Own element: plum background tone. Particles: none (chewy).",
  "_about_v6": "v6 short format test (1 Dec 2026, corrected by David): refreshed by scripts/to_v6.py; rounds, tracker, finale, loop and heap colouring from recipes/templates/v6_base.json",
- "_about_v62": "v6.2 (6 Dec 2026, chat Claude, CHAT_NOTES.md 13:30 + addenda 1-3): rows fall as freed in the 10/50/250 rounds (as v6fall); the 10K knife makes cross strokes only (order cross_led), so slabs turn to dust and fall behind it from the first stroke, about 2 strokes a frame blurred into a smear (stroke_frames 1, smear 2), the round 6 s; the 10K heap is low and wide in the bear's outline and made of visible grains (heap footprint); round 1's halves slide apart flat; camera closer."
+ "_about_v62": "v6.2 (6 Dec 2026, chat Claude, CHAT_NOTES.md 13:30 + addenda 1-3): rows fall as freed in the 10/50/250 rounds (as v6fall); the 10K knife makes cross strokes only (order cross_led), so slabs turn to dust and fall behind it from the first stroke, about 2 strokes a frame blurred into a smear (stroke_frames 1, smear 2), the round 6 s; the 10K heap is low and wide in the bear's outline and made of visible grains (heap footprint); round 1's halves slide apart flat; camera closer. Review 6 Dec 19:25: lengthwise and flat passes squeezed into the first second of rounds 2 to 4 (lengthwise_s 1.0), the 10K heap hold about 1.5 s, a gentle pull back during the 10K round (finale_camera).",
+ "finale_camera": {
+  "width_cm": 17.0,
+  "in_s": 3.0,
+  "_about": "v6.2 (chat Claude's review, 6 Dec): pull back gently during the 10K round so the heap sits clear of the CUBES counter and the end-card line; the loop takes it back to frame 0's framing"
+ }
 }

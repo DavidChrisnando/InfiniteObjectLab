@@ -1044,6 +1044,9 @@ def flat_plane_z(zd, H):
     return zd
 
 
+LW_SMEAR = 1.5     # v6.2 squeezed lengthwise/flat passes: knife strokes per frame
+
+
 def knife_keys(knife, rounds, size, roundness=0.3):
     """Keys the knife for every cut of every round. Returns the contact test for each cut."""
     X, W, H = size
@@ -1166,6 +1169,21 @@ def knife_keys(knife, rounds, size, roundness=0.3):
                     mid = (c["frame"] + 4 + nxt["frame"] - lead) // 2
                     add(mid, (max(nloc[0], X / 2) + 0.01, y_in + 0.01, H + 0.03), nq, "SINE", "EASE_IN_OUT")
                 add(nxt["frame"] - lead, nloc, nq)
+            if rd.get("lengthwise_s") and c["kind"] == nxt["kind"] and c["kind"] in "VH" and gap <= 2:
+                # v6.2 squeezed lengthwise and flat passes: in-between strokes (sub-frame), moving
+                # from this plane to the next, so a stroke a frame reads as a fast blurred smear
+                m = max(1, round(LW_SMEAR * gap))
+                for j in range(1, 2 * m):
+                    w = j / (2 * m)
+                    t = c["frame"] + gap * w
+                    pos = c["pos"] + (nxt["pos"] - c["pos"]) * w
+                    if c["kind"] == "V":
+                        z = (v_top(pos) if fast_v else z_up) if j % 2 else 0.0
+                        add(t, (KNIFE_X_ALONG, pos, z), Q_VERT, "SINE", "EASE_IN_OUT")
+                    else:
+                        yy = y_back(pos) if j % 2 else y_out(pos)
+                        add(t, (KNIFE_X_ALONG, yy, zd(pos)), Q_HORIZ, "SINE", "EASE_IN_OUT")
+                continue
             if rd.get("smear") and c["kind"] == nxt["kind"] == "X":
                 # v6.2 (6 Dec 2026): the 10K knife at least 3x the 250 round's speed. "smear" strokes
                 # per frame: extra down-and-up strokes at in-between (sub-frame) times, moving along
@@ -1397,16 +1415,19 @@ def knife_contacts(knife, rounds, size, roundness=0.3):
             horiz = abs(qx.evaluate(f)) > 0.3          # flat blade
             along_x = abs(qz.evaluate(f)) > 0.3        # blade turned to run along the bar
             kind = None
+            sub = led or rd.get("lengthwise_s")      # v6.2: strokes between frames too
             if horiz:
                 zf = z.evaluate(f)
                 edge_out = -bar_half_width(zf, size, roundness)
-                if y.evaluate(f) <= edge_out < y.evaluate(f - 1) and abs(qx.evaluate(f - 1)) > 0.3:
+                y_was = (max(y.evaluate(f - d) for d in (0.1, 0.25, 0.4, 0.6, 0.75, 0.9, 1.0)) if sub
+                         else y.evaluate(f - 1))
+                if y.evaluate(f) <= edge_out < y_was and abs(qx.evaluate(f - 1)) > 0.3:
                     # the plane the knife stands for (see flat_draw_z), counted from the top
                     kind, plane = "H", (H - flat_plane_z(zf, H)) / (H / (rd["h"] + 1))
             elif abs(qy.evaluate(f)) > 0.15:
                 pass                                   # the blade lies on its side: the ending scrape, not a cut
             elif z.evaluate(f) <= 1e-6 < (max(z.evaluate(f - d) for d in (0.1, 0.25, 0.4, 0.6, 0.75, 0.9, 1.0))
-                                           if led else z.evaluate(f - 1)):
+                                           if sub else z.evaluate(f - 1)):
                 # (v6.2 smear: the knife makes extra strokes between frames, so it is down on every
                 # frame; a stroke counts when the edge was up at some time since the last frame)
                 if along_x:
@@ -2038,7 +2059,8 @@ def main():
         # sight, then the loop (below) takes it back out to the frame-1 framing
         import animate
         b0 = fin["burst"]
-        f_in0, f_in1 = b0 - 12, b0 - 12 + round(fc_cam.get("in_s", 1.0) * FPS)
+        f_in0 = max(fin["start"], b0 - 12)          # (v6.2: never before the round starts)
+        f_in1 = f_in0 + round(fc_cam.get("in_s", 1.0) * FPS)
         for ob in (cam, aim):
             scene.frame_set(f_in0)
             ob.keyframe_insert("location", frame=f_in0)
@@ -2125,7 +2147,8 @@ def main():
         # very fast rounds (250 and 1,000): a short shutter, so every frame shows a crisp
         # knife in a new place instead of a pale smear (feedback on video #1)
         scene.render.motion_blur_shutter = 0.5 if cur["mean_interval"] >= 2 else 0.1
-        if cur.get("smear") and cur["start"] <= f <= cur["cut_list"][-1]["frame"] + 3:
+        lw_end = max((c["frame"] for c in cur["cut_list"] if c["kind"] in "VH"), default=0) if cur.get("lengthwise_s") else 0
+        if (cur.get("smear") and cur["start"] <= f <= cur["cut_list"][-1]["frame"] + 3) or f <= lw_end + 2:
             # v6.2: the 10K knife smear: a full-frame shutter over several sub-frame steps, so the
             # extra strokes between frames overlap into one motion-blurred sweep
             scene.render.use_motion_blur = True
