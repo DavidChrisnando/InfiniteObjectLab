@@ -2114,6 +2114,26 @@ def main():
                             for kp in fc.keyframe_points:
                                 kp.interpolation = "CONSTANT"
     hits = knife_contacts(knife, rounds, size, roundness)
+    # v6.2 squeezed lengthwise and flat passes (7 Dec 2026, geode qc): the in-between sub-frame
+    # strokes can finish a flat or lengthwise cut a frame before or after its planned frame on a
+    # round object. There the knife is a blur, so the plan follows the knife: such a cut moves to
+    # the frame the knife really finishes it (one frame at most, order kept), and the counter, the
+    # cut log and the sound all come from the moved frame. Anything bigger still stops the run.
+    _all = [(rd, c) for rd in rounds for c in rd["cut_list"]]
+    if len(hits) == len(_all):
+        moved = 0
+        for i, ((rd, c), h) in enumerate(zip(_all, hits)):
+            if (h != c["frame"] and abs(h - c["frame"]) == 1 and rd.get("lengthwise_s")
+                    and c["kind"] in "VH" and rd["start"] <= h <= rd["end"]):
+                c["frame"] = h
+                moved += 1
+        for rd in rounds:
+            fr = [c["frame"] for c in rd["cut_list"]]
+            if fr != sorted(fr):
+                raise RuntimeError(f"round {rd['round']}: moving squeezed-pass cuts to the knife broke their order")
+        if moved:
+            print(f"[rounds] squeezed passes: {moved} flat/lengthwise cuts moved 1 frame to where the knife finishes them",
+                  flush=True)
 
     # cut log + what the counter shows on every frame
     rows = []
