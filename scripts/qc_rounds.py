@@ -192,7 +192,10 @@ def check(out_dir, rounds, rows, hits, frames_dir, first, last, mp4, full, audio
     if whole_video and (first, last) == (1, rounds[-1]["end"]):
         secs = (last - first + 1) / 30
         # six rounds (10 to 1,000 cuts), no end scrape (24 Nov 2026): about 68 to 69 s, always over 60 s
-        if rounds[-1].get("finale") == "drop":
+        if rounds[-1].get("finale") == "drop" and rounds[-1].get("order") == "cross_led":
+            # v6.2 (6 Dec 2026, chat Claude's review in CHAT_NOTES.md): 33 to 40 s
+            add("VIDEO length", 33 <= secs <= 40, f"{secs:.1f} s (v6.2: 33 to 40 s)")
+        elif rounds[-1].get("finale") == "drop":
             # v6 short format test, corrected (1 Dec 2026, David): 35 to 42 s
             add("VIDEO length", 35 <= secs <= 42, f"{secs:.1f} s (v6: 35 to 42 s)")
         elif rounds[-1].get("finale") == "pour":
