@@ -83,7 +83,7 @@ Unused re-cuts, in fallback order:
 | Sun 20 Dec | **v6 (all three platforms): #049 Peppermint Swirl v6** `output/2026-12-06/049_peppermint_swirl_1_vs_10000_cuts_v6.mp4` (37.1 s, -12.3 LUFS, -1.3 dBTP, done 6 Dec 07:49; red and white heap, ≈13.7 BILLION; end card, qc PASS, v6 checklist PASS); cover `049_peppermint_swirl_1_vs_10000_cuts_v6_cover_halving.jpg` (the halving). | none |
 | Mon 21 Dec | **v6 (all three platforms): #056 Star Cookie v6** `output/2026-12-06/056_star_cookie_1_vs_10000_cuts_v6.mp4` (37.1 s, -12.1 LUFS, -1.2 dBTP, done 6 Dec 10:34; golden sugar-cookie heap, ≈7.0 BILLION; end card, qc PASS, v6 checklist PASS); cover `056_star_cookie_1_vs_10000_cuts_v6_cover_halving.jpg` (the halving). | none |
 | Tue 22 Dec | **v6 (all three platforms): #051 Chocolate Bauble v6** `output/2026-12-06/051_chocolate_bauble_1_vs_10000_cuts_v6.mp4` (37.1 s, -12.8 LUFS, -1.4 dBTP, done 6 Dec 13:47; chocolate and red heap, ≈19.4 BILLION; end card, qc PASS, v6 checklist PASS); cover `051_chocolate_bauble_1_vs_10000_cuts_v6_cover_halving.jpg` (the halving). | none |
-| Wed 23 Dec | **#052 Mince Pie v6**: preview passed 4 Dec; full render queued (dark and bright). Not ready yet. | none |
+| Wed 23 Dec | **v6 (all three platforms): #052 Mince Pie v6** `output/2026-12-06/052_mince_pie_1_vs_10000_cuts_v6.mp4` (37.1 s, -12.4 LUFS, -1.5 dBTP, done 6 Dec 16:57; pastry and fruit-mince heap, ≈19.8 BILLION; end card, qc PASS, v6 checklist PASS); cover `052_mince_pie_1_vs_10000_cuts_v6_cover_halving.jpg` (the halving). | none |
 | Thu 24 Dec | **v6 (all three platforms): #053 Christmas Stocking Cookie v6** `output/2026-12-06/053_stocking_cookie_1_vs_10000_cuts_v6.mp4` (37.1 s, -12.3 LUFS, -1.4 dBTP, done 6 Dec 04:15; red icing and gingerbread heap, ≈9.4 BILLION; end card, qc PASS, v6 checklist PASS); cover `053_stocking_cookie_1_vs_10000_cuts_v6_cover_halving.jpg` (the halving). | none |
 | Fri 25 Dec | **v6 (all three platforms): #054 Christmas Pudding v6** `output/2026-12-05/054_christmas_pudding_1_vs_10000_cuts_v6.mp4` (37.1 s, -12.4 LUFS, -1.3 dBTP, done 5 Dec 19:13; dark fruit pudding and white icing heap, ≈19.7 BILLION, qc PASS, v6 checklist PASS); cover `054_christmas_pudding_1_vs_10000_cuts_v6_cover_halving.jpg` (the halving). | none |
 | Sat 26 Dec | **#055 Pineapple v6**: preview passed 4 Dec; full render queued (dark and bright). Not ready yet. | none |
@@ -1725,4 +1725,23 @@ Made from the finished mp4s with `scripts/make_short.py` (no re-render), for cha
 
 ```
 1 chocolate bauble vs 10,000 cuts 🎄🔪 wait for the end. What should we cut next? 👇 #satisfying #oddlysatisfying #asmr #christmas #satisfyingvideos
+```
+
+## #052 Mince Pie v6 (posts Wed 23 Dec)
+
+- Video: `output/2026-12-06/052_mince_pie_1_vs_10000_cuts_v6.mp4` (37.1 s, -12.4 LUFS, -1.5 dBTP, done 6 Dec 16:57; pastry and fruit-mince heap, ≈19.8 BILLION; end card). qc PASS; v6 checklist PASS.
+- **Cover: the halving** (frame 24): `output/2026-12-06/052_mince_pie_1_vs_10000_cuts_v6_cover_halving.jpg` (the mince pie split in two: crumbly pastry, a pastry star on top, and dark fruit mince inside). Frame-0 cover: `052_mince_pie_1_vs_10000_cuts_v6_cover.jpg`.
+- Stills (all rounds, for chat Claude): `output/previews/052_mince_pie_v6/v6stills/`. Contact sheet of the finished video: `output/previews/052_mince_pie_v6/final/contact_sheet.jpg`.
+- Scheduled: Wed 23 Dec, all three platforms. Not posted.
+
+**Title (TikTok, Instagram, YouTube)**
+
+```
+1 Cut vs 10,000 Cuts: Mince Pie 🥧
+```
+
+**Caption (TikTok and Instagram)**
+
+```
+1 mince pie vs 10,000 cuts 🥧🔪 wait for the end. What should we cut next? 👇 #satisfying #oddlysatisfying #asmr #christmas #satisfyingvideos
 ```
