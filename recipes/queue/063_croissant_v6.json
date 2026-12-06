@@ -112,14 +112,14 @@
         "shape": "cucumber",
         "size": [
             0.09,
-            0.05,
+            0.056,
             0.04
         ],
         "roundness": 1.0,
-        "roundness_x": 0.9,
+        "roundness_x": 1.6,
         "bow_mm": 6.0,
-        "ridge_mm": 3.0,
-        "ridges": 7,
+        "ridge_mm": 4.5,
+        "ridges": 5,
         "_about": "cylinder family: a 9 cm body tapering to both tips, seven deep ridges (inward only, a slight twist), a gentle 6 mm bow away from the camera (the knife's model can't follow a croissant's full crescent, so it reads as a straight croissant)"
     },
     "camera": {
@@ -146,14 +146,14 @@
         "_about": "croissant: glossy golden-brown egg-washed crust, darker in the ridges; pale buttery crumb rolled in a spiral",
         "outer": {
             "color": [
-                0.62,
-                0.29,
-                0.05
+                0.5,
+                0.19,
+                0.025
             ],
-            "roughness": 0.4,
-            "coat": 0.4,
-            "coat_roughness": 0.25,
-            "specular": 0.45,
+            "roughness": 0.35,
+            "coat": 0.65,
+            "coat_roughness": 0.15,
+            "specular": 0.5,
             "grain": {
                 "scale_mm": 0.6,
                 "coarse_mm": 4.0,
@@ -163,15 +163,15 @@
                 "pits": 0.1,
                 "pit_depth": 0.3,
                 "pit_color": [
-                    0.36,
-                    0.14,
-                    0.02
+                    0.25,
+                    0.08,
+                    0.01
                 ],
                 "sparkle": 0.0
             },
             "mottle": {
                 "scale_mm": 6.0,
-                "amount": 0.25,
+                "amount": 0.35,
                 "detail": 3
             }
         },
@@ -221,9 +221,9 @@
                 0.5
             ],
             [
-                0.62,
-                0.29,
-                0.05
+                0.5,
+                0.19,
+                0.025
             ],
             [
                 0.78,
@@ -248,9 +248,9 @@
     "flecks": {
         "colors": [
             [
-                0.62,
-                0.29,
-                0.05
+                0.5,
+                0.19,
+                0.025
             ],
             [
                 0.96,

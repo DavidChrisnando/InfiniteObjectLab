@@ -329,21 +329,23 @@ def croissant():
                   "#063 croissant (6 Dec 2026, backup 1 after the honeycomb failed two previews): a plump golden "
                   "croissant lying along x, glossy egg-washed crust with deep curved ridges, tapering to both "
                   "tips; inside, a spiral of pale buttery layers with golden lines, in every cut.")
-    S = [0.09, 0.05, 0.04]
+    # preview 2 (6 Dec): preview 1 read as a ridged bread roll (a grub): even ridges, blunt ends, pale crust.
+    # Pointed tips (roundness_x 1.6), a wider middle, five deeper ridges, a darker glossy egg-washed crust
+    S = [0.09, 0.056, 0.04]
     H = S[2]
-    r["object"] = {"shape": "cucumber", "size": S, "roundness": 1.0, "roundness_x": 0.9, "bow_mm": 6.0,
-                   "ridge_mm": 3.0, "ridges": 7,
+    r["object"] = {"shape": "cucumber", "size": S, "roundness": 1.0, "roundness_x": 1.6, "bow_mm": 6.0,
+                   "ridge_mm": 4.5, "ridges": 5,
                    "_about": "cylinder family: a 9 cm body tapering to both tips, seven deep ridges (inward only, a slight "
                              "twist), a gentle 6 mm bow away from the camera (the knife's model can't follow a croissant's "
                              "full crescent, so it reads as a straight croissant)"}
-    CRUST, DARK, CRUMB, LINE = [0.62, 0.29, 0.05], [0.36, 0.14, 0.02], [0.96, 0.82, 0.5], [0.78, 0.48, 0.12]
+    CRUST, DARK, CRUMB, LINE = [0.5, 0.19, 0.025], [0.25, 0.08, 0.01], [0.96, 0.82, 0.5], [0.78, 0.48, 0.12]
     spiral = {"pitch_mm": 5.0, "share": 0.26, "cream": LINE, "sponge": CRUMB, "centre": [0.0, H / 2]}
     r["material"] = {
         "_about": "croissant: glossy golden-brown egg-washed crust, darker in the ridges; pale buttery crumb rolled in a spiral",
-        "outer": {"color": CRUST, "roughness": 0.4, "coat": 0.4, "coat_roughness": 0.25, "specular": 0.45,
+        "outer": {"color": CRUST, "roughness": 0.35, "coat": 0.65, "coat_roughness": 0.15, "specular": 0.5,
                   "grain": {"scale_mm": 0.6, "coarse_mm": 4.0, "color_var": 0.07, "coarse_var": 0.12, "bump": 0.3,
                             "pits": 0.1, "pit_depth": 0.3, "pit_color": DARK, "sparkle": 0.0},
-                  "mottle": {"scale_mm": 6.0, "amount": 0.25, "detail": 3}},
+                  "mottle": {"scale_mm": 6.0, "amount": 0.35, "detail": 3}},
         "inside": {"layers": [{"color": CRUMB}], "roughness": 0.75, "spiral": spiral,
                    "grain": {"scale_mm": 0.35, "coarse_mm": 1.2, "color_var": 0.08, "coarse_var": 0.06, "bump": 0.4,
                              "pits": 0.2, "pit_depth": 0.45}},
