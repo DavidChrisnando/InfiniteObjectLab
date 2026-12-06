@@ -54,7 +54,8 @@ def convert(r, stem):
             rd[i].pop(k, None)
         rd[i]["release"] = "rows"
         rd[i]["lengthwise_s"] = 1.0
-    rd[1]["seconds"] = 6.0
+        rd[i]["collapse_s"] = 0.8       # the cubes settle in about half a second (gummy try 2: a 1.5 to 2.4 s still heap)
+    rd[1]["seconds"] = 5.5
     rd[3]["seconds"] = 11.0
     rd[4].update({"follow": True, "order": "cross_led", "stroke_frames": 1, "smear": 2, "seconds": 6.0,
                   "hold_s": 1.0, "collapse_s": 0.6, "heap": "footprint"})

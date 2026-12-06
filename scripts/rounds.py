@@ -283,8 +283,8 @@ def _v5_camera_breathing(scene, cam, aim, rounds, k=0.92):
     same line of sight), easing back out as the round collapses, so a hold is never a still picture."""
     import animate
     for rd in rounds:
-        if rd.get("cut_in_frame0"):
-            continue
+        if rd.get("cut_in_frame0") or rd.get("order") == "cross_led":
+            continue                # (v6.2 10K round: the finale camera's pull back moves it instead)
         # in until 60% of the cutting, back out by the last cuts (at the far end of the object the
         # closer framing lost the blade: first review-3 test)
         last = rd["cut_list"][-1]["frame"]
