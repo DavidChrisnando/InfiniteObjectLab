@@ -47,7 +47,23 @@ def main():
         1.3 <= r1["seconds"] <= 1.7 and r1.get("cut_in_frame0") and r1.get("release") == "halves",
         f"{r1['seconds']} s, cut_in_frame0 {r1.get('cut_in_frame0')}, release {r1.get('release')}")
     total = sum(x["seconds"] for x in rds) + rds[-1].get("loop_s", 0)
-    if v6:
+    v62 = v6 and "_about_v62" in r          # v6.2 (6 Dec 2026, chat Claude): 33 to 40 s and the v6.2 settings
+    if v62:
+        add("length 33-40 s planned (v6.2)", 33 <= total <= 40, f"{total:.1f} s")
+        holds = [x.get("hold_s", 0) for x in rds]
+        add("v6.2: no hold over 1 s", max(holds) <= 1.0, f"holds {holds} s")
+        f5 = rds[-1]
+        add("v6.2: 10K knife cross strokes only, dust from the first stroke",
+            f5.get("order") == "cross_led" and f5.get("follow"), f"order {f5.get('order')}, follow {f5.get('follow')}")
+        add("v6.2: 10K knife smear, at least 3x the 250 round", (f5.get("smear", 0) or 0) >= 1.5 and f5.get("stroke_frames") == 1,
+            f"smear {f5.get('smear')} strokes a frame, stroke_frames {f5.get('stroke_frames')}")
+        add("v6.2: 10K heap in the object's footprint, made of grains", f5.get("heap") == "footprint", f"heap {f5.get('heap')}")
+        add("v6.2: rounds 2-4 lengthwise and flat passes in about the first second",
+            all(0 < (x.get("lengthwise_s") or 0) <= 1.2 and x.get("release") == "rows" for x in rds[1:4]),
+            ", ".join(f"{x['cuts']}: {x.get('lengthwise_s')} s, {x.get('release')}" for x in rds[1:4]))
+        look("v6.2: round 1 halves (flat objects slide apart flat; round or tall ones open onto their backs)",
+             "the contact sheet frames 9 and 24")
+    elif v6:
         add("length 35-42 s planned (v6)", 35 <= total <= 42, f"{total:.1f} s")
         holds = [x.get("hold_s", 0) for x in rds]
         add("v6: no hold over 1 s", max(holds) <= 1.0, f"holds {holds} s")
@@ -126,7 +142,9 @@ def main():
         add("9c. mp4 loudness", A.MP4_LUFS[0] <= m["lufs"] <= A.MP4_LUFS[1], f"{m['lufs']} LUFS")
         dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", mp4],
                                    capture_output=True, text=True).stdout)
-        if v6:
+        if v62:
+            add("mp4 length 33-40 s (v6.2)", 33.0 <= dur <= 40.0, f"{dur:.2f} s")
+        elif v6:
             add("mp4 length 35-42 s (v6)", 35.0 <= dur <= 42.0, f"{dur:.2f} s")
         else:
             add("mp4 length over 60 s", dur > 60.0, f"{dur:.2f} s")

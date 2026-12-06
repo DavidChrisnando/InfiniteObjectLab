@@ -1,0 +1,269 @@
+{
+ "template": "v6",
+ "variant": "v6",
+ "tracker": [
+  "1",
+  "10",
+  "50",
+  "250",
+  "10K"
+ ],
+ "rounds": [
+  {
+   "cuts": 1,
+   "seconds": 1.5,
+   "split": [
+    0,
+    0,
+    1
+   ],
+   "cut_in_frame0": true,
+   "release": "halves",
+   "burst_delay": 0,
+   "burst_s": 0.1,
+   "collapse_s": 1.2,
+   "hold_s": 0.2,
+   "look": "cubes",
+   "friction": 4.0,
+   "angular_damping": 0.9,
+   "substeps": 20,
+   "sim_cube_m": 0.25
+  },
+  {
+   "cuts": 10,
+   "seconds": 6.0,
+   "collapse_s": 1.2,
+   "hold_s": 0.3,
+   "look": "cubes",
+   "friction": 4.0,
+   "sim_cube_m": 0.25,
+   "angular_damping": 0.95,
+   "substeps": 20,
+   "release": "rows",
+   "lengthwise_s": 1.0
+  },
+  {
+   "cuts": 50,
+   "seconds": 8.5,
+   "collapse_s": 1.4,
+   "hold_s": 0.3,
+   "look": "small_cubes",
+   "friction": 3.0,
+   "sim_cube_m": 0.25,
+   "angular_damping": 0.95,
+   "substeps": 40,
+   "release": "rows",
+   "lengthwise_s": 1.0
+  },
+  {
+   "cuts": 250,
+   "seconds": 11.0,
+   "collapse_s": 2.0,
+   "hold_s": 0.3,
+   "look": "small_cubes",
+   "visual_cuts": 80,
+   "restitution": 0.12,
+   "friction": 5.0,
+   "sim_cube_m": 0.25,
+   "angular_damping": 0.96,
+   "substeps": 20,
+   "_about": "250 round: real cube physics on an 80-cut visual grid (cubes ~1.7 mm, readable on a phone); the knife and CUBES use the real 250-cut plan",
+   "release": "rows",
+   "lengthwise_s": 1.0
+  },
+  {
+   "cuts": 10000,
+   "seconds": 6.0,
+   "collapse_s": 0.6,
+   "hold_s": 1.0,
+   "burst_s": 0.5,
+   "burst_delay": 9,
+   "look": "powder",
+   "finale": "drop",
+   "loop_s": 0.9,
+   "_about": "10K finale (v6.2): cross-led knife smear, dust falls behind the knife from the first stroke into a low, wide, grainy heap in the object's footprint; 1 s hold; the loop plays the drop backwards",
+   "follow": true,
+   "order": "cross_led",
+   "stroke_frames": 1,
+   "smear": 2,
+   "heap": "footprint"
+  }
+ ],
+ "sound_profile": "soft",
+ "test_number": 63,
+ "title": "1 Cut vs 10,000 Cuts: Croissant",
+ "object": {
+  "shape": "cucumber",
+  "size": [
+   0.09,
+   0.056,
+   0.04
+  ],
+  "roundness": 1.0,
+  "roundness_x": 1.6,
+  "bow_mm": 6.0,
+  "ridge_mm": 4.5,
+  "ridges": 5,
+  "_about": "cylinder family: a 9 cm body tapering to both tips, seven deep ridges (inward only, a slight twist), a gentle 6 mm bow away from the camera (the knife's model can't follow a croissant's full crescent, so it reads as a straight croissant)"
+ },
+ "camera": {
+  "yaw_deg": 18,
+  "elevation_deg": 38,
+  "width_cm": 13.7,
+  "aim_z_cm": 2.0,
+  "aim_x_cm": 0.0,
+  "pull_back": {
+   "to_width_cm": 17.8,
+   "frames": [
+    28,
+    100
+   ],
+   "to_aim_x_cm": 0.3
+  },
+  "knife_start": {
+   "tilt_deg": -45,
+   "yaw_deg": 40,
+   "lift_cm": 0.8
+  }
+ },
+ "material": {
+  "_about": "croissant: glossy golden-brown egg-washed crust, darker in the ridges; pale buttery crumb rolled in a spiral",
+  "outer": {
+   "color": [
+    0.5,
+    0.19,
+    0.025
+   ],
+   "roughness": 0.35,
+   "coat": 0.65,
+   "coat_roughness": 0.15,
+   "specular": 0.5,
+   "grain": {
+    "scale_mm": 0.6,
+    "coarse_mm": 4.0,
+    "color_var": 0.07,
+    "coarse_var": 0.12,
+    "bump": 0.3,
+    "pits": 0.1,
+    "pit_depth": 0.3,
+    "pit_color": [
+     0.25,
+     0.08,
+     0.01
+    ],
+    "sparkle": 0.0
+   },
+   "mottle": {
+    "scale_mm": 6.0,
+    "amount": 0.35,
+    "detail": 3
+   }
+  },
+  "inside": {
+   "layers": [
+    {
+     "color": [
+      0.96,
+      0.82,
+      0.5
+     ]
+    }
+   ],
+   "roughness": 0.75,
+   "spiral": {
+    "pitch_mm": 5.0,
+    "share": 0.26,
+    "cream": [
+     0.78,
+     0.48,
+     0.12
+    ],
+    "sponge": [
+     0.96,
+     0.82,
+     0.5
+    ],
+    "centre": [
+     0.0,
+     0.02
+    ]
+   },
+   "grain": {
+    "scale_mm": 0.35,
+    "coarse_mm": 1.2,
+    "color_var": 0.08,
+    "coarse_var": 0.06,
+    "bump": 0.4,
+    "pits": 0.2,
+    "pit_depth": 0.45
+   }
+  },
+  "powder_colors": [
+   [
+    0.96,
+    0.82,
+    0.5
+   ],
+   [
+    0.5,
+    0.19,
+    0.025
+   ],
+   [
+    0.78,
+    0.48,
+    0.12
+   ]
+  ],
+  "powder_look": {
+   "sheen": 0.0,
+   "shares": [
+    0.55,
+    0.3,
+    0.15
+   ],
+   "glint_rough": 0.5,
+   "patch_mix": 5.0,
+   "patch_scale": 60.0,
+   "grain_mix": 0.15,
+   "color_cell_mm": 1.0
+  }
+ },
+ "flecks": {
+  "colors": [
+   [
+    0.5,
+    0.19,
+    0.025
+   ],
+   [
+    0.96,
+    0.82,
+    0.5
+   ]
+  ],
+  "juice": null,
+  "_about": "flaky pastry crumbs"
+ },
+ "frame0_rest": {
+  "z": 0.97
+ },
+ "particles": "crumbs",
+ "_about": "#063 croissant (6 Dec 2026, backup 1 after the honeycomb failed two previews): a plump golden croissant lying along x, glossy egg-washed crust with deep curved ridges, tapering to both tips; inside, a spiral of pale buttery layers with golden lines, in every cut.",
+ "_about_v6": "27 Dec to 2 Jan batch (5 Dec 2026): built by scripts/new_batch2.py from 050_swiss_roll_v6.json (rounds, tracker, finale, loop)",
+ "end_card": true,
+ "_about_end_card": "5 Dec 2026 (chat Claude growth plan, point 4): 1.0 s 'Follow for tomorrow's object' card before the loop point (finish.END_CARD).",
+ "score_open": {
+  "width_x": 2.2,
+  "color": "outer",
+  "_about": "the cut lines keep the golden crust"
+ },
+ "overlay_light_bg": true,
+ "_about_bright": "TikTok bright version: made from 063_croissant_v6.json by scripts/new_batch.py, removed: lighting, board. Same animation, timing and audio.",
+ "finale_camera": {
+  "width_cm": 21.5,
+  "in_s": 3.0,
+  "_about": "v6.2: pull back gently during the 10K round so the heap clears the CUBES counter and the end-card line; the loop takes it back to frame 0's framing"
+ },
+ "_about_v62": "v6.2 (6 Dec 2026, chat Claude, CHAT_NOTES.md): made from 063_croissant_v6 by scripts/make_v62.py. Camera 13.7 cm wide (object about 10.3 cm across, 8.1 cm tall on screen)."
+}
