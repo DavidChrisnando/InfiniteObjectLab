@@ -38,7 +38,7 @@ RIDGE_HEIGHT = 0.28    # the ridge's highest point, as a share of the object's h
 LAND = 6               # frames over which a freed slab's grains settle onto the ridge
 # v6.2 footprint heap (10K round, "heap": "footprint")
 FP_SPREAD = 1.25       # the outline spread out this much (the powder spills past where the object stood)
-FP_ROOM = 1.6          # the grid's room around the object, and the most it spreads
+FP_ROOM = 2.0          # the grid's room around the object, and the most it spreads (7 Dec: 1.6 left the geode heap 20 mm tall with a dark shadowed front wall)
 FP_RAMP = 0.06         # edge ramp width, as a share of the object's longest side
 FP_BULK = 1.5          # loose crumbs take more room than the solid object
 FP_MAX_H = 0.22        # at most this x the longest side tall (low and wide)
