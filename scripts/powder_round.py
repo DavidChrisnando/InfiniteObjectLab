@@ -36,6 +36,14 @@ TRICKLE_PER_FRAME = 3  # grains rolling down the heap after the scrape
 RIDGE_BULK = 1.0       # the ridge has the object's own volume (the gathered cone is fluffier: look "bulk")
 RIDGE_HEIGHT = 0.28    # the ridge's highest point, as a share of the object's height
 LAND = 6               # frames over which a freed slab's grains settle onto the ridge
+# v6.2 footprint heap (10K round, "heap": "footprint")
+FP_SPREAD = 1.25       # the outline spread out this much (the powder spills past where the object stood)
+FP_ROOM = 1.6          # the grid's room around the object, and the most it spreads
+FP_RAMP = 0.06         # edge ramp width, as a share of the object's longest side
+FP_BULK = 1.5          # loose crumbs take more room than the solid object
+FP_MAX_H = 0.22        # at most this x the longest side tall (low and wide)
+FP_GRAIN = 0.0008      # visible grains (m)
+FP_SHELL, FP_VOL = 8000, 130000   # grains from the skin and from inside
 
 
 def _points_object(name, grain, material, coll, shape="cube"):
@@ -217,6 +225,11 @@ class PowderRound:
             self.xc = self.x1 + a                           # the finished cone's centre
             x_lo, x_hi = min(x_lo, self.x1 - 0.003), max(x_hi, self.xc + 1.2 * a)
             y_hi = max(y_hi, 1.2 * b * self.sy)
+        self.footprint = rd.get("heap") == "footprint"
+        if self.footprint:
+            # v6.2: the heap spreads out past the object's own outline (room on the grid for it)
+            x_lo, x_hi = min(x_lo, -X / 2 * FP_ROOM - 0.004), max(x_hi, X / 2 * FP_ROOM + 0.004)
+            y_hi = max(y_hi, W / 2 * FP_ROOM + 0.004)
         step = max(0.0004, y_hi / 160)
         self.gx = np.arange(x_lo, x_hi, step)
         self.gy = np.arange(-y_hi, y_hi + step / 2, step)
@@ -249,6 +262,8 @@ class PowderRound:
             a, b, H0 = a * k * 0.95, b * k * 0.95, max(H0 * k * 1.25, 0.62 * H)
             self.a, self.b, self.H0, self.xc, self.sy = a, b, H0, 0.0, 1.0
             self.cone = powder.mound_heights(GX, GY, a, b, H0, self.seed, self.look["lumps"])
+            if self.footprint:
+                self.cone = self._footprint_heap(bar_volume)
             self.ridge_full = self.cone                 # grains on the heap ride on the mound
             self.light_x = 0.0
         nx, ny = len(self.gx), len(self.gy)
@@ -326,6 +341,46 @@ class PowderRound:
         if self.explode:
             self._dust_setup(recipe, coll, bar_volume)
             self.objs.append(self.dust_obj)
+
+    def _footprint_heap(self, bar_volume):
+        """v6.2 (6 Dec 2026, chat Claude): the 10K heap is low and wide and keeps the object's
+        footprint (the gummy bear leaves a bear outline, the candy cane a J), not a dome. The outline
+        seen from above is spread out a little (FP_SPREAD), its edges softened into a ramp, roughened,
+        and scaled so it holds the object's volume (times FP_BULK, loose crumbs); a tall object is
+        spread further until its heap is no taller than FP_MAX_H x its longest side."""
+        X, W, H = self.size
+        GX, GY = self.GX, self.GY
+        import silhouette
+
+        def mask(s):
+            if self.shape in silhouette.SHAPES:
+                silhouette.use(self.shape)
+                return (silhouette.sdf(GX / s, GY / s) < 0).astype(float)
+            P = np.stack([GX.ravel() / s, GY.ravel() / s, np.full(GX.size, H / 2)], 1)
+            return self._inside(P).reshape(GX.shape).astype(float)
+
+        def blur(M, r):
+            # a box blur twice (close to a Gaussian): the ramp at the heap's edges
+            for _ in range(2):
+                for ax in (0, 1):
+                    c = np.cumsum(np.pad(M, [(r + 1, r) if a == ax else (0, 0) for a in (0, 1)], mode="edge"), axis=ax)
+                    M = (np.take(c, range(2 * r + 1, c.shape[ax]), axis=ax) - np.take(c, range(0, c.shape[ax] - 2 * r - 1), axis=ax)) / (2 * r + 1)
+            return M
+
+        vol = bar_volume * FP_BULK
+        cell = self.step ** 2
+        for s in np.arange(FP_SPREAD, FP_ROOM, 0.05):
+            r = max(1, int(round(FP_RAMP * max(X, W) / self.step)))
+            prof = np.clip(blur(mask(s), r) * 1.6, 0, 1)
+            prof = prof * prof * (3 - 2 * prof)
+            rough = 1 + 0.18 * powder.fbm(GX, GY, 0.006, self.seed + 31) + 0.08 * powder.fbm(GX, GY, 0.0018, self.seed + 32, 2)
+            prof = np.clip(prof * rough, 0, None)
+            hh = vol / max(prof.sum() * cell, 1e-12)
+            if hh * prof.max() <= FP_MAX_H * max(X, W):
+                break
+        self.fp_spread = float(s)
+        print(f"[powder] round {self.r}: footprint heap, spread {s:.2f}, up to {hh * prof.max() * 1000:.1f} mm high", flush=True)
+        return hh * prof
 
     # ------------------------------------------------------------ timing helpers
     def k_at(self, f):
@@ -442,7 +497,8 @@ class PowderRound:
             self._pour_setup(P0, rng)
         elif self.drop:
             self._drop_setup(recipe, rng)
-        self.dust_obj = _points_object(f"Dust{self.r}", max(self.grain, 0.00045), self.loose_mat, coll, shape="grain")
+        self.dust_obj = _points_object(f"Dust{self.r}", FP_GRAIN if self.footprint else max(self.grain, 0.00045),
+                                       self.loose_mat, coll, shape="grain")
         d = self.dust
         self.tau_end = float(d["dur"].max()) + 2
 
@@ -486,6 +542,13 @@ class PowderRound:
                 break
         Ps = np.concatenate(shell)[:self.DROP_SHELL]
         Pv = np.concatenate(vol)[:self.DROP_VOL]
+        if self.footprint:
+            # v6.2: the heap is the grains themselves, mostly in their inside colours (a thin skin share)
+            Ps = Ps[:FP_SHELL]
+            while len(Pv) < FP_VOL:
+                P = np.stack([rng.uniform(-X / 2, X / 2, 400000), rng.uniform(-W / 2, W / 2, 400000), rng.uniform(0, H, 400000)], 1)
+                Pv = np.concatenate([Pv, P[self._inside(P)]])
+            Pv = Pv[:FP_VOL]
         P0 = np.concatenate([Ps, Pv])
         m = len(P0)
         is_skin = np.zeros(m, bool)
@@ -497,8 +560,12 @@ class PowderRound:
             rel = rel + (np.array(self.cross, dtype=float)[i - 1] - self.rd["burst"])
         sa = min(1.0, 0.95 * self.a / (X / 2))
         sb = min(1.0, 0.95 * self.b / (W / 2))
-        tx = P0[:, 0] * sa + rng.normal(0, 0.0012, m)
-        ty = P0[:, 1] * sb + rng.normal(0, 0.0012, m)
+        jit = 0.0012
+        if self.footprint:
+            sa = sb = self.fp_spread                   # straight down, spreading with the heap
+            jit = 0.0025                               # ragged edges, like the heap's own ramp
+        tx = P0[:, 0] * sa + rng.normal(0, jit, m)
+        ty = P0[:, 1] * sb + rng.normal(0, jit, m)
         # lower grains land first and lowest, the top of the object lands on top of the heap
         q = np.argsort(np.argsort(P0[:, 2])) / max(1, m - 1)
         h_land = self._lookup(self.cone, tx, ty) * q ** 0.7
@@ -595,7 +662,7 @@ class PowderRound:
     def _landed_share(self, tau):
         return float((self.dust["dur"] <= tau).mean())
 
-    def _dust_points(self, f):
+    def _dust_points(self, f, Hf=None):
         d = self.dust
         tau = self._tau(f)
         if tau <= 0:
@@ -609,6 +676,11 @@ class PowderRound:
             x = d["p0"][:, 0] + (d["x1"] - d["p0"][:, 0]) * u
             y = d["p0"][:, 1] + (d["y1"] - d["p0"][:, 1]) * u
             vis = go & (t - d["tland"] < 6)                      # 6 frames after landing it is part of the heap
+            if self.footprint and Hf is not None:
+                # v6.2: landed grains stay, lying on the heap's surface: the heap reads as visible grains
+                vis = go
+                landed = t >= d["tland"]
+                z = np.where(landed, self._lookup(Hf, x, y) + self.fall_grain * 0.4, z)
             rot = d["rot"] + d["spin"] * np.minimum(np.maximum(t, 0), d["tland"])[:, None] / 30
             return np.column_stack([x, y, z])[vis], rot[vis], d["sc"][vis], d["gcol"][vis]
         s = np.clip(tau / d["dur"], 0, 1)
@@ -636,6 +708,9 @@ class PowderRound:
                 s = min(1.0, max(0.0, (tau - self.tau_end + 2) / 9.0))
                 s = s * s * (3 - 2 * s)
                 k = round(s, 3)
+                if k < 1.0 and self.footprint:
+                    # v6.2: the footprint heap lands a little tall, then settles out
+                    return self.cone * (1.12 - 0.12 * k) * (self._follow_share(f, tau) if self.follow else L ** 0.7)
                 if k < 1.0:
                     key = ("settle", k)
                     if key not in self._lam_cache:
@@ -1049,6 +1124,8 @@ class PowderRound:
             self.bar.hide_render = self.bar.hide_viewport = sl >= 0.97
         Hf = self.field(f)
         shown = self._set_ridge(Hf)
+        if self.footprint:
+            shown = False           # v6.2: the heap is only its grains (no smooth surface under them)
         self.ridge.hide_render = self.ridge.hide_viewport = not shown
         if self.surf:
             obj, ix, iy, xy, rot, sc, gcol, g = self.surf
@@ -1076,7 +1153,7 @@ class PowderRound:
                 self.around.data.update()
         parts = self._falling(f) + self._trickle(f)
         if self.explode:
-            dp = self._dust_points(f)
+            dp = self._dust_points(f, Hf)
             _set_points(self.dust_obj, *(dp if dp is not None else ([], [], [], [])))
         if parts:
             _set_points(self.points, *(np.concatenate([p[i] for p in parts]) for i in range(4)))

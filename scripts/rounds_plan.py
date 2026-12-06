@@ -145,6 +145,11 @@ def cut_frames(n_cuts, mean, start, gaps_extra):
     return fr
 
 
+def cross_led_share(n, x_done, C):
+    """v6.2 cross-led rounds: lengthwise (or flat) cuts done once x_done of C cross cuts are done."""
+    return round(n * x_done / C)
+
+
 def plan(recipe, fps=30):
     obj = recipe["object"]
     X, W, H = obj["size"]
@@ -173,16 +178,45 @@ def plan(recipe, fps=30):
         lead = max(6, round(1.35 * mean))
         if rs.get("cut_in_frame0"):            # v5 (28 Nov 2026): the first cut is already happening on frame 1
             lead = 2
-        frames = cut_frames(N, mean, frame + lead, {v: pause, v + h: pause})
+        cross_led = rs.get("order") == "cross_led"
+        if cross_led:
+            # v6.2 (6 Dec 2026, chat Claude): the knife only makes cross strokes, so slabs come off
+            # (and fall as dust) from the very first stroke. No turn-around pauses.
+            pause = 0
+            window = total - collapse - hold
+            mean = window / (N - 1 + 1.35 + 0.35)
+            lead = 2 if rs.get("cut_in_frame0") else max(6, round(1.35 * mean))
+        frames = cut_frames(N, mean, frame + lead, {} if cross_led else {v: pause, v + h: pause})
         # The knife needs 2 frames per stroke (down, then up and over to the next plane).
         # Cuts closer than that are done in the same stroke as the one before: the fast
         # rounds then show a motion-blurred knife cutting several planes per frame.
+        # v6.2: "stroke_frames" 1 lets the 10K round make a stroke every frame (rounds.knife_keys
+        # adds extra in-between strokes, so the knife reads as a motion-blurred smear).
+        sfr = rs.get("stroke_frames", 2)
         contact = None
         for k in range(N):
-            if contact is not None and frames[k] < contact + 2 and k not in (v, v + h):
+            if contact is not None and frames[k] < contact + sfr and (cross_led or k not in (v, v + h)):
                 frames[k] = contact
             else:
                 contact = frames[k]
+        if cross_led:
+            # deal the lengthwise and flat cuts out over the strokes in proportion, each stroke
+            # ending with its cross cuts: every stroke dices its end of the object and cuts it off
+            strokes = sorted(set(frames))
+            G = len(strokes)
+            if C < G:
+                raise SystemExit(f"round {r}: \"order\": \"cross_led\" needs at least one cross cut per stroke "
+                                 f"({C} cross cuts, {G} strokes)")
+            seq = []
+            for g, f in enumerate(strokes):
+                xa, xb = round(C * g / G), round(C * (g + 1) / G)
+                # the lengthwise and flat cuts done by the end of a stroke follow its cross cuts
+                # (rounds.knife_contacts reads the same rule back from the knife's position)
+                for kind, n in (("V", v), ("H", h)):
+                    seq += [(f, kind)] * (cross_led_share(n, xb, C) - cross_led_share(n, xa, C))
+                seq += [(f, "X")] * (xb - xa)
+            frames = [f for f, _ in seq]
+            kinds = [kd for _, kd in seq]
         # Optional: slower lengthwise passes. "lengthwise_extra_s" spreads extra time over the
         # vertical and horizontal passes only (and the turn before the cross pass), so their
         # cut lines build up where you can see them. The cross pass, where cubes fall, keeps
@@ -194,7 +228,14 @@ def plan(recipe, fps=30):
                       for k, f in enumerate(frames)]
         dx, dy, dz = X / (C + 1), W / (v + 1), H / (h + 1)
         cuts = []
-        for k, f in enumerate(frames):
+        if cross_led:
+            cnt = {"V": 0, "H": 0, "X": 0}
+            for f, kd in zip(frames, kinds):
+                cnt[kd] += 1
+                i = cnt[kd]
+                pos = {"V": -W / 2 + dy * i, "H": H - dz * i, "X": X / 2 - dx * i}[kd]
+                cuts.append({"frame": f, "kind": kd, "i": i, "pos": round(pos, 6)})
+        for k, f in enumerate([] if cross_led else frames):
             if k < v:
                 cuts.append({"frame": f, "kind": "V", "i": k + 1, "pos": round(-W / 2 + dy * (k + 1), 6)})
             elif k < v + h:
@@ -250,7 +291,7 @@ def plan(recipe, fps=30):
                 # "follow" (10K drop finale, 4 Dec 2026): the round keeps its length, but the powder lets
                 # go slab by slab as the knife frees it (powder_round), from the first cross cut on;
                 # CUBES climbs over the cross pass and lands as the last slab settles
-                fb = frames[L]
+                fb = min(c["frame"] for c in cuts if c["kind"] == "X") if cross_led else frames[L]
                 v5_keys.update({"burst": fb, "burst_frames": max(1, burst + nb - fb), "follow": True})
             if rs.get("loop_s"):
                 # the loop (62-66 s): the heap reassembles into the whole object and the knife comes
@@ -267,14 +308,15 @@ def plan(recipe, fps=30):
                     "cell_mm": [round(dx * 1000, 3), round(dy * 1000, 3), round(dz * 1000, 3)],
                     "start": frame, "end": end, "cut_list": cuts,
                     "collapse_start": last + 2, "collapse_frames": collapse,
-                    "fall_start": v5_keys.get("burst", frames[L]),   # rows (v5: everything) start falling
+                    "fall_start": v5_keys.get("burst", min((c["frame"] for c in cuts if c["kind"] == "X"), default=frames[min(L, N - 1)])),   # rows (v5: everything) start falling
                     "slab_cubes": slabs, "cubes_after_cross": cubes_after,
                     "cubes_final": cubes_after[-1], "mean_interval": round(mean, 2), "pause": pause,
                     "look": rs.get("look", "cubes"), "scrape": scrape, **v5_keys,
                     # falling settings, if the recipe sets any (see rounds.simulate_fall)
                     **{k: rs[k] for k in ("friction", "tip", "sim_cube_m", "substeps", "angular_damping", "slide_cells",
                                           "cut_in_frame0", "visual_cuts", "restitution", "top_first", "burst_push", "clear_core",
-                                          "finale", "static_hiss", "crunch", "halves_lean_deg", "halves_push_mm") if k in rs}})
+                                          "finale", "static_hiss", "crunch", "halves_lean_deg", "halves_push_mm",
+                                          "order", "stroke_frames", "smear", "heap", "halves_flat") if k in rs}})
         frame = end + 1
     return out
 

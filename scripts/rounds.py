@@ -957,6 +957,8 @@ def set_cut_lines(nodes, rd, f):
         fs = past[-1]["frame"]
         if f - fs < len(FLASH_FADE):
             same = [c for c in past if c["frame"] == fs]
+            if any(c["kind"] == "X" for c in same):          # v6.2 cross-led strokes: flash the cross cut
+                same = [c for c in same if c["kind"] == "X"]
             key = KIND_KEY[same[0]["kind"]]
             nodes[f"{key}_lo"].outputs[0].default_value = min(c["i"] for c in same)
             nodes[f"{key}_hi"].outputs[0].default_value = max(c["i"] for c in same)
@@ -1118,7 +1120,7 @@ def knife_keys(knife, rounds, size, roundness=0.3):
             # into the object, fast (motion-blurred), and the first cut lands on frame 3
             cl, cq = contact(cuts[0])
             add(rd["start"], (cl[0], cl[1], V5_KNIFE_Z1 * H), cq, "QUAD", "EASE_OUT")
-        elif KNIFE_START.get("tilt_deg"):
+        elif KNIFE_START.get("tilt_deg") and rd.get("order") != "cross_led":   # (v6.2 cross-led: straight in, no hover)
             ks = KNIFE_START
             hq = (Quaternion((0, 0, 1), math.radians(ks.get("yaw_deg", 0)))
                   @ Quaternion((1, 0, 0), math.radians(ks["tilt_deg"])) @ q)
@@ -1164,6 +1166,17 @@ def knife_keys(knife, rounds, size, roundness=0.3):
                     mid = (c["frame"] + 4 + nxt["frame"] - lead) // 2
                     add(mid, (max(nloc[0], X / 2) + 0.01, y_in + 0.01, H + 0.03), nq, "SINE", "EASE_IN_OUT")
                 add(nxt["frame"] - lead, nloc, nq)
+            if rd.get("smear") and c["kind"] == nxt["kind"] == "X":
+                # v6.2 (6 Dec 2026): the 10K knife at least 3x the 250 round's speed. "smear" strokes
+                # per frame: extra down-and-up strokes at in-between (sub-frame) times, moving along
+                # from this plane to the next; with a long shutter they blur into one smear per frame
+                m = max(1, round(rd["smear"] * gap))
+                for j in range(1, 2 * m):
+                    t = c["frame"] + gap * j / (2 * m)
+                    x = c["pos"] + (nxt["pos"] - c["pos"]) * j / (2 * m)
+                    z = z_up if j % 2 else 0.0
+                    add(t, (x, 0.0, z), Q_CROSS, "SINE", "EASE_IN_OUT")
+                continue
             elif gap >= 4:
                 add(c["frame"] + max(1, round(0.35 * gap)), oloc, oq, "SINE", "EASE_IN_OUT")
                 add(c["frame"] + max(2, round(0.6 * gap)), nloc, nq)
@@ -1242,7 +1255,7 @@ def flat_pass_gaps(knife, rounds, size, frames=None, roundness=0.3):
     for rd in rounds:
         vs = [c["frame"] for c in rd["cut_list"] if c["kind"] == "V"]
         hs = [c["frame"] for c in rd["cut_list"] if c["kind"] == "H"]
-        if vs and hs:
+        if vs and hs and rd.get("order") != "cross_led":     # v6.2 cross-led: no flat pass
             check.update(range(max(vs) + 1, max(hs) + 1))
     sc = bpy.context.scene
     out = []
@@ -1379,6 +1392,7 @@ def knife_contacts(knife, rounds, size, roundness=0.3):
         # In the fast rounds one stroke can pass through several planes. How many is read
         # from where the knife is (which plane its edge is at), never from the cut log.
         done = {"V": 0, "H": 0, "X": 0}
+        led = rd.get("order") == "cross_led"
         for f in range(rd["start"], rd["end"] + 1):
             horiz = abs(qx.evaluate(f)) > 0.3          # flat blade
             along_x = abs(qz.evaluate(f)) > 0.3        # blade turned to run along the bar
@@ -1391,7 +1405,10 @@ def knife_contacts(knife, rounds, size, roundness=0.3):
                     kind, plane = "H", (H - flat_plane_z(zf, H)) / (H / (rd["h"] + 1))
             elif abs(qy.evaluate(f)) > 0.15:
                 pass                                   # the blade lies on its side: the ending scrape, not a cut
-            elif z.evaluate(f) <= 1e-6 < z.evaluate(f - 1):
+            elif z.evaluate(f) <= 1e-6 < (max(z.evaluate(f - d) for d in (0.1, 0.25, 0.4, 0.6, 0.75, 0.9, 1.0))
+                                           if led else z.evaluate(f - 1)):
+                # (v6.2 smear: the knife makes extra strokes between frames, so it is down on every
+                # frame; a stroke counts when the edge was up at some time since the last frame)
                 if along_x:
                     kind, plane = "V", (y.evaluate(f) + W / 2) / (W / (rd["v"] + 1))
                 else:
@@ -1399,12 +1416,18 @@ def knife_contacts(knife, rounds, size, roundness=0.3):
             if kind:
                 n = int(round(plane)) - done[kind]
                 done[kind] += n
+                if led and kind == "X":
+                    # cross-led: each stroke also dices its end (rounds_plan.cross_led_share)
+                    for kd, tot in (("V", rd["v"]), ("H", rd["h"])):
+                        m = rounds_plan.cross_led_share(tot, done["X"], rd["cross"]) - done[kd]
+                        done[kd] += m
+                        n += m
                 hits += [f] * n
     return hits
 
 
 # ---------------------------------------------------------------- rows fall as they are freed
-SIM_VERSION = 5        # bump when the simulation code changes, so old cached results are not reused
+SIM_VERSION = 6        # bump when the simulation code changes, so old cached results are not reused
 # Recipe round settings for the falling (all optional):
 #   friction         grip of cubes and board (default 1.0; higher = cubes stop where they land)
 #   tip              "gentle": rows are tipped just past their balance point and gravity does
@@ -1505,7 +1528,16 @@ def _v5_release_keys(o, p, c, rd, sf, side, rng, S, size):
         push = np.array([side * rd.get("halves_push_mm", 3.5) / 1000, 0.0, 0.0])
         pivot = np.array([c[0], c[1], 0.0])
         axis, kick = (0, 1, 0), side
+        flat = rd.get("halves_flat", H < 0.35 * min(X, W))
+        if flat:
+            # v6.2 (6 Dec 2026, chat Claude addendum 1): a flat object's halves stay flat on the
+            # board and slide apart (about 1.5 cm in all), with a tiny wobble round the upright
+            # axis. No tipping, no standing on edge, nothing ever moves up
+            lean = math.radians(1.2 + 0.8 * rng.random())
+            push = np.array([side * rd.get("halves_push_mm", 7.5) / 1000, 0.0, 0.0])
+            axis, kick = (0, 0, 1), side
     else:
+        flat = False
         T = 4
         top = c[2] / H
         # (first test, 0.20 + 0.16 x height: the cubes skated out into a flat carpet across the
@@ -1552,7 +1584,13 @@ def _v5_release_keys(o, p, c, rd, sf, side, rng, S, size):
         o.keyframe_insert("rotation_quaternion", frame=sf)
     for j in range(1, T + 1):
         u = (j / T) ** 1.5
-        if rd["release"] == "halves":
+        wob = None
+        if flat:
+            # slides out fast and slows to a stop (friction), the yaw wobbling out as it settles
+            u = 1 - (1 - j / T) ** 3 if j < T else 1.0
+            tt = j / 30.0
+            wob = math.exp(-tt * 6) * math.sin(tt * 2 * math.pi * 3.0)
+        elif rd["release"] == "halves":
             # falls over fast (7 frames, accelerating like gravity), lands, bounces back up a
             # little and wobbles out over the next 15 frames
             fall = 7
@@ -1562,11 +1600,13 @@ def _v5_release_keys(o, p, c, rd, sf, side, rng, S, size):
                 tt = (j - fall) / 30.0
                 u = 1 - 0.14 * math.exp(-tt * 7) * math.cos(tt * 2 * math.pi * 3.2)
             u = u if j < T else 1.0
-        q = Quaternion(axis, kick * lean * u)
+        q = Quaternion(axis, kick * lean * (wob if wob is not None else u))
         R = np.array(q.to_matrix())
         cc = pivot + R @ (c - pivot) + push * u
         zmin = (V @ R.T + cc)[:, 2].min()
-        if zmin < 0.0002:                       # never into the board
+        if flat:
+            pass                                # a yaw never changes the height: it stays on the board
+        elif zmin < 0.0002:                     # never into the board
             cc = cc + np.array([0, 0, 0.0002 - zmin])
         o.location = cc * S
         o.rotation_quaternion = q
@@ -2085,6 +2125,14 @@ def main():
         # very fast rounds (250 and 1,000): a short shutter, so every frame shows a crisp
         # knife in a new place instead of a pale smear (feedback on video #1)
         scene.render.motion_blur_shutter = 0.5 if cur["mean_interval"] >= 2 else 0.1
+        if cur.get("smear") and cur["start"] <= f <= cur["cut_list"][-1]["frame"] + 3:
+            # v6.2: the 10K knife smear: a full-frame shutter over several sub-frame steps, so the
+            # extra strokes between frames overlap into one motion-blurred sweep
+            scene.render.use_motion_blur = True
+            scene.render.motion_blur_shutter = 1.0
+            scene.eevee.motion_blur_steps = 6
+        elif hasattr(scene.eevee, "motion_blur_steps"):
+            scene.eevee.motion_blur_steps = 1
         if loop_rd and (f <= 3 or f >= LOOP_KNIFE.get("from", total_frames + 1)):
             scene.render.use_motion_blur = True         # v5: the knife is moving fast at the seam
             scene.render.motion_blur_shutter = 0.5
@@ -2181,6 +2229,8 @@ def main():
         # lifts between lengthwise strokes like a real hand (23 Nov 2026: the lime's round 1
         # clip was stopped for that, while the full video's check, rightly, allowed it)
         r = next(r for r in rounds if r["start"] <= f <= r["end"])
+        if r.get("order") == "cross_led":
+            return False
         hs = [c["frame"] for c in r["cut_list"] if c["kind"] == "H"]
         vs = [c["frame"] for c in r["cut_list"] if c["kind"] == "V"]
         if not hs or f > max(hs):

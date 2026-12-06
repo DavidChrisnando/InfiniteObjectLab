@@ -66,6 +66,8 @@ COMP = {"threshold_db": -14.0, "ratio": 2.0, "attack_ms": 3.0, "release_ms": 80.
 LIMIT_RELEASE_MS = 6.0          # fast: the limiter only shaves the first instant of each chop
 MAX_CPS = 25.0                  # chops a second: one per cut up to here, thinned above
 FINALE_CPS = (25.0, 40.0)       # the last round's limit rises from 25 to 40 chops a second
+SMEAR_CPS = (40.0, 70.0)        # v6.2 10K smear: a fast patter (ticks shortened to SMEAR_MS)
+SMEAR_MS = 20.0
 SHORT_ABOVE_CPS = 25.5          # faster than this, each tick is shortened ...
 SHORT_MS, SHORT_FADE_MS = 40.0, 6.0   # ... to 40 ms, with a short fade so it doesn't click
 FLAT_GAIN = {"hslice_a": 0.40, "hslice_b": 0.40, "hslice_c": 0.30,   # flat strokes: quiet next to the chops
@@ -145,6 +147,12 @@ def cut_rate(st, i, fps):
     return sum(s[1] for s in st[a:b]) / span          # cuts in the strokes that start the gaps
 
 
+def finale_cps(rd):
+    """The finale's chop-rate limit, rising over the round. v6.2 (6 Dec 2026): the 10K knife smear
+    ("smear" on the round) speeds the taps up into a fast, continuous patter."""
+    return SMEAR_CPS if rd.get("smear") else FINALE_CPS
+
+
 def chop_times(rd, fps, finale=False):
     """Where the chops go in one round: [(frame (float), kind, chops a second there,
     cuts a second there, stroke frame)]. See the module notes: cuts are spread evenly
@@ -173,7 +181,8 @@ def chop_times(rd, fps, finale=False):
                 lim = MAX_CPS
                 if finale:
                     u = (t - f_first) / max(1, f_last - f_first)
-                    lim = FINALE_CPS[0] + (FINALE_CPS[1] - FINALE_CPS[0]) * min(1.0, max(0.0, u))
+                    fc = finale_cps(rd)
+                    lim = fc[0] + (fc[1] - fc[0]) * min(1.0, max(0.0, u))
                 q = min(1.0, lim / cps)                   # chops per cut here
                 m = math.ceil(phase - 1e-9)
                 while m < phase + q - 1e-9:
@@ -388,10 +397,11 @@ def build(rounds, fps, first_frame, n_frames, seed=4, flat_family=None):
             # pitch: play the file faster or slower (resampled), like a tape
             m = max(1, int(len(src) / pitch))
             hit = np.interp(np.arange(m) * pitch, np.arange(len(src)), src) * vol
-            if cps > SHORT_ABOVE_CPS and m > short:       # fast: a short, crisp tick
-                hit = hit[:short].copy()
+            sh = int(SMEAR_MS / 1000 * SR) if rd.get("smear") else short   # v6.2 patter: even shorter ticks
+            if cps > SHORT_ABOVE_CPS and m > sh:          # fast: a short, crisp tick
+                hit = hit[:sh].copy()
                 hit[-len(fade):] *= fade
-                m = short
+                m = sh
             s0 = round((t - first_frame) / fps * SR)       # the first chop of a sweep: exactly on its frame
             if s0 < 0 or t >= first_frame + n_frames:      # outside this video (a test clip)
                 continue
@@ -400,7 +410,7 @@ def build(rounds, fps, first_frame, n_frames, seed=4, flat_family=None):
             log["hits"].append({"frame": round(t, 4), "stroke_frame": sf, "time_s": round(s0 / SR, 5),
                                 "family": fam, "file": os.path.basename(path), "pitch": round(pitch, 4),
                                 "volume": round(vol, 3), "kind": kind, "chops_per_s": round(cps, 1),
-                                "cuts_per_s": round(cut_cps, 1), "short": m == short, "round": rd["round"]})
+                                "cuts_per_s": round(cut_cps, 1), "short": m < len(src) / pitch - 1, "round": rd["round"]})
         if rd.get("crunch"):
             _crunch_layer(x, rd, lib, rnd, log)
         if rd.get("static_hiss"):
@@ -778,14 +788,15 @@ def check(log, rounds, mp4=None, fps=30, window=None):
         finale = rd is rounds[-1] and rd.get("look") == "powder"
         whole = window is None or (window[0] <= rd["cut_list"][0]["frame"] and rd["cut_list"][-1]["frame"] <= window[1])
         if finale and not whole:
-            ok &= top <= FINALE_CPS[1] + 0.01
+            ok &= top <= finale_cps(rd)[1] + 0.01
             detail.append(f"round {rd['round']} (part): {len(hs)} chops, {min(h['chops_per_s'] for h in hs):.0f} "
                           f"to {top:.0f} a second")
         elif finale:
             first_s = [h for h in hs if h["time_s"] - hs[0]["time_s"] < 1.0]
             last_s = [h for h in hs if hs[-1]["time_s"] - h["time_s"] < 1.0]
             start, end = min(h["chops_per_s"] for h in first_s), max(h["chops_per_s"] for h in last_s)
-            ok &= start <= 27 and end >= 36
+            fc = finale_cps(rd)
+            ok &= start <= fc[0] + 2 and end >= fc[1] - 4
             detail.append(f"round {rd['round']}: {len(hs)} chops, {start:.0f} to {end:.0f} a second")
         else:
             ok &= top <= MAX_CPS + 0.01
