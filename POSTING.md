@@ -43,7 +43,7 @@ Chat Claude posts and schedules everything; Claude Code never posts. Times are M
 | Wed 30 Dec | 060 | Papaya half | queued: preview first, full render after the 15 to 26 Dec videos; not ready yet |
 | Thu 31 Dec | 061 | Rainbow jelly | queued: preview first, full render after the 15 to 26 Dec videos; not ready yet |
 | Fri 1 Jan | 062 | Chocolate caramel bar | queued: preview first, full render after the 15 to 26 Dec videos; not ready yet |
-| Sat 2 Jan | 063 | Croissant (backup 1; the honeycomb failed two previews, ERRORS.md) | queued: preview first, full render after the 15 to 26 Dec videos; not ready yet |
+| Sat 2 Jan | 063 | Croissant (backup 1; the honeycomb failed two previews, ERRORS.md) | queued: preview passed 6 Dec (try 2); full render after 062; not ready yet |
 <!-- BRIGHT TABLE END -->
 
 - **Up to Fri 4 Dec:** main post YouTube 9am, Instagram 9am, TikTok 4pm; extra YouTube (re-cut) 12pm.
@@ -93,7 +93,7 @@ Unused re-cuts, in fallback order:
 | Wed 30 Dec | **#060 Papaya half v6** (chat Claude's pick, 5 Dec): preview stills first for chat Claude, then the full render (dark and bright, end card) after the 15 to 26 Dec videos. Not ready yet. | none |
 | Thu 31 Dec | **#061 Rainbow jelly v6** (chat Claude's pick, 5 Dec): preview stills first for chat Claude, then the full render (dark and bright, end card) after the 15 to 26 Dec videos. Not ready yet. | none |
 | Fri 1 Jan | **#062 Chocolate caramel bar v6** (chat Claude's pick, 5 Dec): preview stills first for chat Claude, then the full render (dark and bright, end card) after the 15 to 26 Dec videos. Not ready yet. | none |
-| Sat 2 Jan | **#063 Croissant v6** (chat Claude's backup 1, 6 Dec: the honeycomb failed two previews, ERRORS.md): preview stills first, then the full render (dark and bright, end card) after the 15 to 26 Dec videos. Not ready yet. | none |
+| Sat 2 Jan | **#063 Croissant v6** (chat Claude's backup 1, 6 Dec: the honeycomb failed two previews, ERRORS.md): preview passed 6 Dec (try 2); full render (dark and bright, end card) queued after 062. Not ready yet. | none |
 
 The old one-a-day schedule of 28 Nov (re-cuts first, with open v5 slots) is replaced by this calendar. A copy of the old file is in `output/POSTING_backup_2026-11-28.md`.
 
