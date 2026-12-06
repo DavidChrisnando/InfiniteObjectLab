@@ -369,8 +369,17 @@ def mango():
                   "a red blush and a yellow flush; inside deep orange flesh around a large flat white stone.")
     r.pop("frame0_rest", None)
     old = load("024_mango")
+    # 7 Dec preview 1: at 9 cm long the knife handle clipped it as the knife came in for round 3's
+    # squeezed lengthwise pass (the knife's limit is about 9.4 cm). Scaled to 8 cm: the v6.2 camera
+    # frames by size, so it looks just as big. The skin patches and the stone scale with it.
+    k = 0.89
     r["object"] = old["object"]
+    r["object"]["size"] = [round(v * k, 4) for v in old["object"]["size"]]
     m = json.loads(json.dumps(old["material"]))
+    for part in (m["outer"], m["inside"]):
+        for sp in part.get("spot", []):
+            sp["at"] = [round(v * k, 4) for v in sp["at"]]
+            sp["half"] = [round(v * k, 4) for v in sp["half"]]
     FLESH, STONE, SKIN, BLUSH = [0.98, 0.42, 0.01], [0.9, 0.86, 0.72], [0.22, 0.42, 0.05], [0.62, 0.06, 0.05]
     m["_about"] = ("Mango v6.2 (7 Dec 2026, from v1 of 26 Nov): satin green skin, red blush, yellow flush; deep orange "
                    "flesh, a thin green-red skin edge, a large flat pale stone.")
