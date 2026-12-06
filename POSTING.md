@@ -33,7 +33,7 @@ Chat Claude posts and schedules everything; Claude Code never posts. Times are M
 | Sun 20 Dec | 049 | Peppermint Swirl | ready: `output/2026-12-06/049_peppermint_swirl_1_vs_10000_cuts_v6_bright.mp4` (37.1 s, -12.3 LUFS, -1.3 dBTP, done 6 Dec 09:08; qc PASS, v6 checklist 0 fails; teal text and teal end card) |
 | Mon 21 Dec | 056 | Star Cookie | ready: `output/2026-12-06/056_star_cookie_1_vs_10000_cuts_v6_bright.mp4` (37.1 s, -12.1 LUFS, -1.2 dBTP, done 6 Dec 11:50; qc PASS, v6 checklist 0 fails; teal text and teal end card) |
 | Tue 22 Dec | 051 | Chocolate Bauble | ready: `output/2026-12-06/051_chocolate_bauble_1_vs_10000_cuts_v6_bright.mp4` (37.1 s, -12.8 LUFS, -1.4 dBTP, done 6 Dec 15:04; qc PASS, v6 checklist 0 fails; teal text and teal end card) |
-| Wed 23 Dec | 052 | Mince Pie | queued: full render after the fixes; not ready yet |
+| Wed 23 Dec | 052 | Mince Pie | ready: `output/2026-12-06/052_mince_pie_1_vs_10000_cuts_v6_bright.mp4` (37.1 s, -12.4 LUFS, -1.5 dBTP, done 6 Dec 18:49; qc PASS, v6 checklist 0 fails; teal text and teal end card) |
 | Thu 24 Dec | 053 | Stocking Cookie | ready: `output/2026-12-06/053_stocking_cookie_1_vs_10000_cuts_v6_bright.mp4` (37.1 s, -12.3 LUFS, -1.4 dBTP, done 6 Dec 05:28; qc PASS, v6 checklist 0 fails; teal text and teal end card) |
 | Fri 25 Dec | 054 | Christmas Pudding | **ready** `output/2026-12-05/054_christmas_pudding_1_vs_10000_cuts_v6_bright.mp4` (37.1 s, rendered 5 Dec 20:53, teal text, **the first video with the "Follow for tomorrow's object" end card**; loop check passes; qc PASS, v6 checklist PASS, -12.4 LUFS, -1.3 dBTP), cover `_v6_bright_cover_halving.jpg` |
 | Sat 26 Dec | 055 | Pineapple | queued: full render after the fixes; not ready yet |
