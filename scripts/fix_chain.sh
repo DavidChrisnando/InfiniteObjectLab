@@ -29,9 +29,15 @@ for rec in "$@"; do
   if [[ $res == *PASS* ]] && [[ -n $M ]]; then
     ffmpeg -y -loglevel error -i $M -vf "select=eq(n\,24)" -frames:v 1 -q:v 2 ${M%.mp4}_cover_halving.jpg
     D=output/previews/$rec/final; mkdir -p $D
-    ffmpeg -y -loglevel error -i $M -vf "select='eq(n,0)+eq(n,9)+eq(n,24)+eq(n,200)+eq(n,480)+eq(n,800)+eq(n,1040)+eq(n,1049)+eq(n,1056)+eq(n,1066)+eq(n,1080)+eq(n,1112)',scale=270:480,tile=6x2" -frames:v 1 -fps_mode vfr $D/contact_sheet.jpg
-    # 1 fps through the 250 and 10K rounds (frames 496 to 1104)
-    ffmpeg -y -loglevel error -i $M -vf "select='between(n,496,1104)*not(mod(n-496,30))',scale=216:384,tile=7x3" -frames:v 1 -fps_mode vfr $D/sheet_1fps_250_10k.jpg
+    if [[ $rec == *_v62* ]]; then   # v6.2 (1,015 frames, 7 Dec 2026): its own frame numbers
+      CS="0 9 24 70 180 330 520 780 830 900 975 1014"; A=466; Z=1014
+    else
+      CS="0 9 24 200 480 800 1040 1049 1056 1066 1080 1112"; A=496; Z=1104
+    fi
+    sel=$(for n in ${=CS}; do printf "eq(n,%s)+" $n; done); sel=${sel%+}
+    ffmpeg -y -loglevel error -i $M -vf "select='$sel',scale=270:480,tile=6x2" -frames:v 1 -fps_mode vfr $D/contact_sheet.jpg
+    # 1 fps through the 250 and 10K rounds
+    ffmpeg -y -loglevel error -i $M -vf "select='between(n,$A,$Z)*not(mod(n-$A,30))',scale=216:384,tile=7x3" -frames:v 1 -fps_mode vfr $D/sheet_1fps_250_10k.jpg
     $PY scripts/v5_checklist.py recipes/queue/$rec.json $M > $D/checklist.txt 2>&1
     fails=$(grep -c "^FAIL" $D/checklist.txt)
     log "FIX: $rec done, checklist fails $fails -> $M"
