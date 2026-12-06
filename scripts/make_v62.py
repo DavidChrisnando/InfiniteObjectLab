@@ -9,7 +9,7 @@ What changes (everything else stays v6, the end card is on):
     the lengthwise and flat passes squeezed into the first second ("lengthwise_s": 1.0)
   * the 10K round: cross strokes only, so dust falls behind the knife from the first stroke
     ("order": "cross_led", "follow"), 2 strokes a frame blurred into a smear ("stroke_frames": 1,
-    "smear": 2), 6 s with a 1 s hold, a low wide heap of grains in the object's footprint ("heap")
+    "smear": 2), 6 s with a 0.7 s hold, a low wide heap of grains in the object's footprint ("heap")
   * round 1: flat objects' halves slide apart flat (rounds.py decides from the object's shape)
   * camera: closer (the object about 58% of the frame width at frame 0, inside the band between the
     CUTS and CUBES text), a gentle pull back for the cube heaps and again during the 10K round
@@ -58,9 +58,9 @@ def convert(r, stem):
     rd[1]["seconds"] = 5.5
     rd[3]["seconds"] = 11.0
     rd[4].update({"follow": True, "order": "cross_led", "stroke_frames": 1, "smear": 2, "seconds": 6.0,
-                  "hold_s": 1.0, "collapse_s": 0.6, "heap": "footprint"})
+                  "hold_s": 0.7, "collapse_s": 0.6, "heap": "footprint"})
     rd[4]["_about"] = ("10K finale (v6.2): cross-led knife smear, dust falls behind the knife from the first stroke "
-                       "into a low, wide, grainy heap in the object's footprint; 1 s hold; the loop plays the drop backwards")
+                       "into a low, wide, grainy heap in the object's footprint; 0.7 s hold; the loop plays the drop backwards")
     r["end_card"] = True
     r["_about_v62"] = (f"v6.2 (6 Dec 2026, chat Claude, CHAT_NOTES.md): made from {stem}_v6 by scripts/make_v62.py. "
                        f"Camera {w} cm wide (object about {across:.1f} cm across, {tall:.1f} cm tall on screen).")
