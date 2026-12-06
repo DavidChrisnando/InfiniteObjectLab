@@ -25,6 +25,7 @@ Q = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "r
 H_FILL = 1.336        # frame width / the object's box width across the screen (gummy: 10.8 cm / 8.08 cm)
 V_FILL = 1.157        # frame width / the object's estimated height on screen (keeps it inside the text band)
 PULL = 1.3            # the cube-round heaps: pull back to this x the frame-0 width (as v6 did, gentler)
+HEAP_AIM = 0.8         # cm: the finale camera's aim height (the gummy's, whose heap sat right)
 FINALE = 1.57         # the 10K round: pull back to this x (gummy 17 cm), so the heap clears the text
 
 
@@ -45,7 +46,10 @@ def convert(r, stem):
     pb = r["camera"].get("pull_back") or {"frames": [28, 100], "to_aim_x_cm": 0.3}
     pb["to_width_cm"] = round(w * PULL, 1)
     r["camera"]["pull_back"] = pb
+    # the 10K heap is low (about 1 cm), so aim the finale camera at heap height: on tall objects (geode,
+    # 7 Dec preview) the frame-0 aim at mid-height left the heap low in the frame, over the CUBES counter
     r["finale_camera"] = {"width_cm": round(w * FINALE, 1), "in_s": 3.0,
+                          "aim_z_cm": min(r["camera"].get("aim_z_cm", HEAP_AIM), HEAP_AIM),
                           "_about": "v6.2: pull back gently during the 10K round so the heap clears the CUBES counter "
                                     "and the end-card line; the loop takes it back to frame 0's framing"}
     rd = r["rounds"]

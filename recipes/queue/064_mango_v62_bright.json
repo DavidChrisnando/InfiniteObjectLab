@@ -317,6 +317,7 @@
  "finale_camera": {
   "width_cm": 21.4,
   "in_s": 3.0,
+  "aim_z_cm": 0.8,
   "_about": "v6.2: pull back gently during the 10K round so the heap clears the CUBES counter and the end-card line; the loop takes it back to frame 0's framing"
  },
  "_about_v62": "v6.2 (6 Dec 2026, chat Claude, CHAT_NOTES.md): made from 064_mango_v6 by scripts/make_v62.py. Camera 13.6 cm wide (object about 10.2 cm across, 9.8 cm tall on screen)."
