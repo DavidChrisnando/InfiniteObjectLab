@@ -1,0 +1,1336 @@
+{
+ "template": "v6",
+ "variant": "v6",
+ "tracker": [
+  "1",
+  "10",
+  "50",
+  "250",
+  "10K"
+ ],
+ "rounds": [
+  {
+   "cuts": 1,
+   "seconds": 1.5,
+   "split": [
+    0,
+    0,
+    1
+   ],
+   "cut_in_frame0": true,
+   "release": "halves",
+   "burst_delay": 0,
+   "burst_s": 0.1,
+   "collapse_s": 1.2,
+   "hold_s": 0.2,
+   "look": "cubes",
+   "friction": 4.0,
+   "angular_damping": 0.9,
+   "substeps": 20,
+   "sim_cube_m": 0.25
+  },
+  {
+   "cuts": 10,
+   "seconds": 5.5,
+   "collapse_s": 0.8,
+   "hold_s": 0.3,
+   "look": "cubes",
+   "friction": 4.0,
+   "sim_cube_m": 0.25,
+   "angular_damping": 0.95,
+   "substeps": 20,
+   "release": "rows",
+   "lengthwise_s": 1.0
+  },
+  {
+   "cuts": 50,
+   "seconds": 8.5,
+   "collapse_s": 0.8,
+   "hold_s": 0.3,
+   "look": "small_cubes",
+   "friction": 3.0,
+   "sim_cube_m": 0.25,
+   "angular_damping": 0.95,
+   "substeps": 40,
+   "release": "rows",
+   "lengthwise_s": 1.0
+  },
+  {
+   "cuts": 250,
+   "seconds": 11.0,
+   "collapse_s": 0.8,
+   "hold_s": 0.3,
+   "look": "small_cubes",
+   "visual_cuts": 80,
+   "restitution": 0.12,
+   "friction": 5.0,
+   "sim_cube_m": 0.25,
+   "angular_damping": 0.96,
+   "substeps": 20,
+   "_about": "250 round: real cube physics on an 80-cut visual grid (cubes ~1.7 mm, readable on a phone); the knife and CUBES use the real 250-cut plan",
+   "release": "rows",
+   "lengthwise_s": 1.0
+  },
+  {
+   "cuts": 10000,
+   "seconds": 6.0,
+   "collapse_s": 0.6,
+   "hold_s": 0.7,
+   "burst_s": 0.5,
+   "burst_delay": 9,
+   "look": "powder",
+   "finale": "drop",
+   "loop_s": 0.9,
+   "_about": "10K finale (v6.2): cross-led knife smear, dust falls behind the knife from the first stroke into a low, wide, grainy heap in the object's footprint; 0.7 s hold; the loop plays the drop backwards",
+   "follow": true,
+   "order": "cross_led",
+   "stroke_frames": 1,
+   "smear": 2,
+   "heap": "footprint"
+  }
+ ],
+ "sound_profile": "soft",
+ "test_number": 44,
+ "title": "1 Cut vs 10,000 Cuts: Cheeseburger",
+ "object": {
+  "shape": "cake",
+  "size": [
+   0.076,
+   0.076,
+   0.054
+  ],
+  "roundness": 1.0,
+  "roundness_x": 1.0,
+  "roundness_z": 0.55,
+  "_about": "a domed stack (the cake shape, rounder top and bottom edges): 7.6 cm across, 5.4 cm tall"
+ },
+ "camera": {
+  "yaw_deg": 12,
+  "elevation_deg": 45,
+  "width_cm": 12.0,
+  "aim_z_cm": 2.6,
+  "aim_x_cm": 0.0,
+  "pull_back": {
+   "to_width_cm": 15.6,
+   "frames": [
+    28,
+    100
+   ],
+   "to_aim_x_cm": 0.3
+  },
+  "knife_start": {
+   "tilt_deg": -45,
+   "yaw_deg": 40,
+   "lift_cm": 0.8
+  }
+ },
+ "material": {
+  "_about": "cheeseburger: glossy golden-brown sesame bun, green lettuce, red tomato, orange cheese, dark patty",
+  "outer": {
+   "color": [
+    0.5,
+    0.2,
+    0.045
+   ],
+   "roughness": 0.4,
+   "coat": 0.25,
+   "coat_roughness": 0.35,
+   "specular": 0.45,
+   "z_bands": [
+    {
+     "until_z": 0.013,
+     "color": [
+      0.62,
+      0.34,
+      0.1
+     ],
+     "roughness": 0.55,
+     "_name": "bottom bun"
+    },
+    {
+     "until_z": 0.0225,
+     "color": [
+      0.1,
+      0.04,
+      0.02
+     ],
+     "roughness": 0.7,
+     "_name": "beef patty"
+    },
+    {
+     "until_z": 0.026,
+     "color": [
+      0.95,
+      0.5,
+      0.02
+     ],
+     "roughness": 0.3,
+     "_name": "melted cheese"
+    },
+    {
+     "until_z": 0.0305,
+     "color": [
+      0.62,
+      0.035,
+      0.015
+     ],
+     "roughness": 0.35,
+     "_name": "tomato"
+    },
+    {
+     "until_z": 0.0345,
+     "color": [
+      0.16,
+      0.5,
+      0.04
+     ],
+     "roughness": 0.45,
+     "_name": "lettuce"
+    },
+    {
+     "color": [
+      0.5,
+      0.2,
+      0.045
+     ],
+     "roughness": 0.4,
+     "_name": "top bun"
+    }
+   ],
+   "grain": {
+    "scale_mm": 0.6,
+    "coarse_mm": 4.0,
+    "color_var": 0.05,
+    "coarse_var": 0.08,
+    "bump": 0.15,
+    "pits": 0.03,
+    "pit_depth": 0.2,
+    "sparkle": 0.0
+   },
+   "mottle": {
+    "scale_mm": 8.0,
+    "amount": 0.12,
+    "detail": 3
+   },
+   "spot": [
+    {
+     "at": [
+      -0.00512,
+      0.00235,
+      0.05384
+     ],
+     "half": [
+      0.0008,
+      0.0014,
+      0.0012
+     ],
+     "color": [
+      0.92,
+      0.82,
+      0.58
+     ],
+     "soft": 0.25,
+     "roughness": 0.45,
+     "_name": "sesame seed"
+    },
+    {
+     "at": [
+      -0.01811,
+      -0.01539,
+      0.05056
+     ],
+     "half": [
+      0.0014,
+      0.0008,
+      0.0012
+     ],
+     "color": [
+      0.92,
+      0.82,
+      0.58
+     ],
+     "soft": 0.25,
+     "roughness": 0.45,
+     "_name": "sesame seed"
+    },
+    {
+     "at": [
+      -0.01923,
+      0.00077,
+      0.05189
+     ],
+     "half": [
+      0.0008,
+      0.0014,
+      0.0012
+     ],
+     "color": [
+      0.92,
+      0.82,
+      0.58
+     ],
+     "soft": 0.25,
+     "roughness": 0.45,
+     "_name": "sesame seed"
+    },
+    {
+     "at": [
+      0.01084,
+      -0.00681,
+      0.05312
+     ],
+     "half": [
+      0.0014,
+      0.0008,
+      0.0012
+     ],
+     "color": [
+      0.92,
+      0.82,
+      0.58
+     ],
+     "soft": 0.25,
+     "roughness": 0.45,
+     "_name": "sesame seed"
+    },
+    {
+     "at": [
+      0.00656,
+      -0.02173,
+      0.05091
+     ],
+     "half": [
+      0.0014,
+      0.0008,
+      0.0012
+     ],
+     "color": [
+      0.92,
+      0.82,
+      0.58
+     ],
+     "soft": 0.25,
+     "roughness": 0.45,
+     "_name": "sesame seed"
+    },
+    {
+     "at": [
+      -0.02197,
+      0.00702,
+      0.0508
+     ],
+     "half": [
+      0.0008,
+      0.0014,
+      0.0012
+     ],
+     "color": [
+      0.92,
+      0.82,
+      0.58
+     ],
+     "soft": 0.25,
+     "roughness": 0.45,
+     "_name": "sesame seed"
+    },
+    {
+     "at": [
+      -0.02604,
+      -0.00639,
+      0.04934
+     ],
+     "half": [
+      0.0014,
+      0.0008,
+      0.0012
+     ],
+     "color": [
+      0.92,
+      0.82,
+      0.58
+     ],
+     "soft": 0.25,
+     "roughness": 0.45,
+     "_name": "sesame seed"
+    },
+    {
+     "at": [
+      0.01774,
+      -0.00356,
+      0.05216
+     ],
+     "half": [
+      0.0014,
+      0.0008,
+      0.0012
+     ],
+     "color": [
+      0.92,
+      0.82,
+      0.58
+     ],
+     "soft": 0.25,
+     "roughness": 0.45,
+     "_name": "sesame seed"
+    },
+    {
+     "at": [
+      0.01196,
+      0.01327,
+      0.05221
+     ],
+     "half": [
+      0.0008,
+      0.0014,
+      0.0012
+     ],
+     "color": [
+      0.92,
+      0.82,
+      0.58
+     ],
+     "soft": 0.25,
+     "roughness": 0.45,
+     "_name": "sesame seed"
+    },
+    {
+     "at": [
+      -0.0096,
+      0.01851,
+      0.05147
+     ],
+     "half": [
+      0.0008,
+      0.0014,
+      0.0012
+     ],
+     "color": [
+      0.92,
+      0.82,
+      0.58
+     ],
+     "soft": 0.25,
+     "roughness": 0.45,
+     "_name": "sesame seed"
+    },
+    {
+     "at": [
+      0.00504,
+      0.00227,
+      0.05384
+     ],
+     "half": [
+      0.0014,
+      0.0008,
+      0.0012
+     ],
+     "color": [
+      0.92,
+      0.82,
+      0.58
+     ],
+     "soft": 0.25,
+     "roughness": 0.45,
+     "_name": "sesame seed"
+    },
+    {
+     "at": [
+      -0.00249,
+      0.01647,
+      0.05246
+     ],
+     "half": [
+      0.0008,
+      0.0014,
+      0.0012
+     ],
+     "color": [
+      0.92,
+      0.82,
+      0.58
+     ],
+     "soft": 0.25,
+     "roughness": 0.45,
+     "_name": "sesame seed"
+    },
+    {
+     "at": [
+      -0.00374,
+      -0.02531,
+      0.04987
+     ],
+     "half": [
+      0.0008,
+      0.0014,
+      0.0012
+     ],
+     "color": [
+      0.92,
+      0.82,
+      0.58
+     ],
+     "soft": 0.25,
+     "roughness": 0.45,
+     "_name": "sesame seed"
+    },
+    {
+     "at": [
+      0.00798,
+      0.01879,
+      0.05159
+     ],
+     "half": [
+      0.0008,
+      0.0014,
+      0.0012
+     ],
+     "color": [
+      0.92,
+      0.82,
+      0.58
+     ],
+     "soft": 0.25,
+     "roughness": 0.45,
+     "_name": "sesame seed"
+    },
+    {
+     "at": [
+      -0.01155,
+      0.00814,
+      0.05292
+     ],
+     "half": [
+      0.0014,
+      0.0008,
+      0.0012
+     ],
+     "color": [
+      0.92,
+      0.82,
+      0.58
+     ],
+     "soft": 0.25,
+     "roughness": 0.45,
+     "_name": "sesame seed"
+    },
+    {
+     "at": [
+      0.01054,
+      0.00708,
+      0.05313
+     ],
+     "half": [
+      0.0014,
+      0.0008,
+      0.0012
+     ],
+     "color": [
+      0.92,
+      0.82,
+      0.58
+     ],
+     "soft": 0.25,
+     "roughness": 0.45,
+     "_name": "sesame seed"
+    },
+    {
+     "at": [
+      0.01907,
+      0.01852,
+      0.04944
+     ],
+     "half": [
+      0.0014,
+      0.0008,
+      0.0012
+     ],
+     "color": [
+      0.92,
+      0.82,
+      0.58
+     ],
+     "soft": 0.25,
+     "roughness": 0.45,
+     "_name": "sesame seed"
+    },
+    {
+     "at": [
+      0.02044,
+      0.00558,
+      0.05137
+     ],
+     "half": [
+      0.0008,
+      0.0014,
+      0.0012
+     ],
+     "color": [
+      0.92,
+      0.82,
+      0.58
+     ],
+     "soft": 0.25,
+     "roughness": 0.45,
+     "_name": "sesame seed"
+    },
+    {
+     "at": [
+      -0.00069,
+      -0.01209,
+      0.05322
+     ],
+     "half": [
+      0.0014,
+      0.0008,
+      0.0012
+     ],
+     "color": [
+      0.92,
+      0.82,
+      0.58
+     ],
+     "soft": 0.25,
+     "roughness": 0.45,
+     "_name": "sesame seed"
+    },
+    {
+     "at": [
+      -0.00327,
+      0.00846,
+      0.05357
+     ],
+     "half": [
+      0.0008,
+      0.0014,
+      0.0012
+     ],
+     "color": [
+      0.92,
+      0.82,
+      0.58
+     ],
+     "soft": 0.25,
+     "roughness": 0.45,
+     "_name": "sesame seed"
+    },
+    {
+     "at": [
+      0.01516,
+      -0.0124,
+      0.0518
+     ],
+     "half": [
+      0.0008,
+      0.0014,
+      0.0012
+     ],
+     "color": [
+      0.92,
+      0.82,
+      0.58
+     ],
+     "soft": 0.25,
+     "roughness": 0.45,
+     "_name": "sesame seed"
+    },
+    {
+     "at": [
+      -0.0049,
+      -0.02018,
+      0.05149
+     ],
+     "half": [
+      0.0008,
+      0.0014,
+      0.0012
+     ],
+     "color": [
+      0.92,
+      0.82,
+      0.58
+     ],
+     "soft": 0.25,
+     "roughness": 0.45,
+     "_name": "sesame seed"
+    },
+    {
+     "at": [
+      -0.01013,
+      -0.00978,
+      0.05293
+     ],
+     "half": [
+      0.0014,
+      0.0008,
+      0.0012
+     ],
+     "color": [
+      0.92,
+      0.82,
+      0.58
+     ],
+     "soft": 0.25,
+     "roughness": 0.45,
+     "_name": "sesame seed"
+    },
+    {
+     "at": [
+      -0.0066,
+      0.02591,
+      0.04938
+     ],
+     "half": [
+      0.0008,
+      0.0014,
+      0.0012
+     ],
+     "color": [
+      0.92,
+      0.82,
+      0.58
+     ],
+     "soft": 0.25,
+     "roughness": 0.45,
+     "_name": "sesame seed"
+    },
+    {
+     "at": [
+      -0.01057,
+      0.002,
+      0.05339
+     ],
+     "half": [
+      0.0014,
+      0.0008,
+      0.0012
+     ],
+     "color": [
+      0.92,
+      0.82,
+      0.58
+     ],
+     "soft": 0.25,
+     "roughness": 0.45,
+     "_name": "sesame seed"
+    },
+    {
+     "at": [
+      0.00525,
+      -0.01015,
+      0.05331
+     ],
+     "half": [
+      0.0008,
+      0.0014,
+      0.0012
+     ],
+     "color": [
+      0.92,
+      0.82,
+      0.58
+     ],
+     "soft": 0.25,
+     "roughness": 0.45,
+     "_name": "sesame seed"
+    },
+    {
+     "at": [
+      -0.01718,
+      0.01886,
+      0.0499
+     ],
+     "half": [
+      0.0014,
+      0.0008,
+      0.0012
+     ],
+     "color": [
+      0.92,
+      0.82,
+      0.58
+     ],
+     "soft": 0.25,
+     "roughness": 0.45,
+     "_name": "sesame seed"
+    },
+    {
+     "at": [
+      0.00937,
+      0.02479,
+      0.04948
+     ],
+     "half": [
+      0.0014,
+      0.0008,
+      0.0012
+     ],
+     "color": [
+      0.92,
+      0.82,
+      0.58
+     ],
+     "soft": 0.25,
+     "roughness": 0.45,
+     "_name": "sesame seed"
+    },
+    {
+     "at": [
+      -0.00021,
+      0.02486,
+      0.05015
+     ],
+     "half": [
+      0.0014,
+      0.0008,
+      0.0012
+     ],
+     "color": [
+      0.92,
+      0.82,
+      0.58
+     ],
+     "soft": 0.25,
+     "roughness": 0.45,
+     "_name": "sesame seed"
+    },
+    {
+     "at": [
+      0.00186,
+      -0.02632,
+      0.04953
+     ],
+     "half": [
+      0.0014,
+      0.0008,
+      0.0012
+     ],
+     "color": [
+      0.92,
+      0.82,
+      0.58
+     ],
+     "soft": 0.25,
+     "roughness": 0.45,
+     "_name": "sesame seed"
+    },
+    {
+     "at": [
+      0.00508,
+      0.00968,
+      0.05337
+     ],
+     "half": [
+      0.0008,
+      0.0014,
+      0.0012
+     ],
+     "color": [
+      0.92,
+      0.82,
+      0.58
+     ],
+     "soft": 0.25,
+     "roughness": 0.45,
+     "_name": "sesame seed"
+    },
+    {
+     "at": [
+      0.00385,
+      -0.0041,
+      0.05384
+     ],
+     "half": [
+      0.0014,
+      0.0008,
+      0.0012
+     ],
+     "color": [
+      0.92,
+      0.82,
+      0.58
+     ],
+     "soft": 0.25,
+     "roughness": 0.45,
+     "_name": "sesame seed"
+    },
+    {
+     "at": [
+      0.01908,
+      0.01155,
+      0.05104
+     ],
+     "half": [
+      0.0008,
+      0.0014,
+      0.0012
+     ],
+     "color": [
+      0.92,
+      0.82,
+      0.58
+     ],
+     "soft": 0.25,
+     "roughness": 0.45,
+     "_name": "sesame seed"
+    },
+    {
+     "at": [
+      0.02289,
+      -0.01113,
+      0.04992
+     ],
+     "half": [
+      0.0008,
+      0.0014,
+      0.0012
+     ],
+     "color": [
+      0.92,
+      0.82,
+      0.58
+     ],
+     "soft": 0.25,
+     "roughness": 0.45,
+     "_name": "sesame seed"
+    },
+    {
+     "at": [
+      -0.00426,
+      -0.00379,
+      0.05383
+     ],
+     "half": [
+      0.0014,
+      0.0008,
+      0.0012
+     ],
+     "color": [
+      0.92,
+      0.82,
+      0.58
+     ],
+     "soft": 0.25,
+     "roughness": 0.45,
+     "_name": "sesame seed"
+    },
+    {
+     "at": [
+      0.01424,
+      -0.02152,
+      0.04978
+     ],
+     "half": [
+      0.0008,
+      0.0014,
+      0.0012
+     ],
+     "color": [
+      0.92,
+      0.82,
+      0.58
+     ],
+     "soft": 0.25,
+     "roughness": 0.45,
+     "_name": "sesame seed"
+    },
+    {
+     "at": [
+      0.0101,
+      -0.01728,
+      0.05169
+     ],
+     "half": [
+      0.0008,
+      0.0014,
+      0.0012
+     ],
+     "color": [
+      0.92,
+      0.82,
+      0.58
+     ],
+     "soft": 0.25,
+     "roughness": 0.45,
+     "_name": "sesame seed"
+    },
+    {
+     "at": [
+      -0.0149,
+      -0.01972,
+      0.05021
+     ],
+     "half": [
+      0.0008,
+      0.0014,
+      0.0012
+     ],
+     "color": [
+      0.92,
+      0.82,
+      0.58
+     ],
+     "soft": 0.25,
+     "roughness": 0.45,
+     "_name": "sesame seed"
+    },
+    {
+     "at": [
+      0.02308,
+      0.00061,
+      0.05079
+     ],
+     "half": [
+      0.0008,
+      0.0014,
+      0.0012
+     ],
+     "color": [
+      0.92,
+      0.82,
+      0.58
+     ],
+     "soft": 0.25,
+     "roughness": 0.45,
+     "_name": "sesame seed"
+    },
+    {
+     "at": [
+      0.0129,
+      1e-05,
+      0.05311
+     ],
+     "half": [
+      0.0008,
+      0.0014,
+      0.0012
+     ],
+     "color": [
+      0.92,
+      0.82,
+      0.58
+     ],
+     "soft": 0.25,
+     "roughness": 0.45,
+     "_name": "sesame seed"
+    },
+    {
+     "at": [
+      -0.01853,
+      -0.00991,
+      0.05142
+     ],
+     "half": [
+      0.0014,
+      0.0008,
+      0.0012
+     ],
+     "color": [
+      0.92,
+      0.82,
+      0.58
+     ],
+     "soft": 0.25,
+     "roughness": 0.45,
+     "_name": "sesame seed"
+    },
+    {
+     "at": [
+      0.02608,
+      -0.00464,
+      0.04948
+     ],
+     "half": [
+      0.0014,
+      0.0008,
+      0.0012
+     ],
+     "color": [
+      0.92,
+      0.82,
+      0.58
+     ],
+     "soft": 0.25,
+     "roughness": 0.45,
+     "_name": "sesame seed"
+    },
+    {
+     "at": [
+      -0.01416,
+      -0.00281,
+      0.05287
+     ],
+     "half": [
+      0.0014,
+      0.0008,
+      0.0012
+     ],
+     "color": [
+      0.92,
+      0.82,
+      0.58
+     ],
+     "soft": 0.25,
+     "roughness": 0.45,
+     "_name": "sesame seed"
+    },
+    {
+     "at": [
+      -0.00657,
+      0.01325,
+      0.05281
+     ],
+     "half": [
+      0.0014,
+      0.0008,
+      0.0012
+     ],
+     "color": [
+      0.92,
+      0.82,
+      0.58
+     ],
+     "soft": 0.25,
+     "roughness": 0.45,
+     "_name": "sesame seed"
+    },
+    {
+     "at": [
+      -0.01571,
+      0.01312,
+      0.05157
+     ],
+     "half": [
+      0.0008,
+      0.0014,
+      0.0012
+     ],
+     "color": [
+      0.92,
+      0.82,
+      0.58
+     ],
+     "soft": 0.25,
+     "roughness": 0.45,
+     "_name": "sesame seed"
+    },
+    {
+     "at": [
+      -0.02585,
+      -0.00052,
+      0.04976
+     ],
+     "half": [
+      0.0014,
+      0.0008,
+      0.0012
+     ],
+     "color": [
+      0.92,
+      0.82,
+      0.58
+     ],
+     "soft": 0.25,
+     "roughness": 0.45,
+     "_name": "sesame seed"
+    }
+   ]
+  },
+  "inside": {
+   "layers": [
+    {
+     "color": [
+      0.86,
+      0.68,
+      0.4
+     ]
+    }
+   ],
+   "roughness": 0.75,
+   "z_bands": [
+    {
+     "until_z": 0.0015,
+     "color": [
+      0.62,
+      0.34,
+      0.1
+     ],
+     "roughness": 0.6,
+     "_name": "bottom crust"
+    },
+    {
+     "until_z": 0.013,
+     "color": [
+      0.86,
+      0.68,
+      0.4
+     ],
+     "roughness": 0.8,
+     "_name": "bun crumb"
+    },
+    {
+     "until_z": 0.0225,
+     "color": [
+      0.1,
+      0.04,
+      0.02
+     ],
+     "roughness": 0.75,
+     "_name": "patty"
+    },
+    {
+     "until_z": 0.026,
+     "color": [
+      0.95,
+      0.5,
+      0.02
+     ],
+     "roughness": 0.35,
+     "_name": "cheese"
+    },
+    {
+     "until_z": 0.0305,
+     "color": [
+      0.62,
+      0.035,
+      0.015
+     ],
+     "roughness": 0.4,
+     "_name": "tomato"
+    },
+    {
+     "until_z": 0.0345,
+     "color": [
+      0.16,
+      0.5,
+      0.04
+     ],
+     "roughness": 0.5,
+     "_name": "lettuce"
+    },
+    {
+     "until_z": 0.052,
+     "color": [
+      0.86,
+      0.68,
+      0.4
+     ],
+     "roughness": 0.8,
+     "_name": "bun crumb"
+    },
+    {
+     "color": [
+      0.5,
+      0.2,
+      0.045
+     ],
+     "roughness": 0.45,
+     "_name": "top crust"
+    }
+   ],
+   "grain": {
+    "scale_mm": 0.4,
+    "coarse_mm": 1.2,
+    "color_var": 0.08,
+    "coarse_var": 0.06,
+    "bump": 0.45,
+    "pits": 0.12,
+    "pit_depth": 0.4
+   }
+  },
+  "powder_colors": [
+   [
+    0.86,
+    0.68,
+    0.4
+   ],
+   [
+    0.1,
+    0.04,
+    0.02
+   ],
+   [
+    0.95,
+    0.5,
+    0.02
+   ],
+   [
+    0.16,
+    0.5,
+    0.04
+   ],
+   [
+    0.62,
+    0.035,
+    0.015
+   ],
+   [
+    0.5,
+    0.2,
+    0.045
+   ]
+  ],
+  "powder_look": {
+   "sheen": 0.0,
+   "shares": [
+    0.34,
+    0.2,
+    0.12,
+    0.12,
+    0.1,
+    0.12
+   ],
+   "glint_rough": 0.5,
+   "patch_mix": 5.0,
+   "patch_scale": 60.0,
+   "grain_mix": 0.15,
+   "color_cell_mm": 1.0
+  }
+ },
+ "flecks": {
+  "colors": [
+   [
+    0.86,
+    0.68,
+    0.4
+   ],
+   [
+    0.16,
+    0.5,
+    0.04
+   ],
+   [
+    0.95,
+    0.5,
+    0.02
+   ],
+   [
+    0.5,
+    0.2,
+    0.045
+   ]
+  ],
+  "juice": null,
+  "_about": "bun crumbs and bits of lettuce"
+ },
+ "frame0_rest": {
+  "z": 0.97
+ },
+ "_about": "#044 cheeseburger (3 Dec 2026): sesame bun on top; lettuce, melted cheese, patty and tomato layers on the side facing the camera; the same layers in every cut.",
+ "_about_v6": "15 to 26 Dec batch (3 Dec 2026): built by scripts/new_batch.py from 031_rainbow_cake_v6.json (rounds, tracker, finale, loop)",
+ "score_open": {
+  "width_x": 2.2,
+  "color": "outer",
+  "_about": "the cut lines keep each layer's colour (3 Dec: a single inside colour washes the skin out)"
+ },
+ "particles": "crumbs",
+ "overlay_light_bg": true,
+ "_about_bright": "TikTok bright version: made from 044_cheeseburger_v6.json by scripts/new_batch.py, removed: lighting, board. Same animation, timing and audio.",
+ "finale_camera": {
+  "width_cm": 18.8,
+  "in_s": 3.0,
+  "aim_z_cm": 0.8,
+  "_about": "v6.2: pull back gently during the 10K round so the heap clears the CUBES counter and the end-card line; the loop takes it back to frame 0's framing"
+ },
+ "end_card": true,
+ "_about_v62": "v6.2 (6 Dec 2026, chat Claude, CHAT_NOTES.md): made from 044_cheeseburger_v6 by scripts/make_v62.py. Camera 12.0 cm wide (object about 9.0 cm across, 10.2 cm tall on screen)."
+}

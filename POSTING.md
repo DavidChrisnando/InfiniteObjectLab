@@ -4,7 +4,7 @@ Captions for videos ready to post. Claude never posts; you (or Claude in Chrome,
 
 Lengths: #001 and #002 70.3 s, #003 71.2 s, #005 to #007 68.2 s (no end scrape from #005, 24 Nov 2026), new renders about 69.3 s; all 1080 × 1920, 30 fps, with the @infiniteobjectlab tag burned in. The cover (`*_cover.jpg`, next to each video) is **frame 0** (CUTS 0, the whole uncut object with the knife above it); `scripts/covers.py` makes it (rule since 24 Nov 2026; the lime, kinetic sand, orange and cucumber covers were remade from frame 0 that day).
 
-## Posting calendar: 29 Nov 2026 to 2 Jan 2027 (SCHEDULE.md; queue changed 29 Nov: recognisable foods first)
+## Posting calendar: 29 Nov 2026 to 3 Jan 2027 (SCHEDULE.md; queue changed 29 Nov: recognisable foods first)
 
 Chat Claude posts and schedules everything; Claude Code never posts. Times are Melbourne.
 
@@ -19,31 +19,32 @@ Chat Claude posts and schedules everything; Claude Code never posts. Times are M
 | Sun 6 Dec | 036 | Candy cane | **ready** `output/2026-12-03/036_candy_cane_1_vs_10000_cuts_v6_bright.mp4` (37.1 s, re-rendered 4 Dec 12:36: cut lines keep the red and white stripes, teal text; qc PASS, v6 checklist PASS), cover `_v6_bright_cover_halving.jpg` |
 | Mon 7 Dec | 037 | Golf ball | **ready** `output/2026-12-03/037_golf_ball_1_vs_10000_cuts_v6_bright.mp4` (37.1 s, re-rendered 5 Dec 02:10 with outer cut lines, so the ball stays white through the 10K cutting, and teal text; loop check passes; qc PASS, v6 checklist PASS, -12.1 LUFS, -1.2 dBTP), cover `_v6_bright_cover_halving.jpg` |
 | Tue 8 Dec | 038 | Television | **ready** `output/2026-12-03/038_television_1_vs_10000_cuts_v6_bright.mp4` (37.1 s, re-rendered 4 Dec 15:20 with teal text; loop check passes; qc PASS, v6 checklist PASS), cover `_v6_bright_cover_halving.jpg` |
-| Wed 9 Dec | 039 | Giant gummy bear | **ready, v6.2** `output/2026-12-07/039_gummy_bear_1_vs_10000_cuts_v62_bright.mp4` (33.8 s, finished 7 Dec 07:03; qc PASS, v6.2 checklist PASS), cover `output/2026-12-07/039_gummy_bear_1_vs_10000_cuts_v62_bright_cover_halving.jpg`. Backup: v6fall `output/2026-12-05/039_gummy_bear_1_vs_10000_cuts_v6fall_bright.mp4` (cover `..._v6fall_bright_cover_halving.jpg`), and the old `output/2026-12-03/039_gummy_bear_1_vs_10000_cuts_v6_bright.mp4` |
-| Thu 10 Dec | 030 | Geode | **ready, v6.2** `output/2026-12-07/030_geode_1_vs_10000_cuts_v62_bright.mp4` (33.8 s, -12.1 LUFS, -1.3 dBTP, finished 7 Dec 21:51; qc PASS, v6.2 checklist PASS), cover `output/2026-12-07/030_geode_1_vs_10000_cuts_v62_bright_cover_halving.jpg`. *Backup:* v6 bright `output/2026-12-03/030_geode_1_vs_10000_cuts_v6_bright.mp4` |
-| Fri 11 Dec | 040 | Dubai chocolate bar | **ready** `output/2026-12-03/040_dubai_chocolate_1_vs_10000_cuts_v6_bright.mp4` (37.1 s, re-rendered 4 Dec 19:07 with teal text; loop check passes; qc PASS, v6 checklist PASS), cover `_v6_bright_cover_halving.jpg` |
-| Sat 12 Dec | 041 | Pepperoni pizza slice | **ready** `output/2026-12-03/041_pizza_slice_1_vs_10000_cuts_v6_bright.mp4` (37.1 s, re-rendered 4 Dec 22:14: darker walnut board, cut lines keep the pepperoni red, teal text; loop check passes; qc PASS, v6 checklist PASS), cover `_v6_bright_cover_halving.jpg` |
-| Sun 13 Dec | 042 | Pink macaron | **ready** `output/2026-12-03/042_macaron_1_vs_10000_cuts_v6_bright.mp4` (37.1 s, re-rendered 4 Dec 23:41 with teal text; loop check passes; qc PASS, v6 checklist PASS, -12.2 LUFS, -1.2 dBTP), cover `_v6_bright_cover_halving.jpg` |
-| Mon 14 Dec | 043 | Game controller | **ready** `output/2026-12-03/043_controller_1_vs_10000_cuts_v6_bright.mp4` (37.1 s, re-rendered 5 Dec 00:55 with teal text; loop check passes; qc PASS, v6 checklist PASS, -13.1 LUFS, -1.3 dBTP), cover `_v6_bright_cover_halving.jpg` |
-| Tue 15 Dec | 044 | Cheeseburger | **ready** `output/2026-12-05/044_cheeseburger_1_vs_10000_cuts_v6_bright.mp4` (37.1 s, rendered 5 Dec 07:45, teal text; loop check passes; qc PASS, v6 checklist PASS, -12.8 LUFS, -1.4 dBTP), cover `_v6_bright_cover_halving.jpg` |
-| Wed 16 Dec | 045 | Lasagna Slice | **ready** `output/2026-12-05/045_lasagna_slice_1_vs_10000_cuts_v6_bright.mp4` (37.1 s, rendered 5 Dec 10:51, teal text; loop check passes; qc PASS, v6 checklist PASS, -12.2 LUFS, -1.2 dBTP), cover `_v6_bright_cover_halving.jpg` |
-| Thu 17 Dec | 046 | Christmas Tree Cookie | ready: `output/2026-12-06/046_tree_cookie_1_vs_10000_cuts_v6_bright.mp4` (37.1 s, -12.3 LUFS, -1.3 dBTP, done 6 Dec 02:54; qc PASS, v6 checklist 0 fails; teal text and teal end card) |
-| Fri 18 Dec | 047 | Strawberry Cheesecake | **ready** `output/2026-12-05/047_strawberry_cheesecake_1_vs_10000_cuts_v6_bright.mp4` (37.1 s, rendered 5 Dec 14:45, teal text; loop check passes; qc PASS, v6 checklist PASS, -12.2 LUFS, -1.2 dBTP), cover `_v6_bright_cover_halving.jpg` |
-| Sat 19 Dec | 048 | Present Cake | **ready** `output/2026-12-05/048_present_cake_1_vs_10000_cuts_v6_bright.mp4` (37.1 s, rendered 5 Dec 17:41, teal text; loop check passes; qc PASS, v6 checklist PASS, -12.6 LUFS, -1.4 dBTP), cover `_v6_bright_cover_halving.jpg` |
-| Sun 20 Dec | 049 | Peppermint Swirl | ready: `output/2026-12-06/049_peppermint_swirl_1_vs_10000_cuts_v6_bright.mp4` (37.1 s, -12.3 LUFS, -1.3 dBTP, done 6 Dec 09:08; qc PASS, v6 checklist 0 fails; teal text and teal end card) |
-| Mon 21 Dec | 056 | Star Cookie | ready: `output/2026-12-06/056_star_cookie_1_vs_10000_cuts_v6_bright.mp4` (37.1 s, -12.1 LUFS, -1.2 dBTP, done 6 Dec 11:50; qc PASS, v6 checklist 0 fails; teal text and teal end card) |
-| Tue 22 Dec | 051 | Chocolate Bauble | ready: `output/2026-12-06/051_chocolate_bauble_1_vs_10000_cuts_v6_bright.mp4` (37.1 s, -12.8 LUFS, -1.4 dBTP, done 6 Dec 15:04; qc PASS, v6 checklist 0 fails; teal text and teal end card) |
-| Wed 23 Dec | 052 | Mince Pie | ready: `output/2026-12-06/052_mince_pie_1_vs_10000_cuts_v6_bright.mp4` (37.1 s, -12.4 LUFS, -1.5 dBTP, done 6 Dec 18:49; qc PASS, v6 checklist 0 fails; teal text and teal end card) |
-| Thu 24 Dec | 053 | Stocking Cookie | ready: `output/2026-12-06/053_stocking_cookie_1_vs_10000_cuts_v6_bright.mp4` (37.1 s, -12.3 LUFS, -1.4 dBTP, done 6 Dec 05:28; qc PASS, v6 checklist 0 fails; teal text and teal end card) |
-| Fri 25 Dec | 054 | Christmas Pudding | **ready** `output/2026-12-05/054_christmas_pudding_1_vs_10000_cuts_v6_bright.mp4` (37.1 s, rendered 5 Dec 20:53, teal text, **the first video with the "Follow for tomorrow's object" end card**; loop check passes; qc PASS, v6 checklist PASS, -12.4 LUFS, -1.3 dBTP), cover `_v6_bright_cover_halving.jpg` |
-| Sat 26 Dec | 055 | Pineapple | queued: full render after the fixes; not ready yet |
-| Sun 27 Dec | 057 | Red velvet cake slice | queued: preview first, full render after the 15 to 26 Dec videos; not ready yet |
-| Mon 28 Dec | 058 | Neapolitan ice cream block | queued: preview first, full render after the 15 to 26 Dec videos; not ready yet |
-| Tue 29 Dec | 059 | Club sandwich | queued: preview first, full render after the 15 to 26 Dec videos; not ready yet |
-| Wed 30 Dec | 060 | Papaya half | queued: preview first, full render after the 15 to 26 Dec videos; not ready yet |
-| Thu 31 Dec | 061 | Rainbow jelly | queued: preview first, full render after the 15 to 26 Dec videos; not ready yet |
-| Fri 1 Jan | 062 | Chocolate caramel bar | queued: preview first, full render after the 15 to 26 Dec videos; not ready yet |
-| Sat 2 Jan | 063 | Croissant (backup 1; the honeycomb failed two previews, ERRORS.md) | queued: preview passed 6 Dec (try 2); full render after 062; not ready yet |
+| Wed 9 Dec | 064 | Mango (viewer request) | rendering now (v6.2, 8 Dec, on the charger): `output/2026-12-08/064_mango_1_vs_10000_cuts_v62_bright.mp4`, cover `output/2026-12-08/064_mango_1_vs_10000_cuts_v62_bright_cover_halving.jpg` |
+| Thu 10 Dec | 039 | Giant gummy bear | **ready, v6.2** `output/2026-12-07/039_gummy_bear_1_vs_10000_cuts_v62_bright.mp4` (33.8 s, finished 7 Dec 07:03; qc PASS, v6.2 checklist PASS), cover `output/2026-12-07/039_gummy_bear_1_vs_10000_cuts_v62_bright_cover_halving.jpg`. Backup: v6fall `output/2026-12-05/039_gummy_bear_1_vs_10000_cuts_v6fall_bright.mp4` (cover `..._v6fall_bright_cover_halving.jpg`), and the old `output/2026-12-03/039_gummy_bear_1_vs_10000_cuts_v6_bright.mp4` |
+| Fri 11 Dec | 030 | Geode | **ready, v6.2** `output/2026-12-07/030_geode_1_vs_10000_cuts_v62_bright.mp4` (33.8 s, -12.1 LUFS, -1.3 dBTP, finished 7 Dec 21:51; qc PASS, v6.2 checklist PASS), cover `output/2026-12-07/030_geode_1_vs_10000_cuts_v62_bright_cover_halving.jpg`. *Backup:* v6 bright `output/2026-12-03/030_geode_1_vs_10000_cuts_v6_bright.mp4` |
+| Sat 12 Dec | 040 | Dubai chocolate bar | **ready** `output/2026-12-03/040_dubai_chocolate_1_vs_10000_cuts_v6_bright.mp4` (37.1 s, re-rendered 4 Dec 19:07 with teal text; loop check passes; qc PASS, v6 checklist PASS), cover `_v6_bright_cover_halving.jpg` |
+| Sun 13 Dec | 041 | Pepperoni pizza slice | **ready** `output/2026-12-03/041_pizza_slice_1_vs_10000_cuts_v6_bright.mp4` (37.1 s, re-rendered 4 Dec 22:14: darker walnut board, cut lines keep the pepperoni red, teal text; loop check passes; qc PASS, v6 checklist PASS), cover `_v6_bright_cover_halving.jpg` |
+| Mon 14 Dec | 042 | Pink macaron | **ready** `output/2026-12-03/042_macaron_1_vs_10000_cuts_v6_bright.mp4` (37.1 s, re-rendered 4 Dec 23:41 with teal text; loop check passes; qc PASS, v6 checklist PASS, -12.2 LUFS, -1.2 dBTP), cover `_v6_bright_cover_halving.jpg` |
+| Tue 15 Dec | 043 | Game controller | **ready** `output/2026-12-03/043_controller_1_vs_10000_cuts_v6_bright.mp4` (37.1 s, re-rendered 5 Dec 00:55 with teal text; loop check passes; qc PASS, v6 checklist PASS, -13.1 LUFS, -1.3 dBTP), cover `_v6_bright_cover_halving.jpg` |
+| Wed 16 Dec | 044 | Cheeseburger | **ready** `output/2026-12-05/044_cheeseburger_1_vs_10000_cuts_v6_bright.mp4` (37.1 s, rendered 5 Dec 07:45, teal text; loop check passes; qc PASS, v6 checklist PASS, -12.8 LUFS, -1.4 dBTP), cover `_v6_bright_cover_halving.jpg` |
+| Thu 17 Dec | 045 | Lasagna Slice | **ready** `output/2026-12-05/045_lasagna_slice_1_vs_10000_cuts_v6_bright.mp4` (37.1 s, rendered 5 Dec 10:51, teal text; loop check passes; qc PASS, v6 checklist PASS, -12.2 LUFS, -1.2 dBTP), cover `_v6_bright_cover_halving.jpg` |
+| Fri 18 Dec | 046 | Christmas Tree Cookie | ready: `output/2026-12-06/046_tree_cookie_1_vs_10000_cuts_v6_bright.mp4` (37.1 s, -12.3 LUFS, -1.3 dBTP, done 6 Dec 02:54; qc PASS, v6 checklist 0 fails; teal text and teal end card) |
+| Sat 19 Dec | 047 | Strawberry Cheesecake | **ready** `output/2026-12-05/047_strawberry_cheesecake_1_vs_10000_cuts_v6_bright.mp4` (37.1 s, rendered 5 Dec 14:45, teal text; loop check passes; qc PASS, v6 checklist PASS, -12.2 LUFS, -1.2 dBTP), cover `_v6_bright_cover_halving.jpg` |
+| Sun 20 Dec | 048 | Present Cake | **ready** `output/2026-12-05/048_present_cake_1_vs_10000_cuts_v6_bright.mp4` (37.1 s, rendered 5 Dec 17:41, teal text; loop check passes; qc PASS, v6 checklist PASS, -12.6 LUFS, -1.4 dBTP), cover `_v6_bright_cover_halving.jpg` |
+| Mon 21 Dec | 049 | Peppermint Swirl | ready: `output/2026-12-06/049_peppermint_swirl_1_vs_10000_cuts_v6_bright.mp4` (37.1 s, -12.3 LUFS, -1.3 dBTP, done 6 Dec 09:08; qc PASS, v6 checklist 0 fails; teal text and teal end card) |
+| Tue 22 Dec | 056 | Star Cookie | ready: `output/2026-12-06/056_star_cookie_1_vs_10000_cuts_v6_bright.mp4` (37.1 s, -12.1 LUFS, -1.2 dBTP, done 6 Dec 11:50; qc PASS, v6 checklist 0 fails; teal text and teal end card) |
+| Wed 23 Dec | 051 | Chocolate Bauble | ready: `output/2026-12-06/051_chocolate_bauble_1_vs_10000_cuts_v6_bright.mp4` (37.1 s, -12.8 LUFS, -1.4 dBTP, done 6 Dec 15:04; qc PASS, v6 checklist 0 fails; teal text and teal end card) |
+| Thu 24 Dec | 052 | Mince Pie | ready: `output/2026-12-06/052_mince_pie_1_vs_10000_cuts_v6_bright.mp4` (37.1 s, -12.4 LUFS, -1.5 dBTP, done 6 Dec 18:49; qc PASS, v6 checklist 0 fails; teal text and teal end card) |
+| Fri 25 Dec | 053 | Stocking Cookie | ready: `output/2026-12-06/053_stocking_cookie_1_vs_10000_cuts_v6_bright.mp4` (37.1 s, -12.3 LUFS, -1.4 dBTP, done 6 Dec 05:28; qc PASS, v6 checklist 0 fails; teal text and teal end card) |
+| Sat 26 Dec | 054 | Christmas Pudding | **ready** `output/2026-12-05/054_christmas_pudding_1_vs_10000_cuts_v6_bright.mp4` (37.1 s, rendered 5 Dec 20:53, teal text, **the first video with the "Follow for tomorrow's object" end card**; loop check passes; qc PASS, v6 checklist PASS, -12.4 LUFS, -1.3 dBTP), cover `_v6_bright_cover_halving.jpg` |
+| Sun 27 Dec | 055 | Pineapple | queued: full render after the fixes; not ready yet |
+| Mon 28 Dec | 057 | Red velvet cake slice | queued: preview first, full render after the 15 to 26 Dec videos; not ready yet |
+| Tue 29 Dec | 058 | Neapolitan ice cream block | queued: preview first, full render after the 15 to 26 Dec videos; not ready yet |
+| Wed 30 Dec | 059 | Club sandwich | queued: preview first, full render after the 15 to 26 Dec videos; not ready yet |
+| Thu 31 Dec | 060 | Papaya half | queued: preview first, full render after the 15 to 26 Dec videos; not ready yet |
+| Fri 1 Jan | 061 | Rainbow jelly | queued: preview first, full render after the 15 to 26 Dec videos; not ready yet |
+| Sat 2 Jan | 062 | Chocolate caramel bar | queued: preview first, full render after the 15 to 26 Dec videos; not ready yet |
+| Sun 3 Jan | 063 | Croissant (backup 1; the honeycomb failed two previews, ERRORS.md) | queued: preview passed 6 Dec (try 2); full render after 062; not ready yet |
 <!-- BRIGHT TABLE END -->
 
 - **Up to Fri 4 Dec:** main post YouTube 9am, Instagram 9am, TikTok 4pm; extra YouTube (re-cut) 12pm.
@@ -57,6 +58,17 @@ Unused re-cuts, in fallback order:
 3. 015 lemon
 4. 020 butter
 
+**YouTube look test (David, 8 Dec):** 6 days, files we already have. YouTube and Instagram post the same file that day; TikTok stays bright. If a v6.2 re-render of that day's object is ready (for example 040 or 042), use its file with the same look.
+
+| Date | # | YouTube and Instagram | TikTok |
+| --- | --- | --- | --- |
+| Wed 9 Dec | #064 | **dark** `output/2026-12-07/064_mango_1_vs_10000_cuts_v62.mp4` | bright |
+| Thu 10 Dec | #039 | **bright** `output/2026-12-07/039_gummy_bear_1_vs_10000_cuts_v62_bright.mp4` | bright |
+| Fri 11 Dec | #030 | **dark** `output/2026-12-07/030_geode_1_vs_10000_cuts_v62.mp4` | bright |
+| Sat 12 Dec | #040 | **bright** `output/2026-12-03/040_dubai_chocolate_1_vs_10000_cuts_v6_bright.mp4` | bright |
+| Sun 13 Dec | #041 | **dark** `output/2026-12-02/041_pizza_slice_1_vs_10000_cuts_v6.mp4` | bright |
+| Mon 14 Dec | #042 | **bright** `output/2026-12-03/042_macaron_1_vs_10000_cuts_v6_bright.mp4` | bright |
+
 | Date | Main post (IG 9am, TikTok 4pm; YouTube 9am to 4 Dec, **12pm from 5 Dec**) | Extra YouTube re-cut (12pm to 4 Dec, **9am from 5 Dec**) |
 | --- | --- | --- |
 | Sun 29 Nov | **#028 Rainbow Jawbreaker (v5)** `output/2026-11-28/028_jawbreaker_1_vs_10000_cuts.mp4`; cover `028_jawbreaker_1_vs_10000_cuts_cover_halving.jpg` (halving) | #022 Dragon Fruit re-cut `output/2026-11-26/022_dragon_fruit_vs_1000_cuts_recut_tp.mp4` |
@@ -69,31 +81,32 @@ Unused re-cuts, in fallback order:
 | Sun 6 Dec | **v6 (all three platforms): #036 Candy Cane v6** `output/2026-12-02/036_candy_cane_1_vs_10000_cuts_v6.mp4` (37.1 s, -12.2 LUFS, -1.3 dBTP, re-rendered 4 Dec 09:50 so the cut lines keep the red and white stripes in the 250 and 10K rounds; red and white patchy heap, ≈5.4 BILLION, qc PASS, v6 checklist PASS); cover `036_candy_cane_1_vs_10000_cuts_v6_cover_halving.jpg` (the halving). *Kept, not posting:* the 66 s v5 `output/2026-11-30/036_candy_cane_1_vs_10000_cuts.mp4`. | #026 Bread Loaf re-cut `output/2026-11-27/026_bread_loaf_vs_1000_cuts_recut_tp.mp4` |
 | Mon 7 Dec | **v6 (all three platforms): #037 Golf Ball v6** `output/2026-12-02/037_golf_ball_1_vs_10000_cuts_v6.mp4` (37.1 s, -12.1 LUFS, -1.2 dBTP, done 2 Dec 03:11; orange, yellow and blue patchy heap, ≈19.4 BILLION, qc PASS, v6 checklist PASS); cover `037_golf_ball_1_vs_10000_cuts_v6_cover_halving.jpg` (the halving). *Kept, not posting:* the 66 s v5 `output/2026-11-30/037_golf_ball_1_vs_10000_cuts.mp4`. | #011 Egg re-cut `output/2026-11-24/011_egg_vs_1000_cuts_recut_tp.mp4` |
 | Tue 8 Dec | **v6 (all three platforms): #038 Television v6** `output/2026-12-02/038_television_1_vs_10000_cuts_v6.mp4` (37.1 s, -12.6 LUFS, -1.3 dBTP, done 2 Dec 04:36; circuit-green and white patchy heap, ≈34.9 BILLION, qc PASS, v6 checklist PASS); cover `038_television_1_vs_10000_cuts_v6_cover_halving.jpg` (the halving). *Kept, not posting:* the 66 s v5 `output/2026-12-01/038_television_1_vs_10000_cuts.mp4`. | #017 Swiss Cheese re-cut `output/2026-11-26/017_swiss_cheese_vs_1000_cuts_recut_tp.mp4` |
-| Wed 9 Dec | **v6.2 (all three platforms): #039 Giant Gummy Bear v6.2** `output/2026-12-06/039_gummy_bear_1_vs_10000_cuts_v62.mp4` (33.8 s, finished 7 Dec 05:43: dust falls behind the knife from the first 10K sweep, low wide grainy heap, closer camera; qc PASS, v6.2 checklist PASS); cover `output/2026-12-06/039_gummy_bear_1_vs_10000_cuts_v62_cover_halving.jpg` (the halving). Backup if needed: v6fall `output/2026-12-05/039_gummy_bear_1_vs_10000_cuts_v6fall.mp4` (cover `..._v6fall_cover_halving.jpg`). | |
-| Thu 10 Dec | **v6.2 (all three platforms): #030 Amethyst Geode v6.2** `output/2026-12-07/030_geode_1_vs_10000_cuts_v62.mp4` (33.8 s, -12.1 LUFS, -1.3 dBTP, finished 7 Dec 20:27: closer camera, dust falls behind the knife from the first 10K sweep into a low wide purple and grey heap, ≈19.3 BILLION; qc PASS, v6.2 checklist PASS); cover `output/2026-12-07/030_geode_1_vs_10000_cuts_v62_cover_halving.jpg` (the halving). *Backup if needed:* the v6 `output/2026-12-02/030_geode_1_vs_10000_cuts_v6.mp4` (37.1 s, -12.6 LUFS, -1.5 dBTP, done 2 Dec 06:40; purple and grey patchy heap, ≈19.3 BILLION, qc PASS, v6 checklist PASS); cover `030_geode_1_vs_10000_cuts_v6_cover_halving.jpg` (the halving). *Kept, not posting:* the 66 s v5 `output/2026-11-28/030_geode_1_vs_10000_cuts.mp4`. | |
-| Fri 11 Dec | **v6 (all three platforms): #040 Dubai Chocolate v6** `output/2026-12-02/040_dubai_chocolate_1_vs_10000_cuts_v6.mp4` (37.1 s, -12.4 LUFS, -1.6 dBTP, done 2 Dec 10:06; green pistachio and brown heap, ≈25.0 BILLION, qc PASS, v6 checklist PASS); cover `040_dubai_chocolate_1_vs_10000_cuts_v6_cover_halving.jpg` (the halving). | |
-| Sat 12 Dec | **v6 (all three platforms): #041 Pizza Slice v6** `output/2026-12-02/041_pizza_slice_1_vs_10000_cuts_v6.mp4` (37.1 s, -12.3 LUFS, -1.4 dBTP, re-rendered 4 Dec 20:34 so the cut lines keep the pepperoni red in the 250 and 10K rounds; cream, red and golden heap, ≈8.0 BILLION, qc PASS, v6 checklist PASS); cover `041_pizza_slice_1_vs_10000_cuts_v6_cover_halving.jpg` (the halving). | |
-| Sun 13 Dec | **v6 (all three platforms): #042 Macaron v6** `output/2026-12-02/042_macaron_1_vs_10000_cuts_v6.mp4` (37.1 s, -12.2 LUFS, -1.2 dBTP, done 2 Dec 12:46; pink and cream heap, ≈20.3 BILLION, qc PASS, v6 checklist PASS); cover `042_macaron_1_vs_10000_cuts_v6_cover_halving.jpg` (the halving). | |
-| Mon 14 Dec | **v6 (all three platforms): #043 Game Controller v6** `output/2026-12-02/043_controller_1_vs_10000_cuts_v6.mp4` (37.1 s, -13.1 LUFS, -1.3 dBTP, done 2 Dec 14:06; blue and circuit-green heap, ≈15.6 BILLION, qc PASS, v6 checklist PASS); cover `043_controller_1_vs_10000_cuts_v6_cover_halving.jpg` (the halving). | |
-| Tue 15 Dec | **v6 (all three platforms): #044 Cheeseburger v6** `output/2026-12-05/044_cheeseburger_1_vs_10000_cuts_v6.mp4` (37.1 s, -12.8 LUFS, -1.4 dBTP, done 5 Dec 06:16; bun, patty, cheese, tomato and lettuce heap, ≈22.0 BILLION, qc PASS, v6 checklist PASS); cover `044_cheeseburger_1_vs_10000_cuts_v6_cover_halving.jpg` (the halving). | none |
-| Wed 16 Dec | **v6 (all three platforms): #045 Lasagna Slice v6** `output/2026-12-05/045_lasagna_slice_1_vs_10000_cuts_v6.mp4` (37.1 s, -12.2 LUFS, -1.2 dBTP, done 5 Dec 09:20; pasta, sauce and cheese heap, ≈31.7 BILLION, qc PASS, v6 checklist PASS); cover `045_lasagna_slice_1_vs_10000_cuts_v6_cover_halving.jpg` (the halving). | none |
-| Thu 17 Dec | **v6 (all three platforms): #046 Christmas Tree Cookie v6** `output/2026-12-06/046_tree_cookie_1_vs_10000_cuts_v6.mp4` (37.1 s, -12.3 LUFS, -1.3 dBTP, done 6 Dec 01:38; green icing and gingerbread heap, ≈6.8 BILLION; end card, qc PASS, v6 checklist PASS); cover `046_tree_cookie_1_vs_10000_cuts_v6_cover_halving.jpg` (the halving). | none |
-| Fri 18 Dec | **v6 (all three platforms): #047 Strawberry Cheesecake v6** `output/2026-12-05/047_strawberry_cheesecake_1_vs_10000_cuts_v6.mp4` (37.1 s, -12.2 LUFS, -1.2 dBTP, done 5 Dec 12:16; strawberry red and cream heap, ≈13.7 BILLION, qc PASS, v6 checklist PASS); cover `047_strawberry_cheesecake_1_vs_10000_cuts_v6_cover_halving.jpg` (the halving). | none |
-| Sat 19 Dec | **v6 (all three platforms): #048 Present Cake v6** `output/2026-12-05/048_present_cake_1_vs_10000_cuts_v6.mp4` (37.1 s, -12.6 LUFS, -1.4 dBTP, done 5 Dec 16:14; red wrapping outside, rainbow layers inside, rainbow heap ≈35.8 BILLION, qc PASS, v6 checklist PASS); cover `048_present_cake_1_vs_10000_cuts_v6_cover_halving.jpg` (the halving). | none |
-| Sun 20 Dec | **v6 (all three platforms): #049 Peppermint Swirl v6** `output/2026-12-06/049_peppermint_swirl_1_vs_10000_cuts_v6.mp4` (37.1 s, -12.3 LUFS, -1.3 dBTP, done 6 Dec 07:49; red and white heap, ≈13.7 BILLION; end card, qc PASS, v6 checklist PASS); cover `049_peppermint_swirl_1_vs_10000_cuts_v6_cover_halving.jpg` (the halving). | none |
-| Mon 21 Dec | **v6 (all three platforms): #056 Star Cookie v6** `output/2026-12-06/056_star_cookie_1_vs_10000_cuts_v6.mp4` (37.1 s, -12.1 LUFS, -1.2 dBTP, done 6 Dec 10:34; golden sugar-cookie heap, ≈7.0 BILLION; end card, qc PASS, v6 checklist PASS); cover `056_star_cookie_1_vs_10000_cuts_v6_cover_halving.jpg` (the halving). | none |
-| Tue 22 Dec | **v6 (all three platforms): #051 Chocolate Bauble v6** `output/2026-12-06/051_chocolate_bauble_1_vs_10000_cuts_v6.mp4` (37.1 s, -12.8 LUFS, -1.4 dBTP, done 6 Dec 13:47; chocolate and red heap, ≈19.4 BILLION; end card, qc PASS, v6 checklist PASS); cover `051_chocolate_bauble_1_vs_10000_cuts_v6_cover_halving.jpg` (the halving). | none |
-| Wed 23 Dec | **v6 (all three platforms): #052 Mince Pie v6** `output/2026-12-06/052_mince_pie_1_vs_10000_cuts_v6.mp4` (37.1 s, -12.4 LUFS, -1.5 dBTP, done 6 Dec 16:57; pastry and fruit-mince heap, ≈19.8 BILLION; end card, qc PASS, v6 checklist PASS); cover `052_mince_pie_1_vs_10000_cuts_v6_cover_halving.jpg` (the halving). | none |
-| Thu 24 Dec | **v6 (all three platforms): #053 Christmas Stocking Cookie v6** `output/2026-12-06/053_stocking_cookie_1_vs_10000_cuts_v6.mp4` (37.1 s, -12.3 LUFS, -1.4 dBTP, done 6 Dec 04:15; red icing and gingerbread heap, ≈9.4 BILLION; end card, qc PASS, v6 checklist PASS); cover `053_stocking_cookie_1_vs_10000_cuts_v6_cover_halving.jpg` (the halving). | none |
-| Fri 25 Dec | **v6 (all three platforms): #054 Christmas Pudding v6** `output/2026-12-05/054_christmas_pudding_1_vs_10000_cuts_v6.mp4` (37.1 s, -12.4 LUFS, -1.3 dBTP, done 5 Dec 19:13; dark fruit pudding and white icing heap, ≈19.7 BILLION, qc PASS, v6 checklist PASS); cover `054_christmas_pudding_1_vs_10000_cuts_v6_cover_halving.jpg` (the halving). | none |
-| Sat 26 Dec | **#055 Pineapple v6**: preview passed 4 Dec; full render queued (dark and bright). Not ready yet. | none |
-| Sun 27 Dec | **#057 Red velvet cake slice v6** (chat Claude's pick, 5 Dec): preview stills first for chat Claude, then the full render (dark and bright, end card) after the 15 to 26 Dec videos. Not ready yet. | none |
-| Mon 28 Dec | **#058 Neapolitan ice cream block v6** (chat Claude's pick, 5 Dec): preview stills first for chat Claude, then the full render (dark and bright, end card) after the 15 to 26 Dec videos. Not ready yet. | none |
-| Tue 29 Dec | **#059 Club sandwich v6** (chat Claude's pick, 5 Dec): preview stills first for chat Claude, then the full render (dark and bright, end card) after the 15 to 26 Dec videos. Not ready yet. | none |
-| Wed 30 Dec | **#060 Papaya half v6** (chat Claude's pick, 5 Dec): preview stills first for chat Claude, then the full render (dark and bright, end card) after the 15 to 26 Dec videos. Not ready yet. | none |
-| Thu 31 Dec | **#061 Rainbow jelly v6** (chat Claude's pick, 5 Dec): preview stills first for chat Claude, then the full render (dark and bright, end card) after the 15 to 26 Dec videos. Not ready yet. | none |
-| Fri 1 Jan | **#062 Chocolate caramel bar v6** (chat Claude's pick, 5 Dec): preview stills first for chat Claude, then the full render (dark and bright, end card) after the 15 to 26 Dec videos. Not ready yet. | none |
-| Sat 2 Jan | **#063 Croissant v6** (chat Claude's backup 1, 6 Dec: the honeycomb failed two previews, ERRORS.md): preview passed 6 Dec (try 2); full render (dark and bright, end card) queued after 062. Not ready yet. | none |
+| Wed 9 Dec | **YouTube + Instagram: DARK** `output/2026-12-07/064_mango_1_vs_10000_cuts_v62.mp4` (look test).  **v6.2 (all three platforms): #064 Mango v6.2 (viewer request, @itz.zuni_9)** `output/2026-12-07/064_mango_1_vs_10000_cuts_v62.mp4` (33.8 s, -12.7 LUFS, -1.9 dBTP, finished 7 Dec 23:22: orange flesh and a flat white stone at the halving, deep orange cubes with a green and red skin edge, ≈18.1 BILLION; qc PASS, v6.2 checklist PASS); cover `output/2026-12-07/064_mango_1_vs_10000_cuts_v62_cover_halving.jpg` (the halving). | |
+| Thu 10 Dec | **YouTube + Instagram: BRIGHT** `output/2026-12-07/039_gummy_bear_1_vs_10000_cuts_v62_bright.mp4` (look test).  **v6.2 (all three platforms): #039 Giant Gummy Bear v6.2** `output/2026-12-06/039_gummy_bear_1_vs_10000_cuts_v62.mp4` (33.8 s, finished 7 Dec 05:43: dust falls behind the knife from the first 10K sweep, low wide grainy heap, closer camera; qc PASS, v6.2 checklist PASS); cover `output/2026-12-06/039_gummy_bear_1_vs_10000_cuts_v62_cover_halving.jpg` (the halving). Backup if needed: v6fall `output/2026-12-05/039_gummy_bear_1_vs_10000_cuts_v6fall.mp4` (cover `..._v6fall_cover_halving.jpg`). | |
+| Fri 11 Dec | **YouTube + Instagram: DARK** `output/2026-12-07/030_geode_1_vs_10000_cuts_v62.mp4` (look test).  **v6.2 (all three platforms): #030 Amethyst Geode v6.2** `output/2026-12-07/030_geode_1_vs_10000_cuts_v62.mp4` (33.8 s, -12.1 LUFS, -1.3 dBTP, finished 7 Dec 20:27: closer camera, dust falls behind the knife from the first 10K sweep into a low wide purple and grey heap, ≈19.3 BILLION; qc PASS, v6.2 checklist PASS); cover `output/2026-12-07/030_geode_1_vs_10000_cuts_v62_cover_halving.jpg` (the halving). *Backup if needed:* the v6 `output/2026-12-02/030_geode_1_vs_10000_cuts_v6.mp4` (37.1 s, -12.6 LUFS, -1.5 dBTP, done 2 Dec 06:40; purple and grey patchy heap, ≈19.3 BILLION, qc PASS, v6 checklist PASS); cover `030_geode_1_vs_10000_cuts_v6_cover_halving.jpg` (the halving). *Kept, not posting:* the 66 s v5 `output/2026-11-28/030_geode_1_vs_10000_cuts.mp4`. | |
+| Sat 12 Dec | **YouTube + Instagram: BRIGHT** `output/2026-12-03/040_dubai_chocolate_1_vs_10000_cuts_v6_bright.mp4` (look test).  **v6 (all three platforms): #040 Dubai Chocolate v6** `output/2026-12-02/040_dubai_chocolate_1_vs_10000_cuts_v6.mp4` (37.1 s, -12.4 LUFS, -1.6 dBTP, done 2 Dec 10:06; green pistachio and brown heap, ≈25.0 BILLION, qc PASS, v6 checklist PASS); cover `040_dubai_chocolate_1_vs_10000_cuts_v6_cover_halving.jpg` (the halving). | |
+| Sun 13 Dec | **YouTube + Instagram: DARK** `output/2026-12-02/041_pizza_slice_1_vs_10000_cuts_v6.mp4` (look test).  **v6 (all three platforms): #041 Pizza Slice v6** `output/2026-12-02/041_pizza_slice_1_vs_10000_cuts_v6.mp4` (37.1 s, -12.3 LUFS, -1.4 dBTP, re-rendered 4 Dec 20:34 so the cut lines keep the pepperoni red in the 250 and 10K rounds; cream, red and golden heap, ≈8.0 BILLION, qc PASS, v6 checklist PASS); cover `041_pizza_slice_1_vs_10000_cuts_v6_cover_halving.jpg` (the halving). | |
+| Mon 14 Dec | **YouTube + Instagram: BRIGHT** `output/2026-12-03/042_macaron_1_vs_10000_cuts_v6_bright.mp4` (look test).  **v6 (all three platforms): #042 Macaron v6** `output/2026-12-02/042_macaron_1_vs_10000_cuts_v6.mp4` (37.1 s, -12.2 LUFS, -1.2 dBTP, done 2 Dec 12:46; pink and cream heap, ≈20.3 BILLION, qc PASS, v6 checklist PASS); cover `042_macaron_1_vs_10000_cuts_v6_cover_halving.jpg` (the halving). | |
+| Tue 15 Dec | **v6 (all three platforms): #043 Game Controller v6** `output/2026-12-02/043_controller_1_vs_10000_cuts_v6.mp4` (37.1 s, -13.1 LUFS, -1.3 dBTP, done 2 Dec 14:06; blue and circuit-green heap, ≈15.6 BILLION, qc PASS, v6 checklist PASS); cover `043_controller_1_vs_10000_cuts_v6_cover_halving.jpg` (the halving). | none |
+| Wed 16 Dec | **v6 (all three platforms): #044 Cheeseburger v6** `output/2026-12-05/044_cheeseburger_1_vs_10000_cuts_v6.mp4` (37.1 s, -12.8 LUFS, -1.4 dBTP, done 5 Dec 06:16; bun, patty, cheese, tomato and lettuce heap, ≈22.0 BILLION, qc PASS, v6 checklist PASS); cover `044_cheeseburger_1_vs_10000_cuts_v6_cover_halving.jpg` (the halving). | none |
+| Thu 17 Dec | **v6 (all three platforms): #045 Lasagna Slice v6** `output/2026-12-05/045_lasagna_slice_1_vs_10000_cuts_v6.mp4` (37.1 s, -12.2 LUFS, -1.2 dBTP, done 5 Dec 09:20; pasta, sauce and cheese heap, ≈31.7 BILLION, qc PASS, v6 checklist PASS); cover `045_lasagna_slice_1_vs_10000_cuts_v6_cover_halving.jpg` (the halving). | none |
+| Fri 18 Dec | **v6 (all three platforms): #046 Christmas Tree Cookie v6** `output/2026-12-06/046_tree_cookie_1_vs_10000_cuts_v6.mp4` (37.1 s, -12.3 LUFS, -1.3 dBTP, done 6 Dec 01:38; green icing and gingerbread heap, ≈6.8 BILLION; end card, qc PASS, v6 checklist PASS); cover `046_tree_cookie_1_vs_10000_cuts_v6_cover_halving.jpg` (the halving). | none |
+| Sat 19 Dec | **v6 (all three platforms): #047 Strawberry Cheesecake v6** `output/2026-12-05/047_strawberry_cheesecake_1_vs_10000_cuts_v6.mp4` (37.1 s, -12.2 LUFS, -1.2 dBTP, done 5 Dec 12:16; strawberry red and cream heap, ≈13.7 BILLION, qc PASS, v6 checklist PASS); cover `047_strawberry_cheesecake_1_vs_10000_cuts_v6_cover_halving.jpg` (the halving). | none |
+| Sun 20 Dec | **v6 (all three platforms): #048 Present Cake v6** `output/2026-12-05/048_present_cake_1_vs_10000_cuts_v6.mp4` (37.1 s, -12.6 LUFS, -1.4 dBTP, done 5 Dec 16:14; red wrapping outside, rainbow layers inside, rainbow heap ≈35.8 BILLION, qc PASS, v6 checklist PASS); cover `048_present_cake_1_vs_10000_cuts_v6_cover_halving.jpg` (the halving). | none |
+| Mon 21 Dec | **v6 (all three platforms): #049 Peppermint Swirl v6** `output/2026-12-06/049_peppermint_swirl_1_vs_10000_cuts_v6.mp4` (37.1 s, -12.3 LUFS, -1.3 dBTP, done 6 Dec 07:49; red and white heap, ≈13.7 BILLION; end card, qc PASS, v6 checklist PASS); cover `049_peppermint_swirl_1_vs_10000_cuts_v6_cover_halving.jpg` (the halving). | none |
+| Tue 22 Dec | **v6 (all three platforms): #056 Star Cookie v6** `output/2026-12-06/056_star_cookie_1_vs_10000_cuts_v6.mp4` (37.1 s, -12.1 LUFS, -1.2 dBTP, done 6 Dec 10:34; golden sugar-cookie heap, ≈7.0 BILLION; end card, qc PASS, v6 checklist PASS); cover `056_star_cookie_1_vs_10000_cuts_v6_cover_halving.jpg` (the halving). | none |
+| Wed 23 Dec | **v6 (all three platforms): #051 Chocolate Bauble v6** `output/2026-12-06/051_chocolate_bauble_1_vs_10000_cuts_v6.mp4` (37.1 s, -12.8 LUFS, -1.4 dBTP, done 6 Dec 13:47; chocolate and red heap, ≈19.4 BILLION; end card, qc PASS, v6 checklist PASS); cover `051_chocolate_bauble_1_vs_10000_cuts_v6_cover_halving.jpg` (the halving). | none |
+| Thu 24 Dec | **v6 (all three platforms): #052 Mince Pie v6** `output/2026-12-06/052_mince_pie_1_vs_10000_cuts_v6.mp4` (37.1 s, -12.4 LUFS, -1.5 dBTP, done 6 Dec 16:57; pastry and fruit-mince heap, ≈19.8 BILLION; end card, qc PASS, v6 checklist PASS); cover `052_mince_pie_1_vs_10000_cuts_v6_cover_halving.jpg` (the halving). | none |
+| Fri 25 Dec | **v6 (all three platforms): #053 Christmas Stocking Cookie v6** `output/2026-12-06/053_stocking_cookie_1_vs_10000_cuts_v6.mp4` (37.1 s, -12.3 LUFS, -1.4 dBTP, done 6 Dec 04:15; red icing and gingerbread heap, ≈9.4 BILLION; end card, qc PASS, v6 checklist PASS); cover `053_stocking_cookie_1_vs_10000_cuts_v6_cover_halving.jpg` (the halving). | none |
+| Sat 26 Dec | **v6 (all three platforms): #054 Christmas Pudding v6** `output/2026-12-05/054_christmas_pudding_1_vs_10000_cuts_v6.mp4` (37.1 s, -12.4 LUFS, -1.3 dBTP, done 5 Dec 19:13; dark fruit pudding and white icing heap, ≈19.7 BILLION, qc PASS, v6 checklist PASS); cover `054_christmas_pudding_1_vs_10000_cuts_v6_cover_halving.jpg` (the halving). | none |
+| Sun 27 Dec | **#055 Pineapple v6**: preview passed 4 Dec; full render queued (dark and bright). Not ready yet. | none |
+| Mon 28 Dec | **#057 Red velvet cake slice v6** (chat Claude's pick, 5 Dec): preview stills first for chat Claude, then the full render (dark and bright, end card) after the 15 to 26 Dec videos. Not ready yet. | none |
+| Tue 29 Dec | **#058 Neapolitan ice cream block v6** (chat Claude's pick, 5 Dec): preview stills first for chat Claude, then the full render (dark and bright, end card) after the 15 to 26 Dec videos. Not ready yet. | none |
+| Wed 30 Dec | **#059 Club sandwich v6** (chat Claude's pick, 5 Dec): preview stills first for chat Claude, then the full render (dark and bright, end card) after the 15 to 26 Dec videos. Not ready yet. | none |
+| Thu 31 Dec | **#060 Papaya half v6** (chat Claude's pick, 5 Dec): preview stills first for chat Claude, then the full render (dark and bright, end card) after the 15 to 26 Dec videos. Not ready yet. | none |
+| Fri 1 Jan | **#061 Rainbow jelly v6** (chat Claude's pick, 5 Dec): preview stills first for chat Claude, then the full render (dark and bright, end card) after the 15 to 26 Dec videos. Not ready yet. | none |
+| Sat 2 Jan | **#062 Chocolate caramel bar v6** (chat Claude's pick, 5 Dec): preview stills first for chat Claude, then the full render (dark and bright, end card) after the 15 to 26 Dec videos. Not ready yet. | none |
+| Sun 3 Jan | **#063 Croissant v6** (chat Claude's backup 1, 6 Dec: the honeycomb failed two previews, ERRORS.md): preview passed 6 Dec (try 2); full render (dark and bright, end card) queued after 062. Not ready yet. | |
 
 The old one-a-day schedule of 28 Nov (re-cuts first, with open v5 slots) is replaced by this calendar. A copy of the old file is in `output/POSTING_backup_2026-11-28.md`.
 
@@ -1117,7 +1130,7 @@ One sugar-coated jam donut, cut 1, 5, 20, 50, then 100 times. 100 cuts makes abo
 What should we cut next? 👇
 ```
 
-## #030 Amethyst Geode v6.2 (posts Thu 10 Dec)
+## #030 Amethyst Geode v6.2 (posts Fri 11 Dec)
 
 - **Video (use this one, 7 Dec): `output/2026-12-07/030_geode_1_vs_10000_cuts_v62.mp4`** (33.8 s, -12.1 LUFS, -1.3 dBTP, finished 7 Dec 20:27; v6.2: closer camera, flat halving, rounds 2 to 4 never still, 10K knife smear with dust falling behind it into a low wide heap). qc PASS; v6.2 checklist PASS (30 checks, 0 fails).
 
@@ -1143,7 +1156,7 @@ What should we cut next? 👇
 - **Suggested cover: the halving frame** (purple and white crystal inside): `output/2026-11-28/030_geode_1_vs_10000_cuts_cover_halving.jpg`. The frame-0 cover is also saved: `030_geode_1_vs_10000_cuts_cover.jpg`.
 - Own element: a violet background tone. First video with the new sharp frame 0 (knife resting on the object, no motion blur).
 - Final frames are in `output/previews/030_geode_v5/final/`: `full_frame0.png`, `full_halving.png`, `full_mid_50heap.png`, `full_finale.png` and `cover.jpg`.
-- Scheduled: Thu 10 Dec, main post (moved from 1 Dec on 29 Nov). Not posted.
+- Scheduled: Fri 11 Dec (moved from Thu 10 Dec on 8 Dec: the #064 mango took Wed 9 Dec), main post (moved from 1 Dec on 29 Nov). Not posted.
 
 **Title (TikTok, Instagram, YouTube)**
 
@@ -1451,12 +1464,12 @@ Made from the finished mp4s with `scripts/make_short.py` (no re-render), for cha
 1 Cut vs 1,000 Cuts: Mango 🥭 #shorts #satisfying
 ```
 
-## #040 Dubai Chocolate v6 (posts Fri 11 Dec)
+## #040 Dubai Chocolate v6 (posts Sat 12 Dec)
 
 - Video: `output/2026-12-02/040_dubai_chocolate_1_vs_10000_cuts_v6.mp4` (37.1 s, -12.4 LUFS, -1.6 dBTP, done 2 Dec 10:06; green pistachio and brown heap, ≈25.0 BILLION). qc PASS; v6 checklist PASS.
 - **Cover: the halving** (frame 24): `output/2026-12-02/040_dubai_chocolate_1_vs_10000_cuts_v6_cover_halving.jpg` (milk chocolate around green pistachio cream with golden strands). Frame-0 cover: `040_dubai_chocolate_1_vs_10000_cuts_v6_cover.jpg`.
 - Stills (all rounds, for chat Claude): `output/previews/040_dubai_chocolate_v6/v6stills/`. Contact sheet of the finished video: `output/previews/040_dubai_chocolate_v6/final/contact_sheet.jpg`.
-- Scheduled: Fri 11 Dec, all three platforms. Not posted.
+- Scheduled: Sat 12 Dec (moved from Fri 11 Dec on 8 Dec: the #064 mango took Wed 9 Dec), all three platforms. Not posted.
 
 **Title (TikTok, Instagram, YouTube)**
 
@@ -1470,12 +1483,12 @@ Made from the finished mp4s with `scripts/make_short.py` (no re-render), for cha
 1 Dubai chocolate bar vs 10,000 cuts 🍫🔪 wait for the end. What should we cut next? 👇 #satisfying #oddlysatisfying #asmr #dubaichocolate #satisfyingvideos
 ```
 
-## #041 Pizza Slice v6 (posts Sat 12 Dec)
+## #041 Pizza Slice v6 (posts Sun 13 Dec)
 
 - Video: `output/2026-12-02/041_pizza_slice_1_vs_10000_cuts_v6.mp4` (37.1 s, -12.3 LUFS, -1.4 dBTP, re-rendered 4 Dec 20:34 so the cut lines keep the pepperoni red in the 250 and 10K rounds; cream, red and golden heap, ≈8.0 BILLION). qc PASS; v6 checklist PASS.
 - **Cover: the halving** (frame 24): `output/2026-12-02/041_pizza_slice_1_vs_10000_cuts_v6_cover_halving.jpg` (dough, tomato and pepperoni in the cut face). Frame-0 cover: `041_pizza_slice_1_vs_10000_cuts_v6_cover.jpg`.
 - Stills (all rounds, for chat Claude): `output/previews/041_pizza_slice_v6/v6stills/`. Contact sheet of the finished video: `output/previews/041_pizza_slice_v6/final/contact_sheet.jpg`.
-- Scheduled: Sat 12 Dec, all three platforms. Not posted.
+- Scheduled: Sun 13 Dec (moved from Sat 12 Dec on 8 Dec: the #064 mango took Wed 9 Dec), all three platforms. Not posted.
 
 **Title (TikTok, Instagram, YouTube)**
 
@@ -1489,12 +1502,12 @@ Made from the finished mp4s with `scripts/make_short.py` (no re-render), for cha
 1 pepperoni pizza slice vs 10,000 cuts 🍕🔪 wait for the end. What should we cut next? 👇 #satisfying #oddlysatisfying #asmr #pizza #satisfyingvideos
 ```
 
-## #042 Macaron v6 (posts Sun 13 Dec)
+## #042 Macaron v6 (posts Mon 14 Dec)
 
 - Video: `output/2026-12-02/042_macaron_1_vs_10000_cuts_v6.mp4` (37.1 s, -12.2 LUFS, -1.2 dBTP, done 2 Dec 12:46; pink and cream heap, ≈20.3 BILLION). qc PASS; v6 checklist PASS.
 - **Cover: the halving** (frame 24): `output/2026-12-02/042_macaron_1_vs_10000_cuts_v6_cover_halving.jpg` (pink shell, cream filling, pink shell). Frame-0 cover: `042_macaron_1_vs_10000_cuts_v6_cover.jpg`.
 - Stills (all rounds, for chat Claude): `output/previews/042_macaron_v6/v6stills/`. Contact sheet of the finished video: `output/previews/042_macaron_v6/final/contact_sheet.jpg`.
-- Scheduled: Sun 13 Dec, all three platforms. Not posted.
+- Scheduled: Mon 14 Dec (moved from Sun 13 Dec on 8 Dec: the #064 mango took Wed 9 Dec), all three platforms. Not posted.
 
 **Title (TikTok, Instagram, YouTube)**
 
@@ -1508,12 +1521,12 @@ Made from the finished mp4s with `scripts/make_short.py` (no re-render), for cha
 1 pink macaron vs 10,000 cuts 🩷🔪 wait for the end. What should we cut next? 👇 #satisfying #oddlysatisfying #asmr #macaron #satisfyingvideos
 ```
 
-## #043 Game Controller v6 (posts Mon 14 Dec)
+## #043 Game Controller v6 (posts Tue 15 Dec)
 
 - Video: `output/2026-12-02/043_controller_1_vs_10000_cuts_v6.mp4` (37.1 s, -13.1 LUFS, -1.3 dBTP, done 2 Dec 14:06; blue and circuit-green heap, ≈15.6 BILLION). qc PASS; v6 checklist PASS.
 - **Cover: the halving** (frame 24): `output/2026-12-02/043_controller_1_vs_10000_cuts_v6_cover_halving.jpg` (blue shell with a green circuit board inside). Frame-0 cover: `043_controller_1_vs_10000_cuts_v6_cover.jpg`.
 - Stills (all rounds, for chat Claude): `output/previews/043_controller_v6/v6stills/`. Contact sheet of the finished video: `output/previews/043_controller_v6/final/contact_sheet.jpg`.
-- Scheduled: Mon 14 Dec, all three platforms. Not posted.
+- Scheduled: Tue 15 Dec (moved from Mon 14 Dec on 8 Dec: the #064 mango took Wed 9 Dec), all three platforms. Not posted.
 
 **Title (TikTok, Instagram, YouTube)**
 
@@ -1527,14 +1540,39 @@ Made from the finished mp4s with `scripts/make_short.py` (no re-render), for cha
 1 game controller vs 10,000 cuts 🎮🔪 wait for the end. What should we cut next? 👇 #satisfying #oddlysatisfying #asmr #gaming #satisfyingvideos
 ```
 
-## #039 Giant Gummy Bear v6 (posts Wed 9 Dec)
+## #064 Mango v6.2 (posts Wed 9 Dec; viewer request from @itz.zuni_9)
+
+- **Video: `output/2026-12-07/064_mango_1_vs_10000_cuts_v62.mp4`** (33.8 s, -12.7 LUFS, -1.9 dBTP, finished 7 Dec 23:22; v6.2: orange flesh and a flat white stone at the halving, deep orange cubes with a green and red skin edge, low wide orange heap with a green rim, ≈18.1 BILLION). qc PASS; v6.2 checklist PASS (30 checks, 0 fails).
+- **Cover: the halving** (frame 24): `output/2026-12-07/064_mango_1_vs_10000_cuts_v62_cover_halving.jpg`. Frame-0 cover: `064_mango_1_vs_10000_cuts_v62_cover.jpg`.
+- Bright (TikTok 4pm): `output/2026-12-08/064_mango_1_vs_10000_cuts_v62_bright.mp4`, cover `output/2026-12-08/064_mango_1_vs_10000_cuts_v62_bright_cover_halving.jpg` (rendering 8 Dec).
+- YouTube 12pm and Instagram 9am: the dark file (look test, day 1).
+- Contact sheet: `output/previews/064_mango_v62/final/contact_sheet.jpg`. Not posted.
+- Scheduled: Wed 9 Dec, main post (David, 8 Dec). Not posted.
+
+**Title (TikTok, Instagram, YouTube)**
+
+```
+1 Cut vs 10,000 Cuts: Mango 🥭
+```
+
+**Caption (TikTok and Instagram)**
+
+```
+1 mango vs 10,000 cuts 🥭🔪 wait for the end. What should we cut next? 👇 #satisfying #oddlysatisfying #asmr #mango #satisfyingvideos
+```
+
+*Optional:* credit the viewer, for example start the caption with "You asked for a mango, @itz.zuni_9 🥭", or reply to their comment with the video.
+
+---
+
+## #039 Giant Gummy Bear v6 (posts Thu 10 Dec)
 
 - **Video (use this one, 7 Dec): `output/2026-12-06/039_gummy_bear_1_vs_10000_cuts_v62.mp4`** (33.8 s, v6.2 from chat Claude's 6 Dec note: closer camera, flat halving, rounds 2 to 4 never still, 10K knife smear with dust falling behind it from the first sweep into a low wide grainy heap, gentle pull back; qc PASS, v6.2 checklist PASS). Cover: the halving `output/2026-12-06/039_gummy_bear_1_vs_10000_cuts_v62_cover_halving.jpg`. Contact sheet: `output/previews/039_gummy_bear_v62/final/contact_sheet.jpg`.
 - Previous choice (now the first backup): `output/2026-12-05/039_gummy_bear_1_vs_10000_cuts_v6fall.mp4` (37.3 s, "fall as you cut" test asked by chat Claude 4 Dec: pieces fall away as the knife passes in every round; everything else v6). qc PASS; v6 checklist PASS. Contact sheet: `output/previews/039_gummy_bear_v6fall/final/contact_sheet.jpg`.
 - Backup (old v6, hold-then-drop): `output/2026-12-02/039_gummy_bear_1_vs_10000_cuts_v6.mp4` (37.1 s). qc PASS; v6 checklist PASS.
 - **Cover: the halving** (frame 24): `output/2026-12-05/039_gummy_bear_1_vs_10000_cuts_v6fall_cover_halving.jpg` (old v6 cover: `output/2026-12-02/039_gummy_bear_1_vs_10000_cuts_v6_cover_halving.jpg`) (the bear in two halves, stripes showing inside). Frame-0 cover: `039_gummy_bear_1_vs_10000_cuts_v6_cover.jpg`.
 - Stills (all rounds, for chat Claude): `output/previews/039_gummy_bear_v6/v6stills/`. Contact sheet of the finished video: `output/previews/039_gummy_bear_v6/final/contact_sheet.jpg`.
-- Scheduled: Wed 9 Dec, all three platforms. Not posted.
+- Scheduled: Thu 10 Dec (moved from Wed 9 Dec on 8 Dec: the #064 mango took Wed 9 Dec), all three platforms. Not posted.
 
 **Title (TikTok, Instagram, YouTube)**
 
@@ -1548,12 +1586,12 @@ Made from the finished mp4s with `scripts/make_short.py` (no re-render), for cha
 1 giant gummy bear vs 10,000 cuts 🧸🔪 wait for the end. What should we cut next? 👇 #satisfying #oddlysatisfying #asmr #gummybear #satisfyingvideos
 ```
 
-## #044 Cheeseburger v6 (posts Tue 15 Dec)
+## #044 Cheeseburger v6 (posts Wed 16 Dec)
 
 - Video: `output/2026-12-05/044_cheeseburger_1_vs_10000_cuts_v6.mp4` (37.1 s, -12.8 LUFS, -1.4 dBTP, done 5 Dec 06:16; bun, patty, cheese, tomato and lettuce heap, ≈22.0 BILLION). qc PASS; v6 checklist PASS.
 - **Cover: the halving** (frame 24): `output/2026-12-05/044_cheeseburger_1_vs_10000_cuts_v6_cover_halving.jpg` (the burger in two halves, bun, patty, cheese, tomato and lettuce stripes showing). Frame-0 cover: `044_cheeseburger_1_vs_10000_cuts_v6_cover.jpg`.
 - Stills (all rounds, for chat Claude): `output/previews/044_cheeseburger_v6/v6stills/`. Contact sheet of the finished video: `output/previews/044_cheeseburger_v6/final/contact_sheet.jpg`.
-- Scheduled: Tue 15 Dec, all three platforms. Not posted.
+- Scheduled: Wed 16 Dec (moved from Tue 15 Dec on 8 Dec: the #064 mango took Wed 9 Dec), all three platforms. Not posted.
 
 **Title (TikTok, Instagram, YouTube)**
 
@@ -1567,12 +1605,12 @@ Made from the finished mp4s with `scripts/make_short.py` (no re-render), for cha
 1 cheeseburger vs 10,000 cuts 🍔🔪 wait for the end. What should we cut next? 👇 #satisfying #oddlysatisfying #asmr #cheeseburger #satisfyingvideos
 ```
 
-## #045 Lasagna Slice v6 (posts Wed 16 Dec)
+## #045 Lasagna Slice v6 (posts Thu 17 Dec)
 
 - Video: `output/2026-12-05/045_lasagna_slice_1_vs_10000_cuts_v6.mp4` (37.1 s, -12.2 LUFS, -1.2 dBTP, done 5 Dec 09:20; pasta, sauce and cheese heap, ≈31.7 BILLION). qc PASS; v6 checklist PASS.
 - **Cover: the halving** (frame 24): `output/2026-12-05/045_lasagna_slice_1_vs_10000_cuts_v6_cover_halving.jpg` (the slice in two halves, red sauce and cream pasta layers on the cut faces; the outer corners run slightly off the frame edges, the cut faces are fully in view). Frame-0 cover: `045_lasagna_slice_1_vs_10000_cuts_v6_cover.jpg`.
 - Stills (all rounds, for chat Claude): `output/previews/045_lasagna_slice_v6/v6stills/`. Contact sheet of the finished video: `output/previews/045_lasagna_slice_v6/final/contact_sheet.jpg`.
-- Scheduled: Wed 16 Dec, all three platforms. Not posted.
+- Scheduled: Thu 17 Dec (moved from Wed 16 Dec on 8 Dec: the #064 mango took Wed 9 Dec), all three platforms. Not posted.
 
 **Title (TikTok, Instagram, YouTube)**
 
@@ -1586,12 +1624,12 @@ Made from the finished mp4s with `scripts/make_short.py` (no re-render), for cha
 1 lasagna slice vs 10,000 cuts 🍝🔪 wait for the end. What should we cut next? 👇 #satisfying #oddlysatisfying #asmr #lasagna #satisfyingvideos
 ```
 
-## #047 Strawberry Cheesecake v6 (posts Fri 18 Dec)
+## #047 Strawberry Cheesecake v6 (posts Sat 19 Dec)
 
 - Video: `output/2026-12-05/047_strawberry_cheesecake_1_vs_10000_cuts_v6.mp4` (37.1 s, -12.2 LUFS, -1.2 dBTP, done 5 Dec 12:16; strawberry red and cream heap, ≈13.7 BILLION). qc PASS; v6 checklist PASS.
 - **Cover: the halving** (frame 24): `output/2026-12-05/047_strawberry_cheesecake_1_vs_10000_cuts_v6_cover_halving.jpg` (the slice in two halves, red strawberry top over the cream filling and biscuit base). Frame-0 cover: `047_strawberry_cheesecake_1_vs_10000_cuts_v6_cover.jpg`.
 - Stills (all rounds, for chat Claude): `output/previews/047_strawberry_cheesecake_v6/v6stills/`. Contact sheet of the finished video: `output/previews/047_strawberry_cheesecake_v6/final/contact_sheet.jpg`.
-- Scheduled: Fri 18 Dec, all three platforms. Not posted.
+- Scheduled: Sat 19 Dec (moved from Fri 18 Dec on 8 Dec: the #064 mango took Wed 9 Dec), all three platforms. Not posted.
 
 **Title (TikTok, Instagram, YouTube)**
 
@@ -1605,12 +1643,12 @@ Made from the finished mp4s with `scripts/make_short.py` (no re-render), for cha
 1 strawberry cheesecake vs 10,000 cuts 🍓🔪 wait for the end. What should we cut next? 👇 #satisfying #oddlysatisfying #asmr #cheesecake #satisfyingvideos
 ```
 
-## #048 Present Cake v6 (posts Sat 19 Dec)
+## #048 Present Cake v6 (posts Sun 20 Dec)
 
 - Video: `output/2026-12-05/048_present_cake_1_vs_10000_cuts_v6.mp4` (37.1 s, -12.6 LUFS, -1.4 dBTP, done 5 Dec 16:14; red wrapping outside, rainbow layers inside, rainbow heap ≈35.8 BILLION). qc PASS; v6 checklist PASS.
 - **Cover: the halving** (frame 24): `output/2026-12-05/048_present_cake_1_vs_10000_cuts_v6_cover_halving.jpg` (the red present in two halves with the rainbow layers inside showing). Frame-0 cover: `048_present_cake_1_vs_10000_cuts_v6_cover.jpg`.
 - Stills (all rounds, for chat Claude): `output/previews/048_present_cake_v6/v6stills/`. Contact sheet of the finished video: `output/previews/048_present_cake_v6/final/contact_sheet.jpg`.
-- Scheduled: Sat 19 Dec, all three platforms. Not posted.
+- Scheduled: Sun 20 Dec (moved from Sat 19 Dec on 8 Dec: the #064 mango took Wed 9 Dec), all three platforms. Not posted.
 
 **Title (TikTok, Instagram, YouTube)**
 
@@ -1624,12 +1662,12 @@ Made from the finished mp4s with `scripts/make_short.py` (no re-render), for cha
 1 present cake vs 10,000 cuts 🎁🔪 wait for the end. What should we cut next? 👇 #satisfying #oddlysatisfying #asmr #christmascake #satisfyingvideos
 ```
 
-## #054 Christmas Pudding v6 (posts Fri 25 Dec)
+## #054 Christmas Pudding v6 (posts Sat 26 Dec)
 
 - Video: `output/2026-12-05/054_christmas_pudding_1_vs_10000_cuts_v6.mp4` (37.1 s, -12.4 LUFS, -1.3 dBTP, done 5 Dec 19:13; dark fruit pudding and white icing heap, ≈19.7 BILLION). qc PASS; v6 checklist PASS.
 - **Cover: the halving** (frame 24): `output/2026-12-05/054_christmas_pudding_1_vs_10000_cuts_v6_cover_halving.jpg` (the pudding in two halves, white icing and holly on top, fruit-flecked inside). Frame-0 cover: `054_christmas_pudding_1_vs_10000_cuts_v6_cover.jpg`.
 - Stills (all rounds, for chat Claude): `output/previews/054_christmas_pudding_v6/v6stills/`. Contact sheet of the finished video: `output/previews/054_christmas_pudding_v6/final/contact_sheet.jpg`.
-- Scheduled: Fri 25 Dec, all three platforms. Not posted.
+- Scheduled: Sat 26 Dec (moved from Fri 25 Dec on 8 Dec: the #064 mango took Wed 9 Dec), all three platforms. Not posted.
 
 **Title (TikTok, Instagram, YouTube)**
 
@@ -1643,12 +1681,12 @@ Made from the finished mp4s with `scripts/make_short.py` (no re-render), for cha
 1 christmas pudding vs 10,000 cuts 🎄🔪 wait for the end. What should we cut next? 👇 #satisfying #oddlysatisfying #asmr #christmaspudding #satisfyingvideos
 ```
 
-## #046 Christmas Tree Cookie v6 (posts Thu 17 Dec)
+## #046 Christmas Tree Cookie v6 (posts Fri 18 Dec)
 
 - Video: `output/2026-12-06/046_tree_cookie_1_vs_10000_cuts_v6.mp4` (37.1 s, -12.3 LUFS, -1.3 dBTP, done 6 Dec 01:38; green icing and gingerbread heap, ≈6.8 BILLION; end card). qc PASS; v6 checklist PASS.
 - **Cover: the halving** (frame 24): `output/2026-12-06/046_tree_cookie_1_vs_10000_cuts_v6_cover_halving.jpg` (the tree cookie split down the middle, green icing with white garlands and coloured baubles, gingerbread edge). Frame-0 cover: `046_tree_cookie_1_vs_10000_cuts_v6_cover.jpg`.
 - Stills (all rounds, for chat Claude): `output/previews/046_tree_cookie_v6/v6stills/`. Contact sheet of the finished video: `output/previews/046_tree_cookie_v6/final/contact_sheet.jpg`.
-- Scheduled: Thu 17 Dec, all three platforms. Not posted.
+- Scheduled: Fri 18 Dec (moved from Thu 17 Dec on 8 Dec: the #064 mango took Wed 9 Dec), all three platforms. Not posted.
 
 **Title (TikTok, Instagram, YouTube)**
 
@@ -1662,12 +1700,12 @@ Made from the finished mp4s with `scripts/make_short.py` (no re-render), for cha
 1 christmas tree cookie vs 10,000 cuts 🎄🔪 wait for the end. What should we cut next? 👇 #satisfying #oddlysatisfying #asmr #christmascookies #satisfyingvideos
 ```
 
-## #053 Christmas Stocking Cookie v6 (posts Thu 24 Dec)
+## #053 Christmas Stocking Cookie v6 (posts Fri 25 Dec)
 
 - Video: `output/2026-12-06/053_stocking_cookie_1_vs_10000_cuts_v6.mp4` (37.1 s, -12.3 LUFS, -1.4 dBTP, done 6 Dec 04:15; red icing and gingerbread heap, ≈9.4 BILLION; end card). qc PASS; v6 checklist PASS.
 - **Cover: the halving** (frame 24): `output/2026-12-06/053_stocking_cookie_1_vs_10000_cuts_v6_cover_halving.jpg` (the stocking cookie split down the middle, red icing with a white cuff and holly, gingerbread edge). Frame-0 cover: `053_stocking_cookie_1_vs_10000_cuts_v6_cover.jpg`.
 - Stills (all rounds, for chat Claude): `output/previews/053_stocking_cookie_v6/v6stills/`. Contact sheet of the finished video: `output/previews/053_stocking_cookie_v6/final/contact_sheet.jpg`.
-- Scheduled: Thu 24 Dec, all three platforms. Not posted.
+- Scheduled: Fri 25 Dec (moved from Thu 24 Dec on 8 Dec: the #064 mango took Wed 9 Dec), all three platforms. Not posted.
 
 **Title (TikTok, Instagram, YouTube)**
 
@@ -1681,12 +1719,12 @@ Made from the finished mp4s with `scripts/make_short.py` (no re-render), for cha
 1 christmas stocking cookie vs 10,000 cuts 🧦🔪 wait for the end. What should we cut next? 👇 #satisfying #oddlysatisfying #asmr #christmascookies #satisfyingvideos
 ```
 
-## #049 Peppermint Swirl v6 (posts Sun 20 Dec)
+## #049 Peppermint Swirl v6 (posts Mon 21 Dec)
 
 - Video: `output/2026-12-06/049_peppermint_swirl_1_vs_10000_cuts_v6.mp4` (37.1 s, -12.3 LUFS, -1.3 dBTP, done 6 Dec 07:49; red and white heap, ≈13.7 BILLION; end card). qc PASS; v6 checklist PASS.
 - **Cover: the halving** (frame 24): `output/2026-12-06/049_peppermint_swirl_1_vs_10000_cuts_v6_cover_halving.jpg` (the peppermint split in two, the red and white swirl running right through both halves). Frame-0 cover: `049_peppermint_swirl_1_vs_10000_cuts_v6_cover.jpg`.
 - Stills (all rounds, for chat Claude): `output/previews/049_peppermint_swirl_v6/v6stills/`. Contact sheet of the finished video: `output/previews/049_peppermint_swirl_v6/final/contact_sheet.jpg`.
-- Scheduled: Sun 20 Dec, all three platforms. Not posted.
+- Scheduled: Mon 21 Dec (moved from Sun 20 Dec on 8 Dec: the #064 mango took Wed 9 Dec), all three platforms. Not posted.
 
 **Title (TikTok, Instagram, YouTube)**
 
@@ -1700,12 +1738,12 @@ Made from the finished mp4s with `scripts/make_short.py` (no re-render), for cha
 1 peppermint swirl vs 10,000 cuts 🍬🔪 wait for the end. What should we cut next? 👇 #satisfying #oddlysatisfying #asmr #peppermint #satisfyingvideos
 ```
 
-## #056 Star Cookie v6 (posts Mon 21 Dec)
+## #056 Star Cookie v6 (posts Tue 22 Dec)
 
 - Video: `output/2026-12-06/056_star_cookie_1_vs_10000_cuts_v6.mp4` (37.1 s, -12.1 LUFS, -1.2 dBTP, done 6 Dec 10:34; golden sugar-cookie heap, ≈7.0 BILLION; end card). qc PASS; v6 checklist PASS.
 - **Cover: the halving** (frame 24): `output/2026-12-06/056_star_cookie_1_vs_10000_cuts_v6_cover_halving.jpg` (the star cookie split in two, golden cookie with white piped dots and silver dragées). Frame-0 cover: `056_star_cookie_1_vs_10000_cuts_v6_cover.jpg`.
 - Stills (all rounds, for chat Claude): `output/previews/056_star_cookie_v6/v6stills/`. Contact sheet of the finished video: `output/previews/056_star_cookie_v6/final/contact_sheet.jpg`.
-- Scheduled: Mon 21 Dec, all three platforms. Not posted.
+- Scheduled: Tue 22 Dec (moved from Mon 21 Dec on 8 Dec: the #064 mango took Wed 9 Dec), all three platforms. Not posted.
 
 **Title (TikTok, Instagram, YouTube)**
 
@@ -1719,12 +1757,12 @@ Made from the finished mp4s with `scripts/make_short.py` (no re-render), for cha
 1 star cookie vs 10,000 cuts ⭐🔪 wait for the end. What should we cut next? 👇 #satisfying #oddlysatisfying #asmr #christmascookies #satisfyingvideos
 ```
 
-## #051 Chocolate Bauble v6 (posts Tue 22 Dec)
+## #051 Chocolate Bauble v6 (posts Wed 23 Dec)
 
 - Video: `output/2026-12-06/051_chocolate_bauble_1_vs_10000_cuts_v6.mp4` (37.1 s, -12.8 LUFS, -1.4 dBTP, done 6 Dec 13:47; chocolate and red heap, ≈19.4 BILLION; end card). qc PASS; v6 checklist PASS.
 - **Cover: the halving** (frame 24): `output/2026-12-06/051_chocolate_bauble_1_vs_10000_cuts_v6_cover_halving.jpg` (the red bauble split in two: a red and gold shell, milk chocolate, and a white cream centre). Frame-0 cover: `051_chocolate_bauble_1_vs_10000_cuts_v6_cover.jpg`.
 - Stills (all rounds, for chat Claude): `output/previews/051_chocolate_bauble_v6/v6stills/`. Contact sheet of the finished video: `output/previews/051_chocolate_bauble_v6/final/contact_sheet.jpg`.
-- Scheduled: Tue 22 Dec, all three platforms. Not posted.
+- Scheduled: Wed 23 Dec (moved from Tue 22 Dec on 8 Dec: the #064 mango took Wed 9 Dec), all three platforms. Not posted.
 
 **Title (TikTok, Instagram, YouTube)**
 
@@ -1738,12 +1776,12 @@ Made from the finished mp4s with `scripts/make_short.py` (no re-render), for cha
 1 chocolate bauble vs 10,000 cuts 🎄🔪 wait for the end. What should we cut next? 👇 #satisfying #oddlysatisfying #asmr #christmas #satisfyingvideos
 ```
 
-## #052 Mince Pie v6 (posts Wed 23 Dec)
+## #052 Mince Pie v6 (posts Thu 24 Dec)
 
 - Video: `output/2026-12-06/052_mince_pie_1_vs_10000_cuts_v6.mp4` (37.1 s, -12.4 LUFS, -1.5 dBTP, done 6 Dec 16:57; pastry and fruit-mince heap, ≈19.8 BILLION; end card). qc PASS; v6 checklist PASS.
 - **Cover: the halving** (frame 24): `output/2026-12-06/052_mince_pie_1_vs_10000_cuts_v6_cover_halving.jpg` (the mince pie split in two: crumbly pastry, a pastry star on top, and dark fruit mince inside). Frame-0 cover: `052_mince_pie_1_vs_10000_cuts_v6_cover.jpg`.
 - Stills (all rounds, for chat Claude): `output/previews/052_mince_pie_v6/v6stills/`. Contact sheet of the finished video: `output/previews/052_mince_pie_v6/final/contact_sheet.jpg`.
-- Scheduled: Wed 23 Dec, all three platforms. Not posted.
+- Scheduled: Thu 24 Dec (moved from Wed 23 Dec on 8 Dec: the #064 mango took Wed 9 Dec), all three platforms. Not posted.
 
 **Title (TikTok, Instagram, YouTube)**
 
