@@ -19,7 +19,17 @@ log() { echo "$(date '+%Y-%m-%d %H:%M') $*" >> $LOG; }
 rec=$1; name=$2
 [ -f recipes/queue/$rec.json ] || { log "JOB DONE $rec FAIL: no recipe recipes/queue/$rec.json"; exit 1; }
 
-# one render at a time
+# one render at a time (7 Dec 2026, chat Claude: a lock, so two chains can never both start a
+# render in the same few seconds). mkdir is atomic: only one script can make the lock folder.
+# A lock left by a script that has died (its PID is gone) is cleared.
+L=$P/output/.render_lock
+until mkdir $L 2>/dev/null; do
+  lp=$(cat $L/pid 2>/dev/null)
+  if [[ -n $lp ]] && ! kill -0 $lp 2>/dev/null; then rm -rf $L; continue; fi
+  sleep 30
+done
+echo $$ > $L/pid
+trap 'rm -rf $L' EXIT
 while pgrep -f "Blender.*(produce|rounds)\.py" >/dev/null; do sleep 30; done
 
 # a re-render keeps the date folder of the video it replaces; a new video goes in today's
