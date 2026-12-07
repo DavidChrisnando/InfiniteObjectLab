@@ -70,7 +70,7 @@ Unused re-cuts, in fallback order:
 | Mon 7 Dec | **v6 (all three platforms): #037 Golf Ball v6** `output/2026-12-02/037_golf_ball_1_vs_10000_cuts_v6.mp4` (37.1 s, -12.1 LUFS, -1.2 dBTP, done 2 Dec 03:11; orange, yellow and blue patchy heap, ≈19.4 BILLION, qc PASS, v6 checklist PASS); cover `037_golf_ball_1_vs_10000_cuts_v6_cover_halving.jpg` (the halving). *Kept, not posting:* the 66 s v5 `output/2026-11-30/037_golf_ball_1_vs_10000_cuts.mp4`. | #011 Egg re-cut `output/2026-11-24/011_egg_vs_1000_cuts_recut_tp.mp4` |
 | Tue 8 Dec | **v6 (all three platforms): #038 Television v6** `output/2026-12-02/038_television_1_vs_10000_cuts_v6.mp4` (37.1 s, -12.6 LUFS, -1.3 dBTP, done 2 Dec 04:36; circuit-green and white patchy heap, ≈34.9 BILLION, qc PASS, v6 checklist PASS); cover `038_television_1_vs_10000_cuts_v6_cover_halving.jpg` (the halving). *Kept, not posting:* the 66 s v5 `output/2026-12-01/038_television_1_vs_10000_cuts.mp4`. | #017 Swiss Cheese re-cut `output/2026-11-26/017_swiss_cheese_vs_1000_cuts_recut_tp.mp4` |
 | Wed 9 Dec | **v6.2 (all three platforms): #039 Giant Gummy Bear v6.2** `output/2026-12-06/039_gummy_bear_1_vs_10000_cuts_v62.mp4` (33.8 s, finished 7 Dec 05:43: dust falls behind the knife from the first 10K sweep, low wide grainy heap, closer camera; qc PASS, v6.2 checklist PASS); cover `output/2026-12-06/039_gummy_bear_1_vs_10000_cuts_v62_cover_halving.jpg` (the halving). Backup if needed: v6fall `output/2026-12-05/039_gummy_bear_1_vs_10000_cuts_v6fall.mp4` (cover `..._v6fall_cover_halving.jpg`). | |
-| Thu 10 Dec | **v6 (all three platforms): #030 Amethyst Geode v6** `output/2026-12-02/030_geode_1_vs_10000_cuts_v6.mp4` (37.1 s, -12.6 LUFS, -1.5 dBTP, done 2 Dec 06:40; purple and grey patchy heap, ≈19.3 BILLION, qc PASS, v6 checklist PASS); cover `030_geode_1_vs_10000_cuts_v6_cover_halving.jpg` (the halving). *Kept, not posting:* the 66 s v5 `output/2026-11-28/030_geode_1_vs_10000_cuts.mp4`. | |
+| Thu 10 Dec | **v6.2 (all three platforms): #030 Amethyst Geode v6.2** `output/2026-12-07/030_geode_1_vs_10000_cuts_v62.mp4` (33.8 s, -12.1 LUFS, -1.3 dBTP, finished 7 Dec 20:27: closer camera, dust falls behind the knife from the first 10K sweep into a low wide purple and grey heap, ≈19.3 BILLION; qc PASS, v6.2 checklist PASS); cover `output/2026-12-07/030_geode_1_vs_10000_cuts_v62_cover_halving.jpg` (the halving). *Backup if needed:* the v6 `output/2026-12-02/030_geode_1_vs_10000_cuts_v6.mp4` (37.1 s, -12.6 LUFS, -1.5 dBTP, done 2 Dec 06:40; purple and grey patchy heap, ≈19.3 BILLION, qc PASS, v6 checklist PASS); cover `030_geode_1_vs_10000_cuts_v6_cover_halving.jpg` (the halving). *Kept, not posting:* the 66 s v5 `output/2026-11-28/030_geode_1_vs_10000_cuts.mp4`. | |
 | Fri 11 Dec | **v6 (all three platforms): #040 Dubai Chocolate v6** `output/2026-12-02/040_dubai_chocolate_1_vs_10000_cuts_v6.mp4` (37.1 s, -12.4 LUFS, -1.6 dBTP, done 2 Dec 10:06; green pistachio and brown heap, ≈25.0 BILLION, qc PASS, v6 checklist PASS); cover `040_dubai_chocolate_1_vs_10000_cuts_v6_cover_halving.jpg` (the halving). | |
 | Sat 12 Dec | **v6 (all three platforms): #041 Pizza Slice v6** `output/2026-12-02/041_pizza_slice_1_vs_10000_cuts_v6.mp4` (37.1 s, -12.3 LUFS, -1.4 dBTP, re-rendered 4 Dec 20:34 so the cut lines keep the pepperoni red in the 250 and 10K rounds; cream, red and golden heap, ≈8.0 BILLION, qc PASS, v6 checklist PASS); cover `041_pizza_slice_1_vs_10000_cuts_v6_cover_halving.jpg` (the halving). | |
 | Sun 13 Dec | **v6 (all three platforms): #042 Macaron v6** `output/2026-12-02/042_macaron_1_vs_10000_cuts_v6.mp4` (37.1 s, -12.2 LUFS, -1.2 dBTP, done 2 Dec 12:46; pink and cream heap, ≈20.3 BILLION, qc PASS, v6 checklist PASS); cover `042_macaron_1_vs_10000_cuts_v6_cover_halving.jpg` (the halving). | |
@@ -1117,7 +1117,17 @@ One sugar-coated jam donut, cut 1, 5, 20, 50, then 100 times. 100 cuts makes abo
 What should we cut next? 👇
 ```
 
-## #030 Amethyst Geode v6 (posts Thu 10 Dec)
+## #030 Amethyst Geode v6.2 (posts Thu 10 Dec)
+
+- **Video (use this one, 7 Dec): `output/2026-12-07/030_geode_1_vs_10000_cuts_v62.mp4`** (33.8 s, -12.1 LUFS, -1.3 dBTP, finished 7 Dec 20:27; v6.2: closer camera, flat halving, rounds 2 to 4 never still, 10K knife smear with dust falling behind it into a low wide heap). qc PASS; v6.2 checklist PASS (30 checks, 0 fails).
+
+- **Cover: the halving** (frame 24): `output/2026-12-07/030_geode_1_vs_10000_cuts_v62_cover_halving.jpg`.
+
+- Title and caption: as the v5 entry below.
+
+- Contact sheet: `output/previews/030_geode_v62/final/contact_sheet.jpg`. Not posted.
+
+## #030 Amethyst Geode v6 (backup, not posting unless v6.2 has a problem)
 
 - Video: `output/2026-12-02/030_geode_1_vs_10000_cuts_v6.mp4` (37.1 s, -12.6 LUFS, -1.5 dBTP, done 2 Dec 06:40; purple and grey patchy heap, ≈19.3 BILLION). qc PASS; v6 checklist PASS.
 
