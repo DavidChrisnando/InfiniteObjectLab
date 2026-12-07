@@ -27,7 +27,8 @@
    "friction": 4.0,
    "angular_damping": 0.9,
    "substeps": 20,
-   "sim_cube_m": 0.25
+   "sim_cube_m": 0.25,
+   "halves_flat": true
   },
   {
    "cuts": 10,
