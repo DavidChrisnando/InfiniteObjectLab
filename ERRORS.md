@@ -189,3 +189,9 @@ Problems we hit and how we fixed them. Newest at the bottom.
 - **Preview 2** (8 mm cells with thin wax walls, deep amber eyes, darker honey inside): it still read as an orange checkered box. The halves were plain amber with no cells, because the inside has no cell pattern. Stills: `output/previews/063_honeycomb_v6{,_bright}/p1/` and `output/previews/063_honeycomb_v6/p2/`.
 - **Decision:** two rounds used, so it isn't rendered. Sat 2 Jan gets **#063 croissant** (chat Claude's backup 1), built 6 Dec in scripts/new_batch2.py.
 - **For a later fix:** honeycomb needs real hexagon cells, both on top and right through the inside (a hexagon pattern in materials.py, not the diamonds), and probably a glossy see-through amber.
+
+## 8 Dec 2026: Dubai chocolate v6.2 halves stood on one edge (round 1)
+- What happened: the v6.2 dark render passed qc and the checklist, but at the halving both bar halves leaned back about 40 degrees and stood propped on one edge, which looked like hovering. That breaks chat Claude's 6 Dec rule (bars and slices: halves stay flat and slide apart).
+- Cause: rounds.py treats an object as flat only when its height is under 35% of its width. The bar is 55%, so it got the lean meant for round objects, which rest on a curved back.
+- Fix: `"halves_flat": true` in round 1 for box and wedge shapes (rounded_box, pizza_slice), set by make_v62.py and added to the existing v6.2 recipes (040, 041, 045, 047, 048, 057, 058, 059, 062). Round-1 stills checked. The failed video is in `failed/040_dubai_v62_tipped_halves/`.
+- Side effect: with flat halves the Dubai's green inside barely shows at the halving, so its suggested cover is a frame of the 10-cut cube heap instead.
