@@ -145,7 +145,7 @@
   "aim_z_cm": 1.7,
   "aim_x_cm": 0.0,
   "pull_back": {
-   "to_width_cm": 11.6,
+   "to_width_cm": 13.4,
    "frames": [
     28,
     100

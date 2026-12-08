@@ -44,7 +44,9 @@ def convert(r, stem):
     w, across, tall = camera(r)
     r["camera"]["width_cm"] = w
     pb = r["camera"].get("pull_back") or {"frames": [28, 100], "to_aim_x_cm": 0.3}
-    pb["to_width_cm"] = round(w * PULL, 1)
+    # 8 Dec 2026: at least 13.4 cm (the geode's, the smallest that passed): at 11.6 cm the macaron's knife
+    # tip left the frame on far-end cross cuts, which stopped the run before rendering
+    pb["to_width_cm"] = max(13.4, round(w * PULL, 1))
     r["camera"]["pull_back"] = pb
     # the 10K heap is low (about 1 cm), so aim the finale camera at heap height: on tall objects (geode,
     # 7 Dec preview) the frame-0 aim at mid-height left the heap low in the frame, over the CUBES counter

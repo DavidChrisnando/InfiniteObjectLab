@@ -195,3 +195,9 @@ Problems we hit and how we fixed them. Newest at the bottom.
 - Cause: rounds.py treats an object as flat only when its height is under 35% of its width. The bar is 55%, so it got the lean meant for round objects, which rest on a curved back.
 - Fix: `"halves_flat": true` in round 1 for box and wedge shapes (rounded_box, pizza_slice), set by make_v62.py and added to the existing v6.2 recipes (040, 041, 045, 047, 048, 057, 058, 059, 062). Round-1 stills checked. The failed video is in `failed/040_dubai_v62_tipped_halves/`.
 - Side effect: with flat halves the Dubai's green inside barely shows at the halving, so its suggested cover is a frame of the 10-cut cube heap instead.
+
+## 8 Dec 2026: macaron v6.2 stopped before rendering (knife tip out of frame)
+
+- **What happened:** the 042 macaron v6.2 dark stopped after its 28-minute setup: "blade or cut point out of frame on 7 cut frames (first 426)". All seven were cross cuts near the far end in the 50 and 250 rounds. Nothing was rendered.
+- **Why:** v6.2's closer camera pulls back for the cube rounds to 1.3 x the frame-0 width. The macaron is the smallest object (5.6 cm), so it only pulled back to 11.6 cm, while every object that passed was at 13.4 cm or wider. The knife is the same length on every object, so at 11.6 cm its tip leaves the picture on the far-end cuts.
+- **Fix:** the macaron pull-back is now 13.4 cm (the geode's, the smallest that passed), and `scripts/make_v62.py` now never goes below 13.4 cm. The other queued v6.2 recipes are already 13.4 cm or wider. The chain restarted from the macaron dark at 19:28. Log: `failed/042_macaron_v62_knife_out_of_frame/run.log`.
