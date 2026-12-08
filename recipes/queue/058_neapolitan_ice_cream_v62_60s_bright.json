@@ -83,8 +83,7 @@
    "order": "cross_led",
    "stroke_frames": 2,
    "smear": 1,
-   "heap": "footprint",
-   "_about": "60 s test: the 1,000 round, powder like the 10K round but slower strokes (one every 2 frames, a light smear), so it reads as a step between the 250 cubes and the 10K dust"
+   "_about": "60 s test: the 1,000 round, powder like the 10K round but slower strokes (one every 2 frames, a light smear), so it reads as a step between the 250 cubes and the 10K dust. No footprint heap (8 Dec review): without the 10K drop finale that heap is only a thin sprinkle of grains, so this round keeps the solid low powder ridge"
   },
   {
    "cuts": 10000,

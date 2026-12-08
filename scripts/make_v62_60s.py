@@ -20,9 +20,11 @@ Q = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "r
 # seconds per round (v6.2: 1.5, 5.5, 8.5, 11.0, 6.0 = about 34 s). The 10K round keeps its 6 s smear.
 PACE = {0: 2.0, 1: 7.5, 2: 11.0, 3: 14.0}
 THOUSAND = {"cuts": 1000, "seconds": 15.0, "collapse_s": 0.6, "hold_s": 0.4, "look": "powder",
-            "follow": True, "order": "cross_led", "stroke_frames": 2, "smear": 1, "heap": "footprint",
+            "follow": True, "order": "cross_led", "stroke_frames": 2, "smear": 1,
             "_about": "60 s test: the 1,000 round, powder like the 10K round but slower strokes (one every "
-                      "2 frames, a light smear), so it reads as a step between the 250 cubes and the 10K dust"}
+                      "2 frames, a light smear), so it reads as a step between the 250 cubes and the 10K dust. "
+                      "No footprint heap (8 Dec review): without the 10K drop finale that heap is only a thin "
+                      "sprinkle of grains, so this round keeps the solid low powder ridge"}
 
 
 def convert(r, stem):
