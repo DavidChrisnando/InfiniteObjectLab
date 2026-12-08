@@ -21,10 +21,12 @@ Q = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "r
 PACE = {0: 2.0, 1: 7.5, 2: 11.0, 3: 14.0}
 THOUSAND = {"cuts": 1000, "seconds": 15.0, "collapse_s": 0.6, "hold_s": 0.4, "look": "powder",
             "follow": True, "order": "cross_led", "stroke_frames": 2, "smear": 1,
-            "_about": "60 s test: the 1,000 round, powder like the 10K round but slower strokes (one every "
-                      "2 frames, a light smear), so it reads as a step between the 250 cubes and the 10K dust. "
-                      "No footprint heap (8 Dec review): without the 10K drop finale that heap is only a thin "
-                      "sprinkle of grains, so this round keeps the solid low powder ridge"}
+            "finale": "drop", "heap": "footprint", "burst_s": 0.5, "burst_delay": 9,
+            "_about": "60 s test: the 1,000 round, the 10K's powder drop (each slab falls as grains the moment "
+                      "the knife frees it, into a low footprint heap) with slower strokes (one every 2 frames, "
+                      "a light smear), so it reads as a step between the 250 cubes and the 10K dust. 9 Dec "
+                      "review: without the drop the footprint heap was a thin sprinkle, and the plain ridge "
+                      "popped into a tall cone at the end"}
 
 
 def convert(r, stem):

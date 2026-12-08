@@ -2053,7 +2053,8 @@ def main():
     if recipe.get("board"):
         _board_look(recipe["board"])
     fc_cam = recipe.get("finale_camera")
-    fin = next((r for r in rounds if r.get("look") == "powder" and "burst" in r), None)
+    # the LAST powder round (9 Dec 2026: the 60 s test has a 1,000 powder round before the 10K finale)
+    fin = next((r for r in reversed(rounds) if r.get("look") == "powder" and "burst" in r), None)
     if fc_cam and fin and cam.animation_data and cam.animation_data.action:
         # v5 review (28 Nov 2026): the camera eases in closer for the slump, along the same line of
         # sight, then the loop (below) takes it back out to the frame-1 framing
