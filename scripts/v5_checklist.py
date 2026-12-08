@@ -36,11 +36,13 @@ def main():
     # v6 (1 Dec 2026, the "v6 short format test", corrected by David the same day): 35 to 42 s,
     # rounds 1 / 10 / 50 / 250 / 10K as v5, no explosion or slow motion, the 10K holds ~0.3 s and
     # then drops straight down into a heap in ~0.5 s
-    v6 = variant == "v6"
+    v6 = variant in ("v6", "v62_60s")       # v62_60s: the 60 s test (8 Dec 2026, chat Claude), six rounds
+    s60 = variant == "v62_60s"
     add("template v5 / v6", (str(r.get("template", "")).startswith("v5") and variant in ("v5", "v5_cubes"))
         or (r.get("template") == "v6" and v6), f"template {r.get('template')}, variant {variant}")
     rds = r["rounds"]
-    want = [1, 10, 50, 250, 10000] if variant in ("v5", "v6") else [1, 5, 20, 50, 100]
+    want = ([1, 10, 50, 250, 1000, 10000] if s60 else [1, 10, 50, 250, 10000] if variant in ("v5", "v6")
+            else [1, 5, 20, 50, 100])
     add("rounds", [x["cuts"] for x in rds] == want, f"{[x['cuts'] for x in rds]} (want {want})")
     r1 = rds[0]
     add("1. round 1 halving about 1.5 s, cut in frame 0",
@@ -49,9 +51,12 @@ def main():
     total = sum(x["seconds"] for x in rds) + rds[-1].get("loop_s", 0)
     v62 = v6 and "_about_v62" in r          # v6.2 (6 Dec 2026, chat Claude): 33 to 40 s and the v6.2 settings
     if v62:
-        add("length 33-40 s planned (v6.2)", 33 <= total <= 40, f"{total:.1f} s")
+        if s60:
+            add("length 55-60 s planned (v6.2 60 s test)", 55 <= total <= 61, f"{total:.1f} s")
+        else:
+            add("length 33-40 s planned (v6.2)", 33 <= total <= 40, f"{total:.1f} s")
         holds = [x.get("hold_s", 0) for x in rds]
-        add("v6.2: no hold over 1 s", max(holds) <= 1.0, f"holds {holds} s")
+        add("v6.2: no hold over 1 s (the 60 s test: 1.5 s final hold)", max(holds) <= (1.5 if s60 else 1.0), f"holds {holds} s")
         f5 = rds[-1]
         add("v6.2: 10K knife cross strokes only, dust from the first stroke",
             f5.get("order") == "cross_led" and f5.get("follow"), f"order {f5.get('order')}, follow {f5.get('follow')}")
@@ -102,7 +107,7 @@ def main():
         add(f"5. {r4['cuts']} round: real physics, crisp cubes",
             r4.get("look") == "small_cubes" and r4.get("visual_cuts") and "restitution" in r4,
             f"look {r4.get('look')}, visual grid {r4.get('visual_cuts')}, restitution {r4.get('restitution')}")
-        r5 = rds[4]
+        r5 = rds[-1]
         if v6:
             psrc = open(os.path.join(HERE, "powder_round.py")).read()
             add("6. v6 10K: holds ~0.3 s, then drops straight down into a heap in ~0.5 s, no explosion, hold at most 1 s",
@@ -125,7 +130,7 @@ def main():
     else:
         add("7. loop: reversed finale back into frame 0", rds[-1].get("loop_s", 0) >= 1.5, f"loop {rds[-1].get('loop_s')} s")
     add("8. no requested-by overlay", not r.get("requested_by"), f"requested_by {r.get('requested_by', '(none)')!r}")
-    add("tracker labels", r.get("tracker") == [("10K" if c == 10000 else str(c)) for c in want], str(r.get("tracker")))
+    add("tracker labels", r.get("tracker") == [("10K" if c == 10000 else "1K" if c == 1000 else str(c)) for c in want], str(r.get("tracker")))
     import audio_mix as A
     add("9a. audio limiter -1.5 dBTP before encoding", A.CEILING_DBTP <= -1.5, f"CEILING_DBTP {A.CEILING_DBTP}")
     tpl = json.load(open(os.path.join(os.path.dirname(HERE), "recipes", "templates",

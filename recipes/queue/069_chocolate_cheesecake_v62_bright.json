@@ -1,0 +1,312 @@
+{
+ "template": "v6",
+ "variant": "v6",
+ "tracker": [
+  "1",
+  "10",
+  "50",
+  "250",
+  "10K"
+ ],
+ "rounds": [
+  {
+   "cuts": 1,
+   "seconds": 1.5,
+   "split": [
+    0,
+    0,
+    1
+   ],
+   "cut_in_frame0": true,
+   "release": "halves",
+   "burst_delay": 0,
+   "burst_s": 0.1,
+   "collapse_s": 1.2,
+   "hold_s": 0.2,
+   "look": "cubes",
+   "friction": 4.0,
+   "angular_damping": 0.9,
+   "substeps": 20,
+   "sim_cube_m": 0.25,
+   "halves_flat": true
+  },
+  {
+   "cuts": 10,
+   "seconds": 5.5,
+   "collapse_s": 0.8,
+   "hold_s": 0.3,
+   "look": "cubes",
+   "friction": 4.0,
+   "sim_cube_m": 0.25,
+   "angular_damping": 0.95,
+   "substeps": 20,
+   "release": "rows",
+   "lengthwise_s": 1.0
+  },
+  {
+   "cuts": 50,
+   "seconds": 8.5,
+   "collapse_s": 0.8,
+   "hold_s": 0.3,
+   "look": "small_cubes",
+   "friction": 3.0,
+   "sim_cube_m": 0.25,
+   "angular_damping": 0.95,
+   "substeps": 40,
+   "release": "rows",
+   "lengthwise_s": 1.0
+  },
+  {
+   "cuts": 250,
+   "seconds": 11.0,
+   "collapse_s": 0.8,
+   "hold_s": 0.3,
+   "look": "small_cubes",
+   "visual_cuts": 80,
+   "restitution": 0.12,
+   "friction": 5.0,
+   "sim_cube_m": 0.25,
+   "angular_damping": 0.96,
+   "substeps": 20,
+   "_about": "250 round: real cube physics on an 80-cut visual grid (cubes ~1.7 mm, readable on a phone); the knife and CUBES use the real 250-cut plan",
+   "release": "rows",
+   "lengthwise_s": 1.0
+  },
+  {
+   "cuts": 10000,
+   "seconds": 6.0,
+   "collapse_s": 0.6,
+   "hold_s": 0.7,
+   "burst_s": 0.5,
+   "burst_delay": 9,
+   "look": "powder",
+   "finale": "drop",
+   "loop_s": 0.9,
+   "_about": "10K finale (v6.2): cross-led knife smear, dust falls behind the knife from the first stroke into a low, wide, grainy heap in the object's footprint; 0.7 s hold; the loop plays the drop backwards",
+   "follow": true,
+   "order": "cross_led",
+   "stroke_frames": 1,
+   "smear": 2,
+   "heap": "footprint"
+  }
+ ],
+ "sound_profile": "soft",
+ "_about_particles": "Set \"particles\" in every new recipe (29 Nov 2026): \"juice\" (juicy, needs flecks.juice), \"crumbs\" (soft or crumbly food) or \"none\" (hard or solid). The v5 checklist fails without it.",
+ "test_number": 69,
+ "title": "1 Cut vs 10,000 Cuts: Chocolate Cheesecake",
+ "object": {
+  "shape": "pizza_slice",
+  "size": [
+   0.0664,
+   0.0898,
+   0.028
+  ],
+  "roundness": 0.2,
+  "_about": "the cheesecake's circle-sector outline, 2.8 cm tall"
+ },
+ "camera": {
+  "yaw_deg": 12,
+  "elevation_deg": 55,
+  "width_cm": 11.5,
+  "aim_z_cm": 0.6,
+  "aim_x_cm": 0.0,
+  "pull_back": {
+   "to_width_cm": 15.0,
+   "frames": [
+    28,
+    100
+   ],
+   "to_aim_x_cm": 0.3
+  },
+  "knife_start": {
+   "tilt_deg": -45,
+   "yaw_deg": 40,
+   "lift_cm": 0.8
+  }
+ },
+ "frame0_rest": {
+  "z": 0.97
+ },
+ "particles": "crumbs",
+ "flecks": {
+  "colors": [
+   [
+    0.5,
+    0.28,
+    0.1
+   ],
+   [
+    0.42,
+    0.2,
+    0.08
+   ],
+   [
+    0.025,
+    0.009,
+    0.004
+   ]
+  ],
+  "juice": null,
+  "_about": "biscuit and chocolate crumbs"
+ },
+ "material": {
+  "_about": "chocolate cheesecake: biscuit base, milk chocolate body, glossy dark ganache with cream rosettes",
+  "outer": {
+   "color": [
+    0.42,
+    0.2,
+    0.08
+   ],
+   "roughness": 0.45,
+   "coat": 0.35,
+   "coat_roughness": 0.12,
+   "specular": 0.5,
+   "z_bands": [
+    {
+     "until_z": 0.006,
+     "color": [
+      0.5,
+      0.28,
+      0.1
+     ],
+     "roughness": 0.8,
+     "_name": "biscuit base"
+    },
+    {
+     "until_z": 0.0235,
+     "color": [
+      0.42,
+      0.2,
+      0.08
+     ],
+     "roughness": 0.45,
+     "_name": "chocolate cheesecake"
+    },
+    {
+     "color": [
+      0.025,
+      0.009,
+      0.004
+     ],
+     "roughness": 0.12,
+     "_name": "dark ganache"
+    }
+   ],
+   "grain": {
+    "scale_mm": 0.5,
+    "coarse_mm": 3.0,
+    "color_var": 0.03,
+    "coarse_var": 0.05,
+    "bump": 0.1,
+    "pits": 0.02,
+    "pit_depth": 0.2,
+    "sparkle": 0.0
+   },
+   "mottle": {
+    "scale_mm": 6.0,
+    "amount": 0.06,
+    "detail": 3
+   }
+  },
+  "inside": {
+   "layers": [
+    {
+     "color": [
+      0.42,
+      0.2,
+      0.08
+     ]
+    }
+   ],
+   "roughness": 0.55,
+   "z_bands": [
+    {
+     "until_z": 0.006,
+     "color": [
+      0.5,
+      0.28,
+      0.1
+     ],
+     "roughness": 0.8,
+     "_name": "biscuit base"
+    },
+    {
+     "until_z": 0.0235,
+     "color": [
+      0.42,
+      0.2,
+      0.08
+     ],
+     "roughness": 0.45,
+     "_name": "chocolate cheesecake"
+    },
+    {
+     "color": [
+      0.025,
+      0.009,
+      0.004
+     ],
+     "roughness": 0.12,
+     "_name": "dark ganache"
+    }
+   ],
+   "grain": {
+    "scale_mm": 0.3,
+    "coarse_mm": 1.0,
+    "color_var": 0.05,
+    "coarse_var": 0.05,
+    "bump": 0.3,
+    "pits": 0.05,
+    "pit_depth": 0.3
+   }
+  },
+  "powder_colors": [
+   [
+    0.42,
+    0.2,
+    0.08
+   ],
+   [
+    0.5,
+    0.28,
+    0.1
+   ],
+   [
+    0.025,
+    0.009,
+    0.004
+   ]
+  ],
+  "powder_look": {
+   "sheen": 0.0,
+   "shares": [
+    0.55,
+    0.25,
+    0.2
+   ],
+   "glint_rough": 0.5,
+   "patch_mix": 5.0,
+   "patch_scale": 60.0,
+   "grain_mix": 0.15,
+   "color_cell_mm": 1.0
+  }
+ },
+ "_about": "#069 chocolate cheesecake slice (8 Dec 2026, 6pm slot): a wedge with a biscuit base, a milk chocolate cheesecake body and a glossy near-black ganache top; three layers in every cut.",
+ "_about_v6": "6pm YouTube slot (8 Dec 2026, chat Claude's 20:15 note): built by scripts/new_batch3.py from 041_pizza_slice_v6.json",
+ "end_card": true,
+ "_about_end_card": "5 Dec 2026 (chat Claude growth plan, point 4): 1.0 s 'Follow for tomorrow's object' card before the loop point (finish.END_CARD).",
+ "score_open": {
+  "width_x": 2.2,
+  "color": "outer",
+  "_about": "the cut lines keep each layer's colour"
+ },
+ "overlay_light_bg": true,
+ "_about_bright": "TikTok bright version: made from 069_chocolate_cheesecake_v6.json by scripts/new_batch.py, removed: lighting, board. Same animation, timing and audio.",
+ "finale_camera": {
+  "width_cm": 18.1,
+  "in_s": 3.0,
+  "aim_z_cm": 0.6,
+  "_about": "v6.2: pull back gently during the 10K round so the heap clears the CUBES counter and the end-card line; the loop takes it back to frame 0's framing"
+ },
+ "_about_v62": "v6.2 (6 Dec 2026, chat Claude, CHAT_NOTES.md): made from 069_chocolate_cheesecake_v6 by scripts/make_v62.py. Camera 11.5 cm wide (object about 58% of the frame width at frame 0; about 8.4 cm across, 9.9 cm tall on screen)."
+}

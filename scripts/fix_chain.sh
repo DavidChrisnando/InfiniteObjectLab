@@ -29,7 +29,9 @@ for rec in "$@"; do
   if [[ $res == *PASS* ]] && [[ -n $M ]]; then
     ffmpeg -y -loglevel error -i $M -vf "select=eq(n\,24)" -frames:v 1 -q:v 2 ${M%.mp4}_cover_halving.jpg
     D=output/previews/$rec/final; mkdir -p $D
-    if [[ $rec == *_v62* ]]; then   # v6.2 (1,015 frames, 7 Dec 2026): its own frame numbers
+    if [[ $rec == *_v62_60s* ]]; then   # the 60 s test (1,707 frames, 8 Dec 2026): rounds 5 and 6 from frame 1036
+      CS="0 24 150 400 700 1000 1100 1300 1480 1560 1650 1706"; A=1036; Z=1706
+    elif [[ $rec == *_v62* ]]; then   # v6.2 (1,015 frames, 7 Dec 2026): its own frame numbers
       CS="0 9 24 70 180 330 520 780 830 900 975 1014"; A=466; Z=1014
     else
       CS="0 9 24 200 480 800 1040 1049 1056 1066 1080 1112"; A=496; Z=1104

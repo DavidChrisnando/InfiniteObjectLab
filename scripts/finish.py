@@ -319,23 +319,35 @@ def _end_card_alpha(i, n=None, fade=None):
     return max(0.0, min(up, down))
 
 
-def _end_card(strips, length, k, light_bg=False):
+# "requested by @handle" on the end card (8 Dec 2026, chat Claude's 20:15 note, point 6): a smaller line
+# under "Follow for tomorrow's object", fading with it. Recipe "end_card_requested_by": "handle" (as written
+# in REQUESTS.md). The handle is drawn as given, with one "@" in front.
+END_CARD_REQ = {"dy": 50, "size": 32, "alpha": 0.8}
+
+
+def _end_card(strips, length, k, light_bg=False, requested_by=None):
     inter, _ = _fonts()
     n = min(END_CARD["frames"], length)
     s0 = length - n + 1
     base = TEAL_ON_LIGHT if light_bg else WHITE
+    who = (requested_by or "").strip().lstrip("@")
+    lines = [(END_CARD["text"], END_CARD["y"], END_CARD["size"], 1.0, 70)]
+    if who:
+        lines.append((f"requested by @{who}", END_CARD["y"] + END_CARD_REQ["dy"], END_CARD_REQ["size"],
+                      END_CARD_REQ["alpha"], 72))
     for i in range(n):
         a = _end_card_alpha(i, n)
         if a <= 0:
             continue
-        t = _text(strips, f"end_card_{i}", END_CARD["text"], 70 + (i % 2), s0 + i, s0 + i + 1, 0.5,
-                  END_CARD["y"], END_CARD["size"] * k, (base[0], base[1], base[2], base[3] * a), inter, bold=True)
-        if not light_bg:
-            _shadow(t, k)
-            try:
-                t.shadow_color = (0, 0, 0, 0.55 * a)
-            except (AttributeError, TypeError):
-                pass
+        for j, (txt, y, size, al, ch) in enumerate(lines):
+            t = _text(strips, f"end_card_{j}_{i}", txt, ch + (i % 2), s0 + i, s0 + i + 1, 0.5,
+                      y, size * k, (base[0], base[1], base[2], base[3] * a * al), inter, bold=True)
+            if not light_bg:
+                _shadow(t, k)
+                try:
+                    t.shadow_color = (0, 0, 0, 0.55 * a)
+                except (AttributeError, TypeError):
+                    pass
 
 
 def make_video_counter(frames_dir, first, last, fps, width, height, rows, mp4_path, audio=None, overlay=None):
@@ -388,7 +400,8 @@ def make_video_counter(frames_dir, first, last, fps, width, height, rows, mp4_pa
         _tag(strips, length, k, light_bg=bool(overlay.get("light_bg")))
         TAG["top_px"] = TAG_TOP
         if overlay.get("end_card"):
-            _end_card(strips, length, k, light_bg=bool(overlay.get("light_bg")))
+            _end_card(strips, length, k, light_bg=bool(overlay.get("light_bg")),
+                      requested_by=overlay.get("end_card_requested_by"))
     else:
         _tag(strips, length, k)
     # sounds from the cut log (audio_mix.py); audio = (rounds, sound profile)

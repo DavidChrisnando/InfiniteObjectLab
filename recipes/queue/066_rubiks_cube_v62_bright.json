@@ -1,0 +1,1781 @@
+{
+ "template": "v6",
+ "variant": "v6",
+ "tracker": [
+  "1",
+  "10",
+  "50",
+  "250",
+  "10K"
+ ],
+ "rounds": [
+  {
+   "cuts": 1,
+   "seconds": 1.5,
+   "split": [
+    0,
+    0,
+    1
+   ],
+   "cut_in_frame0": true,
+   "release": "halves",
+   "burst_delay": 0,
+   "burst_s": 0.1,
+   "collapse_s": 1.2,
+   "hold_s": 0.2,
+   "look": "cubes",
+   "friction": 4.0,
+   "angular_damping": 0.9,
+   "substeps": 20,
+   "sim_cube_m": 0.25,
+   "halves_flat": true
+  },
+  {
+   "cuts": 10,
+   "seconds": 5.5,
+   "collapse_s": 0.8,
+   "hold_s": 0.3,
+   "look": "cubes",
+   "friction": 4.0,
+   "sim_cube_m": 0.25,
+   "angular_damping": 0.95,
+   "substeps": 20,
+   "release": "rows",
+   "lengthwise_s": 1.0
+  },
+  {
+   "cuts": 50,
+   "seconds": 8.5,
+   "collapse_s": 0.8,
+   "hold_s": 0.3,
+   "look": "small_cubes",
+   "friction": 3.0,
+   "sim_cube_m": 0.25,
+   "angular_damping": 0.95,
+   "substeps": 40,
+   "release": "rows",
+   "lengthwise_s": 1.0
+  },
+  {
+   "cuts": 250,
+   "seconds": 11.0,
+   "collapse_s": 0.8,
+   "hold_s": 0.3,
+   "look": "small_cubes",
+   "visual_cuts": 80,
+   "restitution": 0.12,
+   "friction": 5.0,
+   "sim_cube_m": 0.25,
+   "angular_damping": 0.96,
+   "substeps": 20,
+   "_about": "250 round: real cube physics on an 80-cut visual grid (cubes ~1.7 mm, readable on a phone); the knife and CUBES use the real 250-cut plan",
+   "release": "rows",
+   "lengthwise_s": 1.0
+  },
+  {
+   "cuts": 10000,
+   "seconds": 6.0,
+   "collapse_s": 0.6,
+   "hold_s": 0.7,
+   "burst_s": 0.5,
+   "burst_delay": 9,
+   "look": "powder",
+   "finale": "drop",
+   "loop_s": 0.9,
+   "_about": "10K finale (v6.2): cross-led knife smear, dust falls behind the knife from the first stroke into a low, wide, grainy heap in the object's footprint; 0.7 s hold; the loop plays the drop backwards",
+   "follow": true,
+   "order": "cross_led",
+   "stroke_frames": 1,
+   "smear": 2,
+   "heap": "footprint"
+  }
+ ],
+ "sound_profile": "hard",
+ "_about_particles": "Set \"particles\" in every new recipe (29 Nov 2026): \"juice\" (juicy, needs flecks.juice), \"crumbs\" (soft or crumbly food) or \"none\" (hard or solid). The v5 checklist fails without it.",
+ "test_number": 66,
+ "title": "1 Cut vs 10,000 Cuts: Rubik's Cube",
+ "object": {
+  "shape": "rounded_box",
+  "size": [
+   0.066,
+   0.066,
+   0.066
+  ],
+  "roundness": 0.06,
+  "_about": "a 6.6 cm cube with slightly rounded edges (the present cake's size, which framed well)"
+ },
+ "camera": {
+  "yaw_deg": 12,
+  "elevation_deg": 45,
+  "width_cm": 11.8,
+  "aim_z_cm": 3.0,
+  "aim_x_cm": 0.0,
+  "pull_back": {
+   "to_width_cm": 15.3,
+   "frames": [
+    28,
+    100
+   ],
+   "to_aim_x_cm": 0.3
+  },
+  "knife_start": {
+   "tilt_deg": -45,
+   "yaw_deg": 40,
+   "lift_cm": 0.8
+  }
+ },
+ "frame0_rest": {
+  "z": 0.97
+ },
+ "particles": "none",
+ "flecks": {
+  "colors": [
+   [
+    0.88,
+    0.88,
+    0.85
+   ],
+   [
+    0.95,
+    0.78,
+    0.02
+   ],
+   [
+    0.72,
+    0.02,
+    0.03
+   ],
+   [
+    0.95,
+    0.3,
+    0.0
+   ],
+   [
+    0.01,
+    0.16,
+    0.72
+   ],
+   [
+    0.0,
+    0.5,
+    0.13
+   ]
+  ],
+  "juice": null,
+  "_about": "plastic chips"
+ },
+ "material": {
+  "_about": "puzzle cube: glossy black plastic, 45 scrambled stickers on the five visible faces; inside 27 blocks in the six colours with black seams",
+  "outer": {
+   "color": [
+    0.012,
+    0.012,
+    0.014
+   ],
+   "roughness": 0.3,
+   "coat": 0.3,
+   "coat_roughness": 0.2,
+   "specular": 0.5,
+   "spot": [
+    {
+     "kind": "box",
+     "at": [
+      -0.022,
+      -0.022,
+      0.066
+     ],
+     "half": [
+      0.00924,
+      0.00924,
+      0.0015
+     ],
+     "color": [
+      0.88,
+      0.88,
+      0.85
+     ],
+     "soft": 0.06,
+     "roughness": 0.25,
+     "_name": "white sticker"
+    },
+    {
+     "kind": "box",
+     "at": [
+      -0.022,
+      0.0,
+      0.066
+     ],
+     "half": [
+      0.00924,
+      0.00924,
+      0.0015
+     ],
+     "color": [
+      0.95,
+      0.3,
+      0.0
+     ],
+     "soft": 0.06,
+     "roughness": 0.25,
+     "_name": "orange sticker"
+    },
+    {
+     "kind": "box",
+     "at": [
+      -0.022,
+      0.022,
+      0.066
+     ],
+     "half": [
+      0.00924,
+      0.00924,
+      0.0015
+     ],
+     "color": [
+      0.01,
+      0.16,
+      0.72
+     ],
+     "soft": 0.06,
+     "roughness": 0.25,
+     "_name": "blue sticker"
+    },
+    {
+     "kind": "box",
+     "at": [
+      0.0,
+      -0.022,
+      0.066
+     ],
+     "half": [
+      0.00924,
+      0.00924,
+      0.0015
+     ],
+     "color": [
+      0.72,
+      0.02,
+      0.03
+     ],
+     "soft": 0.06,
+     "roughness": 0.25,
+     "_name": "red sticker"
+    },
+    {
+     "kind": "box",
+     "at": [
+      0.0,
+      0.0,
+      0.066
+     ],
+     "half": [
+      0.00924,
+      0.00924,
+      0.0015
+     ],
+     "color": [
+      0.0,
+      0.5,
+      0.13
+     ],
+     "soft": 0.06,
+     "roughness": 0.25,
+     "_name": "green sticker"
+    },
+    {
+     "kind": "box",
+     "at": [
+      0.0,
+      0.022,
+      0.066
+     ],
+     "half": [
+      0.00924,
+      0.00924,
+      0.0015
+     ],
+     "color": [
+      0.72,
+      0.02,
+      0.03
+     ],
+     "soft": 0.06,
+     "roughness": 0.25,
+     "_name": "red sticker"
+    },
+    {
+     "kind": "box",
+     "at": [
+      0.022,
+      -0.022,
+      0.066
+     ],
+     "half": [
+      0.00924,
+      0.00924,
+      0.0015
+     ],
+     "color": [
+      0.95,
+      0.3,
+      0.0
+     ],
+     "soft": 0.06,
+     "roughness": 0.25,
+     "_name": "orange sticker"
+    },
+    {
+     "kind": "box",
+     "at": [
+      0.022,
+      0.0,
+      0.066
+     ],
+     "half": [
+      0.00924,
+      0.00924,
+      0.0015
+     ],
+     "color": [
+      0.88,
+      0.88,
+      0.85
+     ],
+     "soft": 0.06,
+     "roughness": 0.25,
+     "_name": "white sticker"
+    },
+    {
+     "kind": "box",
+     "at": [
+      0.022,
+      0.022,
+      0.066
+     ],
+     "half": [
+      0.00924,
+      0.00924,
+      0.0015
+     ],
+     "color": [
+      0.0,
+      0.5,
+      0.13
+     ],
+     "soft": 0.06,
+     "roughness": 0.25,
+     "_name": "green sticker"
+    },
+    {
+     "kind": "box",
+     "at": [
+      -0.033,
+      -0.022,
+      0.011
+     ],
+     "half": [
+      0.0015,
+      0.00924,
+      0.00924
+     ],
+     "color": [
+      0.95,
+      0.78,
+      0.02
+     ],
+     "soft": 0.06,
+     "roughness": 0.25,
+     "_name": "yellow sticker"
+    },
+    {
+     "kind": "box",
+     "at": [
+      -0.033,
+      -0.022,
+      0.033
+     ],
+     "half": [
+      0.0015,
+      0.00924,
+      0.00924
+     ],
+     "color": [
+      0.01,
+      0.16,
+      0.72
+     ],
+     "soft": 0.06,
+     "roughness": 0.25,
+     "_name": "blue sticker"
+    },
+    {
+     "kind": "box",
+     "at": [
+      -0.033,
+      -0.022,
+      0.055
+     ],
+     "half": [
+      0.0015,
+      0.00924,
+      0.00924
+     ],
+     "color": [
+      0.0,
+      0.5,
+      0.13
+     ],
+     "soft": 0.06,
+     "roughness": 0.25,
+     "_name": "green sticker"
+    },
+    {
+     "kind": "box",
+     "at": [
+      -0.033,
+      0.0,
+      0.011
+     ],
+     "half": [
+      0.0015,
+      0.00924,
+      0.00924
+     ],
+     "color": [
+      0.72,
+      0.02,
+      0.03
+     ],
+     "soft": 0.06,
+     "roughness": 0.25,
+     "_name": "red sticker"
+    },
+    {
+     "kind": "box",
+     "at": [
+      -0.033,
+      0.0,
+      0.033
+     ],
+     "half": [
+      0.0015,
+      0.00924,
+      0.00924
+     ],
+     "color": [
+      0.88,
+      0.88,
+      0.85
+     ],
+     "soft": 0.06,
+     "roughness": 0.25,
+     "_name": "white sticker"
+    },
+    {
+     "kind": "box",
+     "at": [
+      -0.033,
+      0.0,
+      0.055
+     ],
+     "half": [
+      0.0015,
+      0.00924,
+      0.00924
+     ],
+     "color": [
+      0.95,
+      0.3,
+      0.0
+     ],
+     "soft": 0.06,
+     "roughness": 0.25,
+     "_name": "orange sticker"
+    },
+    {
+     "kind": "box",
+     "at": [
+      -0.033,
+      0.022,
+      0.011
+     ],
+     "half": [
+      0.0015,
+      0.00924,
+      0.00924
+     ],
+     "color": [
+      0.95,
+      0.78,
+      0.02
+     ],
+     "soft": 0.06,
+     "roughness": 0.25,
+     "_name": "yellow sticker"
+    },
+    {
+     "kind": "box",
+     "at": [
+      -0.033,
+      0.022,
+      0.033
+     ],
+     "half": [
+      0.0015,
+      0.00924,
+      0.00924
+     ],
+     "color": [
+      0.0,
+      0.5,
+      0.13
+     ],
+     "soft": 0.06,
+     "roughness": 0.25,
+     "_name": "green sticker"
+    },
+    {
+     "kind": "box",
+     "at": [
+      -0.033,
+      0.022,
+      0.055
+     ],
+     "half": [
+      0.0015,
+      0.00924,
+      0.00924
+     ],
+     "color": [
+      0.01,
+      0.16,
+      0.72
+     ],
+     "soft": 0.06,
+     "roughness": 0.25,
+     "_name": "blue sticker"
+    },
+    {
+     "kind": "box",
+     "at": [
+      0.033,
+      -0.022,
+      0.011
+     ],
+     "half": [
+      0.0015,
+      0.00924,
+      0.00924
+     ],
+     "color": [
+      0.0,
+      0.5,
+      0.13
+     ],
+     "soft": 0.06,
+     "roughness": 0.25,
+     "_name": "green sticker"
+    },
+    {
+     "kind": "box",
+     "at": [
+      0.033,
+      -0.022,
+      0.033
+     ],
+     "half": [
+      0.0015,
+      0.00924,
+      0.00924
+     ],
+     "color": [
+      0.01,
+      0.16,
+      0.72
+     ],
+     "soft": 0.06,
+     "roughness": 0.25,
+     "_name": "blue sticker"
+    },
+    {
+     "kind": "box",
+     "at": [
+      0.033,
+      -0.022,
+      0.055
+     ],
+     "half": [
+      0.0015,
+      0.00924,
+      0.00924
+     ],
+     "color": [
+      0.88,
+      0.88,
+      0.85
+     ],
+     "soft": 0.06,
+     "roughness": 0.25,
+     "_name": "white sticker"
+    },
+    {
+     "kind": "box",
+     "at": [
+      0.033,
+      0.0,
+      0.011
+     ],
+     "half": [
+      0.0015,
+      0.00924,
+      0.00924
+     ],
+     "color": [
+      0.01,
+      0.16,
+      0.72
+     ],
+     "soft": 0.06,
+     "roughness": 0.25,
+     "_name": "blue sticker"
+    },
+    {
+     "kind": "box",
+     "at": [
+      0.033,
+      0.0,
+      0.033
+     ],
+     "half": [
+      0.0015,
+      0.00924,
+      0.00924
+     ],
+     "color": [
+      0.88,
+      0.88,
+      0.85
+     ],
+     "soft": 0.06,
+     "roughness": 0.25,
+     "_name": "white sticker"
+    },
+    {
+     "kind": "box",
+     "at": [
+      0.033,
+      0.0,
+      0.055
+     ],
+     "half": [
+      0.0015,
+      0.00924,
+      0.00924
+     ],
+     "color": [
+      0.01,
+      0.16,
+      0.72
+     ],
+     "soft": 0.06,
+     "roughness": 0.25,
+     "_name": "blue sticker"
+    },
+    {
+     "kind": "box",
+     "at": [
+      0.033,
+      0.022,
+      0.011
+     ],
+     "half": [
+      0.0015,
+      0.00924,
+      0.00924
+     ],
+     "color": [
+      0.95,
+      0.78,
+      0.02
+     ],
+     "soft": 0.06,
+     "roughness": 0.25,
+     "_name": "yellow sticker"
+    },
+    {
+     "kind": "box",
+     "at": [
+      0.033,
+      0.022,
+      0.033
+     ],
+     "half": [
+      0.0015,
+      0.00924,
+      0.00924
+     ],
+     "color": [
+      0.01,
+      0.16,
+      0.72
+     ],
+     "soft": 0.06,
+     "roughness": 0.25,
+     "_name": "blue sticker"
+    },
+    {
+     "kind": "box",
+     "at": [
+      0.033,
+      0.022,
+      0.055
+     ],
+     "half": [
+      0.0015,
+      0.00924,
+      0.00924
+     ],
+     "color": [
+      0.88,
+      0.88,
+      0.85
+     ],
+     "soft": 0.06,
+     "roughness": 0.25,
+     "_name": "white sticker"
+    },
+    {
+     "kind": "box",
+     "at": [
+      -0.022,
+      -0.033,
+      0.011
+     ],
+     "half": [
+      0.00924,
+      0.0015,
+      0.00924
+     ],
+     "color": [
+      0.88,
+      0.88,
+      0.85
+     ],
+     "soft": 0.06,
+     "roughness": 0.25,
+     "_name": "white sticker"
+    },
+    {
+     "kind": "box",
+     "at": [
+      -0.022,
+      -0.033,
+      0.033
+     ],
+     "half": [
+      0.00924,
+      0.0015,
+      0.00924
+     ],
+     "color": [
+      0.72,
+      0.02,
+      0.03
+     ],
+     "soft": 0.06,
+     "roughness": 0.25,
+     "_name": "red sticker"
+    },
+    {
+     "kind": "box",
+     "at": [
+      -0.022,
+      -0.033,
+      0.055
+     ],
+     "half": [
+      0.00924,
+      0.0015,
+      0.00924
+     ],
+     "color": [
+      0.01,
+      0.16,
+      0.72
+     ],
+     "soft": 0.06,
+     "roughness": 0.25,
+     "_name": "blue sticker"
+    },
+    {
+     "kind": "box",
+     "at": [
+      0.0,
+      -0.033,
+      0.011
+     ],
+     "half": [
+      0.00924,
+      0.0015,
+      0.00924
+     ],
+     "color": [
+      0.0,
+      0.5,
+      0.13
+     ],
+     "soft": 0.06,
+     "roughness": 0.25,
+     "_name": "green sticker"
+    },
+    {
+     "kind": "box",
+     "at": [
+      0.0,
+      -0.033,
+      0.033
+     ],
+     "half": [
+      0.00924,
+      0.0015,
+      0.00924
+     ],
+     "color": [
+      0.95,
+      0.78,
+      0.02
+     ],
+     "soft": 0.06,
+     "roughness": 0.25,
+     "_name": "yellow sticker"
+    },
+    {
+     "kind": "box",
+     "at": [
+      0.0,
+      -0.033,
+      0.055
+     ],
+     "half": [
+      0.00924,
+      0.0015,
+      0.00924
+     ],
+     "color": [
+      0.95,
+      0.3,
+      0.0
+     ],
+     "soft": 0.06,
+     "roughness": 0.25,
+     "_name": "orange sticker"
+    },
+    {
+     "kind": "box",
+     "at": [
+      0.022,
+      -0.033,
+      0.011
+     ],
+     "half": [
+      0.00924,
+      0.0015,
+      0.00924
+     ],
+     "color": [
+      0.01,
+      0.16,
+      0.72
+     ],
+     "soft": 0.06,
+     "roughness": 0.25,
+     "_name": "blue sticker"
+    },
+    {
+     "kind": "box",
+     "at": [
+      0.022,
+      -0.033,
+      0.033
+     ],
+     "half": [
+      0.00924,
+      0.0015,
+      0.00924
+     ],
+     "color": [
+      0.0,
+      0.5,
+      0.13
+     ],
+     "soft": 0.06,
+     "roughness": 0.25,
+     "_name": "green sticker"
+    },
+    {
+     "kind": "box",
+     "at": [
+      0.022,
+      -0.033,
+      0.055
+     ],
+     "half": [
+      0.00924,
+      0.0015,
+      0.00924
+     ],
+     "color": [
+      0.72,
+      0.02,
+      0.03
+     ],
+     "soft": 0.06,
+     "roughness": 0.25,
+     "_name": "red sticker"
+    },
+    {
+     "kind": "box",
+     "at": [
+      -0.022,
+      0.033,
+      0.011
+     ],
+     "half": [
+      0.00924,
+      0.0015,
+      0.00924
+     ],
+     "color": [
+      0.95,
+      0.78,
+      0.02
+     ],
+     "soft": 0.06,
+     "roughness": 0.25,
+     "_name": "yellow sticker"
+    },
+    {
+     "kind": "box",
+     "at": [
+      -0.022,
+      0.033,
+      0.033
+     ],
+     "half": [
+      0.00924,
+      0.0015,
+      0.00924
+     ],
+     "color": [
+      0.95,
+      0.3,
+      0.0
+     ],
+     "soft": 0.06,
+     "roughness": 0.25,
+     "_name": "orange sticker"
+    },
+    {
+     "kind": "box",
+     "at": [
+      -0.022,
+      0.033,
+      0.055
+     ],
+     "half": [
+      0.00924,
+      0.0015,
+      0.00924
+     ],
+     "color": [
+      0.88,
+      0.88,
+      0.85
+     ],
+     "soft": 0.06,
+     "roughness": 0.25,
+     "_name": "white sticker"
+    },
+    {
+     "kind": "box",
+     "at": [
+      0.0,
+      0.033,
+      0.011
+     ],
+     "half": [
+      0.00924,
+      0.0015,
+      0.00924
+     ],
+     "color": [
+      0.72,
+      0.02,
+      0.03
+     ],
+     "soft": 0.06,
+     "roughness": 0.25,
+     "_name": "red sticker"
+    },
+    {
+     "kind": "box",
+     "at": [
+      0.0,
+      0.033,
+      0.033
+     ],
+     "half": [
+      0.00924,
+      0.0015,
+      0.00924
+     ],
+     "color": [
+      0.01,
+      0.16,
+      0.72
+     ],
+     "soft": 0.06,
+     "roughness": 0.25,
+     "_name": "blue sticker"
+    },
+    {
+     "kind": "box",
+     "at": [
+      0.0,
+      0.033,
+      0.055
+     ],
+     "half": [
+      0.00924,
+      0.0015,
+      0.00924
+     ],
+     "color": [
+      0.95,
+      0.3,
+      0.0
+     ],
+     "soft": 0.06,
+     "roughness": 0.25,
+     "_name": "orange sticker"
+    },
+    {
+     "kind": "box",
+     "at": [
+      0.022,
+      0.033,
+      0.011
+     ],
+     "half": [
+      0.00924,
+      0.0015,
+      0.00924
+     ],
+     "color": [
+      0.01,
+      0.16,
+      0.72
+     ],
+     "soft": 0.06,
+     "roughness": 0.25,
+     "_name": "blue sticker"
+    },
+    {
+     "kind": "box",
+     "at": [
+      0.022,
+      0.033,
+      0.033
+     ],
+     "half": [
+      0.00924,
+      0.0015,
+      0.00924
+     ],
+     "color": [
+      0.88,
+      0.88,
+      0.85
+     ],
+     "soft": 0.06,
+     "roughness": 0.25,
+     "_name": "white sticker"
+    },
+    {
+     "kind": "box",
+     "at": [
+      0.022,
+      0.033,
+      0.055
+     ],
+     "half": [
+      0.00924,
+      0.0015,
+      0.00924
+     ],
+     "color": [
+      0.01,
+      0.16,
+      0.72
+     ],
+     "soft": 0.06,
+     "roughness": 0.25,
+     "_name": "blue sticker"
+    }
+   ]
+  },
+  "inside": {
+   "layers": [
+    {
+     "color": [
+      0.012,
+      0.012,
+      0.014
+     ]
+    }
+   ],
+   "roughness": 0.4,
+   "spot": [
+    {
+     "kind": "box",
+     "at": [
+      -0.022,
+      -0.022,
+      0.011
+     ],
+     "half": [
+      0.01012,
+      0.01012,
+      0.01012
+     ],
+     "color": [
+      0.01,
+      0.16,
+      0.72
+     ],
+     "soft": 0.03,
+     "roughness": 0.35,
+     "_name": "blue block"
+    },
+    {
+     "kind": "box",
+     "at": [
+      -0.022,
+      -0.022,
+      0.033
+     ],
+     "half": [
+      0.01012,
+      0.01012,
+      0.01012
+     ],
+     "color": [
+      0.01,
+      0.16,
+      0.72
+     ],
+     "soft": 0.03,
+     "roughness": 0.35,
+     "_name": "blue block"
+    },
+    {
+     "kind": "box",
+     "at": [
+      -0.022,
+      -0.022,
+      0.055
+     ],
+     "half": [
+      0.01012,
+      0.01012,
+      0.01012
+     ],
+     "color": [
+      0.95,
+      0.3,
+      0.0
+     ],
+     "soft": 0.03,
+     "roughness": 0.35,
+     "_name": "orange block"
+    },
+    {
+     "kind": "box",
+     "at": [
+      -0.022,
+      0.0,
+      0.011
+     ],
+     "half": [
+      0.01012,
+      0.01012,
+      0.01012
+     ],
+     "color": [
+      0.01,
+      0.16,
+      0.72
+     ],
+     "soft": 0.03,
+     "roughness": 0.35,
+     "_name": "blue block"
+    },
+    {
+     "kind": "box",
+     "at": [
+      -0.022,
+      0.0,
+      0.033
+     ],
+     "half": [
+      0.01012,
+      0.01012,
+      0.01012
+     ],
+     "color": [
+      0.95,
+      0.3,
+      0.0
+     ],
+     "soft": 0.03,
+     "roughness": 0.35,
+     "_name": "orange block"
+    },
+    {
+     "kind": "box",
+     "at": [
+      -0.022,
+      0.0,
+      0.055
+     ],
+     "half": [
+      0.01012,
+      0.01012,
+      0.01012
+     ],
+     "color": [
+      0.95,
+      0.3,
+      0.0
+     ],
+     "soft": 0.03,
+     "roughness": 0.35,
+     "_name": "orange block"
+    },
+    {
+     "kind": "box",
+     "at": [
+      -0.022,
+      0.022,
+      0.011
+     ],
+     "half": [
+      0.01012,
+      0.01012,
+      0.01012
+     ],
+     "color": [
+      0.88,
+      0.88,
+      0.85
+     ],
+     "soft": 0.03,
+     "roughness": 0.35,
+     "_name": "white block"
+    },
+    {
+     "kind": "box",
+     "at": [
+      -0.022,
+      0.022,
+      0.033
+     ],
+     "half": [
+      0.01012,
+      0.01012,
+      0.01012
+     ],
+     "color": [
+      0.0,
+      0.5,
+      0.13
+     ],
+     "soft": 0.03,
+     "roughness": 0.35,
+     "_name": "green block"
+    },
+    {
+     "kind": "box",
+     "at": [
+      -0.022,
+      0.022,
+      0.055
+     ],
+     "half": [
+      0.01012,
+      0.01012,
+      0.01012
+     ],
+     "color": [
+      0.72,
+      0.02,
+      0.03
+     ],
+     "soft": 0.03,
+     "roughness": 0.35,
+     "_name": "red block"
+    },
+    {
+     "kind": "box",
+     "at": [
+      0.0,
+      -0.022,
+      0.011
+     ],
+     "half": [
+      0.01012,
+      0.01012,
+      0.01012
+     ],
+     "color": [
+      0.0,
+      0.5,
+      0.13
+     ],
+     "soft": 0.03,
+     "roughness": 0.35,
+     "_name": "green block"
+    },
+    {
+     "kind": "box",
+     "at": [
+      0.0,
+      -0.022,
+      0.033
+     ],
+     "half": [
+      0.01012,
+      0.01012,
+      0.01012
+     ],
+     "color": [
+      0.01,
+      0.16,
+      0.72
+     ],
+     "soft": 0.03,
+     "roughness": 0.35,
+     "_name": "blue block"
+    },
+    {
+     "kind": "box",
+     "at": [
+      0.0,
+      -0.022,
+      0.055
+     ],
+     "half": [
+      0.01012,
+      0.01012,
+      0.01012
+     ],
+     "color": [
+      0.88,
+      0.88,
+      0.85
+     ],
+     "soft": 0.03,
+     "roughness": 0.35,
+     "_name": "white block"
+    },
+    {
+     "kind": "box",
+     "at": [
+      0.0,
+      0.0,
+      0.011
+     ],
+     "half": [
+      0.01012,
+      0.01012,
+      0.01012
+     ],
+     "color": [
+      0.72,
+      0.02,
+      0.03
+     ],
+     "soft": 0.03,
+     "roughness": 0.35,
+     "_name": "red block"
+    },
+    {
+     "kind": "box",
+     "at": [
+      0.0,
+      0.0,
+      0.033
+     ],
+     "half": [
+      0.01012,
+      0.01012,
+      0.01012
+     ],
+     "color": [
+      0.95,
+      0.78,
+      0.02
+     ],
+     "soft": 0.03,
+     "roughness": 0.35,
+     "_name": "yellow block"
+    },
+    {
+     "kind": "box",
+     "at": [
+      0.0,
+      0.0,
+      0.055
+     ],
+     "half": [
+      0.01012,
+      0.01012,
+      0.01012
+     ],
+     "color": [
+      0.0,
+      0.5,
+      0.13
+     ],
+     "soft": 0.03,
+     "roughness": 0.35,
+     "_name": "green block"
+    },
+    {
+     "kind": "box",
+     "at": [
+      0.0,
+      0.022,
+      0.011
+     ],
+     "half": [
+      0.01012,
+      0.01012,
+      0.01012
+     ],
+     "color": [
+      0.72,
+      0.02,
+      0.03
+     ],
+     "soft": 0.03,
+     "roughness": 0.35,
+     "_name": "red block"
+    },
+    {
+     "kind": "box",
+     "at": [
+      0.0,
+      0.022,
+      0.033
+     ],
+     "half": [
+      0.01012,
+      0.01012,
+      0.01012
+     ],
+     "color": [
+      0.88,
+      0.88,
+      0.85
+     ],
+     "soft": 0.03,
+     "roughness": 0.35,
+     "_name": "white block"
+    },
+    {
+     "kind": "box",
+     "at": [
+      0.0,
+      0.022,
+      0.055
+     ],
+     "half": [
+      0.01012,
+      0.01012,
+      0.01012
+     ],
+     "color": [
+      0.0,
+      0.5,
+      0.13
+     ],
+     "soft": 0.03,
+     "roughness": 0.35,
+     "_name": "green block"
+    },
+    {
+     "kind": "box",
+     "at": [
+      0.022,
+      -0.022,
+      0.011
+     ],
+     "half": [
+      0.01012,
+      0.01012,
+      0.01012
+     ],
+     "color": [
+      0.01,
+      0.16,
+      0.72
+     ],
+     "soft": 0.03,
+     "roughness": 0.35,
+     "_name": "blue block"
+    },
+    {
+     "kind": "box",
+     "at": [
+      0.022,
+      -0.022,
+      0.033
+     ],
+     "half": [
+      0.01012,
+      0.01012,
+      0.01012
+     ],
+     "color": [
+      0.95,
+      0.78,
+      0.02
+     ],
+     "soft": 0.03,
+     "roughness": 0.35,
+     "_name": "yellow block"
+    },
+    {
+     "kind": "box",
+     "at": [
+      0.022,
+      -0.022,
+      0.055
+     ],
+     "half": [
+      0.01012,
+      0.01012,
+      0.01012
+     ],
+     "color": [
+      0.95,
+      0.78,
+      0.02
+     ],
+     "soft": 0.03,
+     "roughness": 0.35,
+     "_name": "yellow block"
+    },
+    {
+     "kind": "box",
+     "at": [
+      0.022,
+      0.0,
+      0.011
+     ],
+     "half": [
+      0.01012,
+      0.01012,
+      0.01012
+     ],
+     "color": [
+      0.95,
+      0.78,
+      0.02
+     ],
+     "soft": 0.03,
+     "roughness": 0.35,
+     "_name": "yellow block"
+    },
+    {
+     "kind": "box",
+     "at": [
+      0.022,
+      0.0,
+      0.033
+     ],
+     "half": [
+      0.01012,
+      0.01012,
+      0.01012
+     ],
+     "color": [
+      0.95,
+      0.3,
+      0.0
+     ],
+     "soft": 0.03,
+     "roughness": 0.35,
+     "_name": "orange block"
+    },
+    {
+     "kind": "box",
+     "at": [
+      0.022,
+      0.0,
+      0.055
+     ],
+     "half": [
+      0.01012,
+      0.01012,
+      0.01012
+     ],
+     "color": [
+      0.0,
+      0.5,
+      0.13
+     ],
+     "soft": 0.03,
+     "roughness": 0.35,
+     "_name": "green block"
+    },
+    {
+     "kind": "box",
+     "at": [
+      0.022,
+      0.022,
+      0.011
+     ],
+     "half": [
+      0.01012,
+      0.01012,
+      0.01012
+     ],
+     "color": [
+      0.95,
+      0.3,
+      0.0
+     ],
+     "soft": 0.03,
+     "roughness": 0.35,
+     "_name": "orange block"
+    },
+    {
+     "kind": "box",
+     "at": [
+      0.022,
+      0.022,
+      0.033
+     ],
+     "half": [
+      0.01012,
+      0.01012,
+      0.01012
+     ],
+     "color": [
+      0.95,
+      0.78,
+      0.02
+     ],
+     "soft": 0.03,
+     "roughness": 0.35,
+     "_name": "yellow block"
+    },
+    {
+     "kind": "box",
+     "at": [
+      0.022,
+      0.022,
+      0.055
+     ],
+     "half": [
+      0.01012,
+      0.01012,
+      0.01012
+     ],
+     "color": [
+      0.88,
+      0.88,
+      0.85
+     ],
+     "soft": 0.03,
+     "roughness": 0.35,
+     "_name": "white block"
+    }
+   ]
+  },
+  "powder_colors": [
+   [
+    0.88,
+    0.88,
+    0.85
+   ],
+   [
+    0.95,
+    0.78,
+    0.02
+   ],
+   [
+    0.72,
+    0.02,
+    0.03
+   ],
+   [
+    0.95,
+    0.3,
+    0.0
+   ],
+   [
+    0.01,
+    0.16,
+    0.72
+   ],
+   [
+    0.0,
+    0.5,
+    0.13
+   ],
+   [
+    0.012,
+    0.012,
+    0.014
+   ]
+  ],
+  "powder_look": {
+   "sheen": 0.0,
+   "shares": [
+    0.15,
+    0.15,
+    0.15,
+    0.15,
+    0.15,
+    0.15,
+    0.1
+   ],
+   "glint_rough": 0.5,
+   "patch_mix": 5.0,
+   "patch_scale": 60.0,
+   "grain_mix": 0.15,
+   "color_cell_mm": 1.0
+  }
+ },
+ "_about": "#066 puzzle cube (8 Dec 2026, 6pm slot): a scrambled 3 x 3 cube, black plastic with bright stickers; inside 27 blocks in the six sticker colours with black seams, so every cut shows a colour grid and the heaps come out in six colours.",
+ "_about_v6": "6pm YouTube slot (8 Dec 2026, chat Claude's 20:15 note): built by scripts/new_batch3.py from 040_dubai_chocolate_v6.json",
+ "end_card": true,
+ "_about_end_card": "5 Dec 2026 (chat Claude growth plan, point 4): 1.0 s 'Follow for tomorrow's object' card before the loop point (finish.END_CARD).",
+ "score_open": {
+  "width_x": 2.2,
+  "color": "outer",
+  "_about": "the cut lines keep the stickers' colours"
+ },
+ "overlay_light_bg": true,
+ "_about_bright": "TikTok bright version: made from 066_rubiks_cube_v6.json by scripts/new_batch.py, removed: lighting, board. Same animation, timing and audio.",
+ "finale_camera": {
+  "width_cm": 18.5,
+  "in_s": 3.0,
+  "aim_z_cm": 0.8,
+  "_about": "v6.2: pull back gently during the 10K round so the heap clears the CUBES counter and the end-card line; the loop takes it back to frame 0's framing"
+ },
+ "_about_v62": "v6.2 (6 Dec 2026, chat Claude, CHAT_NOTES.md): made from 066_rubiks_cube_v6 by scripts/make_v62.py. Camera 11.8 cm wide (object about 58% of the frame width at frame 0; about 7.8 cm across, 10.2 cm tall on screen)."
+}

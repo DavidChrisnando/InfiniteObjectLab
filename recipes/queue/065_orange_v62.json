@@ -1,0 +1,327 @@
+{
+ "template": "v6",
+ "variant": "v6",
+ "tracker": [
+  "1",
+  "10",
+  "50",
+  "250",
+  "10K"
+ ],
+ "rounds": [
+  {
+   "cuts": 1,
+   "seconds": 1.5,
+   "split": [
+    0,
+    0,
+    1
+   ],
+   "cut_in_frame0": true,
+   "release": "halves",
+   "burst_delay": 0,
+   "burst_s": 0.1,
+   "collapse_s": 1.2,
+   "hold_s": 0.2,
+   "look": "cubes",
+   "friction": 4.0,
+   "angular_damping": 0.9,
+   "substeps": 20,
+   "sim_cube_m": 0.25
+  },
+  {
+   "cuts": 10,
+   "seconds": 5.5,
+   "collapse_s": 0.8,
+   "hold_s": 0.3,
+   "look": "cubes",
+   "friction": 4.0,
+   "sim_cube_m": 0.25,
+   "angular_damping": 0.95,
+   "substeps": 20,
+   "release": "rows",
+   "lengthwise_s": 1.0
+  },
+  {
+   "cuts": 50,
+   "seconds": 8.5,
+   "collapse_s": 0.8,
+   "hold_s": 0.3,
+   "look": "small_cubes",
+   "friction": 3.0,
+   "sim_cube_m": 0.25,
+   "angular_damping": 0.95,
+   "substeps": 40,
+   "release": "rows",
+   "lengthwise_s": 1.0
+  },
+  {
+   "cuts": 250,
+   "seconds": 11.0,
+   "collapse_s": 0.8,
+   "hold_s": 0.3,
+   "look": "small_cubes",
+   "visual_cuts": 80,
+   "restitution": 0.12,
+   "friction": 5.0,
+   "sim_cube_m": 0.25,
+   "angular_damping": 0.96,
+   "substeps": 20,
+   "_about": "250 round: real cube physics on an 80-cut visual grid (cubes ~1.7 mm, readable on a phone); the knife and CUBES use the real 250-cut plan",
+   "release": "rows",
+   "lengthwise_s": 1.0
+  },
+  {
+   "cuts": 10000,
+   "seconds": 6.0,
+   "collapse_s": 0.6,
+   "hold_s": 0.7,
+   "burst_s": 0.5,
+   "burst_delay": 9,
+   "look": "powder",
+   "finale": "drop",
+   "loop_s": 0.9,
+   "_about": "10K finale (v6.2): cross-led knife smear, dust falls behind the knife from the first stroke into a low, wide, grainy heap in the object's footprint; 0.7 s hold; the loop plays the drop backwards",
+   "follow": true,
+   "order": "cross_led",
+   "stroke_frames": 1,
+   "smear": 2,
+   "heap": "footprint"
+  }
+ ],
+ "lighting": {
+  "style": "spot",
+  "tilt_deg": 0,
+  "energy": 30.0,
+  "pool": 2.03,
+  "blend": 0.4,
+  "kelvin": 6000,
+  "world": 0.012,
+  "darken": 0.45,
+  "rim": 0.12,
+  "exposure": 0.3,
+  "knife_dim": 0.65,
+  "_about": "standard lighting from 26 Nov 2026 (your pick: A + B's rim, 35% wider softer pool, +0.3 EV, knife 35% dimmer, no haze); pool sized to the screen (radius = 0.731 x the frame-0 camera width), matched to the approved 012 watermelon frame 0",
+  "darken_backdrop": [
+   0.02,
+   0.06,
+   0.13
+  ],
+  "no_knife_shadow_before_first_cut": true,
+  "pool_screen": 0.7312,
+  "_own": "own element: deep blue (the orange's opposite) background tone"
+ },
+ "sound_profile": "soft",
+ "test_number": 65,
+ "title": "1 Cut vs 10,000 Cuts: Orange",
+ "object": {
+  "shape": "lime",
+  "size": [
+   0.072,
+   0.07,
+   0.068
+  ],
+  "roundness": 1.0,
+  "nub_mm": 1.0
+ },
+ "camera": {
+  "yaw_deg": 12,
+  "elevation_deg": 45,
+  "width_cm": 12.4,
+  "aim_z_cm": 3.7,
+  "aim_x_cm": 0.0,
+  "pull_back": {
+   "to_width_cm": 16.1,
+   "frames": [
+    28,
+    100
+   ],
+   "to_aim_x_cm": 0.3
+  },
+  "knife_start": {
+   "tilt_deg": -45,
+   "yaw_deg": 40,
+   "lift_cm": 0.8
+  }
+ },
+ "material": {
+  "_about": "Orange v3 (24 Nov 2026, your notes): saturated orange peel (target RGB 240,130,0), slightly deeper toward the bottom, waxy clear coat with visible highlights, fine dimpled pores, a small navel dimple on top; inside juicy yellow-orange flesh in 11 segments with radial teardrop juice sacs and a wet translucent sheen (no cell net), thin white membranes, thin white pith (about 2.5 mm), small white core. Materials only: the shape and the cached physics are unchanged (already about 4.5% wider than tall). v3.1 (24 Nov 2026): deeper peel base (AgX limits the bright saturated orange), darker pores, pith about 1.5 mm and creamy, creamy membranes. v4 (24 Nov 2026, your notes: 'glossy egg'): peel material only. Roughness 0.5, coat 0.1 at roughness 0.45, bigger deeper pores (0.8 mm, stronger bump) to break up the highlight, soft mottling, a little darker at the bottom, a small dark stem button in the navel. Shape and physics unchanged (already 72 x 70 x 68 mm: slightly wider than tall). v4.1 (24 Nov 2026, your notes): pores are dents sunk into the peel (not domes), 40% smaller (0.45 mm) and a little softer; navel lip lowered so no ring shows round the stem. Textures already use the 3D object-space rest position (no UV or spherical mapping).",
+  "outer": {
+   "color": [
+    0.62,
+    0.105,
+    0.0
+   ],
+   "roughness": 0.45,
+   "coat": 0.2,
+   "coat_roughness": 0.32,
+   "grain": {
+    "scale_mm": 0.45,
+    "coarse_mm": 1.45,
+    "color_var": 0.04,
+    "coarse_var": 0.07,
+    "bump": 0.9,
+    "pits": 0.45,
+    "pit_depth": 0.28,
+    "sparkle": 0.0,
+    "dents": true
+   },
+   "deepen_bottom": {
+    "height": 0.068,
+    "amount": 0.3,
+    "from": 0.6
+   },
+   "navel": {
+    "at": [
+     0.0,
+     0.0,
+     0.068
+    ],
+    "r_mm": 3.5,
+    "depth_mm": 0.6,
+    "button_color": [
+     0.07,
+     0.06,
+     0.015
+    ],
+    "button_r": 0.6,
+    "lip": 0.08
+   },
+   "specular": 0.15,
+   "mottle": {
+    "scale_mm": 9.0,
+    "amount": 0.1,
+    "detail": 3
+   }
+  },
+  "inside": {
+   "layers": [
+    {
+     "color": [
+      0.85,
+      0.19,
+      0.0
+     ],
+     "until": 0.975
+    },
+    {
+     "color": [
+      0.9,
+      0.84,
+      0.66
+     ],
+     "until": 0.932
+    },
+    {
+     "color": [
+      0.95,
+      0.36,
+      0.01
+     ]
+    }
+   ],
+   "roughness": 0.4,
+   "along_x": 1.0,
+   "ring_power": 2,
+   "segments": {
+    "count": 11,
+    "membrane": [
+     0.9,
+     0.85,
+     0.7
+    ],
+    "membrane_w": 0.02,
+    "core": 0.08,
+    "until": 0.932,
+    "vesicle_mm": 1.2,
+    "vesicle_light": 0.0,
+    "jelly": {
+     "subsurface": 0.6,
+     "gloss": 0.05
+    },
+    "sacs": {
+     "len_mm": 4.0,
+     "w_mm": 1.3,
+     "radius_mm": 35,
+     "light": 0.28,
+     "dark": 0.22,
+     "vary": 0.1
+    }
+   }
+  },
+  "powder_look": {
+   "sheen": 0.0,
+   "shares": [
+    0.75,
+    0.15,
+    0.1
+   ],
+   "glint_rough": 0.5,
+   "patch_mix": 5.0,
+   "patch_scale": 60.0,
+   "grain_mix": 0.15,
+   "color_cell_mm": 1.0
+  },
+  "powder_colors": [
+   [
+    0.98,
+    0.5,
+    0.02
+   ],
+   [
+    0.9,
+    0.36,
+    0.0
+   ],
+   [
+    0.93,
+    0.86,
+    0.7
+   ]
+  ]
+ },
+ "flecks": {
+  "colors": [
+   [
+    0.98,
+    0.5,
+    0.02
+   ],
+   [
+    0.9,
+    0.36,
+    0.0
+   ]
+  ],
+  "juice": [
+   0.98,
+   0.55,
+   0.05
+  ],
+  "_about": "orange flesh flecks and juice"
+ },
+ "board": {
+  "grain_stretch": 2.5,
+  "fibre_mix": 0.3,
+  "bump": 0.14,
+  "fibre_stretch": 0.8,
+  "grey_fibres": true
+ },
+ "particles": "juice",
+ "_about": "#065 orange (8 Dec 2026, 6pm slot): a whole glossy orange lying on its side; inside 11 juicy segments with thin white membranes and pith, so every cut face shows the orange wheel.",
+ "_about_v6": "6pm YouTube slot (8 Dec 2026, chat Claude's 20:15 note): built by scripts/new_batch3.py from 035_pomegranate_v6.json",
+ "end_card": true,
+ "_about_end_card": "5 Dec 2026 (chat Claude growth plan, point 4): 1.0 s 'Follow for tomorrow's object' card before the loop point (finish.END_CARD).",
+ "score_open": {
+  "width_x": 2.2,
+  "color": "outer",
+  "_about": "the cut lines keep the peel's colour"
+ },
+ "finale_camera": {
+  "width_cm": 19.5,
+  "in_s": 3.0,
+  "aim_z_cm": 0.8,
+  "_about": "v6.2: pull back gently during the 10K round so the heap clears the CUBES counter and the end-card line; the loop takes it back to frame 0's framing"
+ },
+ "_about_v62": "v6.2 (6 Dec 2026, chat Claude, CHAT_NOTES.md): made from 065_orange_v6 by scripts/make_v62.py. Camera 12.4 cm wide (object about 58% of the frame width at frame 0; about 8.5 cm across, 10.7 cm tall on screen)."
+}

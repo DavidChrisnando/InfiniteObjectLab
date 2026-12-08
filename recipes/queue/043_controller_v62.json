@@ -10,6 +10,7 @@
  ],
  "rounds": [
   {
+   "halves_flat": true,
    "cuts": 1,
    "seconds": 1.5,
    "split": [

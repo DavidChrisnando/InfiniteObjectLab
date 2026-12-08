@@ -2,6 +2,7 @@
 v6.2 recipes from v6 ones (6 Dec 2026, chat Claude's note, addenda 1 to 3 and review in CHAT_NOTES.md).
 
     <Blender python> scripts/make_v62.py 055_pineapple 057_red_velvet_cake ...
+    <Blender python> scripts/make_v62.py --share 0.70 064_mango     (a closer camera: the object 70% wide)
     -> recipes/queue/<stem>_v62.json and <stem>_v62_bright.json, from <stem>_v6.json and <stem>_v6_bright.json
 
 What changes (everything else stays v6, the end card is on):
@@ -22,8 +23,20 @@ import sys
 
 Q = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "recipes", "queue")
 
-H_FILL = 1.336        # frame width / the object's box width across the screen (gummy: 10.8 cm / 8.08 cm)
-V_FILL = 1.157        # frame width / the object's estimated height on screen (keeps it inside the text band)
+# How much of the frame width the object fills at frame 0 (8 Dec 2026, chat Claude's point 7: a setting, so
+# it can go from 58% to 70% if the mango's stayed-to-watch says so; NOT changed yet). Set it here or pass
+# --share 0.70 on the command line. Everything below scales from the gummy bear's calibration at 0.58.
+SHARE = 0.58
+H_FILL0 = 1.336       # frame width / the object's box width across the screen at 58% (gummy: 10.8 cm / 8.08 cm)
+V_FILL0 = 1.157       # frame width / the object's estimated height on screen at 58% (keeps it inside the text band)
+H_FILL, V_FILL = H_FILL0, V_FILL0
+
+
+def set_share(share):
+    """A bigger share = a closer camera (a narrower frame). 0.70 makes the frame 0.58 / 0.70 = 83% as wide."""
+    global SHARE, H_FILL, V_FILL
+    SHARE = share
+    H_FILL, V_FILL = H_FILL0 * 0.58 / share, V_FILL0 * 0.58 / share
 PULL = 1.3            # the cube-round heaps: pull back to this x the frame-0 width (as v6 did, gentler)
 HEAP_AIM = 0.8         # cm: the finale camera's aim height (the gummy's, whose heap sat right)
 FINALE = 1.57         # the 10K round: pull back to this x (gummy 17 cm), so the heap clears the text
@@ -63,7 +76,7 @@ def convert(r, stem):
         rd[i]["collapse_s"] = 0.8       # the cubes settle in about half a second (gummy try 2: a 1.5 to 2.4 s still heap)
     # 8 Dec 2026: box and wedge shapes (bars, slices) keep their halves flat on the board (chat Claude's
     # addendum 1); rounds.py's height test alone let the Dubai bar's halves lean 38 degrees on one edge
-    if r["object"].get("shape") in ("rounded_box", "pizza_slice"):
+    if r["object"].get("shape") in ("rounded_box", "pizza_slice", "controller"):   # controller: 8 Dec, its halves stood on edge
         rd[0]["halves_flat"] = True
     rd[1]["seconds"] = 5.5
     rd[3]["seconds"] = 11.0
@@ -73,12 +86,17 @@ def convert(r, stem):
                        "into a low, wide, grainy heap in the object's footprint; 0.7 s hold; the loop plays the drop backwards")
     r["end_card"] = True
     r["_about_v62"] = (f"v6.2 (6 Dec 2026, chat Claude, CHAT_NOTES.md): made from {stem}_v6 by scripts/make_v62.py. "
-                       f"Camera {w} cm wide (object about {across:.1f} cm across, {tall:.1f} cm tall on screen).")
+                       f"Camera {w} cm wide (object about {SHARE:.0%} of the frame width at frame 0; about {across:.1f} cm across, {tall:.1f} cm tall on screen).")
     return r
 
 
 if __name__ == "__main__":
-    for stem in sys.argv[1:]:
+    args = sys.argv[1:]
+    if "--share" in args:
+        i = args.index("--share")
+        set_share(float(args[i + 1]))
+        del args[i:i + 2]
+    for stem in args:
         for suf in ("", "_bright"):
             src = os.path.join(Q, f"{stem}_v6{suf}.json")
             out = convert(json.load(open(src)), stem)
