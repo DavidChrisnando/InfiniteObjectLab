@@ -128,9 +128,9 @@
   "_about": "Lemon v1 (25 Nov 2026): oval with a pointed nub at each end; bright yellow matte dimpled peel (pores as dents), soft mottling; inside thin yellow zest, thin white pith, 9 pale yellow translucent segments with juice sacs, thin white membranes, a small pale core and a few pale seeds.",
   "outer": {
    "color": [
-    0.95,
-    0.75,
-    0.01
+    0.86,
+    0.6,
+    0.0
    ],
    "roughness": 0.5,
    "coat": 0.12,
@@ -228,9 +228,9 @@
   "powder_look": {
    "sheen": 0.0,
    "shares": [
-    0.7,
-    0.2,
-    0.1
+    0.72,
+    0.22,
+    0.06
    ],
    "glint_rough": 0.5,
    "patch_mix": 5.0,
@@ -240,21 +240,22 @@
   },
   "powder_colors": [
    [
-    0.96,
+    0.84,
+    0.58,
+    0.0
+   ],
+   [
     0.74,
-    0.04
+    0.47,
+    0.0
    ],
    [
-    0.95,
-    0.75,
-    0.01
-   ],
-   [
-    0.97,
-    0.96,
-    0.9
+    0.92,
+    0.86,
+    0.58
    ]
-  ]
+  ],
+  "_about_heap_colour": "9 Dec 2026 (chat Claude): deeper grain colours so the heap stays lemon yellow, and a deeper rind"
  },
  "flecks": {
   "colors": [

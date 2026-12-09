@@ -227,8 +227,43 @@ def chocolate_cheesecake():
     return r
 
 
+# ------------------------------------------------------------------ 070 tiramisu
+def tiramisu():
+    """9 Dec 2026 (chat Claude 18:55): 6pm Sun 20 Dec, in place of the chocolate cheesecake. Deep
+    colours from the start (the orange and lemon heaps washed out to tan and pale: 9 Dec 14:55)."""
+    r = _base("040_dubai_chocolate_v6", 70, "1 Cut vs 10,000 Cuts: Tiramisu",
+              "#070 tiramisu (9 Dec 2026, 6pm Sun 20 Dec): a square slice of coffee-soaked sponge and "
+              "mascarpone cream in two layers each, under a dark cocoa top; the stripes show on every side "
+              "and in every cut.")
+    S = [0.075, 0.06, 0.045]
+    r["object"] = {"shape": "rounded_box", "size": S, "roundness": 0.08,
+                   "_about": "a 7.5 x 6 x 4.5 cm tiramisu slice, softly rounded edges"}
+    SPONGE, CREAM, COCOA = [0.3, 0.12, 0.035], [0.9, 0.78, 0.52], [0.12, 0.045, 0.015]
+    bands = [(0.011, SPONGE, 0.75, "coffee sponge"), (0.021, CREAM, 0.5, "mascarpone cream"),
+             (0.031, SPONGE, 0.75, "coffee sponge"), (0.0415, CREAM, 0.5, "mascarpone cream"),
+             (None, COCOA, 0.95, "cocoa top")]
+    r["material"] = {
+        "_about": "tiramisu: coffee sponge and mascarpone cream stripes, a matt dusty cocoa top",
+        "outer": {"color": CREAM, "roughness": 0.6, "coat": 0.05, "coat_roughness": 0.5, "specular": 0.3,
+                  "z_bands": zband_list(bands),
+                  "grain": {"scale_mm": 0.35, "coarse_mm": 1.6, "color_var": 0.05, "coarse_var": 0.06, "bump": 0.4,
+                            "pits": 0.25, "pit_depth": 0.3, "sparkle": 0.0}},
+        "inside": {"layers": [{"color": CREAM}], "roughness": 0.55, "z_bands": zband_list(bands),
+                   "grain": {"scale_mm": 0.3, "coarse_mm": 1.0, "color_var": 0.06, "coarse_var": 0.05, "bump": 0.35,
+                             "pits": 0.2, "pit_depth": 0.3}},
+        **_look([CREAM, SPONGE, COCOA], [0.48, 0.4, 0.12])}
+    r["score_open"] = {"width_x": 2.2, "color": "outer", "_about": "the cut lines keep each layer's colour"}
+    r["particles"] = "crumbs"
+    r["flecks"] = {"colors": [SPONGE, CREAM, COCOA], "juice": None, "_about": "sponge crumbs, cream curls, cocoa dust"}
+    r["sound_profile"] = "soft"
+    r["camera"].update({"aim_z_cm": 2.2})
+    _tone(r, [0.1, 0.06, 0.03], "warm coffee")
+    return r
+
+
 BUILD = {"065": ("065_orange", orange), "066": ("066_rubiks_cube", rubiks), "067": ("067_lemon", lemon),
-         "068": ("068_ice_cream_sandwich", ice_cream_sandwich), "069": ("069_chocolate_cheesecake", chocolate_cheesecake)}
+         "068": ("068_ice_cream_sandwich", ice_cream_sandwich), "069": ("069_chocolate_cheesecake", chocolate_cheesecake),
+         "070": ("070_tiramisu", tiramisu)}
 
 if __name__ == "__main__":
     for num in sys.argv[1:]:
