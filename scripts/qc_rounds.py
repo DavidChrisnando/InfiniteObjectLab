@@ -115,7 +115,10 @@ def _tag_checks(movie, frames_dir, first, last, full):
             top = V5_TAG_TOP                 # v5: the tag sits under the round tracker
         tag_px = int((d[top - 2:top + 42, 360:720] > 12).sum())          # where the tag is
         empty_px = int((d[top + 62:top + 106, 360:720] > 12).sum())      # same size area below it
-        if tag_px < 1000 or empty_px > 150:
+        # the strip below the tag must stay quiet (not just compression noise), but on the loop's last
+        # frame the knife can swing through it, motion-blurred (9 Dec 2026, #066 dark: tag 3,845 px,
+        # strip 272 px): allow the strip up to 1/8 of a clearly visible tag
+        if tag_px < 1000 or empty_px > max(150, tag_px // 8):
             bad.append(f"frame {j}: {tag_px} changed pixels in the tag area, {empty_px} below it")
     bpy.data.scenes.remove(rb)
     if not bad:
