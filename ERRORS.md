@@ -207,3 +207,11 @@ Problems we hit and how we fixed them. Newest at the bottom.
 
 - **What happened:** on the last frame (1015) the knife swings in for the loop, motion-blurred, through the strip just below the @infiniteobjectlab tag. qc wants that strip quiet (at most 150 changed pixels) to prove the tag isn't compression noise; it had 272. The tag itself had 3,845 (needs 1,000). The bright version passed because there the knife missed the strip.
 - **Fix:** checked frames 1006 to 1015 by eye (nothing wrong; the blue is the blade reflecting the cube), finished the video by hand like `full_render.sh` (covers, contact sheet, checklist) and noted it in its qc_report.txt. `qc_rounds.py` now allows the strip up to 1/8 of the tag's count, so a knife there no longer fails a video with a clear tag.
+
+## 10 Dec 2026: #065 orange and #067 lemon v6.2, 10K heap still muted after two colour tries (shipped try 2)
+
+- **Problem:** chat Claude (9 Dec 14:55): the 250 and 10K heaps read beige or tan (orange) and pale (lemon).
+- **Try 1** (scripts/heap_colour_fix.py): deeper grain colours. The orange 250 heap turned orange; the 10K orange stayed peach and both lemon heaps stayed pale.
+- **Cause found:** each grain takes the powder colour nearest to where it sat in the fruit, so the white pith became near-white grains, which mix with the coloured ones into tan at phone size.
+- **Try 2:** no near-white grain at all (the pith grain is a light orange / yellow), main grains deeper, lemon flesh deeper. Better: the 250 heaps and lemon halving read clearly orange and yellow. The 10K heaps are still a little muted (tan-orange; olive-yellow). Stills: output/previews/065_orange_v62/heap_try2/, output/previews/067_lemon_v62/heap_try2/.
+- **Shipped:** try 2 (two tries rule). Likely remaining cause: the matte grain shading under the spot light darkens the fine dust; a shader change (lower grain roughness or a touch of sheen on the 10K dust) would be the next thing to test, for every object, not just these two.

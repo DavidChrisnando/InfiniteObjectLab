@@ -76,7 +76,8 @@ def convert(r, stem):
         rd[i]["collapse_s"] = 0.8       # the cubes settle in about half a second (gummy try 2: a 1.5 to 2.4 s still heap)
     # 8 Dec 2026: box and wedge shapes (bars, slices) keep their halves flat on the board (chat Claude's
     # addendum 1); rounds.py's height test alone let the Dubai bar's halves lean 38 degrees on one edge
-    if r["object"].get("shape") in ("rounded_box", "pizza_slice", "controller"):   # controller: 8 Dec, its halves stood on edge
+    # (10 Dec: a recipe that sets "halves_lean_deg" itself, the tiramisu, keeps its lean so the cut faces show)
+    if r["object"].get("shape") in ("rounded_box", "pizza_slice", "controller") and "halves_lean_deg" not in rd[0]:   # controller: 8 Dec, its halves stood on edge
         rd[0]["halves_flat"] = True
     rd[1]["seconds"] = 5.5
     rd[3]["seconds"] = 11.0

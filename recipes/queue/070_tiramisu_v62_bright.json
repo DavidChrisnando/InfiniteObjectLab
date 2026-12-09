@@ -28,7 +28,8 @@
    "angular_damping": 0.9,
    "substeps": 20,
    "sim_cube_m": 0.25,
-   "halves_flat": true
+   "halves_flat": false,
+   "halves_lean_deg": 25
   },
   {
    "cuts": 10,
@@ -136,14 +137,14 @@
     0.035
    ],
    [
-    0.9,
-    0.78,
-    0.52
+    0.95,
+    0.86,
+    0.62
    ],
    [
-    0.12,
     0.045,
-    0.015
+    0.016,
+    0.005
    ]
   ],
   "juice": null,
@@ -153,9 +154,9 @@
   "_about": "tiramisu: coffee sponge and mascarpone cream stripes, a matt dusty cocoa top",
   "outer": {
    "color": [
-    0.9,
-    0.78,
-    0.52
+    0.95,
+    0.86,
+    0.62
    ],
    "roughness": 0.6,
    "coat": 0.05,
@@ -175,9 +176,9 @@
     {
      "until_z": 0.021,
      "color": [
-      0.9,
-      0.78,
-      0.52
+      0.95,
+      0.86,
+      0.62
      ],
      "roughness": 0.5,
      "_name": "mascarpone cream"
@@ -195,18 +196,18 @@
     {
      "until_z": 0.0415,
      "color": [
-      0.9,
-      0.78,
-      0.52
+      0.95,
+      0.86,
+      0.62
      ],
      "roughness": 0.5,
      "_name": "mascarpone cream"
     },
     {
      "color": [
-      0.12,
       0.045,
-      0.015
+      0.016,
+      0.005
      ],
      "roughness": 0.95,
      "_name": "cocoa top"
@@ -215,11 +216,11 @@
    "grain": {
     "scale_mm": 0.35,
     "coarse_mm": 1.6,
-    "color_var": 0.05,
-    "coarse_var": 0.06,
-    "bump": 0.4,
-    "pits": 0.25,
-    "pit_depth": 0.3,
+    "color_var": 0.04,
+    "coarse_var": 0.04,
+    "bump": 0.15,
+    "pits": 0.06,
+    "pit_depth": 0.2,
     "sparkle": 0.0
    }
   },
@@ -227,9 +228,9 @@
    "layers": [
     {
      "color": [
-      0.9,
-      0.78,
-      0.52
+      0.95,
+      0.86,
+      0.62
      ]
     }
    ],
@@ -248,9 +249,9 @@
     {
      "until_z": 0.021,
      "color": [
-      0.9,
-      0.78,
-      0.52
+      0.95,
+      0.86,
+      0.62
      ],
      "roughness": 0.5,
      "_name": "mascarpone cream"
@@ -268,18 +269,18 @@
     {
      "until_z": 0.0415,
      "color": [
-      0.9,
-      0.78,
-      0.52
+      0.95,
+      0.86,
+      0.62
      ],
      "roughness": 0.5,
      "_name": "mascarpone cream"
     },
     {
      "color": [
-      0.12,
       0.045,
-      0.015
+      0.016,
+      0.005
      ],
      "roughness": 0.95,
      "_name": "cocoa top"
@@ -288,18 +289,18 @@
    "grain": {
     "scale_mm": 0.3,
     "coarse_mm": 1.0,
-    "color_var": 0.06,
-    "coarse_var": 0.05,
-    "bump": 0.35,
-    "pits": 0.2,
-    "pit_depth": 0.3
+    "color_var": 0.04,
+    "coarse_var": 0.04,
+    "bump": 0.15,
+    "pits": 0.06,
+    "pit_depth": 0.2
    }
   },
   "powder_colors": [
    [
-    0.9,
-    0.78,
-    0.52
+    0.95,
+    0.86,
+    0.62
    ],
    [
     0.3,
@@ -307,17 +308,17 @@
     0.035
    ],
    [
-    0.12,
     0.045,
-    0.015
+    0.016,
+    0.005
    ]
   ],
   "powder_look": {
    "sheen": 0.0,
    "shares": [
-    0.48,
-    0.4,
-    0.12
+    0.36,
+    0.44,
+    0.2
    ],
    "glint_rough": 0.5,
    "patch_mix": 5.0,

@@ -238,7 +238,9 @@ def tiramisu():
     S = [0.075, 0.06, 0.045]
     r["object"] = {"shape": "rounded_box", "size": S, "roundness": 0.08,
                    "_about": "a 7.5 x 6 x 4.5 cm tiramisu slice, softly rounded edges"}
-    SPONGE, CREAM, COCOA = [0.3, 0.12, 0.035], [0.9, 0.78, 0.52], [0.12, 0.045, 0.015]
+    # 10 Dec stills (try 1): the cocoa top read terracotta, the cream khaki and sandy, the 10K heap beige.
+    # Try 2: a near-black cocoa, a cleaner cream with less grain, more sponge and cocoa in the dust
+    SPONGE, CREAM, COCOA = [0.3, 0.12, 0.035], [0.95, 0.86, 0.62], [0.045, 0.016, 0.005]
     bands = [(0.011, SPONGE, 0.75, "coffee sponge"), (0.021, CREAM, 0.5, "mascarpone cream"),
              (0.031, SPONGE, 0.75, "coffee sponge"), (0.0415, CREAM, 0.5, "mascarpone cream"),
              (None, COCOA, 0.95, "cocoa top")]
@@ -246,12 +248,15 @@ def tiramisu():
         "_about": "tiramisu: coffee sponge and mascarpone cream stripes, a matt dusty cocoa top",
         "outer": {"color": CREAM, "roughness": 0.6, "coat": 0.05, "coat_roughness": 0.5, "specular": 0.3,
                   "z_bands": zband_list(bands),
-                  "grain": {"scale_mm": 0.35, "coarse_mm": 1.6, "color_var": 0.05, "coarse_var": 0.06, "bump": 0.4,
-                            "pits": 0.25, "pit_depth": 0.3, "sparkle": 0.0}},
+                  "grain": {"scale_mm": 0.35, "coarse_mm": 1.6, "color_var": 0.04, "coarse_var": 0.04, "bump": 0.15,
+                            "pits": 0.06, "pit_depth": 0.2, "sparkle": 0.0}},
         "inside": {"layers": [{"color": CREAM}], "roughness": 0.55, "z_bands": zband_list(bands),
-                   "grain": {"scale_mm": 0.3, "coarse_mm": 1.0, "color_var": 0.06, "coarse_var": 0.05, "bump": 0.35,
-                             "pits": 0.2, "pit_depth": 0.3}},
-        **_look([CREAM, SPONGE, COCOA], [0.48, 0.4, 0.12])}
+                   "grain": {"scale_mm": 0.3, "coarse_mm": 1.0, "color_var": 0.04, "coarse_var": 0.04, "bump": 0.15,
+                             "pits": 0.06, "pit_depth": 0.2}},
+        **_look([CREAM, SPONGE, COCOA], [0.36, 0.44, 0.2])}
+    # the halves lean back 25 degrees so the striped cut faces turn to the camera (try 1, flat on the
+    # board like the other boxes: they stood upright and hid the stripes, as on the cheesecake)
+    r["rounds"][0].update({"halves_flat": False, "halves_lean_deg": 25})
     r["score_open"] = {"width_x": 2.2, "color": "outer", "_about": "the cut lines keep each layer's colour"}
     r["particles"] = "crumbs"
     r["flecks"] = {"colors": [SPONGE, CREAM, COCOA], "juice": None, "_about": "sponge crumbs, cream curls, cocoa dust"}
