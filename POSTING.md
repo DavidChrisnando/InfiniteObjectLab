@@ -1556,6 +1556,123 @@ Made from the finished mp4s with `scripts/make_short.py` (no re-render), for cha
 1 game controller vs 10,000 cuts 🎮🔪 wait for the end. What should we cut next? 👇 #satisfying #oddlysatisfying #asmr #gaming #satisfyingvideos
 ```
 
+## 6pm slot entries (from Tue 15 Dec; YouTube 6pm dark, TikTok 8pm bright)
+
+Written 10 Dec 2026. Every 6pm object is v6.2 (33.8 s). Not posted.
+
+### #065 Orange v6.2 (6pm Tue 15 Dec)
+
+- Video (YouTube 6pm): `output/2026-12-09/065_orange_1_vs_10000_cuts_v62.mp4`; cover (the halving) `output/2026-12-09/065_orange_1_vs_10000_cuts_v62_cover_halving.jpg`.
+- Bright (TikTok 8pm): `output/2026-12-09/065_orange_1_vs_10000_cuts_v62_bright.mp4`; cover `output/2026-12-09/065_orange_1_vs_10000_cuts_v62_bright_cover_halving.jpg`.
+- Contact sheet: `output/previews/065_orange_v62/final/contact_sheet.jpg`.
+- Notes: re-rendered 10 Dec with the deeper heap colour (chat Claude 9 Dec 14:55): orange segments at the halving, an orange 250 heap, a warm tan-orange 10K heap; bright re-render in progress, the old bright file stays until it passes.
+
+**Title**
+
+```
+1 Cut vs 10,000 Cuts: Orange 🍊
+```
+
+**Caption (TikTok)**
+
+```
+1 orange vs 10,000 cuts 🍊🔪 wait for the end. What should we cut next? 👇 #satisfying #oddlysatisfying #asmr #orange #satisfyingvideos
+```
+
+### #066 Rubik's Cube v6.2 (6pm Wed 16 Dec)
+
+- Video (YouTube 6pm): `output/2026-12-09/066_rubiks_cube_1_vs_10000_cuts_v62.mp4`; cover (the halving) `output/2026-12-09/066_rubiks_cube_1_vs_10000_cuts_v62_cover_halving.jpg`.
+- Bright (TikTok 8pm): `output/2026-12-09/066_rubiks_cube_1_vs_10000_cuts_v62_bright.mp4`; cover `output/2026-12-09/066_rubiks_cube_1_vs_10000_cuts_v62_bright_cover_halving.jpg`.
+- Contact sheet: `output/previews/066_rubiks_cube_v62/final/contact_sheet.jpg`.
+- Notes: coloured stickers on a black core; the 250 heap is the best payoff frame (chat Claude 9 Dec); dark qc flagged 'TAG on screen', a false alarm, finished by hand (ERRORS.md 9 Dec).
+
+**Title**
+
+```
+1 Cut vs 10,000 Cuts: Rubik's Cube 🧩
+```
+
+**Caption (TikTok)**
+
+```
+1 Rubik's cube vs 10,000 cuts 🧩🔪 wait for the end. What should we cut next? 👇 #satisfying #oddlysatisfying #asmr #rubikscube #satisfyingvideos
+```
+
+### #067 Lemon v6.2 (6pm Thu 17 Dec)
+
+- Video (YouTube 6pm): `output/2026-12-09/067_lemon_1_vs_10000_cuts_v62.mp4`; cover (the halving) `output/2026-12-09/067_lemon_1_vs_10000_cuts_v62_cover_halving.jpg`.
+- Bright (TikTok 8pm): `output/2026-12-09/067_lemon_1_vs_10000_cuts_v62_bright.mp4`; cover `output/2026-12-09/067_lemon_1_vs_10000_cuts_v62_bright_cover_halving.jpg`.
+- Contact sheet: `output/previews/067_lemon_v62/final/contact_sheet.jpg`.
+- Notes: lemon segments at the halving; **re-render with the deeper colour queued** (chat Claude 9 Dec 14:55) after the orange; the old files stay until the new ones pass.
+
+**Title**
+
+```
+1 Cut vs 10,000 Cuts: Lemon 🍋
+```
+
+**Caption (TikTok)**
+
+```
+1 lemon vs 10,000 cuts 🍋🔪 wait for the end. What should we cut next? 👇 #satisfying #oddlysatisfying #asmr #lemon #satisfyingvideos
+```
+
+### #068 Ice Cream Sandwich v6.2 (6pm Fri 18 Dec)
+
+- Video (YouTube 6pm): `output/2026-12-09/068_ice_cream_sandwich_1_vs_10000_cuts_v62.mp4`; cover (the halving) `output/2026-12-09/068_ice_cream_sandwich_1_vs_10000_cuts_v62_cover_halving.jpg`.
+- Bright (TikTok 8pm): `output/2026-12-09/068_ice_cream_sandwich_1_vs_10000_cuts_v62_bright.mp4`; cover `output/2026-12-09/068_ice_cream_sandwich_1_vs_10000_cuts_v62_bright_cover_halving.jpg`.
+- Contact sheet: `output/previews/068_ice_cream_sandwich_v62/final/contact_sheet.jpg`.
+- Notes: chocolate biscuit and vanilla cream at the halving; the 10K heap reads grey (flagged 9 Dec).
+
+**Title**
+
+```
+1 Cut vs 10,000 Cuts: Ice Cream Sandwich 🍦
+```
+
+**Caption (TikTok)**
+
+```
+1 ice cream sandwich vs 10,000 cuts 🍦🔪 wait for the end. What should we cut next? 👇 #satisfying #oddlysatisfying #asmr #icecream #satisfyingvideos
+```
+
+### #061 Rainbow Jelly v6.2 (6pm Sat 19 Dec)
+
+- Video (YouTube 6pm): `output/2026-12-09/061_rainbow_jelly_1_vs_10000_cuts_v62.mp4`; cover (the halving) `output/2026-12-09/061_rainbow_jelly_1_vs_10000_cuts_v62_cover_halving.jpg`.
+- Bright (TikTok 8pm): `output/2026-12-10/061_rainbow_jelly_1_vs_10000_cuts_v62_bright.mp4`; cover `output/2026-12-10/061_rainbow_jelly_1_vs_10000_cuts_v62_bright_cover_halving.jpg`.
+- Contact sheet: `output/previews/061_rainbow_jelly_v62/final/contact_sheet.jpg`.
+- Notes: rainbow stripes at the halving, rainbow cubes and 250 heap; the 10K heap blends to olive (flagged 10 Dec).
+
+**Title**
+
+```
+1 Cut vs 10,000 Cuts: Rainbow Jelly 🌈
+```
+
+**Caption (TikTok)**
+
+```
+1 rainbow jelly vs 10,000 cuts 🌈🔪 wait for the end. What should we cut next? 👇 #satisfying #oddlysatisfying #asmr #jelly #satisfyingvideos
+```
+
+### #070 Tiramisu v6.2 (6pm Sun 20 Dec)
+
+- Notes: **not rendered yet** (queued after the lemon, about 07:30 Thu 10): cream and coffee-sponge stripes, the halves lean back so the stripes face the camera.
+
+**Title**
+
+```
+1 Cut vs 10,000 Cuts: Tiramisu ☕
+```
+
+**Caption (TikTok)**
+
+```
+1 tiramisu vs 10,000 cuts ☕🔪 wait for the end. What should we cut next? 👇 #satisfying #oddlysatisfying #asmr #tiramisu #satisfyingvideos
+```
+
+---
+
 ## #064 Mango v6.2 (posts Wed 9 Dec; viewer request from @itz.zuni_9)
 
 - **Video: `output/2026-12-07/064_mango_1_vs_10000_cuts_v62.mp4`** (33.8 s, -12.7 LUFS, -1.9 dBTP, finished 7 Dec 23:22; v6.2: orange flesh and a flat white stone at the halving, deep orange cubes with a green and red skin edge, low wide orange heap with a green rim, ≈18.1 BILLION). qc PASS; v6.2 checklist PASS (30 checks, 0 fails).
