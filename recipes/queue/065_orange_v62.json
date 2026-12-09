@@ -264,19 +264,19 @@
   },
   "powder_colors": [
    [
-    0.82,
-    0.24,
+    0.74,
+    0.16,
     0.0
    ],
    [
-    0.66,
-    0.14,
+    0.56,
+    0.08,
     0.0
    ],
    [
-    0.88,
-    0.62,
-    0.3
+    0.86,
+    0.36,
+    0.03
    ]
   ],
   "_about_heap_colour": "9 Dec 2026 (chat Claude): deeper grain colours so the heap stays orange"
