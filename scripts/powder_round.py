@@ -130,6 +130,7 @@ class PowderRound:
         self.ex = 2.0 / rx if rx else 2.0 / self.roundness     # long-axis exponent (cylinder family)
         self.shape = recipe["object"].get("shape")
         self.egg = recipe["object"].get("egg")                 # egg family taper (rounds_plan.egg_taper)
+        self.taper = recipe["object"].get("taper_z")           # cone family (rounds_plan.taper_w, 11 Dec 2026)
         rz = recipe["object"].get("roundness_z")
         self.ez = 2.0 / rz if rz else None                     # height-axis exponent (layer-stack family)
         self.skin_normals = skin_normals
@@ -462,6 +463,12 @@ class PowderRound:
             silhouette.use(self.shape)
             return silhouette.inside(P, H, margin=margin * H / 2)
         e = 2.0 / self.roundness
+        if self.taper:
+            zn = (P[:, 2] - H / 2) / (H / 2)
+            w = rounds_plan.taper_w(np.clip(zn, -1, 1), self.taper)
+            rho = (np.abs(P[:, 0] / (X / 2 * w)) ** self.ex + np.abs(P[:, 1] / (W / 2 * w)) ** e
+                   + np.abs(zn) ** (self.ez or e))
+            return rho <= 1 + margin
         ft = rounds_plan.egg_taper(np.clip(P[:, 0] / (X / 2), -1, 1), self.egg, self.ex)
         rho = (np.abs(P[:, 0] / (X / 2)) ** self.ex + np.abs(P[:, 1] / (W / 2 * ft)) ** e
                + np.abs((P[:, 2] - H / 2) / (H / 2 * ft)) ** (self.ez or e))

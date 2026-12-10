@@ -740,9 +740,79 @@ def light_bulb():
     return r
 
 
+
+def christmas_tree():
+    """Christmas tree (Fri 25 Dec main, chat Claude's 21:05 note): a decorated tree standing in a red pot
+    band, built on the new cone family ("taper_z", 11 Dec 2026: the cake shape narrowing to the top).
+    Outside: dark green needles, red and gold baubles, warm string lights, a gold tip (the star: the
+    pipeline paints the surface, so the star is a gold tip, not a five-pointed shape). Inside: layers of
+    green needles that follow the cone, a brown trunk with darker rings in the middle, and every bauble
+    the cuts pass through cut open (a thin shiny shell round a dark hollow)."""
+    import math
+    r = _base("054_christmas_pudding_v6", 73, "1 Cut vs 10,000 Cuts: Christmas Tree",
+              "#073 Christmas tree (10 Dec 2026, chat Claude 21:05: Fri 25 Dec main): a decorated tree; the halving "
+              "shows the brown trunk rings, green needle layers and the baubles cut open.")
+    X = W = 0.076
+    H = 0.12
+    T = 0.9
+    r["object"] = {"shape": "cake", "size": [X, W, H], "roundness": 1.0, "roundness_x": 1.0, "roundness_z": 0.15,
+                   "taper_z": T,
+                   "_about": "a cone tree 12 cm tall, 7.6 cm across at the base, narrowing to a point (taper_z 0.9)"}
+    GREEN, DARK, MID, LIGHTG = [0.02, 0.22, 0.05], [0.01, 0.1, 0.03], [0.05, 0.32, 0.08], [0.12, 0.42, 0.1]
+    RED, GOLD, LIGHT, BARK, RING, POT = ([0.75, 0.02, 0.03], [0.9, 0.6, 0.05], [1.0, 0.85, 0.4],
+                                          [0.32, 0.16, 0.05], [0.18, 0.08, 0.02], [0.6, 0.05, 0.04])
+    rad = lambda z: W / 2 * max(0.02, 1 - T * (z / H))       # the cone's radius at height z (board = 0)
+    baubles, cut_baubles, lights = [], [], []
+    for k in range(16):
+        z = 0.016 + 0.082 * (k / 15)
+        a = k * 2.4 + 0.3
+        rr = rad(z) - 0.002
+        col = (RED, GOLD)[k % 2]
+        at = [round(rr * math.cos(a), 5), round(rr * math.sin(a), 5), round(z, 5)]
+        size = round(0.0065 - 0.002 * (k / 15), 4)
+        baubles.append({"kind": "ellipsoid", "at": at, "half": [size] * 3, "color": col, "soft": 0.05,
+                        "roughness": 0.08, "metallic": 0.7, "_name": "bauble"})
+        cut_baubles += [baubles[-1], {"kind": "ellipsoid", "at": at, "half": [round(size * 0.78, 4)] * 3,
+                                      "color": [0.04, 0.02, 0.02], "soft": 0.05, "roughness": 0.3,
+                                      "_name": "bauble's hollow"}]
+    for k in range(40):
+        z = 0.012 + 0.09 * (k / 39)
+        a = k * 0.9
+        rr = rad(z) - 0.0008
+        lights.append({"kind": "ellipsoid", "at": [round(rr * math.cos(a), 5), round(rr * math.sin(a), 5), round(z, 5)],
+                       "half": [0.0018] * 3, "color": LIGHT, "soft": 0.2, "roughness": 0.1, "_name": "string light"})
+    star = [{"kind": "ellipsoid", "at": [0.0, 0.0, H], "half": [0.012, 0.012, 0.016], "color": GOLD, "soft": 0.05,
+             "roughness": 0.1, "metallic": 1.0, "_name": "gold star (tip)"}]
+    trunk = [{"color": RING if k % 2 else BARK, "until": round(0.3 - 0.05 * k, 3)} for k in range(5)]
+    r["material"] = {
+        "_about": "Christmas tree: green needles, red and gold baubles, lights, gold tip, red pot band; inside "
+                  "needle layers, a ringed brown trunk, baubles cut open",
+        "outer": {"color": GREEN, "roughness": 0.7, "specular": 0.3,
+                  "z_bands": zband_list([(0.011, POT, 0.4, "red pot"), (None, GREEN, 0.7, "needles")]),
+                  "spot": lights + baubles + star,
+                  "mottle": {"scale_mm": 3.0, "amount": 0.35, "detail": 4.0},
+                  "grain": {"scale_mm": 0.6, "coarse_mm": 2.5, "color_var": 0.12, "coarse_var": 0.12, "bump": 0.9,
+                            "pits": 0.3, "pit_depth": 0.4, "sparkle": 0.0}},
+        "inside": {"layers": [{"color": DARK, "until": 0.93}, {"color": MID, "until": 0.8},
+                              {"color": GREEN, "until": 0.62}, {"color": LIGHTG, "until": 0.47},
+                              {"color": DARK, "until": 0.35}] + trunk + [{"color": BARK}],
+                   "roughness": 0.6, "ring_power": 2, "along_x": 1.0, "taper_z": T,
+                   "ring_wobble": [{"scale_mm": 1.2, "amount": 0.025}],
+                   "spot": cut_baubles,
+                   "grain": {"scale_mm": 0.4, "coarse_mm": 1.5, "color_var": 0.1, "coarse_var": 0.08, "bump": 0.4,
+                             "pits": 0.15, "pit_depth": 0.3}},
+        **_look([MID, DARK, RED, GOLD, LIGHT], [0.38, 0.24, 0.16, 0.13, 0.09])}
+    r.pop("strands", None)
+    r["particles"] = "crumbs"
+    r["flecks"] = {"colors": [MID, RED, GOLD], "juice": None, "_about": "needles and bauble glints"}
+    r["sound_profile"] = "soft"
+    r["camera"].update({"aim_z_cm": 5.8})
+    _tone(r, [0.12, 0.02, 0.03], "deep red")
+    return r
+
 BUILD = {"071": ("071_snow_globe", snow_globe), "074": ("074_watermelon", watermelon), "080": ("080_passion_fruit", passion_fruit),
          "089": ("089_light_bulb", light_bulb),
-         "092": ("092_flip_phone", flip_phone),
+         "092": ("092_flip_phone", flip_phone), "073": ("073_christmas_tree", christmas_tree),
          "072": ("072_matryoshka", matryoshka), "081": ("081_cassette_tape", cassette),
          "075": ("075_kiwano", kiwano), "077": ("077_disco_ball", disco_ball), "079": ("079_baseball", baseball),
          "084": ("084_pinata", pinata), "085": ("085_bowling_ball", bowling_ball),

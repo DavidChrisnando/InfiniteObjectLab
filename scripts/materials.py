@@ -1634,6 +1634,20 @@ def inside_from_recipe(name, spec, half_size, centre):
         nt.links.new(M("DIVIDE", sp.outputs["Z"], f), cb.inputs[2])
         nt.links.new(cb.outputs[0], sq.inputs[0])
         nt.links.new(cb.outputs[0], sq.inputs[1])
+    if spec.get("taper_z"):
+        # cone family (11 Dec 2026, the Christmas tree): the rings narrow with the cone
+        # (rounds_plan.taper_w), so each layer keeps an even thickness up to the tip
+        t = spec["taper_z"]
+        M = lambda *a: _M(nt, *a)
+        sp = nt.nodes.new("ShaderNodeSeparateXYZ")
+        nt.links.new(div.outputs[0], sp.inputs[0])
+        w = M("MAXIMUM", M("SUBTRACT", 1.0, M("MULTIPLY", M("ADD", sp.outputs["Z"], 1.0), t / 2)), 0.02)
+        cb = nt.nodes.new("ShaderNodeCombineXYZ")
+        nt.links.new(M("DIVIDE", sp.outputs["X"], w), cb.inputs[0])
+        nt.links.new(M("DIVIDE", sp.outputs["Y"], w), cb.inputs[1])
+        nt.links.new(sp.outputs["Z"], cb.inputs[2])
+        nt.links.new(cb.outputs[0], sq.inputs[0])
+        nt.links.new(cb.outputs[0], sq.inputs[1])
     nt.links.new(sq.outputs[0], sq4.inputs[0])
     nt.links.new(sq.outputs[0], sq4.inputs[1])
     if spec.get("ring_power", 4) == 2:

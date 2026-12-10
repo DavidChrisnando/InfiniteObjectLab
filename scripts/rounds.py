@@ -978,7 +978,8 @@ def bar_half_width(z, size, roundness):
         return _SIL_FRONT[key]
     n = 2.0 / roundness
     u = min(1.0, abs(z - H / 2) / (H / 2))
-    return W / 2 * max(0.0, 1 - u ** _nz(n)) ** (1 / n)
+    w = rounds_plan.taper_w(max(-1.0, min(1.0, (z - H / 2) / (H / 2))), SHAPE["taper"])
+    return W / 2 * w * max(0.0, 1 - u ** _nz(n)) ** (1 / n)
 
 
 BLADE_BODY = 0.036       # the flat blade's width behind its edge (34 mm) plus a little
@@ -989,7 +990,7 @@ BLADE_HALF = 0.001       # half the blade's thickness (it is 2 mm thick at the s
 # with n = 2 / roundness and nx = 2 / roundness_x. Without "roundness_x" nx = n (every shape
 # before the cucumber). A lying cylinder (cucumber): roundness 1.0 = a round cross-section,
 # roundness_x about 0.3 = a long straight body whose ends round off and taper.
-SHAPE = {"nx": None, "egg": None, "nz": None, "sil": False}   # "sil": cookie-cutter family (silhouette.py, gingerbread 30 Nov 2026)
+SHAPE = {"nx": None, "egg": None, "nz": None, "sil": False, "taper": None}   # "taper": cone family (11 Dec 2026)   # "sil": cookie-cutter family (silhouette.py, gingerbread 30 Nov 2026)
 _SIL_FRONT = {}   # "nz": the height axis's own exponent (layer-stack family)   # "egg": taper k (rounds_plan.egg_taper), egg family
 
 
@@ -1011,6 +1012,9 @@ def soap_top(x, y, size, roundness):
         t = float(silhouette.top(x, y, H))
         return t if t > 0 else None
     n = 2.0 / roundness
+    if SHAPE["taper"]:
+        zt = rounds_plan.taper_top(x / (X / 2), y / (W / 2), SHAPE["taper"], _nx(n), n, _nz(n))
+        return None if zt != zt else H / 2 + H / 2 * zt
     f = rounds_plan.egg_taper(max(-1.0, min(1.0, x / (X / 2))), SHAPE["egg"], _nx(n))
     inner = 1 - abs(x / (X / 2)) ** _nx(n) - abs(y / (W / 2 * f)) ** n
     if inner <= 0:
@@ -1295,12 +1299,16 @@ def flat_pass_gaps(knife, rounds, size, frames=None, roundness=0.3):
                 import silhouette
                 tall = silhouette.top(P[:, 0], P[:, 1], H)
                 over = tall > 0
+            elif SHAPE["taper"]:
+                tall = H / 2 + H / 2 * rounds_plan.taper_top(P[:, 0] / (X / 2), P[:, 1] / (W / 2), SHAPE["taper"],
+                                                              _nx(n), n, _nz(n))
+                over = ~np.isnan(tall)
             else:
                 ft = rounds_plan.egg_taper(np.clip(P[:, 0] / (X / 2), -1, 1), SHAPE["egg"], _nx(n))
                 inner = 1 - np.abs(P[:, 0] / (X / 2)) ** _nx(n) - np.abs(P[:, 1] / (W / 2 * ft)) ** n
                 over = inner > 0
             if over.any():
-                top = tall[over] if SHAPE["sil"] else H / 2 + H / 2 * ft[over] * inner[over] ** (1 / _nz(n))
+                top = tall[over] if (SHAPE["sil"] or SHAPE["taper"]) else H / 2 + H / 2 * ft[over] * inner[over] ** (1 / _nz(n))
                 above = P[over, 2] - top                 # height above the soap's top there
                 rel.append(above)
                 tops.append(top)
@@ -1838,6 +1846,7 @@ def main():
     roundness = recipe["object"].get("roundness", 0.3)
     SHAPE["nx"] = 2.0 / recipe["object"]["roundness_x"] if recipe["object"].get("roundness_x") else None
     SHAPE["egg"] = recipe["object"].get("egg")
+    SHAPE["taper"] = recipe["object"].get("taper_z")
     SHAPE["nz"] = 2.0 / recipe["object"]["roundness_z"] if recipe["object"].get("roundness_z") else None
     import silhouette as _silmod
     SHAPE["sil"] = recipe["object"].get("shape") in _silmod.SHAPES

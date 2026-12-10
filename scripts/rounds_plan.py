@@ -86,7 +86,40 @@ def egg_taper(u, k, nx=2.0):
     return (1 + k * u) / egg_m(k, nx)
 
 
-def slab_cell_counts(size, roundness, h, v, c, roundness_x=None, egg=None, roundness_z=None):
+def taper_w(zn, t):
+    """Cone family (11 Dec 2026, the Christmas tree): the width share at height zn (-1 at the board,
+    1 at the top). The model is |x/(a w)|^nx + |y/(b w)|^n + |z'/c|^nz <= 1 with w = 1 - t (zn + 1) / 2,
+    so t = 0.9 narrows the top to a tenth of the base. t = 0 (or None): 1 everywhere."""
+    if not t:
+        return 1.0 if not hasattr(zn, "shape") else zn * 0 + 1.0
+    import numpy as np
+    return np.maximum(1 - t * (np.asarray(zn) + 1) / 2, 0.02) if hasattr(zn, "shape") else max(1 - t * (zn + 1) / 2, 0.02)
+
+
+def taper_top(xn, yn, t, nx, n, nz, steps=64):
+    """Cone family: the top surface's height zn (-1..1) above the points (xn, yn) (in units of the half
+    sizes), NaN off the object. The inside at fixed (x, y) is one height interval; its top is found on a
+    grid of heights, then refined by bisection. Works on numpy arrays and on plain numbers."""
+    import numpy as np
+    scalar = not hasattr(xn, "shape")
+    xa, ya = np.atleast_1d(np.abs(np.asarray(xn, float))), np.atleast_1d(np.abs(np.asarray(yn, float)))
+    g = lambda z: (xa / taper_w(z, t)) ** nx + (ya / taper_w(z, t)) ** n + np.abs(z) ** nz
+    zs = np.linspace(-1, 1, steps + 1)
+    best = np.full(xa.shape, np.nan)
+    for z in zs:                                   # highest grid height still inside
+        zz = np.full(xa.shape, z)
+        best = np.where(g(zz) <= 1, z, best)
+    ok = ~np.isnan(best)
+    lo, hi = np.where(ok, best, 0.0), np.minimum(np.where(ok, best, 0.0) + 2 / steps, 1.0)
+    for _ in range(30):
+        mid = (lo + hi) / 2
+        inside = g(mid) <= 1
+        lo, hi = np.where(inside, mid, lo), np.where(inside, hi, mid)
+    out = np.where(ok, lo, np.nan)
+    return float(out[0]) if scalar else out
+
+
+def slab_cell_counts(size, roundness, h, v, c, roundness_x=None, egg=None, roundness_z=None, taper=None):
     """Cells containing soap in each cross slab, slab 0 = right end (+x). roundness_x (cylinder
     family, 24 Nov 2026) gives the long axis its own exponent; without it all axes share n."""
     X, W, H = size
@@ -95,6 +128,8 @@ def slab_cell_counts(size, roundness, h, v, c, roundness_x=None, egg=None, round
     ys = [-1 + 2 * i / (v + 1) for i in range(v + 2)]          # in units of the half-size
     zs = [-1 + 2 * j / (h + 1) for j in range(h + 2)]
     nz = 2.0 / roundness_z if roundness_z else n               # layer-stack family: flat top and bottom
+    if taper:
+        return _slab_counts_taper(n, nx, nz, ys, zs, c, taper)
     if (v + 1) * (h + 1) > 2_000_000:
         return _slab_counts_np(n, nx, nz, ys, zs, c, egg)
     yz = [(_axis_min(ys[i], ys[i + 1], n), _axis_min(zs[j], zs[j + 1], nz))
@@ -105,6 +140,29 @@ def slab_cell_counts(size, roundness, h, v, c, roundness_x=None, egg=None, round
         mx = _axis_min(x_lo, x_hi, nx)
         fs = max(egg_taper(x_lo, egg, nx), egg_taper(x_hi, egg, nx)) ** n   # egg: widest point of the slab
         counts.append(sum(1 for my, mz in yz if mx + (my + mz) / fs < 1))
+    return counts
+
+
+def _slab_counts_taper(n, nx, nz, ys, zs, c, t):
+    """slab_cell_counts for the cone family (11 Dec 2026): a cell counts when
+    mx / w^nx + my / w^n + mz < 1, w taken at the cell's lowest (widest) height. Per height row
+    it is the number of my values below (1 - mz - mx / w^nx) w^n, found in one sorted array."""
+    import numpy as np
+    ys, zs = np.array(ys), np.array(zs)
+
+    def amin(a, b, e):
+        out = np.minimum(np.abs(a), np.abs(b)) ** e
+        out[(a <= 0) & (b >= 0)] = 0.0
+        return out
+    my = np.sort(amin(ys[:-1], ys[1:], n))
+    mz = amin(zs[:-1], zs[1:], nz)
+    w = taper_w(zs[:-1], t)
+    counts = []
+    for k in range(c + 1):
+        x_hi, x_lo = 1 - 2 * k / (c + 1), 1 - 2 * (k + 1) / (c + 1)
+        mx = _axis_min(x_lo, x_hi, nx)
+        lim = (1 - mz - mx / w ** nx) * w ** n
+        counts.append(int(np.searchsorted(my, np.where(lim > 0, lim, -1.0), side="left").sum()))
     return counts
 
 
@@ -278,7 +336,7 @@ def plan(recipe, fps=30):
             slabs = silhouette.slab_counts((X, W, H), h, v, C)
         else:
             slabs = slab_cell_counts((X, W, H), obj.get("roundness", 0.3), h, v, C, obj.get("roundness_x"), obj.get("egg"),
-                                     obj.get("roundness_z"))
+                                     obj.get("roundness_z"), obj.get("taper_z"))
         cubes_after = []                               # CUBES after each cross cut
         for i in range(1, C + 1):
             cubes_after.append(sum(slabs[:i]) + (slabs[C] if i == C else 0))

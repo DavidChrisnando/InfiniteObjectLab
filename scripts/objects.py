@@ -489,13 +489,16 @@ def _cake(bm, spec):
     n = 2.0 / spec.get("roundness", 1.0)
     nx = 2.0 / spec.get("roundness_x", spec.get("roundness", 1.0))
     nz = 2.0 / spec.get("roundness_z", 0.15)
-    bmesh.ops.create_uvsphere(bm, u_segments=128, v_segments=96, radius=1.0)
+    t = spec.get("taper_z")                       # cone family (11 Dec 2026): narrower toward the top
+    import rounds_plan
+    bmesh.ops.create_uvsphere(bm, u_segments=128, v_segments=96 if not t else 160, radius=1.0)
     for v in bm.verts:
         dx, dy, dz = v.co
         lo, hi = 0.0, 2.0
         for _ in range(40):                       # the ray's length to the surface (bisection)
             mid = (lo + hi) / 2
-            val = abs(dx * mid) ** nx + abs(dy * mid) ** n + abs(dz * mid) ** nz
+            w = rounds_plan.taper_w(max(-1.0, min(1.0, dz * mid)), t)
+            val = abs(dx * mid / w) ** nx + abs(dy * mid / w) ** n + abs(dz * mid) ** nz
             lo, hi = (mid, hi) if val < 1 else (lo, mid)
         s = (lo + hi) / 2
         v.co = (dx * s * X / 2, dy * s * W / 2, dz * s * H / 2)
