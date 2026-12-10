@@ -39,40 +39,52 @@ def snow_globe():
     r = _base("054_christmas_pudding_v6", 71, "1 Cut vs 10,000 Cuts: Snow Globe",
               "#071 snow globe (10 Dec 2026, chat Claude: Fri 18 Dec main): a glass dome on a wooden base; "
               "the halving shows the little red house, the fir tree, the snow and the glitter in the water.")
+    # try 2 (11 Dec 05:50 review): from outside it read as a plain pale blue ball (the base hid under the
+    # curve), the window was a yellow band right across the house (red and yellow stripes), the glitter
+    # hid the scene and the trees stood off the cut plane. Now flatter sides so the base shows, a faint
+    # snow band and house seen "through" the front glass, a small window, sparser glitter, the trees on
+    # the cut plane either side of the house
     X, W, H = 0.07, 0.07, 0.08
-    r["object"] = {"shape": "cake", "size": [X, W, H], "roundness": 1.0, "roundness_x": 1.0, "roundness_z": 1.0,
+    r["object"] = {"shape": "cake", "size": [X, W, H], "roundness": 1.0, "roundness_x": 1.0, "roundness_z": 0.6,
                    "_about": "a round dome 7 cm across and 8 cm tall on a flat bottom (the cake shape, round "
                              "top); the bottom 1.6 cm is the wooden base"}
     WOOD, GOLD, SNOW = [0.16, 0.055, 0.018], [0.72, 0.46, 0.08], [0.86, 0.9, 0.95]
     GLASS, WATER = [0.42, 0.64, 0.86], [0.03, 0.2, 0.55]
     RED, ROOF, WINDOW, TREE = [0.6, 0.03, 0.02], [0.9, 0.93, 0.97], [1.0, 0.72, 0.08], [0.02, 0.26, 0.07]
-    base = [(0.016, WOOD, 0.35, "wooden base"), (0.019, GOLD, 0.25, "gold rim")]
-    outer_bands = zband_list(base + [(None, GLASS, 0.03, "glass dome")])
+    base = [(0.018, WOOD, 0.35, "wooden base"), (0.021, GOLD, 0.25, "gold rim")]
+    outer_bands = zband_list(base + [(0.028, [0.78, 0.86, 0.95], 0.1, "snow seen through the glass"),
+                                     (None, GLASS, 0.03, "glass dome")])
     inner_bands = zband_list(base + [(0.026, SNOW, 0.6, "snow floor"), (None, WATER, 0.15, "water")])
     for b in outer_bands + inner_bands:
         if b.get("_name") == "gold rim":
             b["metallic"] = 0.8
     glitter = {"kind": "ellipsoid", "at": [0.0, 0.0, 0.05], "half": [0.034, 0.034, 0.028], "color": WATER,
                "soft": 0.05, "roughness": 0.15, "piece_mm": 1.1, "gap": 0.0,
-               "palette": [WATER] * 9 + [[0.85, 0.88, 0.95], [0.55, 0.6, 0.68], GOLD],
-               "_name": "glitter in the water (1 grain in 4 white, silver or gold)"}
+               "palette": [WATER] * 15 + [[0.85, 0.88, 0.95], [0.55, 0.6, 0.68], GOLD],
+               "_name": "glitter in the water (1 grain in 6 white, silver or gold)"}
     house = [
         glitter,
-        {"kind": "box", "at": [0.0, 0.0, 0.034], "half": [0.012, 0.01, 0.008], "color": RED, "soft": 0.04,
+        {"kind": "box", "at": [0.0, 0.0, 0.0345], "half": [0.012, 0.012, 0.0085], "color": RED, "soft": 0.04,
          "roughness": 0.45, "_name": "red house walls"},
-        {"kind": "ellipsoid", "at": [0.0, 0.0, 0.0445], "half": [0.016, 0.013, 0.0055], "color": ROOF, "soft": 0.06,
+        {"kind": "ellipsoid", "at": [0.0, 0.0, 0.0455], "half": [0.016, 0.0155, 0.006], "color": ROOF, "soft": 0.06,
          "roughness": 0.5, "_name": "snowy roof"},
-        {"kind": "box", "at": [0.0, 0.0, 0.034], "half": [0.004, 0.0105, 0.0035], "color": WINDOW, "soft": 0.1,
-         "roughness": 0.3, "_name": "lit yellow window (through the house, so every cut shows it)"},
-        {"kind": "ellipsoid", "at": [0.021, 0.008, 0.036], "half": [0.0075, 0.0075, 0.012], "color": TREE,
+        {"kind": "box", "at": [0.0, 0.0, 0.035], "half": [0.004, 0.004, 0.0035], "color": WINDOW, "soft": 0.1,
+         "roughness": 0.3, "_name": "lit yellow window (a small square in the middle of the house)"},
+        {"kind": "ellipsoid", "at": [0.0, 0.022, 0.037], "half": [0.006, 0.0065, 0.012], "color": TREE,
          "soft": 0.06, "roughness": 0.6, "_name": "fir tree"},
-        {"kind": "ellipsoid", "at": [-0.021, -0.008, 0.033], "half": [0.006, 0.006, 0.009], "color": TREE,
+        {"kind": "ellipsoid", "at": [0.0, -0.022, 0.034], "half": [0.005, 0.0055, 0.009], "color": TREE,
          "soft": 0.06, "roughness": 0.6, "_name": "small fir tree"}]
     r["material"] = {
         "_about": "snow globe: icy blue glass dome, gold rim, dark wooden base; inside glittering deep blue "
                   "water, a snow floor, a red house with a snowy roof and lit window, fir trees",
         "outer": {"color": GLASS, "roughness": 0.03, "coat": 1.0, "coat_roughness": 0.02, "specular": 0.7,
                   "z_bands": outer_bands,
+                  "spot": [{"kind": "box", "at": [0.0, -W / 2, 0.034], "half": [0.011, 0.008, 0.008],
+                            "color": [0.62, 0.2, 0.22], "soft": 0.35, "roughness": 0.05,
+                            "_name": "the red house seen through the front glass"},
+                           {"kind": "ellipsoid", "at": [0.0, -W / 2, 0.0445], "half": [0.014, 0.008, 0.005],
+                            "color": [0.85, 0.9, 0.97], "soft": 0.4, "roughness": 0.05,
+                            "_name": "its snowy roof through the glass"}],
                   "grain": {"scale_mm": 0.5, "coarse_mm": 4.0, "color_var": 0.02, "coarse_var": 0.03, "bump": 0.0,
                             "pits": 0.0, "pit_depth": 0.0, "sparkle": 0.15}},
         "inside": {"layers": [{"color": WATER}], "roughness": 0.15, "specular": 0.6, "z_bands": inner_bands,
