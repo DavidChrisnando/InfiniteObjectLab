@@ -119,12 +119,12 @@
     "object": {
         "shape": "star_cookie",
         "size": [
-            0.09,
-            0.086,
+            0.0868,
+            0.0832,
             0.05
         ],
         "roundness": 0.2,
-        "_about": "a 9 cm star piñata, 5 cm thick"
+        "_about": "a 8.7 cm star piñata, 5 cm thick (the star outline's own width and height, 11 Dec)"
     },
     "camera": {
         "yaw_deg": 12,

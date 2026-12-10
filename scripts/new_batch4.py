@@ -139,6 +139,9 @@ def red_dragon_fruit():
     MAG, SEED, SKIN = [0.55, 0.0, 0.26], [0.02, 0.02, 0.02], [0.85, 0.02, 0.32]
     m["inside"]["layers"][1]["color"] = MAG
     m["inside"]["segments"]["membrane"] = MAG
+    # try 2 (11 Dec 08:00 review: no seeds showed; the old 0.26 mm seeds vanish at this camera distance):
+    # bigger, a little sparser black seeds, like the kiwano's that read well
+    m["inside"]["segments"]["seeds"].update({"mm": 1.9, "size": 0.34, "share": 0.55})
     m.update(_look([MAG, SEED, SKIN], [0.8, 0.12, 0.08]))
     r["flecks"] = {"colors": [MAG, MAG], "juice": [0.6, 0.02, 0.3], "_about": "magenta flesh flecks and juice"}
     _tone(r, [0.02, 0.07, 0.04], "deep green (magenta's opposite)")
@@ -372,6 +375,8 @@ def crayon_bundle():
     # try 2 (11 Dec 05:40 review: the outside was mostly black, only the outer crayons' edges showed, and
     # the 10K dust turned all green, the nearest powder colour to the black gaps): the outside is
     # tiled with each crayon's colour cell, the crayons are fatter (less gap), all 12 colours are powder
+    # (try 2b, 11 Dec 08:00: half 0.0053 stopped 0.2 mm inside the outer surface, so the outside stayed
+    # black; 0.0062 reaches past it, neighbours overlap by under a millimetre)
     rr = 0.0054
     cells = []
     crayons = []
@@ -382,7 +387,7 @@ def crayon_bundle():
                             "half": [1.0, rr, rr], "color": COLS[k], "soft": 0.05, "roughness": 0.5,
                             "_name": "crayon"})
             cells.append({"kind": "box", "at": [0.0, (iy - 1.5) * 0.011, 0.0055 + iz * 0.011],
-                           "half": [1.0, 0.0053, 0.0053], "color": COLS[k], "soft": 0.02, "roughness": 0.5,
+                           "half": [1.0, 0.0062, 0.0062], "color": COLS[k], "soft": 0.02, "roughness": 0.5,
                            "_name": "crayon's paper seen from outside"})
             k += 1
     r["material"] = {
@@ -535,7 +540,8 @@ def pinata():
     r = _base("056_star_cookie_v6", 84, "1 Cut vs 10,000 Cuts: Piñata",
               "#084 piñata (10 Dec 2026, chat Claude: Fri 25 Dec 6pm): a rainbow paper star; the halving shows it "
               "packed with colourful sweets.")
-    r["object"].update({"size": [0.09, 0.086, 0.05], "_about": "a 9 cm star piñata, 5 cm thick"})
+    r["object"].update({"size": [0.0868, 0.0832, 0.05], "_about": "a 8.7 cm star piñata, 5 cm thick (the star "
+                                                                   "outline's own width and height, 11 Dec)"})
     BANDS = [[0.85, 0.05, 0.3], [0.95, 0.4, 0.0], [0.95, 0.78, 0.02], [0.1, 0.65, 0.15], [0.02, 0.45, 0.85],
              [0.45, 0.1, 0.7]]
     CARD = [0.55, 0.38, 0.18]
@@ -622,19 +628,19 @@ def cassette():
     and a clear window over two reels. Inside: the black shell, two big reels of brown tape round white
     hubs, and a thin metal shield strip at the front. A stylised 2 cm thick cassette, so the cubes have
     room to show the reels."""
-    S = [0.1, 0.064, 0.02]
+    S = [0.092, 0.059, 0.02]    # 11 Dec: 10 cm was longer than the knife's path (about 9.4 cm); now 9.2
     r = _box_dessert(81, "1 Cut vs 10,000 Cuts: Cassette Tape",
                      "#081 cassette tape (10 Dec 2026, chat Claude: Tue 22 Dec 6pm): a black cassette with a label "
                      "and window; the halving shows the reels of brown tape round their white hubs.", S)
-    r["object"].update({"roundness": 0.12, "_about": "a 10 x 6.4 cm cassette, 2 cm thick (stylised)"})
+    r["object"].update({"roundness": 0.12, "_about": "a 9.2 x 5.9 cm cassette, 2 cm thick (stylised)"})
     r["rounds"][0].update({"halves_flat": True})
     r["rounds"][0].pop("halves_lean_deg", None)
     SHELL, LABEL, STRIPE, TAPE, HUB, WIN = ([0.03, 0.03, 0.035], [0.9, 0.84, 0.68], [0.95, 0.35, 0.02],
                                            [0.22, 0.1, 0.04], [0.92, 0.92, 0.9], [0.25, 0.28, 0.3])
     top = S[2]
-    deco = [{"kind": "box", "at": [0.0, 0.006, top], "half": [0.044, 0.022, 0.002], "color": LABEL, "soft": 0.03,
+    deco = [{"kind": "box", "at": [0.0, 0.005, top], "half": [0.04, 0.02, 0.002], "color": LABEL, "soft": 0.03,
              "roughness": 0.6, "_name": "label"},
-            {"kind": "box", "at": [0.0, 0.019, top], "half": [0.044, 0.003, 0.002], "color": STRIPE, "soft": 0.05,
+            {"kind": "box", "at": [0.0, 0.0175, top], "half": [0.04, 0.003, 0.002], "color": STRIPE, "soft": 0.05,
              "roughness": 0.6, "_name": "orange stripe"},
             {"kind": "box", "at": [0.0, 0.003, top], "half": [0.026, 0.008, 0.003], "color": WIN, "soft": 0.05,
              "roughness": 0.05, "_name": "window"}]
@@ -648,7 +654,7 @@ def cassette():
                    "color": SHELL, "soft": 0.1, "roughness": 0.4, "_name": "hub hole"},
                   {"kind": "ellipsoid", "at": [sx * 0.021, 0.003, top], "half": [0.0055, 0.0055, 0.002],
                    "color": HUB, "soft": 0.1, "roughness": 0.4, "_name": "hub seen through the top"}]
-    shield = [{"kind": "box", "at": [0.0, -0.026, top / 2], "half": [0.02, 0.0015, 0.006], "color": [0.7, 0.7, 0.72],
+    shield = [{"kind": "box", "at": [0.0, -0.0245, top / 2], "half": [0.02, 0.0015, 0.006], "color": [0.7, 0.7, 0.72],
                "soft": 0.05, "roughness": 0.2, "metallic": 1.0, "_name": "metal shield strip"}]
     r["material"] = {
         "_about": "cassette: black plastic shell, label, window; inside reels of brown tape on white hubs",

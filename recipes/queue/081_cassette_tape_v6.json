@@ -120,12 +120,12 @@
     "object": {
         "shape": "rounded_box",
         "size": [
-            0.1,
-            0.064,
+            0.092,
+            0.059,
             0.02
         ],
         "roundness": 0.12,
-        "_about": "a 10 x 6.4 cm cassette, 2 cm thick (stylised)"
+        "_about": "a 9.2 x 5.9 cm cassette, 2 cm thick (stylised)"
     },
     "camera": {
         "yaw_deg": 12,
@@ -183,12 +183,12 @@
                     "kind": "box",
                     "at": [
                         0.0,
-                        0.006,
+                        0.005,
                         0.02
                     ],
                     "half": [
-                        0.044,
-                        0.022,
+                        0.04,
+                        0.02,
                         0.002
                     ],
                     "color": [
@@ -204,11 +204,11 @@
                     "kind": "box",
                     "at": [
                         0.0,
-                        0.019,
+                        0.0175,
                         0.02
                     ],
                     "half": [
-                        0.044,
+                        0.04,
                         0.003,
                         0.002
                     ],
@@ -489,7 +489,7 @@
                     "kind": "box",
                     "at": [
                         0.0,
-                        -0.026,
+                        -0.0245,
                         0.01
                     ],
                     "half": [
