@@ -535,7 +535,111 @@ def pinata():
     return r
 
 
+def matryoshka():
+    """Matryoshka doll (Tue 22 Dec main): a tall rounded doll (the cake shape with a dome top), painted
+    red with a gold band, a face, a black headscarf edge and a flower apron. Inside: four smaller dolls,
+    each a thin pale-wood shell painted a different colour, with a dark hollow gap between them, and
+    a smallest solid doll in the middle. Every cut shows the nested shells."""
+    r = _base("054_christmas_pudding_v6", 72, "1 Cut vs 10,000 Cuts: Matryoshka Doll",
+              "#072 matryoshka doll (10 Dec 2026, chat Claude: Tue 22 Dec main): a painted wooden doll; the halving "
+              "shows four smaller painted dolls nested inside, each in its own colour.")
+    X, W, H = 0.056, 0.056, 0.088
+    r["object"] = {"shape": "cake", "size": [X, W, H], "roundness": 1.0, "roundness_x": 1.0, "roundness_z": 1.0,
+                   "_about": "a doll 8.8 cm tall, 5.6 cm wide: round in plan, a dome top, a flat bottom"}
+    RED, GOLD, SKIN, BLACK, WOOD, GAP = ([0.7, 0.03, 0.03], [0.85, 0.55, 0.05], [0.95, 0.72, 0.55],
+                                         [0.02, 0.02, 0.02], [0.85, 0.62, 0.35], [0.05, 0.03, 0.02])
+    BLUE, GREEN, YEL, PINK = [0.03, 0.18, 0.7], [0.03, 0.45, 0.12], [0.95, 0.7, 0.03], [0.85, 0.15, 0.4]
+    front = -W / 2
+    face = [{"kind": "ellipsoid", "at": [0.0, front, 0.064], "half": [0.012, 0.006, 0.011], "color": SKIN,
+             "soft": 0.08, "roughness": 0.35, "_name": "face"},
+            {"kind": "ellipsoid", "at": [-0.0055, front, 0.061], "half": [0.003, 0.004, 0.0025], "color": [0.9, 0.3, 0.3],
+             "soft": 0.3, "roughness": 0.35, "_name": "left cheek"},
+            {"kind": "ellipsoid", "at": [0.0055, front, 0.061], "half": [0.003, 0.004, 0.0025], "color": [0.9, 0.3, 0.3],
+             "soft": 0.3, "roughness": 0.35, "_name": "right cheek"},
+            {"kind": "ellipsoid", "at": [-0.0045, front, 0.066], "half": [0.0012, 0.004, 0.0012], "color": BLACK,
+             "soft": 0.1, "roughness": 0.3, "_name": "left eye"},
+            {"kind": "ellipsoid", "at": [0.0045, front, 0.066], "half": [0.0012, 0.004, 0.0012], "color": BLACK,
+             "soft": 0.1, "roughness": 0.3, "_name": "right eye"},
+            {"kind": "ellipsoid", "at": [0.0, front, 0.028], "half": [0.017, 0.008, 0.02], "color": [0.95, 0.92, 0.8],
+             "soft": 0.06, "roughness": 0.35, "_name": "apron"},
+            {"kind": "ellipsoid", "at": [0.0, front, 0.03], "half": [0.008, 0.009, 0.008], "color": PINK,
+             "soft": 0.1, "roughness": 0.35, "palette": [PINK, YEL, PINK, [0.95, 0.4, 0.1]], "piece_mm": 3.0,
+             "gap": 0.15, "_name": "flower on the apron"}]
+    bands = zband_list([(0.05, RED, 0.25, "red dress"), (0.053, GOLD, 0.2, "gold band"),
+                        (None, RED, 0.25, "red headscarf")])
+    shells, u = [], 0.985
+    for col in (RED, BLUE, GREEN, YEL):
+        shells += [{"color": col, "until": round(u - 0.025, 3)}, {"color": WOOD, "until": round(u - 0.07, 3)},
+                   {"color": GAP, "until": round(u - 0.15, 3)}]
+        u -= 0.17
+    shells += [{"color": PINK, "until": round(u - 0.03, 3)}, {"color": WOOD}]
+    r["material"] = {
+        "_about": "matryoshka: glossy painted wood; inside four nested painted shells and a solid little doll",
+        "outer": {"color": RED, "roughness": 0.22, "coat": 0.8, "coat_roughness": 0.1, "specular": 0.5,
+                  "z_bands": bands, "spot": face,
+                  "grain": {"scale_mm": 0.5, "coarse_mm": 4.0, "color_var": 0.02, "coarse_var": 0.03, "bump": 0.02,
+                            "pits": 0.0, "pit_depth": 0.0, "sparkle": 0.0}},
+        "inside": {"layers": shells, "roughness": 0.5, "ring_power": 2,
+                   "grain": {"scale_mm": 0.3, "coarse_mm": 1.5, "color_var": 0.05, "coarse_var": 0.05, "bump": 0.1,
+                             "pits": 0.0, "pit_depth": 0.0}},
+        **_look([RED, BLUE, GREEN, YEL, WOOD], [0.24, 0.2, 0.2, 0.18, 0.18])}
+    r["particles"] = "crumbs"
+    r["flecks"] = {"colors": [RED, WOOD, BLUE], "juice": None, "_about": "painted wood chips"}
+    r["sound_profile"] = "hard"
+    r["camera"].update({"aim_z_cm": 4.2})
+    _tone(r, [0.02, 0.06, 0.1], "deep teal")
+    return r
+
+
+def cassette():
+    """Cassette tape (Tue 22 Dec 6pm): a black cassette lying flat, a cream label with an orange stripe
+    and a clear window over two reels. Inside: the black shell, two big reels of brown tape round white
+    hubs, and a thin metal shield strip at the front. A stylised 2 cm thick cassette, so the cubes have
+    room to show the reels."""
+    S = [0.1, 0.064, 0.02]
+    r = _box_dessert(81, "1 Cut vs 10,000 Cuts: Cassette Tape",
+                     "#081 cassette tape (10 Dec 2026, chat Claude: Tue 22 Dec 6pm): a black cassette with a label "
+                     "and window; the halving shows the reels of brown tape round their white hubs.", S)
+    r["object"].update({"roundness": 0.12, "_about": "a 10 x 6.4 cm cassette, 2 cm thick (stylised)"})
+    r["rounds"][0].update({"halves_flat": True})
+    r["rounds"][0].pop("halves_lean_deg", None)
+    SHELL, LABEL, STRIPE, TAPE, HUB, WIN = ([0.03, 0.03, 0.035], [0.9, 0.84, 0.68], [0.95, 0.35, 0.02],
+                                           [0.22, 0.1, 0.04], [0.92, 0.92, 0.9], [0.25, 0.28, 0.3])
+    top = S[2]
+    deco = [{"kind": "box", "at": [0.0, 0.006, top], "half": [0.044, 0.022, 0.002], "color": LABEL, "soft": 0.03,
+             "roughness": 0.6, "_name": "label"},
+            {"kind": "box", "at": [0.0, 0.019, top], "half": [0.044, 0.003, 0.002], "color": STRIPE, "soft": 0.05,
+             "roughness": 0.6, "_name": "orange stripe"},
+            {"kind": "box", "at": [0.0, 0.003, top], "half": [0.026, 0.008, 0.003], "color": WIN, "soft": 0.05,
+             "roughness": 0.05, "_name": "window"}]
+    reels = []
+    for sx in (-1, 1):
+        reels += [{"kind": "ellipsoid", "at": [sx * 0.021, 0.003, top / 2], "half": [0.016, 0.016, 0.0065],
+                   "color": TAPE, "soft": 0.05, "roughness": 0.15, "_name": "reel of tape"},
+                  {"kind": "ellipsoid", "at": [sx * 0.021, 0.003, top / 2], "half": [0.0055, 0.0055, 0.0075],
+                   "color": HUB, "soft": 0.08, "roughness": 0.4, "_name": "white hub"},
+                  {"kind": "ellipsoid", "at": [sx * 0.021, 0.003, top / 2], "half": [0.0022, 0.0022, 0.009],
+                   "color": SHELL, "soft": 0.1, "roughness": 0.4, "_name": "hub hole"},
+                  {"kind": "ellipsoid", "at": [sx * 0.021, 0.003, top], "half": [0.0055, 0.0055, 0.002],
+                   "color": HUB, "soft": 0.1, "roughness": 0.4, "_name": "hub seen through the top"}]
+    shield = [{"kind": "box", "at": [0.0, -0.026, top / 2], "half": [0.02, 0.0015, 0.006], "color": [0.7, 0.7, 0.72],
+               "soft": 0.05, "roughness": 0.2, "metallic": 1.0, "_name": "metal shield strip"}]
+    r["material"] = {
+        "_about": "cassette: black plastic shell, label, window; inside reels of brown tape on white hubs",
+        "outer": {"color": SHELL, "roughness": 0.3, "coat": 0.3, "specular": 0.5, "spot": deco + reels[3::4],
+                  "grain": {"scale_mm": 0.4, "coarse_mm": 2.0, "color_var": 0.01, "coarse_var": 0.01, "bump": 0.05,
+                            "pits": 0.0, "pit_depth": 0.0, "sparkle": 0.0}},
+        "inside": {"layers": [{"color": SHELL, "until": 0.88}, {"color": [0.08, 0.08, 0.09]}], "roughness": 0.35,
+                   "ring_power": 6, "spot": reels + shield},
+        **_look([TAPE, SHELL, HUB, STRIPE], [0.5, 0.3, 0.12, 0.08])}
+    r["flecks"] = {"colors": [TAPE, SHELL], "juice": None, "_about": "plastic chips and tape bits"}
+    r["sound_profile"] = "hard"
+    _tone(r, [0.1, 0.05, 0.02], "warm orange (retro)")
+    return r
+
+
 BUILD = {"071": ("071_snow_globe", snow_globe), "074": ("074_watermelon", watermelon), "080": ("080_passion_fruit", passion_fruit),
+         "072": ("072_matryoshka", matryoshka), "081": ("081_cassette_tape", cassette),
          "075": ("075_kiwano", kiwano), "077": ("077_disco_ball", disco_ball), "079": ("079_baseball", baseball),
          "084": ("084_pinata", pinata), "085": ("085_bowling_ball", bowling_ball),
          "076": ("076_battenberg", battenberg), "086": ("086_fig", fig), "088": ("088_mooncake", mooncake),

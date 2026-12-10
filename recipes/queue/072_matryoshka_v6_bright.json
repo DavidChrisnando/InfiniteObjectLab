@@ -1,0 +1,548 @@
+{
+    "template": "v6",
+    "variant": "v6",
+    "tracker": [
+        "1",
+        "10",
+        "50",
+        "250",
+        "10K"
+    ],
+    "rounds": [
+        {
+            "cuts": 1,
+            "seconds": 1.5,
+            "split": [
+                0,
+                0,
+                1
+            ],
+            "cut_in_frame0": true,
+            "release": "halves",
+            "burst_delay": 0,
+            "burst_s": 0.1,
+            "collapse_s": 1.2,
+            "hold_s": 0.2,
+            "look": "cubes",
+            "friction": 4.0,
+            "angular_damping": 0.9,
+            "substeps": 20,
+            "sim_cube_m": 0.25
+        },
+        {
+            "cuts": 10,
+            "seconds": 6.5,
+            "collapse_s": 1.2,
+            "hold_s": 0.3,
+            "burst_s": 0.2,
+            "look": "cubes",
+            "friction": 4.0,
+            "sim_cube_m": 0.25,
+            "angular_damping": 0.95,
+            "substeps": 20
+        },
+        {
+            "cuts": 50,
+            "seconds": 8.5,
+            "collapse_s": 1.4,
+            "hold_s": 0.3,
+            "burst_s": 0.3,
+            "look": "small_cubes",
+            "friction": 3.0,
+            "sim_cube_m": 0.25,
+            "angular_damping": 0.95,
+            "substeps": 40
+        },
+        {
+            "cuts": 250,
+            "seconds": 11,
+            "collapse_s": 2.0,
+            "hold_s": 0.3,
+            "burst_s": 0.5,
+            "look": "small_cubes",
+            "visual_cuts": 80,
+            "restitution": 0.12,
+            "top_first": 10,
+            "burst_push": 0.2,
+            "friction": 5.0,
+            "sim_cube_m": 0.25,
+            "angular_damping": 0.96,
+            "substeps": 20,
+            "_about": "250 round: real cube physics on an 80-cut visual grid (cubes ~1.7 mm, readable on a phone); the knife and CUBES use the real 250-cut plan"
+        },
+        {
+            "cuts": 10000,
+            "seconds": 8.5,
+            "collapse_s": 0.8,
+            "hold_s": 0.7,
+            "burst_s": 0.5,
+            "burst_delay": 9,
+            "look": "powder",
+            "finale": "drop",
+            "loop_s": 0.9,
+            "_about": "10K finale (v6, corrected 1 Dec 2026): fast cuts with vertical marks only; the shape holds 0.3 s after the last cut (burst_delay 9 frames), then the whole object collapses at once, straight down, and settles into a heap in 0.5 s (grains keep their layer's colour, the heap in colour patches); 0.7 s hold with ≈X BILLION; the loop plays the drop backwards (~0.6 s), then the knife drops back in (0.33 s) into frame 0"
+        }
+    ],
+    "sound_profile": "hard",
+    "test_number": 72,
+    "title": "1 Cut vs 10,000 Cuts: Matryoshka Doll",
+    "object": {
+        "shape": "cake",
+        "size": [
+            0.056,
+            0.056,
+            0.088
+        ],
+        "roundness": 1.0,
+        "roundness_x": 1.0,
+        "roundness_z": 1.0,
+        "_about": "a doll 8.8 cm tall, 5.6 cm wide: round in plan, a dome top, a flat bottom"
+    },
+    "camera": {
+        "yaw_deg": 12,
+        "elevation_deg": 45,
+        "width_cm": 12.0,
+        "aim_z_cm": 4.2,
+        "aim_x_cm": 0.0,
+        "pull_back": {
+            "to_width_cm": 18.5,
+            "frames": [
+                28,
+                100
+            ],
+            "to_aim_x_cm": 0.3
+        },
+        "knife_start": {
+            "tilt_deg": -45,
+            "yaw_deg": 40,
+            "lift_cm": 0.8
+        }
+    },
+    "material": {
+        "_about": "matryoshka: glossy painted wood; inside four nested painted shells and a solid little doll",
+        "outer": {
+            "color": [
+                0.7,
+                0.03,
+                0.03
+            ],
+            "roughness": 0.22,
+            "coat": 0.8,
+            "coat_roughness": 0.1,
+            "specular": 0.5,
+            "z_bands": [
+                {
+                    "until_z": 0.05,
+                    "color": [
+                        0.7,
+                        0.03,
+                        0.03
+                    ],
+                    "roughness": 0.25,
+                    "_name": "red dress"
+                },
+                {
+                    "until_z": 0.053,
+                    "color": [
+                        0.85,
+                        0.55,
+                        0.05
+                    ],
+                    "roughness": 0.2,
+                    "_name": "gold band"
+                },
+                {
+                    "color": [
+                        0.7,
+                        0.03,
+                        0.03
+                    ],
+                    "roughness": 0.25,
+                    "_name": "red headscarf"
+                }
+            ],
+            "spot": [
+                {
+                    "kind": "ellipsoid",
+                    "at": [
+                        0.0,
+                        -0.028,
+                        0.064
+                    ],
+                    "half": [
+                        0.012,
+                        0.006,
+                        0.011
+                    ],
+                    "color": [
+                        0.95,
+                        0.72,
+                        0.55
+                    ],
+                    "soft": 0.08,
+                    "roughness": 0.35,
+                    "_name": "face"
+                },
+                {
+                    "kind": "ellipsoid",
+                    "at": [
+                        -0.0055,
+                        -0.028,
+                        0.061
+                    ],
+                    "half": [
+                        0.003,
+                        0.004,
+                        0.0025
+                    ],
+                    "color": [
+                        0.9,
+                        0.3,
+                        0.3
+                    ],
+                    "soft": 0.3,
+                    "roughness": 0.35,
+                    "_name": "left cheek"
+                },
+                {
+                    "kind": "ellipsoid",
+                    "at": [
+                        0.0055,
+                        -0.028,
+                        0.061
+                    ],
+                    "half": [
+                        0.003,
+                        0.004,
+                        0.0025
+                    ],
+                    "color": [
+                        0.9,
+                        0.3,
+                        0.3
+                    ],
+                    "soft": 0.3,
+                    "roughness": 0.35,
+                    "_name": "right cheek"
+                },
+                {
+                    "kind": "ellipsoid",
+                    "at": [
+                        -0.0045,
+                        -0.028,
+                        0.066
+                    ],
+                    "half": [
+                        0.0012,
+                        0.004,
+                        0.0012
+                    ],
+                    "color": [
+                        0.02,
+                        0.02,
+                        0.02
+                    ],
+                    "soft": 0.1,
+                    "roughness": 0.3,
+                    "_name": "left eye"
+                },
+                {
+                    "kind": "ellipsoid",
+                    "at": [
+                        0.0045,
+                        -0.028,
+                        0.066
+                    ],
+                    "half": [
+                        0.0012,
+                        0.004,
+                        0.0012
+                    ],
+                    "color": [
+                        0.02,
+                        0.02,
+                        0.02
+                    ],
+                    "soft": 0.1,
+                    "roughness": 0.3,
+                    "_name": "right eye"
+                },
+                {
+                    "kind": "ellipsoid",
+                    "at": [
+                        0.0,
+                        -0.028,
+                        0.028
+                    ],
+                    "half": [
+                        0.017,
+                        0.008,
+                        0.02
+                    ],
+                    "color": [
+                        0.95,
+                        0.92,
+                        0.8
+                    ],
+                    "soft": 0.06,
+                    "roughness": 0.35,
+                    "_name": "apron"
+                },
+                {
+                    "kind": "ellipsoid",
+                    "at": [
+                        0.0,
+                        -0.028,
+                        0.03
+                    ],
+                    "half": [
+                        0.008,
+                        0.009,
+                        0.008
+                    ],
+                    "color": [
+                        0.85,
+                        0.15,
+                        0.4
+                    ],
+                    "soft": 0.1,
+                    "roughness": 0.35,
+                    "palette": [
+                        [
+                            0.85,
+                            0.15,
+                            0.4
+                        ],
+                        [
+                            0.95,
+                            0.7,
+                            0.03
+                        ],
+                        [
+                            0.85,
+                            0.15,
+                            0.4
+                        ],
+                        [
+                            0.95,
+                            0.4,
+                            0.1
+                        ]
+                    ],
+                    "piece_mm": 3.0,
+                    "gap": 0.15,
+                    "_name": "flower on the apron"
+                }
+            ],
+            "grain": {
+                "scale_mm": 0.5,
+                "coarse_mm": 4.0,
+                "color_var": 0.02,
+                "coarse_var": 0.03,
+                "bump": 0.02,
+                "pits": 0.0,
+                "pit_depth": 0.0,
+                "sparkle": 0.0
+            }
+        },
+        "inside": {
+            "layers": [
+                {
+                    "color": [
+                        0.7,
+                        0.03,
+                        0.03
+                    ],
+                    "until": 0.96
+                },
+                {
+                    "color": [
+                        0.85,
+                        0.62,
+                        0.35
+                    ],
+                    "until": 0.915
+                },
+                {
+                    "color": [
+                        0.05,
+                        0.03,
+                        0.02
+                    ],
+                    "until": 0.835
+                },
+                {
+                    "color": [
+                        0.03,
+                        0.18,
+                        0.7
+                    ],
+                    "until": 0.79
+                },
+                {
+                    "color": [
+                        0.85,
+                        0.62,
+                        0.35
+                    ],
+                    "until": 0.745
+                },
+                {
+                    "color": [
+                        0.05,
+                        0.03,
+                        0.02
+                    ],
+                    "until": 0.665
+                },
+                {
+                    "color": [
+                        0.03,
+                        0.45,
+                        0.12
+                    ],
+                    "until": 0.62
+                },
+                {
+                    "color": [
+                        0.85,
+                        0.62,
+                        0.35
+                    ],
+                    "until": 0.575
+                },
+                {
+                    "color": [
+                        0.05,
+                        0.03,
+                        0.02
+                    ],
+                    "until": 0.495
+                },
+                {
+                    "color": [
+                        0.95,
+                        0.7,
+                        0.03
+                    ],
+                    "until": 0.45
+                },
+                {
+                    "color": [
+                        0.85,
+                        0.62,
+                        0.35
+                    ],
+                    "until": 0.405
+                },
+                {
+                    "color": [
+                        0.05,
+                        0.03,
+                        0.02
+                    ],
+                    "until": 0.325
+                },
+                {
+                    "color": [
+                        0.85,
+                        0.15,
+                        0.4
+                    ],
+                    "until": 0.275
+                },
+                {
+                    "color": [
+                        0.85,
+                        0.62,
+                        0.35
+                    ]
+                }
+            ],
+            "roughness": 0.5,
+            "ring_power": 2,
+            "grain": {
+                "scale_mm": 0.3,
+                "coarse_mm": 1.5,
+                "color_var": 0.05,
+                "coarse_var": 0.05,
+                "bump": 0.1,
+                "pits": 0.0,
+                "pit_depth": 0.0
+            }
+        },
+        "powder_colors": [
+            [
+                0.7,
+                0.03,
+                0.03
+            ],
+            [
+                0.03,
+                0.18,
+                0.7
+            ],
+            [
+                0.03,
+                0.45,
+                0.12
+            ],
+            [
+                0.95,
+                0.7,
+                0.03
+            ],
+            [
+                0.85,
+                0.62,
+                0.35
+            ]
+        ],
+        "powder_look": {
+            "sheen": 0.0,
+            "shares": [
+                0.24,
+                0.2,
+                0.2,
+                0.18,
+                0.18
+            ],
+            "glint_rough": 0.5,
+            "patch_mix": 5.0,
+            "patch_scale": 60.0,
+            "grain_mix": 0.15,
+            "color_cell_mm": 1.0
+        }
+    },
+    "flecks": {
+        "colors": [
+            [
+                0.7,
+                0.03,
+                0.03
+            ],
+            [
+                0.85,
+                0.62,
+                0.35
+            ],
+            [
+                0.03,
+                0.18,
+                0.7
+            ]
+        ],
+        "juice": null,
+        "_about": "painted wood chips"
+    },
+    "frame0_rest": {
+        "z": 0.97
+    },
+    "particles": "crumbs",
+    "_about": "#072 matryoshka doll (10 Dec 2026, chat Claude: Tue 22 Dec main): a painted wooden doll; the halving shows four smaller painted dolls nested inside, each in its own colour.",
+    "_about_v6": "chat Claude 10 Dec 2026 (21:00 / 21:05 notes): built by scripts/new_batch4.py from 054_christmas_pudding_v6.json",
+    "end_card": true,
+    "_about_end_card": "5 Dec 2026 (chat Claude growth plan, point 4): 1.0 s 'Follow for tomorrow's object' card before the loop point (finish.END_CARD).",
+    "overlay_light_bg": true,
+    "_about_bright": "TikTok bright version: made from 072_matryoshka_v6.json by scripts/new_batch.py, removed: lighting, board. Same animation, timing and audio."
+}
