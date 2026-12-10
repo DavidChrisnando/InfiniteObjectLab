@@ -1436,7 +1436,12 @@ def knife_contacts(knife, rounds, size, roundness=0.3):
                 edge_out = -bar_half_width(zf, size, roundness)
                 y_was = (max(y.evaluate(f - d) for d in (0.1, 0.25, 0.4, 0.6, 0.75, 0.9, 1.0)) if sub
                          else y.evaluate(f - 1))
-                if y.evaluate(f) <= edge_out < y_was and abs(qx.evaluate(f - 1)) > 0.3:
+                # cone family (11 Dec 2026, Christmas tree try 1): near the board the rounded base edge
+                # narrows again, so the last strokes of a smear frame slide inward and end just past the
+                # edge without crossing it since the last frame (10 bottom planes missed). For the cone a
+                # blade standing past the edge at a new plane completes it (n counts only new planes).
+                crossed = edge_out < y_was or (SHAPE["taper"] and sub)
+                if y.evaluate(f) <= edge_out and crossed and abs(qx.evaluate(f - 1)) > 0.3:
                     # the plane the knife stands for (see flat_draw_z), counted from the top
                     kind, plane = "H", (H - flat_plane_z(zf, H)) / (H / (rd["h"] + 1))
             elif abs(qy.evaluate(f)) > 0.15:

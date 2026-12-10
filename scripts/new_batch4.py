@@ -781,14 +781,14 @@ def christmas_tree():
         rr = rad(z) - 0.0008
         lights.append({"kind": "ellipsoid", "at": [round(rr * math.cos(a), 5), round(rr * math.sin(a), 5), round(z, 5)],
                        "half": [0.0018] * 3, "color": LIGHT, "soft": 0.2, "roughness": 0.1, "_name": "string light"})
-    star = [{"kind": "ellipsoid", "at": [0.0, 0.0, H], "half": [0.012, 0.012, 0.016], "color": GOLD, "soft": 0.05,
+    star = [{"kind": "ellipsoid", "at": [0.0, 0.0, H], "half": [0.015, 0.015, 0.024], "color": GOLD, "soft": 0.05,
              "roughness": 0.1, "metallic": 1.0, "_name": "gold star (tip)"}]
     trunk = [{"color": RING if k % 2 else BARK, "until": round(0.3 - 0.05 * k, 3)} for k in range(5)]
     r["material"] = {
         "_about": "Christmas tree: green needles, red and gold baubles, lights, gold tip, red pot band; inside "
                   "needle layers, a ringed brown trunk, baubles cut open",
         "outer": {"color": GREEN, "roughness": 0.7, "specular": 0.3,
-                  "z_bands": zband_list([(0.011, POT, 0.4, "red pot"), (None, GREEN, 0.7, "needles")]),
+                  "z_bands": zband_list([(0.015, POT, 0.4, "red pot"), (None, GREEN, 0.7, "needles")]),
                   "spot": lights + baubles + star,
                   "mottle": {"scale_mm": 3.0, "amount": 0.35, "detail": 4.0},
                   "grain": {"scale_mm": 0.6, "coarse_mm": 2.5, "color_var": 0.12, "coarse_var": 0.12, "bump": 0.9,

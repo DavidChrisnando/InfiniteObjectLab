@@ -357,6 +357,14 @@ class PowderRound:
             if self.shape in silhouette.SHAPES:
                 silhouette.use(self.shape)
                 return (silhouette.sdf(GX / s, GY / s) < 0).astype(float)
+            if self.taper:
+                # cone family (11 Dec 2026): the footprint is the widest outline, near the base (at half
+                # height the tree is half as wide, which made the try-1 heap a tall drum)
+                out = np.zeros(GX.shape)
+                for z in np.linspace(0.04, 0.4, 10) * H:
+                    P = np.stack([GX.ravel() / s, GY.ravel() / s, np.full(GX.size, z)], 1)
+                    out = np.maximum(out, self._inside(P).reshape(GX.shape).astype(float))
+                return out
             P = np.stack([GX.ravel() / s, GY.ravel() / s, np.full(GX.size, H / 2)], 1)
             return self._inside(P).reshape(GX.shape).astype(float)
 
