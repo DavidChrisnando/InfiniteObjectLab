@@ -843,9 +843,62 @@ def christmas_tree():
     _tone(r, [0.12, 0.02, 0.03], "deep red")
     return r
 
+
+def party_popper():
+    """Party popper (Fri 1 Jan main, 11 Dec 2026: swapped in for the disco ball, which failed twice: its
+    mirror tiles never showed and its foam inside was a weak reveal). A big party popper standing on its
+    wide open end (the cone family, "taper_z"): shiny gold foil with a red and a silver stripe, a white
+    card cap at the base and a white pull string at the tip. Inside: a thin card shell packed with
+    confetti in every colour, so every cut and both heaps stay bright."""
+    r = _base("054_christmas_pudding_v6", 93, "1 Cut vs 10,000 Cuts: Party Popper",
+              "#093 party popper (11 Dec 2026, for Fri 1 Jan in place of the disco ball): a gold foil popper; the "
+              "halving shows it packed with confetti in every colour.")
+    X = W = 0.058
+    H = 0.095
+    T = 0.72
+    r["object"] = {"shape": "cake", "size": [X, W, H], "roundness": 1.0, "roundness_x": 1.0, "roundness_z": 0.15,
+                   "taper_z": T,
+                   "_about": "a popper 9.5 cm tall, 5.8 cm across its open end, narrowing to 1.6 cm at the tip"}
+    GOLD, RED, SILVER, CARD, STRING = ([0.85, 0.58, 0.08], [0.8, 0.03, 0.05], [0.75, 0.76, 0.8],
+                                       [0.92, 0.88, 0.8], [0.95, 0.95, 0.93])
+    CONF = [[0.9, 0.05, 0.35], [0.98, 0.75, 0.02], [0.05, 0.55, 0.95], [0.1, 0.75, 0.2], [0.98, 0.4, 0.0],
+            [0.55, 0.12, 0.85], [0.0, 0.75, 0.75], [0.95, 0.1, 0.05]]
+    bands = zband_list([(0.008, CARD, 0.6, "white card cap (the open end)"), (0.036, GOLD, 0.2, "gold foil"),
+                        (0.044, RED, 0.3, "red stripe"), (0.07, GOLD, 0.2, "gold foil"),
+                        (0.076, SILVER, 0.2, "silver stripe"), (None, GOLD, 0.2, "gold foil")])
+    for b in bands:
+        if b["color"] in (GOLD, SILVER):
+            b["metallic"] = 0.85
+    string = [{"kind": "ellipsoid", "at": [0.0, 0.0, H], "half": [0.003, 0.003, 0.012], "color": STRING,
+               "soft": 0.1, "roughness": 0.6, "_name": "pull string at the tip"}]
+    confetti = [{"kind": "ellipsoid", "at": [0.0, 0.0, H / 2], "half": [1.0, 1.0, 1.0], "color": CONF[0],
+                 "soft": 0.0, "palette": CONF, "piece_mm": 2.6, "gap": 0.12, "roughness": 0.35,
+                 "_name": "confetti packed inside (gaps show the dark tube)"}]
+    r["material"] = {
+        "_about": "party popper: gold foil with red and silver stripes, white card cap, pull string; inside a "
+                  "card shell packed with confetti in every colour",
+        "outer": {"color": GOLD, "roughness": 0.2, "metallic": 0.85, "coat": 0.5, "specular": 0.6,
+                  "z_bands": bands, "spot": string,
+                  "grain": {"scale_mm": 0.4, "coarse_mm": 3.0, "color_var": 0.04, "coarse_var": 0.06, "bump": 0.25,
+                            "pits": 0.0, "pit_depth": 0.0, "sparkle": 0.3}},
+        "inside": {"layers": [{"color": GOLD, "until": 0.96}, {"color": CARD, "until": 0.9},
+                              {"color": [0.08, 0.06, 0.05]}],
+                   "roughness": 0.4, "ring_power": 2, "along_x": 1.0, "taper_z": T, "spot": confetti,
+                   "grain": {"scale_mm": 0.3, "coarse_mm": 1.0, "color_var": 0.05, "coarse_var": 0.05, "bump": 0.2,
+                             "pits": 0.0, "pit_depth": 0.0}},
+        **_look(CONF, [0.125] * 8)}
+    r.pop("strands", None)
+    r["particles"] = "crumbs"
+    r["flecks"] = {"colors": CONF[:5], "juice": None, "_about": "confetti"}
+    r["sound_profile"] = "soft"
+    r["camera"].update({"aim_z_cm": 4.6})
+    _tone(r, [0.05, 0.02, 0.1], "deep purple (party)")
+    return r
+
 BUILD = {"071": ("071_snow_globe", snow_globe), "074": ("074_watermelon", watermelon), "080": ("080_passion_fruit", passion_fruit),
          "089": ("089_light_bulb", light_bulb),
          "092": ("092_flip_phone", flip_phone), "073": ("073_christmas_tree", christmas_tree),
+         "093": ("093_party_popper", party_popper),
          "072": ("072_matryoshka", matryoshka), "081": ("081_cassette_tape", cassette),
          "075": ("075_kiwano", kiwano), "077": ("077_disco_ball", disco_ball), "079": ("079_baseball", baseball),
          "084": ("084_pinata", pinata), "085": ("085_bowling_ball", bowling_ball),
