@@ -638,7 +638,58 @@ def cassette():
     return r
 
 
+def flip_phone():
+    """Retro flip phone (Sun 3 Jan 6pm): a closed flip phone standing upright like the TV, its front (the
+    small outer screen and camera) to the camera. Inside, front to back (axis_bands along Y): the front
+    shell, the main screen's glass and green-lit LCD, the keypad's rubber keys, the green circuit board
+    with gold contacts and chips, the blue battery, the back shell. Every cut shows the stack."""
+    S = [0.05, 0.024, 0.095]
+    r = _base("038_television_v6", 92, "1 Cut vs 10,000 Cuts: Retro Flip Phone",
+              "#092 retro flip phone (10 Dec 2026, chat Claude: Sun 3 Jan 6pm): a silver flip phone; every cut "
+              "shows the screen, keypad, circuit board and battery stacked inside.")
+    r["object"] = {"shape": "cake", "size": S, "roundness": 0.25, "roundness_x": 0.25, "roundness_z": 0.25,
+                   "_about": "a closed flip phone 9.5 cm tall, 5 cm wide, 2.4 cm thick, standing upright"}
+    r["rounds"][0].update({"halves_lean_deg": 22})
+    r["rounds"][0].pop("static_hiss", None)      # (the TV's static sound)
+    r.pop("frame0_rest", None)
+    SILVER, DARK, GLASS, LCD, KEYS, PCB, GOLDC, BATT = ([0.6, 0.62, 0.66], [0.06, 0.06, 0.08], [0.1, 0.12, 0.14],
+                                                       [0.3, 0.75, 0.25], [0.15, 0.15, 0.18], [0.03, 0.4, 0.12],
+                                                       [0.85, 0.6, 0.1], [0.02, 0.2, 0.7])
+    y0 = -S[1] / 2
+    bands = [(y0 + 0.002, SILVER, "front shell"), (y0 + 0.0035, GLASS, "screen glass"), (y0 + 0.006, LCD, "green LCD"),
+             (y0 + 0.008, DARK, "frame"), (y0 + 0.0105, KEYS, "rubber keys"), (y0 + 0.013, PCB, "circuit board"),
+             (y0 + 0.0195, BATT, "battery"), (None, SILVER, "back shell")]
+    ab = {"axis": "Y", "from": y0, "soft": 0.0005,
+          "bands": [({"until": round(u, 4)} if u is not None else {}) | {"color": c, "_name": n} for u, c, n in bands]}
+    chips = [{"kind": "box", "at": [0.0, y0 + 0.0118, z], "half": [0.012, 0.0014, 0.005], "color": DARK, "soft": 0.05,
+              "roughness": 0.3, "_name": "chip"} for z in (0.03, 0.06)]
+    contacts = [{"kind": "box", "at": [0.0, y0 + 0.0118, 0.045], "half": [0.02, 0.0012, 0.04], "color": PCB,
+                 "soft": 0.0, "palette": [PCB, PCB, GOLDC, PCB], "piece_mm": 2.0, "gap": 0.1, "roughness": 0.4,
+                 "_name": "gold contacts on the board"}]
+    front = [{"kind": "box", "at": [0.0, y0, 0.07], "half": [0.014, 0.003, 0.011], "color": [0.02, 0.06, 0.12],
+              "soft": 0.05, "roughness": 0.05, "_name": "outer screen"},
+             {"kind": "ellipsoid", "at": [0.0, y0, 0.087], "half": [0.0028, 0.003, 0.0028], "color": DARK, "soft": 0.1,
+              "roughness": 0.05, "_name": "camera lens"},
+             {"kind": "box", "at": [0.0, y0, 0.048], "half": [0.026, 0.002, 0.0012], "color": DARK, "soft": 0.2,
+              "roughness": 0.4, "_name": "hinge line"}]
+    r["material"] = {
+        "_about": "flip phone: brushed silver shell; inside screen, LCD, keys, circuit board, battery",
+        "outer": {"color": SILVER, "roughness": 0.25, "metallic": 0.85, "coat": 0.3, "specular": 0.6, "spot": front,
+                  "grain": {"scale_mm": 0.3, "coarse_mm": 3.0, "color_var": 0.02, "coarse_var": 0.02, "bump": 0.05,
+                            "pits": 0.0, "pit_depth": 0.0, "sparkle": 0.0}},
+        "inside": {"layers": [{"color": SILVER}], "roughness": 0.35, "axis_bands": ab, "spot": contacts + chips},
+        **_look([PCB, BATT, LCD, SILVER, KEYS], [0.3, 0.3, 0.15, 0.15, 0.1])}
+    r.pop("screen", None)
+    r["particles"] = "crumbs"
+    r["flecks"] = {"colors": [SILVER, PCB, BATT], "juice": None, "_about": "plastic and board chips"}
+    r["sound_profile"] = "hard"
+    r["camera"].update({"aim_z_cm": 4.6})
+    _tone(r, [0.02, 0.05, 0.1], "deep blue")
+    return r
+
+
 BUILD = {"071": ("071_snow_globe", snow_globe), "074": ("074_watermelon", watermelon), "080": ("080_passion_fruit", passion_fruit),
+         "092": ("092_flip_phone", flip_phone),
          "072": ("072_matryoshka", matryoshka), "081": ("081_cassette_tape", cassette),
          "075": ("075_kiwano", kiwano), "077": ("077_disco_ball", disco_ball), "079": ("079_baseball", baseball),
          "084": ("084_pinata", pinata), "085": ("085_bowling_ball", bowling_ball),

@@ -1,0 +1,469 @@
+{
+    "template": "v6",
+    "variant": "v6",
+    "tracker": [
+        "1",
+        "10",
+        "50",
+        "250",
+        "10K"
+    ],
+    "rounds": [
+        {
+            "cuts": 1,
+            "seconds": 1.5,
+            "split": [
+                0,
+                0,
+                1
+            ],
+            "cut_in_frame0": true,
+            "release": "halves",
+            "burst_delay": 0,
+            "burst_s": 0.1,
+            "collapse_s": 1.2,
+            "hold_s": 0.2,
+            "look": "cubes",
+            "friction": 4.0,
+            "angular_damping": 0.9,
+            "substeps": 20,
+            "sim_cube_m": 0.25,
+            "halves_lean_deg": 22,
+            "halves_push_mm": 11,
+            "crunch": true
+        },
+        {
+            "cuts": 10,
+            "seconds": 6.5,
+            "collapse_s": 1.2,
+            "hold_s": 0.3,
+            "burst_s": 0.2,
+            "look": "cubes",
+            "friction": 4.0,
+            "sim_cube_m": 0.25,
+            "angular_damping": 0.95,
+            "substeps": 20,
+            "crunch": true
+        },
+        {
+            "cuts": 50,
+            "seconds": 8.5,
+            "collapse_s": 1.4,
+            "hold_s": 0.3,
+            "burst_s": 0.3,
+            "look": "small_cubes",
+            "friction": 3.0,
+            "sim_cube_m": 0.25,
+            "angular_damping": 0.95,
+            "substeps": 40,
+            "crunch": true
+        },
+        {
+            "cuts": 250,
+            "seconds": 11,
+            "collapse_s": 2.0,
+            "hold_s": 0.3,
+            "burst_s": 0.5,
+            "look": "small_cubes",
+            "visual_cuts": 80,
+            "restitution": 0.12,
+            "top_first": 10,
+            "burst_push": 0.2,
+            "friction": 5.0,
+            "sim_cube_m": 0.25,
+            "angular_damping": 0.96,
+            "substeps": 20,
+            "_about": "250 round: real cube physics on an 80-cut visual grid (cubes ~1.7 mm, readable on a phone); the knife and CUBES use the real 250-cut plan",
+            "crunch": true
+        },
+        {
+            "cuts": 10000,
+            "seconds": 8.5,
+            "collapse_s": 0.8,
+            "hold_s": 0.7,
+            "burst_s": 0.5,
+            "burst_delay": 9,
+            "look": "powder",
+            "finale": "drop",
+            "loop_s": 0.9,
+            "_about": "10K finale (v6, corrected 1 Dec 2026): fast cuts with vertical marks only; the shape holds 0.3 s after the last cut (burst_delay 9 frames), then the whole object collapses at once, straight down, and settles into a heap in 0.5 s (grains keep their layer's colour, the heap in colour patches); 0.7 s hold with ≈X BILLION; the loop plays the drop backwards (~0.6 s), then the knife drops back in (0.33 s) into frame 0",
+            "static_hiss": {
+                "back_frames": 8
+            },
+            "crunch": true
+        }
+    ],
+    "sound_profile": "hard",
+    "test_number": 92,
+    "title": "1 Cut vs 10,000 Cuts: Retro Flip Phone",
+    "object": {
+        "shape": "cake",
+        "size": [
+            0.05,
+            0.024,
+            0.095
+        ],
+        "roundness": 0.25,
+        "roundness_x": 0.25,
+        "roundness_z": 0.25,
+        "_about": "a closed flip phone 9.5 cm tall, 5 cm wide, 2.4 cm thick, standing upright"
+    },
+    "camera": {
+        "yaw_deg": 12,
+        "elevation_deg": 40,
+        "width_cm": 13.5,
+        "aim_z_cm": 4.6,
+        "aim_x_cm": 0.0,
+        "pull_back": {
+            "to_width_cm": 20.5,
+            "frames": [
+                6,
+                80
+            ],
+            "to_aim_x_cm": 0.3
+        },
+        "knife_start": {
+            "tilt_deg": -45,
+            "yaw_deg": 40,
+            "lift_cm": 0.8
+        }
+    },
+    "material": {
+        "_about": "flip phone: brushed silver shell; inside screen, LCD, keys, circuit board, battery",
+        "outer": {
+            "color": [
+                0.6,
+                0.62,
+                0.66
+            ],
+            "roughness": 0.25,
+            "metallic": 0.85,
+            "coat": 0.3,
+            "specular": 0.6,
+            "spot": [
+                {
+                    "kind": "box",
+                    "at": [
+                        0.0,
+                        -0.012,
+                        0.07
+                    ],
+                    "half": [
+                        0.014,
+                        0.003,
+                        0.011
+                    ],
+                    "color": [
+                        0.02,
+                        0.06,
+                        0.12
+                    ],
+                    "soft": 0.05,
+                    "roughness": 0.05,
+                    "_name": "outer screen"
+                },
+                {
+                    "kind": "ellipsoid",
+                    "at": [
+                        0.0,
+                        -0.012,
+                        0.087
+                    ],
+                    "half": [
+                        0.0028,
+                        0.003,
+                        0.0028
+                    ],
+                    "color": [
+                        0.06,
+                        0.06,
+                        0.08
+                    ],
+                    "soft": 0.1,
+                    "roughness": 0.05,
+                    "_name": "camera lens"
+                },
+                {
+                    "kind": "box",
+                    "at": [
+                        0.0,
+                        -0.012,
+                        0.048
+                    ],
+                    "half": [
+                        0.026,
+                        0.002,
+                        0.0012
+                    ],
+                    "color": [
+                        0.06,
+                        0.06,
+                        0.08
+                    ],
+                    "soft": 0.2,
+                    "roughness": 0.4,
+                    "_name": "hinge line"
+                }
+            ],
+            "grain": {
+                "scale_mm": 0.3,
+                "coarse_mm": 3.0,
+                "color_var": 0.02,
+                "coarse_var": 0.02,
+                "bump": 0.05,
+                "pits": 0.0,
+                "pit_depth": 0.0,
+                "sparkle": 0.0
+            }
+        },
+        "inside": {
+            "layers": [
+                {
+                    "color": [
+                        0.6,
+                        0.62,
+                        0.66
+                    ]
+                }
+            ],
+            "roughness": 0.35,
+            "axis_bands": {
+                "axis": "Y",
+                "from": -0.012,
+                "soft": 0.0005,
+                "bands": [
+                    {
+                        "until": -0.01,
+                        "color": [
+                            0.6,
+                            0.62,
+                            0.66
+                        ],
+                        "_name": "front shell"
+                    },
+                    {
+                        "until": -0.0085,
+                        "color": [
+                            0.1,
+                            0.12,
+                            0.14
+                        ],
+                        "_name": "screen glass"
+                    },
+                    {
+                        "until": -0.006,
+                        "color": [
+                            0.3,
+                            0.75,
+                            0.25
+                        ],
+                        "_name": "green LCD"
+                    },
+                    {
+                        "until": -0.004,
+                        "color": [
+                            0.06,
+                            0.06,
+                            0.08
+                        ],
+                        "_name": "frame"
+                    },
+                    {
+                        "until": -0.0015,
+                        "color": [
+                            0.15,
+                            0.15,
+                            0.18
+                        ],
+                        "_name": "rubber keys"
+                    },
+                    {
+                        "until": 0.001,
+                        "color": [
+                            0.03,
+                            0.4,
+                            0.12
+                        ],
+                        "_name": "circuit board"
+                    },
+                    {
+                        "until": 0.0075,
+                        "color": [
+                            0.02,
+                            0.2,
+                            0.7
+                        ],
+                        "_name": "battery"
+                    },
+                    {
+                        "color": [
+                            0.6,
+                            0.62,
+                            0.66
+                        ],
+                        "_name": "back shell"
+                    }
+                ]
+            },
+            "spot": [
+                {
+                    "kind": "box",
+                    "at": [
+                        0.0,
+                        -0.00020000000000000052,
+                        0.045
+                    ],
+                    "half": [
+                        0.02,
+                        0.0012,
+                        0.04
+                    ],
+                    "color": [
+                        0.03,
+                        0.4,
+                        0.12
+                    ],
+                    "soft": 0.0,
+                    "palette": [
+                        [
+                            0.03,
+                            0.4,
+                            0.12
+                        ],
+                        [
+                            0.03,
+                            0.4,
+                            0.12
+                        ],
+                        [
+                            0.85,
+                            0.6,
+                            0.1
+                        ],
+                        [
+                            0.03,
+                            0.4,
+                            0.12
+                        ]
+                    ],
+                    "piece_mm": 2.0,
+                    "gap": 0.1,
+                    "roughness": 0.4,
+                    "_name": "gold contacts on the board"
+                },
+                {
+                    "kind": "box",
+                    "at": [
+                        0.0,
+                        -0.00020000000000000052,
+                        0.03
+                    ],
+                    "half": [
+                        0.012,
+                        0.0014,
+                        0.005
+                    ],
+                    "color": [
+                        0.06,
+                        0.06,
+                        0.08
+                    ],
+                    "soft": 0.05,
+                    "roughness": 0.3,
+                    "_name": "chip"
+                },
+                {
+                    "kind": "box",
+                    "at": [
+                        0.0,
+                        -0.00020000000000000052,
+                        0.06
+                    ],
+                    "half": [
+                        0.012,
+                        0.0014,
+                        0.005
+                    ],
+                    "color": [
+                        0.06,
+                        0.06,
+                        0.08
+                    ],
+                    "soft": 0.05,
+                    "roughness": 0.3,
+                    "_name": "chip"
+                }
+            ]
+        },
+        "powder_colors": [
+            [
+                0.03,
+                0.4,
+                0.12
+            ],
+            [
+                0.02,
+                0.2,
+                0.7
+            ],
+            [
+                0.3,
+                0.75,
+                0.25
+            ],
+            [
+                0.6,
+                0.62,
+                0.66
+            ],
+            [
+                0.15,
+                0.15,
+                0.18
+            ]
+        ],
+        "powder_look": {
+            "sheen": 0.0,
+            "shares": [
+                0.3,
+                0.3,
+                0.15,
+                0.15,
+                0.1
+            ],
+            "glint_rough": 0.5,
+            "patch_mix": 5.0,
+            "patch_scale": 60.0,
+            "grain_mix": 0.15,
+            "color_cell_mm": 1.0
+        }
+    },
+    "flecks": {
+        "colors": [
+            [
+                0.6,
+                0.62,
+                0.66
+            ],
+            [
+                0.03,
+                0.4,
+                0.12
+            ],
+            [
+                0.02,
+                0.2,
+                0.7
+            ]
+        ],
+        "juice": null,
+        "_about": "plastic and board chips"
+    },
+    "particles": "crumbs",
+    "_about": "#092 retro flip phone (10 Dec 2026, chat Claude: Sun 3 Jan 6pm): a silver flip phone; every cut shows the screen, keypad, circuit board and battery stacked inside.",
+    "_about_v6": "chat Claude 10 Dec 2026 (21:00 / 21:05 notes): built by scripts/new_batch4.py from 038_television_v6.json",
+    "end_card": true,
+    "_about_end_card": "5 Dec 2026 (chat Claude growth plan, point 4): 1.0 s 'Follow for tomorrow's object' card before the loop point (finish.END_CARD).",
+    "overlay_light_bg": true,
+    "_about_bright": "TikTok bright version: made from 092_flip_phone_v6.json by scripts/new_batch.py, removed: lighting, board. Same animation, timing and audio."
+}
