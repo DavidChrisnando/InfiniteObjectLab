@@ -688,7 +688,56 @@ def flip_phone():
     return r
 
 
+def light_bulb():
+    """Light bulb (Thu 31 Dec 6pm): an old-style bulb lying on its side (the egg shape with a strong
+    taper: the narrow +X end is the neck), a pale frosted glass globe, a silver screw base with a black
+    insulator ring and a brass tip. Inside: dark gas, a glowing orange coil filament running across
+    the middle (the halving cuts along it), two support wires and the glass stem."""
+    from new_batch import load
+    r = _base("035_pomegranate_v6", 89, "1 Cut vs 10,000 Cuts: Light Bulb",
+              "#089 light bulb (10 Dec 2026, chat Claude: Thu 31 Dec 6pm): a frosted bulb with a screw base; the "
+              "halving shows the glowing filament, the wires and the glass stem inside.")
+    r.pop("frame0_rest", None)
+    X, W, H = 0.1, 0.06, 0.06
+    r["object"] = {"shape": "egg", "size": [X, W, H], "roundness": 1.0, "egg": -0.42,
+                   "_about": "a 10 cm bulb lying on its side, the screw base at the narrow +X end"}
+    GLASS, GAS, FIL, FIL2, WIRE, STEM, SILV, INS, BRASS = ([0.78, 0.76, 0.7], [0.05, 0.07, 0.13], [1.0, 0.55, 0.05],
+                                                          [1.0, 0.82, 0.3], [0.45, 0.45, 0.48], [0.6, 0.66, 0.7],
+                                                          [0.72, 0.72, 0.75], [0.03, 0.03, 0.03], [0.8, 0.55, 0.15])
+    xb = 0.024                                         # where the screw base starts
+    ab = {"axis": "X", "from": -X / 2, "soft": 0.0006,
+          "bands": [{"until": xb, "color": GLASS, "_name": "glass"}, {"until": 0.042, "color": SILV, "_name": "screw base"},
+                    {"until": 0.047, "color": INS, "_name": "black insulator"}, {"color": BRASS, "_name": "brass tip"}]}
+    threads = [{"kind": "box", "at": [0.033, 0.0, 0.03], "half": [0.009, 1.0, 1.0], "color": SILV, "soft": 0.0,
+                "palette": [SILV, [0.5, 0.5, 0.53]], "piece_mm": 2.0, "gap": 0.0, "metallic": 1.0, "roughness": 0.25,
+                "_name": "screw threads"}]
+    inner = [{"kind": "ellipsoid", "at": [0.0, 0.0, 0.032], "half": [0.0032, 0.016, 0.0038], "color": FIL, "soft": 0.1,
+              "palette": [FIL, FIL2, FIL, [0.9, 0.3, 0.02]], "piece_mm": 0.9, "gap": 0.2, "roughness": 0.3,
+              "_name": "glowing coil filament across the middle"}] + \
+            [{"kind": "ellipsoid", "at": [0.012, s * 0.009, 0.031], "half": [0.016, 0.0007, 0.0007], "color": WIRE,
+              "soft": 0.1, "metallic": 1.0, "roughness": 0.3, "_name": "support wire"} for s in (-1, 1)] + \
+            [{"kind": "ellipsoid", "at": [0.026, 0.0, 0.03], "half": [0.014, 0.004, 0.004], "color": STEM, "soft": 0.08,
+              "roughness": 0.05, "_name": "glass stem"}]
+    r["material"] = {
+        "_about": "light bulb: frosted glass, silver screw base; inside dark gas, glowing filament, wires, stem",
+        "outer": {"color": GLASS, "roughness": 0.25, "coat": 0.8, "coat_roughness": 0.05, "specular": 0.6,
+                  "axis_bands": ab, "spot": threads,
+                  "grain": {"scale_mm": 0.3, "coarse_mm": 2.0, "color_var": 0.01, "coarse_var": 0.01, "bump": 0.0,
+                            "pits": 0.0, "pit_depth": 0.0, "sparkle": 0.0}},
+        "inside": {"layers": [{"color": GLASS, "until": 0.95}, {"color": GAS}], "roughness": 0.2, "along_x": 1.0,
+                   "ring_power": 2, "axis_bands": {**ab, "bands": [{"until": xb, "color": GAS, "_name": "inside the glass"}] + ab["bands"][1:]},
+                   "spot": inner},
+        **_look([GAS, [0.25, 0.3, 0.42], FIL, SILV], [0.45, 0.25, 0.15, 0.15])}
+    r["particles"] = "crumbs"
+    r["flecks"] = {"colors": [GLASS, FIL], "juice": None, "_about": "glass chips and filament sparks"}
+    r["sound_profile"] = "hard"
+    r["camera"].update({"aim_z_cm": 3.2})
+    _tone(r, [0.08, 0.05, 0.01], "warm amber")
+    return r
+
+
 BUILD = {"071": ("071_snow_globe", snow_globe), "074": ("074_watermelon", watermelon), "080": ("080_passion_fruit", passion_fruit),
+         "089": ("089_light_bulb", light_bulb),
          "092": ("092_flip_phone", flip_phone),
          "072": ("072_matryoshka", matryoshka), "081": ("081_cassette_tape", cassette),
          "075": ("075_kiwano", kiwano), "077": ("077_disco_ball", disco_ball), "079": ("079_baseball", baseball),
