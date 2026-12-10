@@ -186,7 +186,198 @@ def passion_fruit():
     return r
 
 
+def _rings(dark, light, n, core, outer_until=0.975):
+    """Onion-style rings, skin first: n pairs of a thick dark band and a thinner light band, then the core."""
+    L, step = [], (outer_until - 0.1) / n
+    u = outer_until
+    for _ in range(n):
+        L.append({"color": dark, "until": round(u - step * 0.55, 3)})
+        L.append({"color": light, "until": round(u - step, 3)})
+        u -= step
+    L.append({"color": core})
+    return L
+
+
+def red_cabbage():
+    """Red cabbage (Thu 24 Dec 6pm): the onion's round rings made into wavy purple and white leaf
+    swirls (the geode's ring_wobble), under a waxy purple outer leaf."""
+    r = _fruit(83, "1 Cut vs 10,000 Cuts: Red Cabbage",
+               "#083 red cabbage (10 Dec 2026, chat Claude: Thu 24 Dec 6pm): a waxy purple head; every cut shows "
+               "wavy purple and white leaf swirls.", "005_onion")
+    r["object"].update({"size": [0.074, 0.072, 0.068], "neck_mm": 0.0,
+                        "_about": "a round cabbage head, 7.4 cm across (no neck)"})
+    PURPLE, WHITE, LEAF, LILAC = [0.26, 0.015, 0.2], [0.86, 0.8, 0.9], [0.22, 0.06, 0.26], [0.55, 0.3, 0.62]
+    m = r["material"]
+    m["outer"].update({"color": LEAF, "roughness": 0.3, "coat": 0.4, "coat_roughness": 0.3})
+    m["outer"]["mottle"] = {"scale_mm": 12.0, "amount": 0.2, "detail": 3.0}
+    m["inside"]["layers"] = [{"color": LEAF, "until": 0.985}] + _rings(PURPLE, WHITE, 11, WHITE, 0.975)
+    m["inside"]["ring_wobble"] = [{"scale_mm": 16.0, "amount": 0.07}, {"scale_mm": 5.0, "amount": 0.025}]
+    m.update(_look([PURPLE, LILAC, LEAF], [0.6, 0.3, 0.1]))
+    r["particles"] = "crumbs"
+    r["flecks"] = {"colors": [PURPLE, WHITE], "juice": None, "_about": "purple and white leaf bits"}
+    _tone(r, [0.02, 0.07, 0.05], "deep green")
+    return r
+
+
+def candy_beetroot():
+    """Candy-stripe beetroot (Tue 29 Dec 6pm): the onion's rings as Chioggia beetroot: hot pink and
+    white target rings under an earthy red-purple skin, with a short root nub."""
+    r = _fruit(87, "1 Cut vs 10,000 Cuts: Candy Stripe Beetroot",
+               "#087 candy-stripe beetroot (10 Dec 2026, chat Claude: Tue 29 Dec 6pm): an earthy red skin; every "
+               "cut shows hot pink and white target rings.", "005_onion")
+    r["object"].update({"size": [0.066, 0.066, 0.062], "neck_mm": 4.0,
+                        "_about": "a round beetroot, 6.6 cm, a short neck"})
+    PINK, WHITE, SKIN, ROSE = [0.72, 0.03, 0.26], [0.9, 0.82, 0.84], [0.3, 0.03, 0.08], [0.85, 0.35, 0.5]
+    m = r["material"]
+    m["outer"].update({"color": SKIN, "roughness": 0.55, "coat": 0.1})
+    m["outer"]["mottle"] = {"scale_mm": 8.0, "amount": 0.18, "detail": 3.0}
+    m["inside"]["layers"] = [{"color": SKIN, "until": 0.985}] + _rings(PINK, WHITE, 7, PINK, 0.975)
+    m["inside"]["ring_wobble"] = [{"scale_mm": 20.0, "amount": 0.025}]
+    m.update(_look([PINK, ROSE, SKIN], [0.62, 0.28, 0.1]))
+    r["flecks"] = {"colors": [PINK, PINK], "juice": [0.6, 0.02, 0.2], "_about": "pink flecks and beet juice"}
+    _tone(r, [0.02, 0.07, 0.05], "deep green")
+    return r
+
+
+def fig():
+    """Fig (Mon 28 Dec 6pm): the orange's wedge segments made into a fig's starburst: a deep purple
+    skin, a thin cream rim, then fine pink-red strands radiating to the middle with tiny golden seeds."""
+    from new_batch3 import orange
+    r = orange()
+    r["test_number"] = 86
+    r["title"] = "1 Cut vs 10,000 Cuts: Fig"
+    r["_about"] = ("#086 fig (10 Dec 2026, chat Claude: Mon 28 Dec 6pm): a deep purple skin; every cut shows a pink "
+                   "starburst of fine strands with tiny golden seeds inside a cream rim.")
+    r["_about_v6"] = ABOUT.format("new_batch3.orange")
+    r["object"]["size"] = [0.062, 0.058, 0.058]
+    SKIN, RIM, FLESH, SEED = [0.17, 0.03, 0.12], [0.9, 0.78, 0.6], [0.7, 0.06, 0.12], [0.85, 0.6, 0.15]
+    m = r["material"]
+    m["outer"]["color"] = SKIN
+    m["outer"]["mottle"] = {"scale_mm": 7.0, "amount": 0.2, "detail": 3.0}
+    L = m["inside"]["layers"]
+    L[0]["color"], L[1]["color"], L[2]["color"] = SKIN, RIM, FLESH
+    L[1]["until"] = 0.8
+    seg = m["inside"]["segments"]
+    seg.update({"count": 28, "membrane": [0.88, 0.62, 0.6], "membrane_w": 0.012, "core": 0.14, "until": 0.8})
+    seg["seeds"] = {"mm": 1.4, "size": 0.22, "share": 0.35, "color": SEED, "from": 0.15, "to": 0.75}
+    seg.pop("sacs", None)
+    m.update(_look([FLESH, [0.85, 0.35, 0.4], SKIN], [0.66, 0.22, 0.12]))
+    r["flecks"] = {"colors": [FLESH, FLESH], "juice": [0.7, 0.1, 0.15], "_about": "pink flesh flecks"}
+    _tone(r, [0.02, 0.07, 0.05], "deep green")
+    return r
+
+
+def _box_dessert(num, title, about, size):
+    """A box-shaped dessert on the tiramisu's rounds (rounded box). Its halves lean back 25 degrees
+    (like the tiramisu, 10 Dec) so the cut face shows."""
+    r = _base("040_dubai_chocolate_v6", num, title, about)
+    r["object"] = {"shape": "rounded_box", "size": size, "roundness": 0.08}
+    r["rounds"][0].update({"halves_flat": False, "halves_lean_deg": 25})
+    r["particles"] = "crumbs"
+    r["sound_profile"] = "soft"
+    r["camera"].update({"aim_z_cm": round(size[2] * 100 * 0.5, 1)})
+    return r
+
+
+def battenberg():
+    """Battenberg cake (Thu 31 Dec main): four long sponge bars, pink and yellow in a checkerboard,
+    stuck with apricot jam and wrapped in yellow marzipan. The bars run along X (the knife's path), so
+    every cut shows the four squares."""
+    S = [0.085, 0.05, 0.05]
+    r = _box_dessert(76, "1 Cut vs 10,000 Cuts: Battenberg Cake",
+                     "#076 Battenberg cake (10 Dec 2026, chat Claude: Thu 31 Dec main): a marzipan-wrapped block; "
+                     "every cut shows the pink and yellow checkerboard.", S)
+    r["object"]["_about"] = "an 8.5 cm Battenberg, 5 x 5 cm across"
+    MARZ, JAM, PINK, YEL = [0.9, 0.74, 0.32], [0.62, 0.22, 0.02], [0.85, 0.22, 0.38], [0.95, 0.72, 0.1]
+    q, t = 0.0112, 0.0026          # half a square; marzipan thickness
+    bars = []
+    for iy, sy in enumerate((-1, 1)):
+        for iz, sz in enumerate((-1, 1)):
+            bars.append({"kind": "box", "at": [0.0, sy * (q + 0.0006), S[2] / 2 + sz * (q + 0.0006)],
+                         "half": [0.2, q, q], "color": PINK if (iy + iz) % 2 == 0 else YEL, "soft": 0.03,
+                         "roughness": 0.75, "_name": "sponge bar"})
+    r["material"] = {
+        "_about": "Battenberg: yellow marzipan outside, a thin apricot jam glue, four sponge bars in a checkerboard",
+        "outer": {"color": MARZ, "roughness": 0.55, "coat": 0.1, "specular": 0.3,
+                  "grain": {"scale_mm": 0.3, "coarse_mm": 1.2, "color_var": 0.03, "coarse_var": 0.03, "bump": 0.12,
+                            "pits": 0.05, "pit_depth": 0.2, "sparkle": 0.0}},
+        "inside": {"layers": [{"color": MARZ, "until": 0.9}, {"color": JAM}], "roughness": 0.6, "ring_power": 6,
+                   "spot": bars,
+                   "grain": {"scale_mm": 0.3, "coarse_mm": 1.0, "color_var": 0.04, "coarse_var": 0.04, "bump": 0.15,
+                             "pits": 0.06, "pit_depth": 0.2}},
+        **_look([PINK, YEL, MARZ], [0.4, 0.4, 0.2])}
+    r["flecks"] = {"colors": [PINK, YEL, MARZ], "juice": None, "_about": "pink and yellow sponge crumbs"}
+    _tone(r, [0.03, 0.06, 0.1], "deep blue")
+    return r
+
+
+def mooncake():
+    """Mooncake (Wed 30 Dec 6pm): a round golden-brown baked mooncake; inside smooth lotus seed paste
+    and a whole salted egg yolk, bright orange, in the middle (the cut goes through it)."""
+    r = _base("054_christmas_pudding_v6", 88, "1 Cut vs 10,000 Cuts: Mooncake",
+              "#088 mooncake (10 Dec 2026, chat Claude: Wed 30 Dec 6pm): a golden baked mooncake; the halving shows "
+              "the smooth lotus paste and the bright orange salted egg yolk.")
+    X, W, H = 0.07, 0.07, 0.04
+    r["object"] = {"shape": "cake", "size": [X, W, H], "roundness": 1.0, "roundness_x": 1.0, "roundness_z": 0.25,
+                   "_about": "a round mooncake 7 cm across, 4 cm tall, softly rounded edges"}
+    CRUST, PASTE, YOLK, TOP = [0.5, 0.22, 0.04], [0.42, 0.22, 0.07], [0.95, 0.42, 0.0], [0.4, 0.15, 0.02]
+    r["material"] = {
+        "_about": "mooncake: glossy golden-brown crust, lotus seed paste, a salted egg yolk",
+        "outer": {"color": CRUST, "roughness": 0.3, "coat": 0.4, "coat_roughness": 0.25, "specular": 0.45,
+                  "z_bands": zband_list([(0.034, CRUST, 0.35, "crust side"), (None, TOP, 0.3, "glazed top")]),
+                  "grain": {"scale_mm": 0.4, "coarse_mm": 3.0, "color_var": 0.05, "coarse_var": 0.08, "bump": 0.2,
+                            "pits": 0.1, "pit_depth": 0.2, "sparkle": 0.0}},
+        "inside": {"layers": [{"color": CRUST, "until": 0.94}, {"color": PASTE}], "roughness": 0.45,
+                   "spot": [{"kind": "ellipsoid", "at": [0.0, 0.0, 0.019], "half": [0.0125, 0.0125, 0.0105],
+                             "color": YOLK, "soft": 0.06, "roughness": 0.35, "_name": "salted egg yolk"}],
+                   "grain": {"scale_mm": 0.3, "coarse_mm": 1.0, "color_var": 0.03, "coarse_var": 0.03, "bump": 0.1,
+                             "pits": 0.03, "pit_depth": 0.2}},
+        **_look([PASTE, YOLK, CRUST], [0.6, 0.22, 0.18])}
+    r.pop("strands", None)
+    r["particles"] = "crumbs"
+    r["flecks"] = {"colors": [PASTE, CRUST, YOLK], "juice": None, "_about": "paste and crust crumbs"}
+    r["sound_profile"] = "soft"
+    r["camera"].update({"aim_z_cm": 2.0})
+    _tone(r, [0.1, 0.02, 0.03], "deep red (lantern)")
+    return r
+
+
+def crayon_bundle():
+    """Crayon bundle (Sat 2 Jan 6pm): twelve crayons in a 4 x 3 bundle, lying along X, each in its own
+    colour, wrapped in paper of the same colour. Every cut shows twelve coloured circles."""
+    S = [0.09, 0.044, 0.033]
+    r = _box_dessert(91, "1 Cut vs 10,000 Cuts: Crayon Bundle",
+                     "#091 crayon bundle (10 Dec 2026, chat Claude: Sat 2 Jan 6pm): twelve crayons in every colour; "
+                     "each cut shows twelve coloured circles.", S)
+    r["object"].update({"roundness": 0.3, "_about": "a 9 cm bundle of 12 crayons, 4 wide and 3 high"})
+    COLS = [[0.75, 0.02, 0.02], [0.95, 0.3, 0.0], [0.95, 0.75, 0.02], [0.2, 0.6, 0.05], [0.0, 0.35, 0.12],
+            [0.0, 0.5, 0.75], [0.02, 0.12, 0.65], [0.3, 0.05, 0.55], [0.85, 0.15, 0.45], [0.35, 0.15, 0.03],
+            [0.05, 0.05, 0.05], [0.6, 0.6, 0.6]]
+    rr = 0.0052
+    crayons = []
+    k = 0
+    for iz in range(3):
+        for iy in range(4):
+            crayons.append({"kind": "ellipsoid", "at": [0.0, (iy - 1.5) * 0.011, 0.0055 + iz * 0.011],
+                            "half": [1.0, rr, rr], "color": COLS[k], "soft": 0.05, "roughness": 0.5,
+                            "_name": "crayon"})
+            k += 1
+    r["material"] = {
+        "_about": "crayon bundle: twelve wax crayons in coloured paper; the gaps between them are dark",
+        "outer": {"color": [0.08, 0.08, 0.08], "roughness": 0.6, "specular": 0.3, "spot": crayons,
+                  "grain": {"scale_mm": 0.3, "coarse_mm": 1.0, "color_var": 0.02, "coarse_var": 0.02, "bump": 0.05,
+                            "pits": 0.0, "pit_depth": 0.0, "sparkle": 0.0}},
+        "inside": {"layers": [{"color": [0.06, 0.06, 0.06]}], "roughness": 0.55, "spot": crayons},
+        **_look(COLS[:6], [0.17] * 5 + [0.15])}
+    r["flecks"] = {"colors": COLS[:6], "juice": None, "_about": "wax crumbs"}
+    _tone(r, [0.06, 0.06, 0.08], "graphite")
+    return r
+
+
 BUILD = {"071": ("071_snow_globe", snow_globe), "074": ("074_watermelon", watermelon), "080": ("080_passion_fruit", passion_fruit),
+         "076": ("076_battenberg", battenberg), "086": ("086_fig", fig), "088": ("088_mooncake", mooncake),
+         "091": ("091_crayon_bundle", crayon_bundle),
+         "083": ("083_red_cabbage", red_cabbage), "087": ("087_candy_beetroot", candy_beetroot),
          "078": ("078_red_dragon_fruit", red_dragon_fruit), "082": ("082_blood_orange", blood_orange)}
 
 if __name__ == "__main__":

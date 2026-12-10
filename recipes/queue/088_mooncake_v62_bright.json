@@ -1,0 +1,292 @@
+{
+ "template": "v6",
+ "variant": "v6",
+ "tracker": [
+  "1",
+  "10",
+  "50",
+  "250",
+  "10K"
+ ],
+ "rounds": [
+  {
+   "cuts": 1,
+   "seconds": 1.5,
+   "split": [
+    0,
+    0,
+    1
+   ],
+   "cut_in_frame0": true,
+   "release": "halves",
+   "burst_delay": 0,
+   "burst_s": 0.1,
+   "collapse_s": 1.2,
+   "hold_s": 0.2,
+   "look": "cubes",
+   "friction": 4.0,
+   "angular_damping": 0.9,
+   "substeps": 20,
+   "sim_cube_m": 0.25
+  },
+  {
+   "cuts": 10,
+   "seconds": 5.5,
+   "collapse_s": 0.8,
+   "hold_s": 0.3,
+   "look": "cubes",
+   "friction": 4.0,
+   "sim_cube_m": 0.25,
+   "angular_damping": 0.95,
+   "substeps": 20,
+   "release": "rows",
+   "lengthwise_s": 1.0
+  },
+  {
+   "cuts": 50,
+   "seconds": 8.5,
+   "collapse_s": 0.8,
+   "hold_s": 0.3,
+   "look": "small_cubes",
+   "friction": 3.0,
+   "sim_cube_m": 0.25,
+   "angular_damping": 0.95,
+   "substeps": 40,
+   "release": "rows",
+   "lengthwise_s": 1.0
+  },
+  {
+   "cuts": 250,
+   "seconds": 11.0,
+   "collapse_s": 0.8,
+   "hold_s": 0.3,
+   "look": "small_cubes",
+   "visual_cuts": 80,
+   "restitution": 0.12,
+   "friction": 5.0,
+   "sim_cube_m": 0.25,
+   "angular_damping": 0.96,
+   "substeps": 20,
+   "_about": "250 round: real cube physics on an 80-cut visual grid (cubes ~1.7 mm, readable on a phone); the knife and CUBES use the real 250-cut plan",
+   "release": "rows",
+   "lengthwise_s": 1.0
+  },
+  {
+   "cuts": 10000,
+   "seconds": 6.0,
+   "collapse_s": 0.6,
+   "hold_s": 0.7,
+   "burst_s": 0.5,
+   "burst_delay": 9,
+   "look": "powder",
+   "finale": "drop",
+   "loop_s": 0.9,
+   "_about": "10K finale (v6.2): cross-led knife smear, dust falls behind the knife from the first stroke into a low, wide, grainy heap in the object's footprint; 0.7 s hold; the loop plays the drop backwards",
+   "follow": true,
+   "order": "cross_led",
+   "stroke_frames": 1,
+   "smear": 2,
+   "heap": "footprint"
+  }
+ ],
+ "sound_profile": "soft",
+ "test_number": 88,
+ "title": "1 Cut vs 10,000 Cuts: Mooncake",
+ "object": {
+  "shape": "cake",
+  "size": [
+   0.07,
+   0.07,
+   0.04
+  ],
+  "roundness": 1.0,
+  "roundness_x": 1.0,
+  "roundness_z": 0.25,
+  "_about": "a round mooncake 7 cm across, 4 cm tall, softly rounded edges"
+ },
+ "camera": {
+  "yaw_deg": 12,
+  "elevation_deg": 45,
+  "width_cm": 11.1,
+  "aim_z_cm": 2.0,
+  "aim_x_cm": 0.0,
+  "pull_back": {
+   "to_width_cm": 14.4,
+   "frames": [
+    28,
+    100
+   ],
+   "to_aim_x_cm": 0.3
+  },
+  "knife_start": {
+   "tilt_deg": -45,
+   "yaw_deg": 40,
+   "lift_cm": 0.8
+  }
+ },
+ "material": {
+  "_about": "mooncake: glossy golden-brown crust, lotus seed paste, a salted egg yolk",
+  "outer": {
+   "color": [
+    0.5,
+    0.22,
+    0.04
+   ],
+   "roughness": 0.3,
+   "coat": 0.4,
+   "coat_roughness": 0.25,
+   "specular": 0.45,
+   "z_bands": [
+    {
+     "until_z": 0.034,
+     "color": [
+      0.5,
+      0.22,
+      0.04
+     ],
+     "roughness": 0.35,
+     "_name": "crust side"
+    },
+    {
+     "color": [
+      0.4,
+      0.15,
+      0.02
+     ],
+     "roughness": 0.3,
+     "_name": "glazed top"
+    }
+   ],
+   "grain": {
+    "scale_mm": 0.4,
+    "coarse_mm": 3.0,
+    "color_var": 0.05,
+    "coarse_var": 0.08,
+    "bump": 0.2,
+    "pits": 0.1,
+    "pit_depth": 0.2,
+    "sparkle": 0.0
+   }
+  },
+  "inside": {
+   "layers": [
+    {
+     "color": [
+      0.5,
+      0.22,
+      0.04
+     ],
+     "until": 0.94
+    },
+    {
+     "color": [
+      0.42,
+      0.22,
+      0.07
+     ]
+    }
+   ],
+   "roughness": 0.45,
+   "spot": [
+    {
+     "kind": "ellipsoid",
+     "at": [
+      0.0,
+      0.0,
+      0.019
+     ],
+     "half": [
+      0.0125,
+      0.0125,
+      0.0105
+     ],
+     "color": [
+      0.95,
+      0.42,
+      0.0
+     ],
+     "soft": 0.06,
+     "roughness": 0.35,
+     "_name": "salted egg yolk"
+    }
+   ],
+   "grain": {
+    "scale_mm": 0.3,
+    "coarse_mm": 1.0,
+    "color_var": 0.03,
+    "coarse_var": 0.03,
+    "bump": 0.1,
+    "pits": 0.03,
+    "pit_depth": 0.2
+   }
+  },
+  "powder_colors": [
+   [
+    0.42,
+    0.22,
+    0.07
+   ],
+   [
+    0.95,
+    0.42,
+    0.0
+   ],
+   [
+    0.5,
+    0.22,
+    0.04
+   ]
+  ],
+  "powder_look": {
+   "sheen": 0.0,
+   "shares": [
+    0.6,
+    0.22,
+    0.18
+   ],
+   "glint_rough": 0.5,
+   "patch_mix": 5.0,
+   "patch_scale": 60.0,
+   "grain_mix": 0.15,
+   "color_cell_mm": 1.0
+  }
+ },
+ "flecks": {
+  "colors": [
+   [
+    0.42,
+    0.22,
+    0.07
+   ],
+   [
+    0.5,
+    0.22,
+    0.04
+   ],
+   [
+    0.95,
+    0.42,
+    0.0
+   ]
+  ],
+  "juice": null,
+  "_about": "paste and crust crumbs"
+ },
+ "frame0_rest": {
+  "z": 0.97
+ },
+ "particles": "crumbs",
+ "_about": "#088 mooncake (10 Dec 2026, chat Claude: Wed 30 Dec 6pm): a golden baked mooncake; the halving shows the smooth lotus paste and the bright orange salted egg yolk.",
+ "_about_v6": "chat Claude 10 Dec 2026 (21:00 / 21:05 notes): built by scripts/new_batch4.py from 054_christmas_pudding_v6.json",
+ "end_card": true,
+ "_about_end_card": "5 Dec 2026 (chat Claude growth plan, point 4): 1.0 s 'Follow for tomorrow's object' card before the loop point (finish.END_CARD).",
+ "overlay_light_bg": true,
+ "_about_bright": "TikTok bright version: made from 088_mooncake_v6.json by scripts/new_batch.py, removed: lighting, board. Same animation, timing and audio.",
+ "finale_camera": {
+  "width_cm": 17.4,
+  "in_s": 3.0,
+  "aim_z_cm": 0.8,
+  "_about": "v6.2: pull back gently during the 10K round so the heap clears the CUBES counter and the end-card line; the loop takes it back to frame 0's framing"
+ },
+ "_about_v62": "v6.2 (6 Dec 2026, chat Claude, CHAT_NOTES.md): made from 088_mooncake_v6 by scripts/make_v62.py. Camera 11.1 cm wide (object about 58% of the frame width at frame 0; about 8.3 cm across, 8.7 cm tall on screen)."
+}
