@@ -357,7 +357,11 @@ def crayon_bundle():
     COLS = [[0.75, 0.02, 0.02], [0.95, 0.3, 0.0], [0.95, 0.75, 0.02], [0.2, 0.6, 0.05], [0.0, 0.35, 0.12],
             [0.0, 0.5, 0.75], [0.02, 0.12, 0.65], [0.3, 0.05, 0.55], [0.85, 0.15, 0.45], [0.35, 0.15, 0.03],
             [0.05, 0.05, 0.05], [0.6, 0.6, 0.6]]
-    rr = 0.0052
+    # try 2 (11 Dec 05:40 review: the outside was mostly black, only the outer crayons' edges showed, and
+    # the 10K dust turned all green, the nearest powder colour to the black gaps): the outside is
+    # tiled with each crayon's colour cell, the crayons are fatter (less gap), all 12 colours are powder
+    rr = 0.0054
+    cells = []
     crayons = []
     k = 0
     for iz in range(3):
@@ -365,14 +369,17 @@ def crayon_bundle():
             crayons.append({"kind": "ellipsoid", "at": [0.0, (iy - 1.5) * 0.011, 0.0055 + iz * 0.011],
                             "half": [1.0, rr, rr], "color": COLS[k], "soft": 0.05, "roughness": 0.5,
                             "_name": "crayon"})
+            cells.append({"kind": "box", "at": [0.0, (iy - 1.5) * 0.011, 0.0055 + iz * 0.011],
+                           "half": [1.0, 0.0053, 0.0053], "color": COLS[k], "soft": 0.02, "roughness": 0.5,
+                           "_name": "crayon's paper seen from outside"})
             k += 1
     r["material"] = {
         "_about": "crayon bundle: twelve wax crayons in coloured paper; the gaps between them are dark",
-        "outer": {"color": [0.08, 0.08, 0.08], "roughness": 0.6, "specular": 0.3, "spot": crayons,
+        "outer": {"color": [0.08, 0.08, 0.08], "roughness": 0.6, "specular": 0.3, "spot": cells,
                   "grain": {"scale_mm": 0.3, "coarse_mm": 1.0, "color_var": 0.02, "coarse_var": 0.02, "bump": 0.05,
                             "pits": 0.0, "pit_depth": 0.0, "sparkle": 0.0}},
         "inside": {"layers": [{"color": [0.06, 0.06, 0.06]}], "roughness": 0.55, "spot": crayons},
-        **_look(COLS[:6], [0.17] * 5 + [0.15])}
+        **_look(COLS, [round(1 / 12, 4)] * 11 + [round(1 - 11 * round(1 / 12, 4), 4)])}
     r["flecks"] = {"colors": COLS[:6], "juice": None, "_about": "wax crumbs"}
     _tone(r, [0.06, 0.06, 0.08], "graphite")
     return r
@@ -426,21 +433,24 @@ def disco_ball():
     r = _ball(77, "1 Cut vs 10,000 Cuts: Disco Ball",
               "#077 disco ball (10 Dec 2026, chat Claude: Fri 1 Jan main, for New Year): mirror tiles all over; "
               "inside a grey glue layer and a pale blue foam core.", 0.066)
-    SILVER, SEAM, GLUE, FOAM = [0.85, 0.86, 0.9], [0.05, 0.05, 0.06], [0.3, 0.3, 0.33], [0.62, 0.7, 0.8]
+    # try 2 (11 Dec 05:40 review: the tiles never showed, the ball read as black chrome reflecting the dark
+    # room): rougher tiles (0.28) so each catches the spotlight, tinted, with wider dark seams; a
+    # polystyrene foam core with a bead texture
+    SILVER, SEAM, GLUE, FOAM = [0.85, 0.86, 0.9], [0.03, 0.03, 0.035], [0.3, 0.3, 0.33], [0.72, 0.78, 0.88]
     tiles = [{"kind": "ellipsoid", "at": [0.0, 0.0, 0.033], "half": [1.0, 1.0, 1.0], "color": SEAM, "soft": 0.0,
-              "metallic": 1.0, "roughness": 0.04, "palette": [SILVER, [0.7, 0.72, 0.78], [0.95, 0.95, 0.97],
-                                                              [0.8, 0.75, 0.88]],
-              "piece_mm": 3.2, "gap": 0.1, "_name": "mirror tiles with dark seams"}]
+              "metallic": 1.0, "roughness": 0.28, "palette": [SILVER, [0.6, 0.65, 0.8], [0.97, 0.97, 0.99],
+                                                              [0.85, 0.7, 0.9], [0.7, 0.85, 0.95]],
+              "piece_mm": 3.6, "gap": 0.16, "_name": "mirror tiles with dark seams"}]
     r["material"] = {
         "_about": "disco ball: mirror tiles (metallic) with dark seams; grey glue; pale blue foam core",
-        "outer": {"color": SILVER, "roughness": 0.04, "metallic": 1.0, "coat": 0.5, "specular": 0.8, "spot": tiles,
+        "outer": {"color": SILVER, "roughness": 0.28, "metallic": 1.0, "coat": 0.5, "specular": 0.8, "spot": tiles,
                   "grain": {"scale_mm": 0.5, "coarse_mm": 3.0, "color_var": 0.0, "coarse_var": 0.0, "bump": 0.0,
                             "pits": 0.0, "pit_depth": 0.0, "sparkle": 0.0}},
         "inside": {"layers": [{"color": SILVER, "until": 0.97}, {"color": GLUE, "until": 0.94}, {"color": FOAM}],
                    "roughness": 0.8, "ring_power": 2,
-                   "grain": {"scale_mm": 0.6, "coarse_mm": 2.0, "color_var": 0.05, "coarse_var": 0.05, "bump": 0.3,
-                             "pits": 0.3, "pit_depth": 0.3}},
-        **_look([FOAM, [0.4, 0.5, 0.68], SILVER], [0.6, 0.25, 0.15])}
+                   "grain": {"scale_mm": 1.2, "coarse_mm": 3.0, "color_var": 0.08, "coarse_var": 0.05, "bump": 0.6,
+                             "pits": 0.5, "pit_depth": 0.4}},
+        **_look([FOAM, [0.4, 0.5, 0.75], [0.7, 0.5, 0.85]], [0.6, 0.25, 0.15])}
     r["flecks"] = {"colors": [SILVER, FOAM], "juice": None, "_about": "tile glints and foam crumbs"}
     _tone(r, [0.06, 0.02, 0.1], "deep purple (party)")
     return r
@@ -702,23 +712,26 @@ def light_bulb():
               "#089 light bulb (10 Dec 2026, chat Claude: Thu 31 Dec 6pm): a frosted bulb with a screw base; the "
               "halving shows the glowing filament, the wires and the glass stem inside.")
     r.pop("frame0_rest", None)
+    # try 2 (11 Dec 05:40 review: the cut face read as a solid dark-blue disc with a tiny filament, and
+    # the screw base hardly showed): near-black gas, a thick white glass rim, a big filament with a soft
+    # orange glow round it, a gentler taper so the screw base is bigger
     X, W, H = 0.1, 0.06, 0.06
-    r["object"] = {"shape": "egg", "size": [X, W, H], "roundness": 1.0, "egg": -0.42,
+    r["object"] = {"shape": "egg", "size": [X, W, H], "roundness": 1.0, "egg": -0.3,
                    "_about": "a 10 cm bulb lying on its side, the screw base at the narrow +X end"}
-    GLASS, GAS, FIL, FIL2, WIRE, STEM, SILV, INS, BRASS = ([0.78, 0.76, 0.7], [0.05, 0.07, 0.13], [1.0, 0.55, 0.05],
+    GLASS, GAS, FIL, FIL2, WIRE, STEM, SILV, INS, BRASS = ([0.9, 0.88, 0.82], [0.015, 0.015, 0.02], [1.0, 0.55, 0.05],
                                                           [1.0, 0.82, 0.3], [0.45, 0.45, 0.48], [0.6, 0.66, 0.7],
                                                           [0.72, 0.72, 0.75], [0.03, 0.03, 0.03], [0.8, 0.55, 0.15])
-    xb = 0.024                                         # where the screw base starts
+    xb = 0.019                                         # where the screw base starts
     ab = {"axis": "X", "from": -X / 2, "soft": 0.0006,
           "bands": [{"until": xb, "color": GLASS, "_name": "glass"}, {"until": 0.042, "color": SILV, "_name": "screw base"},
                     {"until": 0.047, "color": INS, "_name": "black insulator"}, {"color": BRASS, "_name": "brass tip"}]}
     threads = [{"kind": "box", "at": [0.033, 0.0, 0.03], "half": [0.009, 1.0, 1.0], "color": SILV, "soft": 0.0,
                 "palette": [SILV, [0.5, 0.5, 0.53]], "piece_mm": 2.0, "gap": 0.0, "metallic": 1.0, "roughness": 0.25,
                 "_name": "screw threads"}]
-    inner = [{"kind": "ellipsoid", "at": [0.0, 0.0, 0.032], "half": [0.0032, 0.016, 0.0038], "color": FIL, "soft": 0.1,
+    inner = [{"kind": "ellipsoid", "at": [0.0, 0.0, 0.032], "half": [0.0045, 0.02, 0.0055], "color": FIL, "soft": 0.1,
               "palette": [FIL, FIL2, FIL, [0.9, 0.3, 0.02]], "piece_mm": 0.9, "gap": 0.2, "roughness": 0.3,
               "_name": "glowing coil filament across the middle"}] + \
-            [{"kind": "ellipsoid", "at": [0.012, s * 0.009, 0.031], "half": [0.016, 0.0007, 0.0007], "color": WIRE,
+            [{"kind": "ellipsoid", "at": [0.012, s * 0.009, 0.031], "half": [0.016, 0.0012, 0.0012], "color": WIRE,
               "soft": 0.1, "metallic": 1.0, "roughness": 0.3, "_name": "support wire"} for s in (-1, 1)] + \
             [{"kind": "ellipsoid", "at": [0.026, 0.0, 0.03], "half": [0.014, 0.004, 0.004], "color": STEM, "soft": 0.08,
               "roughness": 0.05, "_name": "glass stem"}]
@@ -728,10 +741,12 @@ def light_bulb():
                   "axis_bands": ab, "spot": threads,
                   "grain": {"scale_mm": 0.3, "coarse_mm": 2.0, "color_var": 0.01, "coarse_var": 0.01, "bump": 0.0,
                             "pits": 0.0, "pit_depth": 0.0, "sparkle": 0.0}},
-        "inside": {"layers": [{"color": GLASS, "until": 0.95}, {"color": GAS}], "roughness": 0.2, "along_x": 1.0,
+        "inside": {"layers": [{"color": GLASS, "until": 0.9}, {"color": GAS}], "roughness": 0.2, "along_x": 1.0,
                    "ring_power": 2, "axis_bands": {**ab, "bands": [{"until": xb, "color": GAS, "_name": "inside the glass"}] + ab["bands"][1:]},
-                   "spot": inner},
-        **_look([GAS, [0.25, 0.3, 0.42], FIL, SILV], [0.45, 0.25, 0.15, 0.15])}
+                   "spot": [{"kind": "ellipsoid", "at": [0.0, 0.0, 0.032], "half": [0.014, 0.027, 0.016],
+                             "color": [0.3, 0.12, 0.02], "soft": 0.7, "roughness": 0.4,
+                             "_name": "warm glow round the filament"}] + inner},
+        **_look([GAS, GLASS, FIL, SILV], [0.35, 0.3, 0.2, 0.15])}
     r["particles"] = "crumbs"
     r["flecks"] = {"colors": [GLASS, FIL], "juice": None, "_about": "glass chips and filament sparks"}
     r["sound_profile"] = "hard"
