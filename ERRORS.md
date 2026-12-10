@@ -222,3 +222,8 @@ Problems we hit and how we fixed them. Newest at the bottom.
 - **Cause:** the 1K round has 2-frame strokes with "smear": 1, so the extra in-between down stroke landed on a whole frame, with the knife on the board halfway between two planes. knife_contacts reads the plane from the knife's position and rounded it up to the next cut. (The 10K round's in-between strokes fall on half frames, so it never happened there.)
 - **Fix:** rounds.py knife_keys: an in-between down stroke that would land on a whole frame moves a quarter step later. Checked before rendering: caramel 1K round "knife and plan agree on all 1000 cuts"; caramel 10K and cheeseburger v6.2 10K rounds unchanged (all 10000 agree).
 - The three failed files stay in their _files folders and failed/; the 60 s tests re-render.
+
+## 11 Dec 2026: #077 disco ball failed two preview tries (swapped)
+- Try 1: the mirror tiles (metallic, roughness 0.04) reflected the dark room, so the ball read as black chrome with no tiles. The inside (foam) was a plain pale disc.
+- Try 2: rougher, tinted tiles with wider seams. It reads as a lit chrome ball, but the tile grid still doesn't show at this size, and the plain foam inside is a weak reveal even when right.
+- Action: swapped for #093 party popper (cone family, confetti inside) for Fri 1 Jan 12pm, as chat Claude's 21:00 note says. The disco ball recipes are kept, unrendered.
