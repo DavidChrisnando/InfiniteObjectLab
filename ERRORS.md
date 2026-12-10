@@ -215,3 +215,10 @@ Problems we hit and how we fixed them. Newest at the bottom.
 - **Cause found:** each grain takes the powder colour nearest to where it sat in the fruit, so the white pith became near-white grains, which mix with the coloured ones into tan at phone size.
 - **Try 2:** no near-white grain at all (the pith grain is a light orange / yellow), main grains deeper, lemon flesh deeper. Better: the 250 heaps and lemon halving read clearly orange and yellow. The 10K heaps are still a little muted (tan-orange; olive-yellow). Stills: output/previews/065_orange_v62/heap_try2/, output/previews/067_lemon_v62/heap_try2/.
 - **Shipped:** try 2 (two tries rule). Likely remaining cause: the matte grain shading under the spot light darkens the fine dust; a shader change (lower grain roughness or a touch of sheen on the 10K dust) would be the next thing to test, for every object, not just these two.
+
+## 10 Dec 2026: every 60 s test (v62_60s) failed qc "COUNTER every frame" (fixed)
+
+- **Problem:** croissant dark and bright and caramel dark all failed: "knife completes 11311 cuts, cut log has 11311" and "209 frames wrong, first: frame 1043". 507 cuts of the 1,000 round were counted a frame early.
+- **Cause:** the 1K round has 2-frame strokes with "smear": 1, so the extra in-between down stroke landed on a whole frame, with the knife on the board halfway between two planes. knife_contacts reads the plane from the knife's position and rounded it up to the next cut. (The 10K round's in-between strokes fall on half frames, so it never happened there.)
+- **Fix:** rounds.py knife_keys: an in-between down stroke that would land on a whole frame moves a quarter step later. Checked before rendering: caramel 1K round "knife and plan agree on all 1000 cuts"; caramel 10K and cheeseburger v6.2 10K rounds unchanged (all 10000 agree).
+- The three failed files stay in their _files folders and failed/; the 60 s tests re-render.

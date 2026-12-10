@@ -1193,6 +1193,13 @@ def knife_keys(knife, rounds, size, roundness=0.3):
                     t = c["frame"] + gap * j / (2 * m)
                     x = c["pos"] + (nxt["pos"] - c["pos"]) * j / (2 * m)
                     z = z_up if j % 2 else 0.0
+                    if not j % 2 and abs(t - round(t)) < 1e-6:
+                        # 10 Dec 2026 (60 s test, 1K round: 2-frame strokes, smear 1): an in-between
+                        # down stroke on a whole frame sat on the board halfway between two planes,
+                        # and knife_contacts counted the next cut a frame early (507 cuts, qc
+                        # COUNTER FAIL). Keep it a quarter step later, between frames
+                        t += gap / (4 * m)
+                        x = c["pos"] + (nxt["pos"] - c["pos"]) * (t - c["frame"]) / gap
                     add(t, (x, 0.0, z), Q_CROSS, "SINE", "EASE_IN_OUT")
                 continue
             elif gap >= 4:
