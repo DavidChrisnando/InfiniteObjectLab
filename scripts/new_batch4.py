@@ -250,18 +250,20 @@ def fig():
                    "starburst of fine strands with tiny golden seeds inside a cream rim.")
     r["_about_v6"] = ABOUT.format("new_batch3.orange")
     r["object"]["size"] = [0.062, 0.058, 0.058]
-    SKIN, RIM, FLESH, SEED = [0.17, 0.03, 0.12], [0.9, 0.78, 0.6], [0.7, 0.06, 0.12], [0.85, 0.6, 0.15]
+    # try 2 (11 Dec 01:00 review: try 1 read as a grapefruit: thick white rim, citrus segment lines): a thin
+    # pink-cream rim, deep crimson flesh, no pale membrane lines, many more golden seeds
+    SKIN, RIM, FLESH, SEED = [0.17, 0.03, 0.12], [0.88, 0.62, 0.5], [0.55, 0.02, 0.07], [0.8, 0.55, 0.1]
     m = r["material"]
     m["outer"]["color"] = SKIN
     m["outer"]["mottle"] = {"scale_mm": 7.0, "amount": 0.2, "detail": 3.0}
     L = m["inside"]["layers"]
     L[0]["color"], L[1]["color"], L[2]["color"] = SKIN, RIM, FLESH
-    L[1]["until"] = 0.8
+    L[1]["until"] = 0.89
     seg = m["inside"]["segments"]
-    seg.update({"count": 28, "membrane": [0.88, 0.62, 0.6], "membrane_w": 0.012, "core": 0.14, "until": 0.8})
-    seg["seeds"] = {"mm": 1.4, "size": 0.22, "share": 0.35, "color": SEED, "from": 0.15, "to": 0.75}
+    seg.update({"count": 28, "membrane": [0.7, 0.12, 0.16], "membrane_w": 0.006, "core": 0.1, "until": 0.89})
+    seg["seeds"] = {"mm": 1.1, "size": 0.3, "share": 0.7, "color": SEED, "from": 0.12, "to": 0.85}
     seg.pop("sacs", None)
-    m.update(_look([FLESH, [0.85, 0.35, 0.4], SKIN], [0.66, 0.22, 0.12]))
+    m.update(_look([FLESH, [0.8, 0.2, 0.3], SKIN], [0.62, 0.22, 0.16]))
     r["flecks"] = {"colors": [FLESH, FLESH], "juice": [0.7, 0.1, 0.15], "_about": "pink flesh flecks"}
     _tone(r, [0.02, 0.07, 0.05], "deep green")
     return r
@@ -320,7 +322,9 @@ def mooncake():
     X, W, H = 0.07, 0.07, 0.04
     r["object"] = {"shape": "cake", "size": [X, W, H], "roundness": 1.0, "roundness_x": 1.0, "roundness_z": 0.25,
                    "_about": "a round mooncake 7 cm across, 4 cm tall, softly rounded edges"}
-    CRUST, PASTE, YOLK, TOP = [0.5, 0.22, 0.04], [0.42, 0.22, 0.07], [0.95, 0.42, 0.0], [0.4, 0.15, 0.02]
+    # try 2 (11 Dec 01:00 review: the yolk hardly showed against a tan paste): a dark lotus paste, a deep
+    # orange-red yolk, a little bigger
+    CRUST, PASTE, YOLK, TOP = [0.55, 0.25, 0.04], [0.2, 0.08, 0.02], [0.92, 0.25, 0.0], [0.4, 0.15, 0.02]
     r["material"] = {
         "_about": "mooncake: glossy golden-brown crust, lotus seed paste, a salted egg yolk",
         "outer": {"color": CRUST, "roughness": 0.3, "coat": 0.4, "coat_roughness": 0.25, "specular": 0.45,
@@ -328,11 +332,11 @@ def mooncake():
                   "grain": {"scale_mm": 0.4, "coarse_mm": 3.0, "color_var": 0.05, "coarse_var": 0.08, "bump": 0.2,
                             "pits": 0.1, "pit_depth": 0.2, "sparkle": 0.0}},
         "inside": {"layers": [{"color": CRUST, "until": 0.94}, {"color": PASTE}], "roughness": 0.45,
-                   "spot": [{"kind": "ellipsoid", "at": [0.0, 0.0, 0.019], "half": [0.0125, 0.0125, 0.0105],
-                             "color": YOLK, "soft": 0.06, "roughness": 0.35, "_name": "salted egg yolk"}],
+                   "spot": [{"kind": "ellipsoid", "at": [0.0, 0.0, 0.019], "half": [0.0155, 0.0155, 0.012],
+                             "color": YOLK, "soft": 0.03, "roughness": 0.35, "_name": "salted egg yolk"}],
                    "grain": {"scale_mm": 0.3, "coarse_mm": 1.0, "color_var": 0.03, "coarse_var": 0.03, "bump": 0.1,
                              "pits": 0.03, "pit_depth": 0.2}},
-        **_look([PASTE, YOLK, CRUST], [0.6, 0.22, 0.18])}
+        **_look([PASTE, YOLK, CRUST], [0.55, 0.25, 0.2])}
     r.pop("strands", None)
     r["particles"] = "crumbs"
     r["flecks"] = {"colors": [PASTE, CRUST, YOLK], "juice": None, "_about": "paste and crust crumbs"}
