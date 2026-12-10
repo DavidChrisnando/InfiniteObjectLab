@@ -374,7 +374,170 @@ def crayon_bundle():
     return r
 
 
+def _ball(num, title, about, d):
+    """A ball (sphere) on the golf ball's v6 rounds, d metres across."""
+    r = _base("037_golf_ball_v6", num, title, about)
+    r["object"] = {"shape": "sphere", "size": [d, d, d], "roundness": 1.0}
+    r["camera"].update({"aim_z_cm": round(d * 100 * 0.5, 1)})
+    r["particles"] = "crumbs"
+    r["sound_profile"] = "hard"
+    return r
+
+
+def baseball():
+    """Baseball (Sun 3 Jan main): white leather with a red stitched seam; inside a thin leather shell,
+    thick wool windings (cream, grey and white yarn bands), a red rubber layer and a cork core."""
+    r = _ball(79, "1 Cut vs 10,000 Cuts: Baseball",
+              "#079 baseball (10 Dec 2026, chat Claude: Sun 3 Jan main): white leather and red stitches; the "
+              "halving shows the wool windings, the red rubber and the cork core.", 0.062)
+    LEATHER, RED, CREAM, GREY, RUBBER, CORK = ([0.86, 0.84, 0.78], [0.72, 0.03, 0.03], [0.78, 0.72, 0.58],
+                                               [0.42, 0.42, 0.45], [0.55, 0.04, 0.03], [0.5, 0.3, 0.12])
+    seam = [{"kind": "ring", "at": [0.0, s * 0.017, 0.031], "R": 0.026, "half": [0.0022, 0.0022, 0.0],
+             "color": RED, "soft": 0.1, "roughness": 0.5, "palette": [RED, RED, LEATHER], "piece_mm": 1.4,
+             "gap": 0.15, "_name": "red stitched seam"} for s in (-1, 1)]
+    wool = []
+    u = 0.955
+    for k in range(7):
+        wool.append({"color": [CREAM, GREY, [0.7, 0.7, 0.68]][k % 3], "until": round(u - 0.06, 3)})
+        u -= 0.06
+    r["material"] = {
+        "_about": "baseball: white leather, red stitches; leather shell, wool windings, red rubber, cork core",
+        "outer": {"color": LEATHER, "roughness": 0.45, "coat": 0.2, "specular": 0.35, "spot": seam,
+                  "grain": {"scale_mm": 0.5, "coarse_mm": 3.0, "color_var": 0.03, "coarse_var": 0.04, "bump": 0.2,
+                            "pits": 0.15, "pit_depth": 0.15, "sparkle": 0.0}},
+        "inside": {"layers": [{"color": LEATHER, "until": 0.955}] + wool +
+                             [{"color": RUBBER, "until": 0.36}, {"color": CORK}],
+                   "roughness": 0.7, "ring_power": 2, "ring_wobble": [{"scale_mm": 1.5, "amount": 0.012}],
+                   "grain": {"scale_mm": 0.3, "coarse_mm": 1.0, "color_var": 0.08, "coarse_var": 0.06, "bump": 0.3,
+                             "pits": 0.2, "pit_depth": 0.3}},
+        **_look([CREAM, GREY, RED, CORK], [0.45, 0.3, 0.12, 0.13])}
+    r["flecks"] = {"colors": [CREAM, GREY, CORK], "juice": None, "_about": "yarn fluff and cork crumbs"}
+    _tone(r, [0.02, 0.05, 0.12], "navy")
+    return r
+
+
+def disco_ball():
+    """Disco ball (Fri 1 Jan main): mirror tiles with dark seams all over; inside a thin glue layer and a
+    foam core. The tiles are metallic, so they flash in the light."""
+    r = _ball(77, "1 Cut vs 10,000 Cuts: Disco Ball",
+              "#077 disco ball (10 Dec 2026, chat Claude: Fri 1 Jan main, for New Year): mirror tiles all over; "
+              "inside a grey glue layer and a pale blue foam core.", 0.066)
+    SILVER, SEAM, GLUE, FOAM = [0.85, 0.86, 0.9], [0.05, 0.05, 0.06], [0.3, 0.3, 0.33], [0.62, 0.7, 0.8]
+    tiles = [{"kind": "ellipsoid", "at": [0.0, 0.0, 0.033], "half": [1.0, 1.0, 1.0], "color": SEAM, "soft": 0.0,
+              "metallic": 1.0, "roughness": 0.04, "palette": [SILVER, [0.7, 0.72, 0.78], [0.95, 0.95, 0.97],
+                                                              [0.8, 0.75, 0.88]],
+              "piece_mm": 3.2, "gap": 0.1, "_name": "mirror tiles with dark seams"}]
+    r["material"] = {
+        "_about": "disco ball: mirror tiles (metallic) with dark seams; grey glue; pale blue foam core",
+        "outer": {"color": SILVER, "roughness": 0.04, "metallic": 1.0, "coat": 0.5, "specular": 0.8, "spot": tiles,
+                  "grain": {"scale_mm": 0.5, "coarse_mm": 3.0, "color_var": 0.0, "coarse_var": 0.0, "bump": 0.0,
+                            "pits": 0.0, "pit_depth": 0.0, "sparkle": 0.0}},
+        "inside": {"layers": [{"color": SILVER, "until": 0.97}, {"color": GLUE, "until": 0.94}, {"color": FOAM}],
+                   "roughness": 0.8, "ring_power": 2,
+                   "grain": {"scale_mm": 0.6, "coarse_mm": 2.0, "color_var": 0.05, "coarse_var": 0.05, "bump": 0.3,
+                             "pits": 0.3, "pit_depth": 0.3}},
+        **_look([FOAM, [0.4, 0.5, 0.68], SILVER], [0.6, 0.25, 0.15])}
+    r["flecks"] = {"colors": [SILVER, FOAM], "juice": None, "_about": "tile glints and foam crumbs"}
+    _tone(r, [0.06, 0.02, 0.1], "deep purple (party)")
+    return r
+
+
+def kiwano():
+    """Horned melon / kiwano (Wed 30 Dec main): the passion fruit's seeded inside made into a kiwano: an
+    oval, spotted bright orange skin; inside bright green jelly packed with pale seeds. (The horns are
+    painted as pale spots for now: the pipeline has no spiky skin; chat Claude to judge on stills.)"""
+    r = passion_fruit()
+    r["test_number"] = 75
+    r["title"] = "1 Cut vs 10,000 Cuts: Horned Melon"
+    r["_about"] = ("#075 horned melon / kiwano (10 Dec 2026, chat Claude: Wed 30 Dec main): a spotted orange skin; "
+                   "every cut shows bright green jelly packed with pale seeds.")
+    r["object"].update({"size": [0.09, 0.062, 0.06], "_about": "an oval kiwano, 9 cm long"})
+    SKIN, RIND, JELLY, SEED = [0.95, 0.4, 0.0], [0.55, 0.65, 0.2], [0.18, 0.62, 0.04], [0.85, 0.85, 0.65]
+    m = r["material"]
+    m["outer"].update({"color": SKIN, "roughness": 0.3})
+    m["outer"]["spot"] = [{"kind": "ellipsoid", "at": [0.0, 0.0, 0.0], "half": [1.0, 1.0, 1.0], "color": SKIN,
+                           "soft": 0.0, "palette": [SKIN] * 5 + [[0.98, 0.85, 0.45], [0.75, 0.25, 0.0]],
+                           "piece_mm": 4.0, "gap": 0.0, "_name": "pale horn bases on the orange skin"}]
+    m["outer"]["mottle"] = {"scale_mm": 10.0, "amount": 0.15, "detail": 3.0}
+    i = m["inside"]
+    i["layers"] = [{"color": SKIN, "until": 0.975}, {"color": RIND, "until": 0.9}, {"color": JELLY}]
+    i["segments"].update({"membrane": JELLY, "until": 0.9})
+    i["segments"]["seeds"].update({"color": SEED, "mm": 2.8, "size": 0.36, "share": 0.6})
+    m.update(_look([JELLY, [0.1, 0.4, 0.02], SKIN], [0.7, 0.15, 0.15]))
+    r["flecks"] = {"colors": [JELLY, JELLY], "juice": [0.3, 0.7, 0.05], "_about": "green jelly flecks"}
+    _tone(r, [0.02, 0.04, 0.12], "deep blue")
+    return r
+
+
+def bowling_ball():
+    """Bowling ball (Sun 27 Dec 6pm): a glossy purple and blue marbled ball with three finger holes;
+    inside a coloured coverstock shell, grey filler and an odd-shaped bright yellow weight block (a
+    bulb with a flat cap) that the halving cuts through."""
+    r = _ball(85, "1 Cut vs 10,000 Cuts: Bowling Ball",
+              "#085 bowling ball (10 Dec 2026, chat Claude: Sun 27 Dec 6pm): a glossy marbled ball; the halving "
+              "shows the odd-shaped yellow weight block inside the grey filler.", 0.07)
+    PURPLE, BLUE, FILL, CORE, CAP = [0.22, 0.02, 0.45], [0.03, 0.1, 0.55], [0.4, 0.4, 0.44], [0.95, 0.7, 0.0], [0.85, 0.1, 0.05]
+    holes = [{"kind": "ellipsoid", "at": [x, -0.03, z], "half": [0.004, 0.012, 0.004], "color": [0.01, 0.01, 0.01],
+              "soft": 0.1, "roughness": 0.9, "_name": "finger hole"} for x, z in ((-0.006, 0.05), (0.006, 0.05), (0.0, 0.037))]
+    r["material"] = {
+        "_about": "bowling ball: glossy purple-blue marble; coverstock, grey filler, yellow weight block, red cap",
+        "outer": {"color": PURPLE, "roughness": 0.06, "coat": 1.0, "coat_roughness": 0.03, "specular": 0.6,
+                  "spot": [{"kind": "ellipsoid", "at": [0.0, 0.0, 0.035], "half": [1.0, 1.0, 1.0], "color": PURPLE,
+                            "soft": 0.0, "palette": [PURPLE, BLUE, [0.45, 0.08, 0.62], PURPLE, [0.08, 0.2, 0.7]],
+                            "piece_mm": 9.0, "gap": 0.0, "roughness": 0.06, "_name": "purple and blue marbling"}] + holes,
+                  "grain": {"scale_mm": 0.5, "coarse_mm": 3.0, "color_var": 0.0, "coarse_var": 0.0, "bump": 0.0,
+                            "pits": 0.0, "pit_depth": 0.0, "sparkle": 0.0}},
+        "inside": {"layers": [{"color": PURPLE, "until": 0.88}, {"color": FILL}], "roughness": 0.6, "ring_power": 2,
+                   "ring_wobble": [{"scale_mm": 12.0, "amount": 0.03}],
+                   "spot": [{"kind": "ellipsoid", "at": [0.0, 0.0, 0.031], "half": [0.012, 0.012, 0.017], "color": CORE,
+                             "soft": 0.04, "roughness": 0.4, "_name": "weight block bulb"},
+                            {"kind": "ellipsoid", "at": [0.0, 0.0, 0.045], "half": [0.016, 0.016, 0.006], "color": CORE,
+                             "soft": 0.04, "roughness": 0.4, "_name": "weight block cap"},
+                            {"kind": "box", "at": [0.0, 0.0, 0.051], "half": [0.008, 0.008, 0.003], "color": CAP,
+                             "soft": 0.05, "roughness": 0.4, "_name": "red top pin"}],
+                   "grain": {"scale_mm": 0.4, "coarse_mm": 1.5, "color_var": 0.04, "coarse_var": 0.04, "bump": 0.15,
+                             "pits": 0.05, "pit_depth": 0.2}},
+        **_look([FILL, PURPLE, CORE, BLUE], [0.4, 0.3, 0.18, 0.12])}
+    r["flecks"] = {"colors": [PURPLE, CORE], "juice": None, "_about": "resin chips"}
+    _tone(r, [0.08, 0.06, 0.02], "warm amber")
+    return r
+
+
+def pinata():
+    """Piñata (Fri 25 Dec 6pm): the star cookie's outline made thick (a 5 cm star), covered in rainbow
+    paper fringe bands; inside a thin cardboard shell packed with colourful wrapped sweets."""
+    r = _base("056_star_cookie_v6", 84, "1 Cut vs 10,000 Cuts: Piñata",
+              "#084 piñata (10 Dec 2026, chat Claude: Fri 25 Dec 6pm): a rainbow paper star; the halving shows it "
+              "packed with colourful sweets.")
+    r["object"].update({"size": [0.09, 0.086, 0.05], "_about": "a 9 cm star piñata, 5 cm thick"})
+    BANDS = [[0.85, 0.05, 0.3], [0.95, 0.4, 0.0], [0.95, 0.78, 0.02], [0.1, 0.65, 0.15], [0.02, 0.45, 0.85],
+             [0.45, 0.1, 0.7]]
+    CARD = [0.55, 0.38, 0.18]
+    fringe = zband_list([(round(0.05 * (k + 1) / 6, 4) if k < 5 else None, c, 0.7, "paper fringe")
+                         for k, c in enumerate(BANDS)])
+    sweets = [{"kind": "box", "at": [0.0, 0.0, 0.025], "half": [1.0, 1.0, 0.0215], "color": [0.1, 0.06, 0.03],
+               "soft": 0.0, "palette": BANDS + [[0.95, 0.95, 0.9], [0.85, 0.05, 0.3]], "piece_mm": 4.5,
+               "gap": 0.08, "roughness": 0.2, "_name": "wrapped sweets"}]
+    r["material"] = {
+        "_about": "piñata: rainbow crepe-paper fringe bands; cardboard shell; packed with sweets",
+        "outer": {"color": BANDS[0], "roughness": 0.75, "specular": 0.2, "z_bands": fringe,
+                  "grain": {"scale_mm": 0.4, "coarse_mm": 2.0, "color_var": 0.05, "coarse_var": 0.05, "bump": 0.6,
+                            "pits": 0.0, "pit_depth": 0.0, "sparkle": 0.0}},
+        "inside": {"layers": [{"color": CARD}], "roughness": 0.4, "spot": sweets,
+                   "grain": {"scale_mm": 0.3, "coarse_mm": 1.0, "color_var": 0.02, "coarse_var": 0.02, "bump": 0.1,
+                             "pits": 0.0, "pit_depth": 0.0}},
+        **_look(BANDS, [0.17] * 5 + [0.15])}
+    r["particles"] = "crumbs"
+    r["flecks"] = {"colors": BANDS[:4], "juice": None, "_about": "paper and sweet bits"}
+    r["sound_profile"] = "soft"
+    r["camera"].update({"aim_z_cm": 2.5})
+    _tone(r, [0.03, 0.05, 0.12], "deep blue")
+    return r
+
+
 BUILD = {"071": ("071_snow_globe", snow_globe), "074": ("074_watermelon", watermelon), "080": ("080_passion_fruit", passion_fruit),
+         "075": ("075_kiwano", kiwano), "077": ("077_disco_ball", disco_ball), "079": ("079_baseball", baseball),
+         "084": ("084_pinata", pinata), "085": ("085_bowling_ball", bowling_ball),
          "076": ("076_battenberg", battenberg), "086": ("086_fig", fig), "088": ("088_mooncake", mooncake),
          "091": ("091_crayon_bundle", crayon_bundle),
          "083": ("083_red_cabbage", red_cabbage), "087": ("087_candy_beetroot", candy_beetroot),
