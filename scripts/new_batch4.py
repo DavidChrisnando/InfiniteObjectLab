@@ -51,9 +51,15 @@ def snow_globe():
     WOOD, GOLD, SNOW = [0.16, 0.055, 0.018], [0.72, 0.46, 0.08], [0.86, 0.9, 0.95]
     GLASS, WATER = [0.42, 0.64, 0.86], [0.03, 0.2, 0.55]
     RED, ROOF, WINDOW, TREE = [0.6, 0.03, 0.02], [0.9, 0.93, 0.97], [1.0, 0.72, 0.08], [0.02, 0.26, 0.07]
+    # try 3 (11 Dec, chat Claude 09:45: "frame 0 reads as a white egg"): the dome is now dark, clear-looking
+    # glass (deep night blue with a glassy coat, so the spotlight makes sharp highlights on it) and the
+    # scene inside is painted "through" it at full strength: the snow floor, the red house with its snowy
+    # roof and lit window, two fir trees and glitter specks. Each is a slab running front to back
+    # through the dome, so it shows on the front glass from the camera's side
     base = [(0.018, WOOD, 0.35, "wooden base"), (0.021, GOLD, 0.25, "gold rim")]
-    outer_bands = zband_list(base + [(0.028, [0.78, 0.86, 0.95], 0.1, "snow seen through the glass"),
-                                     (None, GLASS, 0.03, "glass dome")])
+    CLEAR = [0.025, 0.07, 0.17]
+    outer_bands = zband_list(base + [(0.027, [0.9, 0.93, 0.97], 0.35, "snow floor seen through the glass"),
+                                     (None, CLEAR, 0.03, "clear glass dome (the dark water behind it)")])
     inner_bands = zband_list(base + [(0.026, SNOW, 0.6, "snow floor"), (None, WATER, 0.15, "water")])
     for b in outer_bands + inner_bands:
         if b.get("_name") == "gold rim":
@@ -74,17 +80,29 @@ def snow_globe():
          "soft": 0.06, "roughness": 0.6, "_name": "fir tree"},
         {"kind": "ellipsoid", "at": [0.0, -0.022, 0.034], "half": [0.005, 0.0055, 0.009], "color": TREE,
          "soft": 0.06, "roughness": 0.6, "_name": "small fir tree"}]
+    D = 0.05            # the painted slabs run right through the dome, front to back
+    seen = [
+        {"kind": "ellipsoid", "at": [0.0, 0.0, 0.052], "half": [0.033, D, 0.03], "color": CLEAR, "soft": 0.02,
+         "roughness": 0.03, "piece_mm": 0.9, "gap": 0.0,
+         "palette": [CLEAR] * 14 + [[0.95, 0.97, 1.0], [0.95, 0.97, 1.0], [0.7, 0.75, 0.82], GOLD],
+         "_name": "glitter specks seen through the glass"},
+        {"kind": "box", "at": [0.0, 0.0, 0.0345], "half": [0.012, D, 0.0075], "color": [0.75, 0.05, 0.03],
+         "soft": 0.03, "roughness": 0.03, "_name": "the red house through the glass"},
+        {"kind": "ellipsoid", "at": [0.0, 0.0, 0.0445], "half": [0.0165, D, 0.0055], "color": [0.97, 0.98, 1.0],
+         "soft": 0.05, "roughness": 0.03, "_name": "its snowy roof"},
+        {"kind": "box", "at": [0.0, 0.0, 0.034], "half": [0.0035, D, 0.0035], "color": [1.0, 0.75, 0.1],
+         "soft": 0.08, "roughness": 0.03, "_name": "the lit window"},
+        {"kind": "ellipsoid", "at": [0.021, 0.0, 0.036], "half": [0.006, D, 0.011], "color": [0.03, 0.35, 0.1],
+         "soft": 0.05, "roughness": 0.03, "_name": "fir tree, right"},
+        {"kind": "ellipsoid", "at": [-0.02, 0.0, 0.0335], "half": [0.005, D, 0.0085], "color": [0.03, 0.35, 0.1],
+         "soft": 0.05, "roughness": 0.03, "_name": "small fir tree, left"}]
     r["material"] = {
-        "_about": "snow globe: icy blue glass dome, gold rim, dark wooden base; inside glittering deep blue "
-                  "water, a snow floor, a red house with a snowy roof and lit window, fir trees",
-        "outer": {"color": GLASS, "roughness": 0.03, "coat": 1.0, "coat_roughness": 0.02, "specular": 0.7,
+        "_about": "snow globe: clear-looking dark glass dome with the scene inside showing through, gold rim, "
+                  "dark wooden base; inside glittering deep blue water, a snow floor, a red house with a snowy "
+                  "roof and lit window, fir trees",
+        "outer": {"color": CLEAR, "roughness": 0.02, "coat": 1.0, "coat_roughness": 0.01, "specular": 0.9,
                   "z_bands": outer_bands,
-                  "spot": [{"kind": "box", "at": [0.0, -W / 2, 0.034], "half": [0.011, 0.008, 0.008],
-                            "color": [0.62, 0.2, 0.22], "soft": 0.35, "roughness": 0.05,
-                            "_name": "the red house seen through the front glass"},
-                           {"kind": "ellipsoid", "at": [0.0, -W / 2, 0.0445], "half": [0.014, 0.008, 0.005],
-                            "color": [0.85, 0.9, 0.97], "soft": 0.4, "roughness": 0.05,
-                            "_name": "its snowy roof through the glass"}],
+                  "spot": seen,
                   "grain": {"scale_mm": 0.5, "coarse_mm": 4.0, "color_var": 0.02, "coarse_var": 0.03, "bump": 0.0,
                             "pits": 0.0, "pit_depth": 0.0, "sparkle": 0.15}},
         "inside": {"layers": [{"color": WATER}], "roughness": 0.15, "specular": 0.6, "z_bands": inner_bands,
@@ -785,51 +803,82 @@ def christmas_tree():
     r = _base("054_christmas_pudding_v6", 73, "1 Cut vs 10,000 Cuts: Christmas Tree",
               "#073 Christmas tree (10 Dec 2026, chat Claude 21:05: Fri 25 Dec main): a decorated tree; the halving "
               "shows the brown trunk rings, green needle layers and the baubles cut open.")
-    X = W = 0.076
+    # try 3 (11 Dec, chat Claude 09:45 + 09:50, David: "looks so bad"): it read as a green party hat. Now 4
+    # stacked tiers with jagged branch tips and dark shade under each tier (the cone family's tiered
+    # form, rounds_plan.taper_w), baubles that stand out of the needles (small domes on the mesh), warm
+    # lights, a gold star tip, a short brown trunk in a red pot, and a needle texture
+    X = W = 0.078
     H = 0.12
-    T = 0.9
+    POT_H, TRUNK_H, TIERS = 0.016, 0.024, 4
+    zn = lambda z: -1 + 2 * z / H
+    TAPER = {"t": 0.93, "tiers": TIERS, "depth": 0.42, "p": 0.78, "from": round(zn(TRUNK_H), 4),
+             "pot_top": round(zn(POT_H), 4), "pot_w": 0.44, "trunk_w": 0.14}
     r["object"] = {"shape": "cake", "size": [X, W, H], "roundness": 1.0, "roundness_x": 1.0, "roundness_z": 0.15,
-                   "taper_z": T,
-                   "_about": "a cone tree 12 cm tall, 7.6 cm across at the base, narrowing to a point (taper_z 0.9)"}
-    GREEN, DARK, MID, LIGHTG = [0.02, 0.22, 0.05], [0.01, 0.1, 0.03], [0.05, 0.32, 0.08], [0.12, 0.42, 0.1]
-    RED, GOLD, LIGHT, BARK, RING, POT = ([0.75, 0.02, 0.03], [0.9, 0.6, 0.05], [1.0, 0.85, 0.4],
-                                          [0.32, 0.16, 0.05], [0.18, 0.08, 0.02], [0.6, 0.05, 0.04])
-    rad = lambda z: W / 2 * max(0.02, 1 - T * (z / H))       # the cone's radius at height z (board = 0)
+                   "taper_z": TAPER, "jag": 0.16, "branches": 13, "bumps": [],
+                   "_about": "a tiered tree 12 cm tall in a red pot: pot 1.6 cm, trunk 0.8 cm, then 4 tiers of "
+                             "branches (each widest at its bottom), 7.8 cm across the lowest tier"}
+    GREEN, DARK, MID, LIGHTG = [0.02, 0.2, 0.05], [0.005, 0.06, 0.015], [0.05, 0.32, 0.08], [0.12, 0.42, 0.1]
+    RED, GOLD, LIGHT, BARK, RING, POT = ([0.78, 0.02, 0.03], [0.95, 0.62, 0.05], [1.0, 0.85, 0.4],
+                                          [0.3, 0.14, 0.04], [0.16, 0.07, 0.02], [0.65, 0.04, 0.03])
+    SILVER = [0.8, 0.82, 0.86]
+    import rounds_plan
+    rad = lambda z: W / 2 * rounds_plan.taper_w(zn(z), TAPER)
+    TH = (H - TRUNK_H) / TIERS
     baubles, cut_baubles, lights = [], [], []
-    for k in range(16):
-        z = 0.016 + 0.082 * (k / 15)
-        a = k * 2.4 + 0.3
-        rr = rad(z) - 0.002
-        col = (RED, GOLD)[k % 2]
-        at = [round(rr * math.cos(a), 5), round(rr * math.sin(a), 5), round(z, 5)]
-        size = round(0.0065 - 0.002 * (k / 15), 4)
-        baubles.append({"kind": "ellipsoid", "at": at, "half": [size] * 3, "color": col, "soft": 0.05,
-                        "roughness": 0.08, "metallic": 0.7, "_name": "bauble"})
-        cut_baubles += [baubles[-1], {"kind": "ellipsoid", "at": at, "half": [round(size * 0.78, 4)] * 3,
-                                      "color": [0.04, 0.02, 0.02], "soft": 0.05, "roughness": 0.3,
-                                      "_name": "bauble's hollow"}]
-    for k in range(40):
-        z = 0.012 + 0.09 * (k / 39)
-        a = k * 0.9
-        rr = rad(z) - 0.0008
+    k = 0
+    for j in range(TIERS):
+        per = (5, 4, 3, 2)[j]
+        for q in range(per):
+            z = TRUNK_H + TH * (j + 0.22 + 0.1 * (q % 2))
+            a = q * 2 * math.pi / per + 0.6 * j + 0.4
+            rr = rad(z)
+            size = round((0.0058, 0.0052, 0.0046, 0.004)[j], 4)
+            col = (RED, GOLD, SILVER)[k % 3]
+            k += 1
+            surf = [rr * math.cos(a), rr * math.sin(a), z]
+            r["object"]["bumps"].append({"at": [round(v, 5) for v in surf], "r": size, "out": round(size * 0.9, 5)})
+            at = [round((rr + size * 0.45) * math.cos(a), 5), round((rr + size * 0.45) * math.sin(a), 5), round(z, 5)]
+            baubles.append({"kind": "ellipsoid", "at": at, "half": [round(size * 1.25, 4)] * 3, "color": col,
+                            "soft": 0.04, "roughness": 0.06, "metallic": 0.75, "_name": "bauble"})
+            cut_baubles += [baubles[-1], {"kind": "ellipsoid", "at": at, "half": [round(size * 0.95, 4)] * 3,
+                                          "color": [0.04, 0.02, 0.02], "soft": 0.05, "roughness": 0.3,
+                                          "_name": "bauble's hollow"}]
+    for q in range(56):
+        j = q % TIERS
+        f = 0.12 + 0.6 * ((q * 0.618) % 1)
+        z = TRUNK_H + TH * (j + f)
+        a = q * 2.1
+        rr = rad(z) * (1 - 0.16 * 0.5)
         lights.append({"kind": "ellipsoid", "at": [round(rr * math.cos(a), 5), round(rr * math.sin(a), 5), round(z, 5)],
-                       "half": [0.0018] * 3, "color": LIGHT, "soft": 0.2, "roughness": 0.1, "_name": "string light"})
-    star = [{"kind": "ellipsoid", "at": [0.0, 0.0, H], "half": [0.015, 0.015, 0.024], "color": GOLD, "soft": 0.05,
-             "roughness": 0.1, "metallic": 1.0, "_name": "gold star (tip)"}]
-    trunk = [{"color": RING if k % 2 else BARK, "until": round(0.3 - 0.05 * k, 3)} for k in range(5)]
+                       "half": [0.0024] * 3, "color": LIGHT, "soft": 0.25, "roughness": 0.1, "_name": "string light"})
+    star = [{"kind": "ellipsoid", "at": [0.0, 0.0, H], "half": [0.013, 0.013, 0.016], "color": GOLD, "soft": 0.03,
+             "roughness": 0.08, "metallic": 1.0, "_name": "gold star (tip)"}]
+    bands = [(POT_H - 0.0015, POT, 0.35, "red pot"), (POT_H, [0.08, 0.04, 0.02], 0.9, "soil at the pot's rim"),
+             (TRUNK_H, BARK, 0.8, "trunk")]
+    for j in range(TIERS):
+        z_j = TRUNK_H + TH * j
+        bands += [(z_j + TH * 0.12, DARK, 0.8, "shade under the branches"),
+                  (z_j + TH * 0.55, GREEN, 0.7, "needles"),
+                  (z_j + TH * 0.78, MID, 0.7, "needles in the light")]
+        if j < TIERS - 1:
+            bands.append((z_j + TH, DARK, 0.8, "shade under the next tier"))
+    bands.append((None, MID, 0.7, "tip"))
+    trunk = [{"color": RING if q % 2 else BARK, "until": round(0.3 - 0.05 * q, 3)} for q in range(5)]
     r["material"] = {
-        "_about": "Christmas tree: green needles, red and gold baubles, lights, gold tip, red pot band; inside "
-                  "needle layers, a ringed brown trunk, baubles cut open",
+        "_about": "Christmas tree try 3: tiered needles with dark shade under each tier, red, gold and silver baubles, "
+                  "lights, gold star tip, brown trunk, red pot; inside needle layers, a ringed brown trunk, baubles cut open",
         "outer": {"color": GREEN, "roughness": 0.7, "specular": 0.3,
-                  "z_bands": zband_list([(0.015, POT, 0.4, "red pot"), (None, GREEN, 0.7, "needles")]),
+                  "z_bands": zband_list(bands),
                   "spot": lights + baubles + star,
-                  "mottle": {"scale_mm": 3.0, "amount": 0.35, "detail": 4.0},
-                  "grain": {"scale_mm": 0.6, "coarse_mm": 2.5, "color_var": 0.12, "coarse_var": 0.12, "bump": 0.9,
-                            "pits": 0.3, "pit_depth": 0.4, "sparkle": 0.0}},
+                  "mottle": {"scale_mm": 1.4, "amount": 0.55, "detail": 6.0},
+                  "grain": {"scale_mm": 0.35, "coarse_mm": 1.6, "color_var": 0.2, "coarse_var": 0.18, "bump": 1.0,
+                            "pits": 0.45, "pit_depth": 0.6, "sparkle": 0.0}},
         "inside": {"layers": [{"color": DARK, "until": 0.93}, {"color": MID, "until": 0.8},
                               {"color": GREEN, "until": 0.62}, {"color": LIGHTG, "until": 0.47},
                               {"color": DARK, "until": 0.35}] + trunk + [{"color": BARK}],
-                   "roughness": 0.6, "ring_power": 2, "along_x": 1.0, "taper_z": T,
+                   "roughness": 0.6, "ring_power": 2, "along_x": 1.0, "taper_z": TAPER,
+                   "z_bands": zband_list([(POT_H - 0.0015, POT, 0.4, "red pot wall"), (POT_H, [0.1, 0.05, 0.02], 0.9, "soil"),
+                                          (TRUNK_H, BARK, 0.8, "trunk")]),
                    "ring_wobble": [{"scale_mm": 1.2, "amount": 0.025}],
                    "spot": cut_baubles,
                    "grain": {"scale_mm": 0.4, "coarse_mm": 1.5, "color_var": 0.1, "coarse_var": 0.08, "bump": 0.4,

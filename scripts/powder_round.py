@@ -157,8 +157,14 @@ class PowderRound:
         # turns to powder and drops the moment the knife frees it, so the heap builds behind the knife
         # while the bar shrinks; the loop is the drop's usual loop
         self.follow = self.slump and bool(rd.get("follow"))
+        # "+hold" (11 Dec 2026): the slabs are cut but hold until the collapse, then let go in one wave
+        # from the knife's side (the first cross cut's end) across the object
+        self.slab_rel = list(self.cross)
+        if rd.get("wave"):
+            nw = rd.get("wave_frames", 36)
+            self.slab_rel = [rd["burst"] + round(nw * k / max(1, C - 1)) for k in range(C)]
         if self.follow:
-            self.rel = self.cross
+            self.rel = self.slab_rel
         # v6 (1 Dec 2026, short format test): "pour" replaces the explosion. The object turns to
         # powder from the top down and the powder falls straight down (real gravity, no slow motion)
         # into a heap where it stood, like poured sugar. It reuses the explosion's grains and heap.
@@ -399,7 +405,7 @@ class PowderRound:
         if self.follow and self.loop and f >= self.loop[0]:
             # the loop rewinds the cut: a slab is whole again once all its grains are back home
             tau = self._tau(f)
-            return sum(1 for c in self.cross if c - self.rd["burst"] < tau)
+            return sum(1 for c in self.slab_rel if c - self.rd["burst"] < tau)
         return sum(1 for c in self.rel if c <= f)
 
     def slump_share(self, f):
@@ -572,7 +578,7 @@ class PowderRound:
         if self.follow:
             # each grain lets go when the cross cut that frees its slab lands
             i = np.clip(np.ceil((X / 2 - P0[:, 0]) / (X / (self.C + 1))), 1, self.C).astype(int)
-            rel = rel + (np.array(self.cross, dtype=float)[i - 1] - self.rd["burst"])
+            rel = rel + (np.array(self.slab_rel, dtype=float)[i - 1] - self.rd["burst"])
         sa = min(1.0, 0.95 * self.a / (X / 2))
         sb = min(1.0, 0.95 * self.b / (W / 2))
         jit = 0.0012

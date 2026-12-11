@@ -325,18 +325,28 @@ def _end_card_alpha(i, n=None, fade=None):
 END_CARD_REQ = {"dy": 50, "size": 32, "alpha": 0.8}
 
 
-def _end_card(strips, length, k, light_bg=False, requested_by=None):
+# "+hold" freeze (11 Dec 2026, chat Claude 10:40, point 2): the video ends on a 3 s freeze with the final
+# CUTS and CUBES held still; the follow line (and "requested by @handle") sits small at the bottom, under
+# CUBES, for the whole freeze instead of a separate card at the top. Fades in over 8 frames, out over 4.
+FREEZE_CARD = {"y": 1690, "size": 36, "req_dy": 44, "req_size": 28, "fade_in": 8, "fade_out": 4}
+
+
+def _end_card(strips, length, k, light_bg=False, requested_by=None, freeze_frames=None):
     inter, _ = _fonts()
     n = min(END_CARD["frames"], length)
+    y0, size0, rdy, rsize = END_CARD["y"], END_CARD["size"], END_CARD_REQ["dy"], END_CARD_REQ["size"]
+    if freeze_frames:
+        n = min(freeze_frames, length)
+        y0, size0, rdy, rsize = FREEZE_CARD["y"], FREEZE_CARD["size"], FREEZE_CARD["req_dy"], FREEZE_CARD["req_size"]
     s0 = length - n + 1
     base = TEAL_ON_LIGHT if light_bg else WHITE
     who = (requested_by or "").strip().lstrip("@")
-    lines = [(END_CARD["text"], END_CARD["y"], END_CARD["size"], 1.0, 70)]
+    lines = [(END_CARD["text"], y0, size0, 1.0, 70)]
     if who:
-        lines.append((f"requested by @{who}", END_CARD["y"] + END_CARD_REQ["dy"], END_CARD_REQ["size"],
-                      END_CARD_REQ["alpha"], 72))
+        lines.append((f"requested by @{who}", y0 + rdy, rsize, END_CARD_REQ["alpha"], 72))
     for i in range(n):
-        a = _end_card_alpha(i, n)
+        a = (max(0.0, min(1.0, (i + 1) / FREEZE_CARD["fade_in"], (n - 1 - i) / FREEZE_CARD["fade_out"]))
+             if freeze_frames else _end_card_alpha(i, n))
         if a <= 0:
             continue
         for j, (txt, y, size, al, ch) in enumerate(lines):
@@ -401,7 +411,8 @@ def make_video_counter(frames_dir, first, last, fps, width, height, rows, mp4_pa
         TAG["top_px"] = TAG_TOP
         if overlay.get("end_card"):
             _end_card(strips, length, k, light_bg=bool(overlay.get("light_bg")),
-                      requested_by=overlay.get("end_card_requested_by"))
+                      requested_by=overlay.get("end_card_requested_by"),
+                      freeze_frames=overlay.get("freeze_card_frames"))
     else:
         _tag(strips, length, k)
     # sounds from the cut log (audio_mix.py); audio = (rounds, sound profile)

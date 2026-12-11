@@ -549,7 +549,9 @@ def add_spot(mat, g):
         noi.inputs["Detail"].default_value = 4
         nt.links.new(attr.outputs["Vector"], noi.inputs["Vector"])
         d = M("ADD", d, M("MULTIPLY", M("SUBTRACT", noi.outputs["Fac"], 0.5), 2 * g["wobble"]))
-    soft = g.get("soft", 0.08)
+    # (11 Dec 2026) "soft": 0 made From Min equal From Max, and Blender's map range then gives 0: the spot
+    # never showed (the disco ball's tiles, the piñata's sweets, the party popper's confetti). A crisp edge:
+    soft = max(g.get("soft", 0.08), 0.004)
     mr = nt.nodes.new("ShaderNodeMapRange")
     mr.interpolation_type = "SMOOTHSTEP"
     mr.inputs["From Min"].default_value = 1.0 + soft / 2
@@ -1641,7 +1643,24 @@ def inside_from_recipe(name, spec, half_size, centre):
         M = lambda *a: _M(nt, *a)
         sp = nt.nodes.new("ShaderNodeSeparateXYZ")
         nt.links.new(div.outputs[0], sp.inputs[0])
-        w = M("MAXIMUM", M("SUBTRACT", 1.0, M("MULTIPLY", M("ADD", sp.outputs["Z"], 1.0), t / 2)), 0.02)
+        if isinstance(t, dict):
+            # tiered tree (rounds_plan.taper_w, same formula): pot, trunk, then k tiers
+            z0 = t.get("from", -1.0)
+            u = M("MINIMUM", M("MAXIMUM", M("DIVIDE", M("SUBTRACT", sp.outputs["Z"], z0), 1 - z0), 0.0), 1.0)
+            w = M("MAXIMUM", M("SUBTRACT", 1.0, M("MULTIPLY", u, t["t"])), 0.02)
+            k, d, pp = t.get("tiers", 0), t.get("depth", 0.0), t.get("p", 0.8)
+            if k:
+                f = M("FRACT", M("MULTIPLY", u, k))
+                m = M("ADD", M("SUBTRACT", 1.0, M("MULTIPLY", M("MINIMUM", f, pp), d)),
+                      M("MULTIPLY", M("MAXIMUM", M("SUBTRACT", f, pp), 0.0), d * pp / (1 - pp)))
+                w = M("MULTIPLY", w, m)
+            if "pot_top" in t:
+                below0 = M("LESS_THAN", sp.outputs["Z"], z0)
+                w = M("ADD", M("MULTIPLY", w, M("SUBTRACT", 1.0, below0)), M("MULTIPLY", below0, t.get("trunk_w", 0.12)))
+                belowp = M("LESS_THAN", sp.outputs["Z"], t["pot_top"])
+                w = M("ADD", M("MULTIPLY", w, M("SUBTRACT", 1.0, belowp)), M("MULTIPLY", belowp, t.get("pot_w", 0.4)))
+        else:
+            w = M("MAXIMUM", M("SUBTRACT", 1.0, M("MULTIPLY", M("ADD", sp.outputs["Z"], 1.0), t / 2)), 0.02)
         cb = nt.nodes.new("ShaderNodeCombineXYZ")
         nt.links.new(M("DIVIDE", sp.outputs["X"], w), cb.inputs[0])
         nt.links.new(M("DIVIDE", sp.outputs["Y"], w), cb.inputs[1])

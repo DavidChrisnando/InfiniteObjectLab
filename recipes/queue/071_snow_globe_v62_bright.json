@@ -125,17 +125,17 @@
   }
  },
  "material": {
-  "_about": "snow globe: icy blue glass dome, gold rim, dark wooden base; inside glittering deep blue water, a snow floor, a red house with a snowy roof and lit window, fir trees",
+  "_about": "snow globe: clear-looking dark glass dome with the scene inside showing through, gold rim, dark wooden base; inside glittering deep blue water, a snow floor, a red house with a snowy roof and lit window, fir trees",
   "outer": {
    "color": [
-    0.42,
-    0.64,
-    0.86
+    0.025,
+    0.07,
+    0.17
    ],
-   "roughness": 0.03,
+   "roughness": 0.02,
    "coat": 1.0,
-   "coat_roughness": 0.02,
-   "specular": 0.7,
+   "coat_roughness": 0.01,
+   "specular": 0.9,
    "z_bands": [
     {
      "until_z": 0.018,
@@ -159,67 +159,245 @@
      "metallic": 0.8
     },
     {
-     "until_z": 0.028,
+     "until_z": 0.027,
      "color": [
-      0.78,
-      0.86,
-      0.95
+      0.9,
+      0.93,
+      0.97
      ],
-     "roughness": 0.1,
-     "_name": "snow seen through the glass"
+     "roughness": 0.35,
+     "_name": "snow floor seen through the glass"
     },
     {
      "color": [
-      0.42,
-      0.64,
-      0.86
+      0.025,
+      0.07,
+      0.17
      ],
      "roughness": 0.03,
-     "_name": "glass dome"
+     "_name": "clear glass dome (the dark water behind it)"
     }
    ],
    "spot": [
     {
+     "kind": "ellipsoid",
+     "at": [
+      0.0,
+      0.0,
+      0.052
+     ],
+     "half": [
+      0.033,
+      0.05,
+      0.03
+     ],
+     "color": [
+      0.025,
+      0.07,
+      0.17
+     ],
+     "soft": 0.02,
+     "roughness": 0.03,
+     "piece_mm": 0.9,
+     "gap": 0.0,
+     "palette": [
+      [
+       0.025,
+       0.07,
+       0.17
+      ],
+      [
+       0.025,
+       0.07,
+       0.17
+      ],
+      [
+       0.025,
+       0.07,
+       0.17
+      ],
+      [
+       0.025,
+       0.07,
+       0.17
+      ],
+      [
+       0.025,
+       0.07,
+       0.17
+      ],
+      [
+       0.025,
+       0.07,
+       0.17
+      ],
+      [
+       0.025,
+       0.07,
+       0.17
+      ],
+      [
+       0.025,
+       0.07,
+       0.17
+      ],
+      [
+       0.025,
+       0.07,
+       0.17
+      ],
+      [
+       0.025,
+       0.07,
+       0.17
+      ],
+      [
+       0.025,
+       0.07,
+       0.17
+      ],
+      [
+       0.025,
+       0.07,
+       0.17
+      ],
+      [
+       0.025,
+       0.07,
+       0.17
+      ],
+      [
+       0.025,
+       0.07,
+       0.17
+      ],
+      [
+       0.95,
+       0.97,
+       1.0
+      ],
+      [
+       0.95,
+       0.97,
+       1.0
+      ],
+      [
+       0.7,
+       0.75,
+       0.82
+      ],
+      [
+       0.72,
+       0.46,
+       0.08
+      ]
+     ],
+     "_name": "glitter specks seen through the glass"
+    },
+    {
      "kind": "box",
      "at": [
       0.0,
-      -0.035,
-      0.034
+      0.0,
+      0.0345
      ],
      "half": [
-      0.011,
-      0.008,
-      0.008
+      0.012,
+      0.05,
+      0.0075
      ],
      "color": [
-      0.62,
-      0.2,
-      0.22
+      0.75,
+      0.05,
+      0.03
      ],
-     "soft": 0.35,
-     "roughness": 0.05,
-     "_name": "the red house seen through the front glass"
+     "soft": 0.03,
+     "roughness": 0.03,
+     "_name": "the red house through the glass"
     },
     {
      "kind": "ellipsoid",
      "at": [
       0.0,
-      -0.035,
+      0.0,
       0.0445
      ],
      "half": [
-      0.014,
-      0.008,
-      0.005
+      0.0165,
+      0.05,
+      0.0055
      ],
      "color": [
-      0.85,
-      0.9,
-      0.97
+      0.97,
+      0.98,
+      1.0
      ],
-     "soft": 0.4,
-     "roughness": 0.05,
-     "_name": "its snowy roof through the glass"
+     "soft": 0.05,
+     "roughness": 0.03,
+     "_name": "its snowy roof"
+    },
+    {
+     "kind": "box",
+     "at": [
+      0.0,
+      0.0,
+      0.034
+     ],
+     "half": [
+      0.0035,
+      0.05,
+      0.0035
+     ],
+     "color": [
+      1.0,
+      0.75,
+      0.1
+     ],
+     "soft": 0.08,
+     "roughness": 0.03,
+     "_name": "the lit window"
+    },
+    {
+     "kind": "ellipsoid",
+     "at": [
+      0.021,
+      0.0,
+      0.036
+     ],
+     "half": [
+      0.006,
+      0.05,
+      0.011
+     ],
+     "color": [
+      0.03,
+      0.35,
+      0.1
+     ],
+     "soft": 0.05,
+     "roughness": 0.03,
+     "_name": "fir tree, right"
+    },
+    {
+     "kind": "ellipsoid",
+     "at": [
+      -0.02,
+      0.0,
+      0.0335
+     ],
+     "half": [
+      0.005,
+      0.05,
+      0.0085
+     ],
+     "color": [
+      0.03,
+      0.35,
+      0.1
+     ],
+     "soft": 0.05,
+     "roughness": 0.03,
+     "_name": "small fir tree, left"
     }
    ],
    "grain": {

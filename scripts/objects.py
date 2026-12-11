@@ -491,6 +491,8 @@ def _cake(bm, spec):
     nz = 2.0 / spec.get("roundness_z", 0.15)
     t = spec.get("taper_z")                       # cone family (11 Dec 2026): narrower toward the top
     import rounds_plan
+    if isinstance(t, dict):
+        return _tiered(bm, spec, X, W, H, n, nx, nz, t)
     bmesh.ops.create_uvsphere(bm, u_segments=128, v_segments=96 if not t else 160, radius=1.0)
     for v in bm.verts:
         dx, dy, dz = v.co
@@ -502,6 +504,66 @@ def _cake(bm, spec):
             lo, hi = (mid, hi) if val < 1 else (lo, mid)
         s = (lo + hi) / 2
         v.co = (dx * s * X / 2, dy * s * W / 2, dz * s * H / 2)
+
+
+def _tiered(bm, spec, X, W, H, n, nx, nz, t):
+    """Tiered tree (11 Dec 2026, try 3): built as a stack of rings from the board to the tip (a lathe),
+    so the tiers' overhangs come out right (rays from the middle cannot). Each ring is the model's
+    cross-section at that height: |x/(a w)|^nx + |y/(b w)|^n <= 1 - |z'|^nz. Visual only, never
+    outward: the branch tips are jagged (the outline pulled in a little between tips), and "bumps"
+    (the baubles) stand out of the needles as small round domes."""
+    import math
+    import numpy as np
+    import rounds_plan
+    jag = spec.get("jag", 0.0)
+    marks = [t.get("pot_top", -2), t.get("from", -2)]
+    s = np.linspace(0, 1, spec.get("rings", 360))
+    zs = list(-np.cos(math.pi * s))
+    for m in marks:
+        if -1 < m < 1:
+            zs += [m - 1e-4, m + 1e-4]
+    zs = sorted(set(round(z, 7) for z in zs))[1:-1]
+    N = spec.get("ring_verts", 160)
+    th = np.linspace(0, 2 * math.pi, N, endpoint=False)
+    c, si = np.cos(th), np.sin(th)
+    rings = []
+    z0 = t.get("from", -1.0)
+    for zn in zs:
+        w = rounds_plan.taper_w(zn, t)
+        rhs = max(1 - abs(zn) ** nz, 0.0)
+        lo, hi = np.zeros(N), np.full(N, 2.0)
+        for _ in range(30):
+            mid = (lo + hi) / 2
+            val = np.abs(c * mid / w) ** nx + np.abs(si * mid / w) ** n
+            inside = val < rhs
+            lo, hi = np.where(inside, mid, lo), np.where(inside, hi, mid)
+        r = (lo + hi) / 2
+        if jag and zn > z0:
+            u = (zn - z0) / (1 - z0)
+            tips = (0.5 + 0.5 * np.cos(spec.get("branches", 11) * th + 7.3 * u + 1.7 * np.sin(23 * u))) ** 0.6
+            r = r * (1 - jag * (1 - tips) * (0.6 + 0.4 * np.sin(41 * u + 3 * th) ** 2))
+        P = np.stack([c * r * X / 2, si * r * W / 2, np.full(N, zn * H / 2)], 1)
+        rings.append(P)
+    for b in spec.get("bumps", []):
+        at, rad, out = np.array(b["at"]) - np.array([0, 0, H / 2]), b["r"], b.get("out", b["r"] * 0.7)
+        for P in rings:
+            d = np.linalg.norm(P - at, axis=1)
+            k = np.clip(1 - (d / rad) ** 2, 0, None) ** 0.5
+            if k.any():
+                rad_dir = P[:, :2] / np.maximum(np.linalg.norm(P[:, :2], axis=1, keepdims=True), 1e-9)
+                P[:, :2] += rad_dir * (out * k)[:, None]
+    rv = [[bm.verts.new(tuple(p)) for p in P] for P in rings]
+    for a, b in zip(rv[:-1], rv[1:]):
+        for i in range(N):
+            j = (i + 1) % N
+            bm.faces.new((a[i], a[j], b[j], b[i]))
+    bot = bm.verts.new((0, 0, -H / 2))
+    top = bm.verts.new((0, 0, H / 2))
+    for i in range(N):
+        j = (i + 1) % N
+        bm.faces.new((bot, rv[0][j], rv[0][i]))
+        bm.faces.new((top, rv[-1][i], rv[-1][j]))
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:])
 
 
 def _gingerbread(bm, spec):

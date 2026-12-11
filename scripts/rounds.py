@@ -1482,7 +1482,9 @@ SIM_VERSION = 6        # bump when the simulation code changes, so old cached re
 # to stack instead of sliding apart.
 #   tip "slide"      flat pieces: the row slides "slide_cells" of a cell along the board and
 #                    stays upright (chocolate squares, 22 Nov 2026)
-SIM_KEYS = ("friction", "tip", "sim_cube_m", "substeps", "angular_damping", "slide_cells")
+SIM_KEYS = ("friction", "tip", "sim_cube_m", "substeps", "angular_damping", "slide_cells",
+            "halves_restitution", "halves_angular_damping", "halves_linear_damping",
+            "halves_friction", "halves_settle_frames")
 
 
 def _release_plan(rd, pieces):
@@ -1490,6 +1492,18 @@ def _release_plan(rd, pieces):
     cross = [c for c in rd["cut_list"] if c["kind"] == "X"]
     C = rd["cross"]
     out = []
+    if rd.get("wave"):
+        # "+hold" (11 Dec 2026): the collapse runs as one wave from the knife's side across the object
+        # (the nearest cubes go first), with a little stagger so it slumps rather than marches
+        rng = np.random.default_rng(13 + rd["round"])
+        xs = np.array([p["verts"][:, 0].mean() for p in pieces])
+        zs = np.array([p["verts"][:, 2].mean() for p in pieces])
+        d = np.abs(xs - rd.get("wave_x", xs.max()))
+        d = d / max(d.max(), 1e-9)
+        top = zs / max(zs.max(), 1e-9)
+        nw = rd.get("wave_frames", 36)
+        fr = rd["burst"] + np.round(0.8 * nw * d + 3 * (1 - top) + rng.uniform(0, 3, len(pieces))).astype(int)
+        return [(int(f), 1 if x >= 0 else -1) for f, x in zip(fr, xs)]
     if rd.get("release") in ("halves", "burst"):
         # v5 (28 Nov 2026): nothing falls during the cutting; everything goes at the burst,
         # each piece tipping away from the middle (the right half to the right, the left to the left)
@@ -1526,11 +1540,15 @@ def fall_cache_key(pieces, rd, size, seed=7, with_shape=True):
     extra = {k: rd[k] for k in SIM_KEYS if k in rd and k != "friction"}
     if extra:
         rel_plan["extra"] = extra
+    if rd.get("wave"):
+        rel_plan["wave"] = [rd.get("wave_frames"), round(rd.get("wave_x", 0), 6), "w1"]
     if rd.get("release") in ("halves", "burst"):
         rel_plan["release"] = [rd["release"], rd["burst"] - F0, V5_BURST_VERSION,
                                rd.get("restitution", 0.0), rd.get("top_first", 0), rd.get("burst_push", 1.0)]
         if rd.get("clear_core"):
             rel_plan["release"].append(rd["clear_core"])
+        if rd["release"] == "halves" and RB_HALVES:
+            rel_plan["release"].append("rb3")
         for k in ("halves_lean_deg", "halves_push_mm"):      # television, 30 Nov 2026
             if k in rd:
                 rel_plan["release"].append([k, rd[k]])
@@ -1546,6 +1564,7 @@ def fall_cache_key(pieces, rd, size, seed=7, with_shape=True):
 
 
 V5_BURST_VERSION = 3
+RB_HALVES = True      # 11 Dec 2026: round-1 halves fall under real rigid-body physics (see _v5_release_keys)
 
 
 def _v5_release_keys(o, p, c, rd, sf, side, rng, S, size):
@@ -1558,6 +1577,43 @@ def _v5_release_keys(o, p, c, rd, sf, side, rng, S, size):
                collapses under gravity. Never through the board: each pose is lifted just enough."""
     X, W, H = size
     V = p["verts"] - c
+    if rd["release"] == "halves" and RB_HALVES and not rd.get("halves_flat", H < 0.35 * min(X, W)):
+        # 11 Dec 2026 (chat Claude 09:50, David: "the fall physics is so AI"): a real rigid-body fall.
+        # The knife only nudges each half just past its balance point (a few frames), then lets go and
+        # gravity does the rest: it tips away from the knife, lands on its back, rocks and settles.
+        # The two halves differ a little (start frame, extra lean, a slight spin)
+        sf += int(rng.integers(0, 4))
+        low = V[:, 2] < V[:, 2].min() + 0.12 * H
+        px = (c[0] + (V[low, 0].max() if side > 0 else V[low, 0].min()))
+        bal = math.atan2(side * (px - c[0]), max(c[2], 1e-4))
+        lean = max(bal, 0.0) + math.radians(5 + 5 * rng.random())
+        yaw = math.radians(rng.normal(0, 5))
+        T = 6 + int(rng.integers(0, 3))
+        pivot = np.array([px, c[1], 0.0])
+        rb = o.rigid_body
+        rb.kinematic = True
+        o.location = c * S
+        o.rotation_quaternion = Quaternion()
+        for k in ("location", "rotation_quaternion", "rigid_body.kinematic"):
+            o.keyframe_insert(k, frame=1)
+        if sf > 1:
+            o.keyframe_insert("location", frame=sf)
+            o.keyframe_insert("rotation_quaternion", frame=sf)
+        for j in range(1, T + 1):
+            u = (j / T) ** 2
+            q = Quaternion((0, 0, 1), yaw * u) @ Quaternion((0, 1, 0), side * lean * u)
+            R = np.array(q.to_matrix())
+            cc = pivot + R @ (c - pivot) + np.array([side * 0.0015 * u, 0, 0])
+            zmin = (V @ R.T + cc)[:, 2].min()
+            if zmin < 0.0002:
+                cc = cc + np.array([0, 0, 0.0002 - zmin])
+            o.location = cc * S
+            o.rotation_quaternion = q
+            o.keyframe_insert("location", frame=sf + j)
+            o.keyframe_insert("rotation_quaternion", frame=sf + j)
+        rb.kinematic = False
+        o.keyframe_insert("rigid_body.kinematic", frame=sf + T + 1)
+        return
     if rd["release"] == "halves":
         # (first test: let go after the tip, the round halves rolled 3 cm and out of the pool.)
         # The halves are moved all the way, never let go: they part 2.5 mm and lean back 38
@@ -1653,10 +1709,110 @@ def _v5_release_keys(o, p, c, rd, sf, side, rng, S, size):
         o.rotation_quaternion = q
         o.keyframe_insert("location", frame=sf + j)
         o.keyframe_insert("rotation_quaternion", frame=sf + j)
-    if rd["release"] == "halves":               # held in that pose to the end of the round
+    if rd["release"] == "halves" and not RB_HALVES:   # (old pose-held halves, before 11 Dec)
         return
     rb.kinematic = False
     o.keyframe_insert("rigid_body.kinematic", frame=sf + T + 1)
+
+
+def _frame_halves(scene, cam, aim, rd, b, margin=0.05):
+    """11 Dec 2026: with the real rigid-body fall, a rounded half rolls out on its back about one
+    rolling radius (the mango halves end about 11 cm apart), past the close v6.2 framing. The camera
+    eases back along its line of sight just enough to keep both halves in frame, then eases in again
+    by the start of the next round (the object is whole again). Same angle; frames that already fit
+    are left alone."""
+    from bpy_extras.object_utils import world_to_camera_view
+    import animate
+    F0, E = rd["fall_start"], rd["end"]
+    pos, rot = b["pos"], b["rot"]
+    Vs = [p["verts"] - c for p, c in zip(b["pieces"], b["centres"])]
+    # a few points per half are enough: its convex hull's extreme points
+    pts = [V[np.unique(np.concatenate([np.argsort(V @ d)[-3:] for d in
+            np.vstack([np.eye(3), -np.eye(3), np.array([[1, 1, 0], [1, -1, 0], [-1, 1, 0], [-1, -1, 0]]) / 1.414])]))]
+           for V in Vs]
+    need = {}
+    for f in range(F0, E + 1):
+        scene.frame_set(f)
+        c, a = np.array(cam.location), np.array(aim.location)
+        k = 1.0
+        for i, P in enumerate(pts):
+            W = P @ rot[i, f - F0].T + pos[i, f - F0]
+            for w in W:
+                q = world_to_camera_view(scene, cam, Vector(w.tolist()))
+                for v in (q.x, q.y):
+                    off = abs(v - 0.5)
+                    if off > 0.5 - margin:
+                        # moving back along the line of sight shrinks offsets about in proportion to depth
+                        k = max(k, off / (0.5 - margin))
+        need[f] = (k, c, a)
+    kmax = max(v[0] for v in need.values())
+    if kmax <= 1.001:
+        return
+    # one smooth move: out from the cut to the widest point needed, held, back in by the next round
+    fs = sorted(need)
+    f_peak = next(f for f in fs if need[f][0] >= kmax * 0.85)
+    f_out0 = max(F0, f_peak - 10)
+    f_hold = max(f for f in fs if need[f][0] >= kmax * 0.85)
+    f_in = E + 14
+    keys = [(f_out0, 1.0), (f_peak, kmax), (max(f_peak, f_hold), kmax), (E, kmax)]
+    for f, k in keys:
+        scene.frame_set(f)
+        c, a = np.array(cam.location), np.array(aim.location)
+        cam.location = Vector((a + (c - a) * k).tolist())
+        cam.keyframe_insert("location", frame=f)
+    scene.frame_set(f_in)
+    cam.keyframe_insert("location", frame=f_in)
+    # keys between that this move replaces would fight it
+    for fcv in animate._fcurves(cam.animation_data.action):
+        if fcv.data_path != "location":
+            continue
+        for kp in list(fcv.keyframe_points):
+            if f_out0 < kp.co.x < f_in and round(kp.co.x) not in [f for f, _ in keys]:
+                fcv.keyframe_points.remove(kp)
+        for kp in fcv.keyframe_points:
+            kp.interpolation = "SINE"
+            kp.easing = "EASE_IN_OUT"
+    scene.frame_set(1)
+    print(f"[rounds] round 1: the camera eases back x{kmax:.2f} (frames {f_out0} to {f_in}) to keep both "
+          f"falling halves in frame", flush=True)
+
+
+def _settle_halves(pos, rot, pieces, centres, rd):
+    """11 Dec 2026. Bullet has no rolling resistance, so a rounded half lands and then rocks on its
+    back for the rest of the round (+-30 degrees, test on the mango). A real one is soft and grips the
+    board: it rocks once or twice and stops. So the physics is kept up to the landing and the first
+    rock, and after that each half's swing about its resting pose dies away (time constant
+    "halves_settle_frames", default 7), keeping the sim's own rhythm. Every pose is put back on the
+    board (lowest point at z = 0): nothing hovers, nothing sinks."""
+    tau = rd.get("halves_settle_frames", 7.0)
+    F = pos.shape[1]
+    for i, p in enumerate(pieces):
+        V = p["verts"] - centres[i]
+        z = pos[i, :, 2]
+        drop = z[0] - z
+        moving = np.nonzero(drop > 0.001)[0]
+        if not len(moving):
+            continue
+        f0 = moving[0]
+        land = next((f for f in range(f0 + 1, F) if z[f] >= z[f - 1] - 1e-5), f0 + 6)
+        if land >= F - 2:
+            continue
+        qs = [Matrix(rot[i, f].tolist()).to_quaternion() for f in range(F)]
+        # resting pose: the average pose over the rest of the round (the rocking swings round it)
+        acc = np.zeros(4)
+        for q in qs[land:]:
+            v = np.array(q)
+            acc += v if np.dot(v, np.array(qs[land])) >= 0 else -v
+        q_rest = Quaternion(acc / np.linalg.norm(acc))
+        x_rest = pos[i, land:, :2].mean(axis=0)
+        for f in range(land, F):
+            env = math.exp(-(f - land) / tau)
+            q = q_rest.slerp(qs[f], env)
+            R = np.array(q.to_matrix())
+            xy = x_rest + (pos[i, f, :2] - x_rest) * env
+            zmin = (V @ R.T)[:, 2].min()
+            rot[i, f] = R
+            pos[i, f] = (xy[0], xy[1], -zmin)
 
 
 def simulate_fall(pieces, centres, rd, size, cache_dir, seed=7):
@@ -1713,7 +1869,8 @@ def simulate_fall(pieces, centres, rd, size, cache_dir, seed=7):
         m = bpy.data.meshes.new(f"sim{i}")
         # collision shape 3% smaller than the cube: cubes that touch exactly would
         # otherwise start "overlapping" and the physics would fling them apart
-        m.from_pydata(((p["verts"] - centres[i]) * S * 0.97).tolist(), [], p["faces"])
+        shrink = 0.995 if rd.get("release") == "halves" else 0.97   # big halves: no visible sinking
+        m.from_pydata(((p["verts"] - centres[i]) * S * shrink).tolist(), [], p["faces"])
         o = bpy.data.objects.new(f"sim{i}", m)
         o.rotation_mode = "QUATERNION"
         tmp.objects.link(o)
@@ -1723,6 +1880,9 @@ def simulate_fall(pieces, centres, rd, size, cache_dir, seed=7):
     with bpy.context.temp_override(scene=sim, selected_objects=objs, active_object=objs[0], object=objs[0]):
         bpy.ops.rigidbody.objects_add(type="ACTIVE")
     ground.rigid_body.friction = rd.get("friction", 1.0)
+    halves_rb = rd.get("release") == "halves" and RB_HALVES
+    if halves_rb:
+        ground.rigid_body.restitution = 0.5      # a small bounce as each half lands (Bullet multiplies the two)
     for i, (o, p) in enumerate(zip(objs, pieces)):
         rb = o.rigid_body
         rb.collision_shape = "CONVEX_HULL"
@@ -1730,6 +1890,12 @@ def simulate_fall(pieces, centres, rd, size, cache_dir, seed=7):
         rb.restitution = rd.get("restitution", 0.0)
         rb.linear_damping = 0.5
         rb.angular_damping = rd.get("angular_damping", 0.8)   # rounded end pieces would otherwise roll away
+        if halves_rb:
+            rb.restitution = rd.get("halves_restitution", 0.35)
+            rb.angular_damping = rd.get("halves_angular_damping", 0.5)   # rocks a little, then settles
+            rb.linear_damping = rd.get("halves_linear_damping", 0.5)
+            # a cut, wet half slips a little on the board instead of rolling all the way out
+            rb.friction = rd.get("halves_friction", rb.friction)
         rb.use_margin = True
         rb.collision_margin = 0.0008 * S / 20
         rb.mass = 1.0
@@ -1792,6 +1958,8 @@ def simulate_fall(pieces, centres, rd, size, cache_dir, seed=7):
             rot[i, fr - 1] = np.array(mw.to_3x3())
     print(f"[rounds] round {rd['round']}: falling of {P} cubes simulated in "
           f"{time.perf_counter() - t:.0f} s ({frames} frames)", flush=True)
+    if halves_rb:
+        _settle_halves(pos, rot, pieces, centres, rd)
     np.savez(cache, pos=pos, rot=rot)             # save first: tidying 30,000 objects takes a while
     # tidy away in one go (removing objects one by one is very slow with tens of thousands)
     meshes = [o.data for o in objs + [ground]]
@@ -2106,6 +2274,10 @@ def main():
     flecks = _flecks_setup(rounds, size, roundness, coll, recipe) if str(recipe.get("template", "v4")).startswith(("v5", "v6")) else None
     if str(recipe.get("template", "v4")).startswith(("v5", "v6")) and cam.animation_data and cam.animation_data.action:
         _v5_camera_breathing(scene, cam, aim, rounds)
+    r1 = rounds[0] if rounds else None
+    if (r1 and r1.get("release") == "halves" and RB_HALVES and r1["round"] in built
+            and cam.animation_data and cam.animation_data.action):
+        _frame_halves(scene, cam, aim, r1, built[r1["round"]])
     loop_rd = rounds[-1] if rounds[-1].get("loop_start") and rounds[0].get("cut_in_frame0") else None
     if loop_rd:
         # v5 loop: the camera eases back in to its frame-1 framing as the object reassembles, and the
@@ -2453,6 +2625,8 @@ def main():
                                                     "requested_by": recipe.get("requested_by"),
                                                     "light_bg": recipe.get("overlay_light_bg", False),
                                                     "end_card": recipe.get("end_card", False),
+                                                    "freeze_card_frames": (round(recipe["freeze_s"] * FPS)
+                                                                           if recipe.get("freeze_s") else None),
                                                     "end_card_requested_by": recipe.get("end_card_requested_by")}
                                                    if str(recipe.get("template", "v4")).startswith(("v5", "v6")) else None))
     if audio_log and audio_log.get("soundtrack") and os.path.exists(audio_log["soundtrack"]):

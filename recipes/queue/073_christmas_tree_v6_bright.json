@@ -89,15 +89,154 @@
     "object": {
         "shape": "cake",
         "size": [
-            0.076,
-            0.076,
+            0.078,
+            0.078,
             0.12
         ],
         "roundness": 1.0,
         "roundness_x": 1.0,
         "roundness_z": 0.15,
-        "taper_z": 0.9,
-        "_about": "a cone tree 12 cm tall, 7.6 cm across at the base, narrowing to a point (taper_z 0.9)"
+        "taper_z": {
+            "t": 0.93,
+            "tiers": 4,
+            "depth": 0.42,
+            "p": 0.78,
+            "from": -0.6,
+            "pot_top": -0.7333,
+            "pot_w": 0.44,
+            "trunk_w": 0.14
+        },
+        "jag": 0.16,
+        "branches": 13,
+        "bumps": [
+            {
+                "at": [
+                    0.03093,
+                    0.01308,
+                    0.02928
+                ],
+                "r": 0.0058,
+                "out": 0.00522
+            },
+            {
+                "at": [
+                    -0.00268,
+                    0.03113,
+                    0.03168
+                ],
+                "r": 0.0058,
+                "out": 0.00522
+            },
+            {
+                "at": [
+                    -0.03271,
+                    0.0076,
+                    0.02928
+                ],
+                "r": 0.0058,
+                "out": 0.00522
+            },
+            {
+                "at": [
+                    -0.01613,
+                    -0.02676,
+                    0.03168
+                ],
+                "r": 0.0058,
+                "out": 0.00522
+            },
+            {
+                "at": [
+                    0.022,
+                    -0.02538,
+                    0.02928
+                ],
+                "r": 0.0058,
+                "out": 0.00522
+            },
+            {
+                "at": [
+                    0.0137,
+                    0.02134,
+                    0.05328
+                ],
+                "r": 0.0052,
+                "out": 0.00468
+            },
+            {
+                "at": [
+                    -0.01969,
+                    0.01264,
+                    0.05568
+                ],
+                "r": 0.0052,
+                "out": 0.00468
+            },
+            {
+                "at": [
+                    -0.0137,
+                    -0.02134,
+                    0.05328
+                ],
+                "r": 0.0052,
+                "out": 0.00468
+            },
+            {
+                "at": [
+                    0.01969,
+                    -0.01264,
+                    0.05568
+                ],
+                "r": 0.0052,
+                "out": 0.00468
+            },
+            {
+                "at": [
+                    -0.0005,
+                    0.01712,
+                    0.07728
+                ],
+                "r": 0.0046,
+                "out": 0.00414
+            },
+            {
+                "at": [
+                    -0.01323,
+                    -0.00816,
+                    0.07968
+                ],
+                "r": 0.0046,
+                "out": 0.00414
+            },
+            {
+                "at": [
+                    0.01508,
+                    -0.00813,
+                    0.07728
+                ],
+                "r": 0.0046,
+                "out": 0.00414
+            },
+            {
+                "at": [
+                    -0.00524,
+                    0.00719,
+                    0.10128
+                ],
+                "r": 0.004,
+                "out": 0.0036
+            },
+            {
+                "at": [
+                    0.00453,
+                    -0.00623,
+                    0.10368
+                ],
+                "r": 0.004,
+                "out": 0.0036
+            }
+        ],
+        "_about": "a tiered tree 12 cm tall in a red pot: pot 1.6 cm, trunk 0.8 cm, then 4 tiers of branches (each widest at its bottom), 7.8 cm across the lowest tier"
     },
     "camera": {
         "yaw_deg": 12,
@@ -120,883 +259,1499 @@
         }
     },
     "material": {
-        "_about": "Christmas tree: green needles, red and gold baubles, lights, gold tip, red pot band; inside needle layers, a ringed brown trunk, baubles cut open",
+        "_about": "Christmas tree try 3: tiered needles with dark shade under each tier, red, gold and silver baubles, lights, gold star tip, brown trunk, red pot; inside needle layers, a ringed brown trunk, baubles cut open",
         "outer": {
             "color": [
                 0.02,
-                0.22,
+                0.2,
                 0.05
             ],
             "roughness": 0.7,
             "specular": 0.3,
             "z_bands": [
                 {
-                    "until_z": 0.015,
+                    "until_z": 0.0145,
                     "color": [
-                        0.6,
-                        0.05,
-                        0.04
+                        0.65,
+                        0.04,
+                        0.03
                     ],
-                    "roughness": 0.4,
+                    "roughness": 0.35,
                     "_name": "red pot"
                 },
                 {
+                    "until_z": 0.016,
+                    "color": [
+                        0.08,
+                        0.04,
+                        0.02
+                    ],
+                    "roughness": 0.9,
+                    "_name": "soil at the pot's rim"
+                },
+                {
+                    "until_z": 0.024,
+                    "color": [
+                        0.3,
+                        0.14,
+                        0.04
+                    ],
+                    "roughness": 0.8,
+                    "_name": "trunk"
+                },
+                {
+                    "until_z": 0.02688,
+                    "color": [
+                        0.005,
+                        0.06,
+                        0.015
+                    ],
+                    "roughness": 0.8,
+                    "_name": "shade under the branches"
+                },
+                {
+                    "until_z": 0.037200000000000004,
                     "color": [
                         0.02,
-                        0.22,
+                        0.2,
                         0.05
                     ],
                     "roughness": 0.7,
                     "_name": "needles"
+                },
+                {
+                    "until_z": 0.04272,
+                    "color": [
+                        0.05,
+                        0.32,
+                        0.08
+                    ],
+                    "roughness": 0.7,
+                    "_name": "needles in the light"
+                },
+                {
+                    "until_z": 0.048,
+                    "color": [
+                        0.005,
+                        0.06,
+                        0.015
+                    ],
+                    "roughness": 0.8,
+                    "_name": "shade under the next tier"
+                },
+                {
+                    "until_z": 0.05088,
+                    "color": [
+                        0.005,
+                        0.06,
+                        0.015
+                    ],
+                    "roughness": 0.8,
+                    "_name": "shade under the branches"
+                },
+                {
+                    "until_z": 0.061200000000000004,
+                    "color": [
+                        0.02,
+                        0.2,
+                        0.05
+                    ],
+                    "roughness": 0.7,
+                    "_name": "needles"
+                },
+                {
+                    "until_z": 0.06672,
+                    "color": [
+                        0.05,
+                        0.32,
+                        0.08
+                    ],
+                    "roughness": 0.7,
+                    "_name": "needles in the light"
+                },
+                {
+                    "until_z": 0.07200000000000001,
+                    "color": [
+                        0.005,
+                        0.06,
+                        0.015
+                    ],
+                    "roughness": 0.8,
+                    "_name": "shade under the next tier"
+                },
+                {
+                    "until_z": 0.07488,
+                    "color": [
+                        0.005,
+                        0.06,
+                        0.015
+                    ],
+                    "roughness": 0.8,
+                    "_name": "shade under the branches"
+                },
+                {
+                    "until_z": 0.08520000000000001,
+                    "color": [
+                        0.02,
+                        0.2,
+                        0.05
+                    ],
+                    "roughness": 0.7,
+                    "_name": "needles"
+                },
+                {
+                    "until_z": 0.09072000000000001,
+                    "color": [
+                        0.05,
+                        0.32,
+                        0.08
+                    ],
+                    "roughness": 0.7,
+                    "_name": "needles in the light"
+                },
+                {
+                    "until_z": 0.096,
+                    "color": [
+                        0.005,
+                        0.06,
+                        0.015
+                    ],
+                    "roughness": 0.8,
+                    "_name": "shade under the next tier"
+                },
+                {
+                    "until_z": 0.09888,
+                    "color": [
+                        0.005,
+                        0.06,
+                        0.015
+                    ],
+                    "roughness": 0.8,
+                    "_name": "shade under the branches"
+                },
+                {
+                    "until_z": 0.1092,
+                    "color": [
+                        0.02,
+                        0.2,
+                        0.05
+                    ],
+                    "roughness": 0.7,
+                    "_name": "needles"
+                },
+                {
+                    "until_z": 0.11472,
+                    "color": [
+                        0.05,
+                        0.32,
+                        0.08
+                    ],
+                    "roughness": 0.7,
+                    "_name": "needles in the light"
+                },
+                {
+                    "color": [
+                        0.05,
+                        0.32,
+                        0.08
+                    ],
+                    "roughness": 0.7,
+                    "_name": "tip"
                 }
             ],
             "spot": [
                 {
                     "kind": "ellipsoid",
                     "at": [
-                        0.03378,
+                        0.03312,
                         0.0,
-                        0.012
+                        0.02688
                     ],
                     "half": [
-                        0.0018,
-                        0.0018,
-                        0.0018
+                        0.0024,
+                        0.0024,
+                        0.0024
                     ],
                     "color": [
                         1.0,
                         0.85,
                         0.4
                     ],
-                    "soft": 0.2,
+                    "soft": 0.25,
                     "roughness": 0.1,
                     "_name": "string light"
                 },
                 {
                     "kind": "ellipsoid",
                     "at": [
-                        0.02059,
-                        0.02595,
-                        0.01431
+                        -0.0094,
+                        0.01607,
+                        0.05978
                     ],
                     "half": [
-                        0.0018,
-                        0.0018,
-                        0.0018
+                        0.0024,
+                        0.0024,
+                        0.0024
                     ],
                     "color": [
                         1.0,
                         0.85,
                         0.4
                     ],
-                    "soft": 0.2,
+                    "soft": 0.25,
                     "roughness": 0.1,
                     "_name": "string light"
                 },
                 {
                     "kind": "ellipsoid",
                     "at": [
-                        -0.00738,
-                        0.03162,
-                        0.01662
+                        -0.00742,
+                        -0.0132,
+                        0.07828
                     ],
                     "half": [
-                        0.0018,
-                        0.0018,
-                        0.0018
+                        0.0024,
+                        0.0024,
+                        0.0024
                     ],
                     "color": [
                         1.0,
                         0.85,
                         0.4
                     ],
-                    "soft": 0.2,
+                    "soft": 0.25,
                     "roughness": 0.1,
                     "_name": "string light"
                 },
                 {
                     "kind": "ellipsoid",
                     "at": [
-                        -0.02876,
-                        0.01359,
-                        0.01892
+                        0.0041,
+                        7e-05,
+                        0.11118
                     ],
                     "half": [
-                        0.0018,
-                        0.0018,
-                        0.0018
+                        0.0024,
+                        0.0024,
+                        0.0024
                     ],
                     "color": [
                         1.0,
                         0.85,
                         0.4
                     ],
-                    "soft": 0.2,
+                    "soft": 0.25,
                     "roughness": 0.1,
                     "_name": "string light"
                 },
                 {
                     "kind": "ellipsoid",
                     "at": [
-                        -0.02793,
-                        -0.01378,
-                        0.02123
+                        -0.01403,
+                        0.02308,
+                        0.03368
                     ],
                     "half": [
-                        0.0018,
-                        0.0018,
-                        0.0018
+                        0.0024,
+                        0.0024,
+                        0.0024
                     ],
                     "color": [
                         1.0,
                         0.85,
                         0.4
                     ],
-                    "soft": 0.2,
+                    "soft": 0.25,
                     "roughness": 0.1,
                     "_name": "string light"
                 },
                 {
                     "kind": "ellipsoid",
                     "at": [
-                        -0.00643,
-                        -0.02981,
-                        0.02354
+                        -0.0115,
+                        -0.02127,
+                        0.05218
                     ],
                     "half": [
-                        0.0018,
-                        0.0018,
-                        0.0018
+                        0.0024,
+                        0.0024,
+                        0.0024
                     ],
                     "color": [
                         1.0,
                         0.85,
                         0.4
                     ],
-                    "soft": 0.2,
+                    "soft": 0.25,
                     "roughness": 0.1,
                     "_name": "string light"
                 },
                 {
                     "kind": "ellipsoid",
                     "at": [
-                        0.01894,
-                        -0.02305,
-                        0.02585
+                        0.01129,
+                        0.00038,
+                        0.08508
                     ],
                     "half": [
-                        0.0018,
-                        0.0018,
-                        0.0018
+                        0.0024,
+                        0.0024,
+                        0.0024
                     ],
                     "color": [
                         1.0,
                         0.85,
                         0.4
                     ],
-                    "soft": 0.2,
+                    "soft": 0.25,
                     "roughness": 0.1,
                     "_name": "string light"
                 },
                 {
                     "kind": "ellipsoid",
                     "at": [
-                        0.02917,
-                        0.00049,
-                        0.02815
+                        -0.00381,
+                        0.00603,
+                        0.10357
                     ],
                     "half": [
-                        0.0018,
-                        0.0018,
-                        0.0018
+                        0.0024,
+                        0.0024,
+                        0.0024
                     ],
                     "color": [
                         1.0,
                         0.85,
                         0.4
                     ],
-                    "soft": 0.2,
+                    "soft": 0.25,
                     "roughness": 0.1,
                     "_name": "string light"
                 },
                 {
                     "kind": "ellipsoid",
                     "at": [
-                        0.01735,
+                        -0.00989,
+                        -0.01905,
+                        0.04047
+                    ],
+                    "half": [
+                        0.0024,
+                        0.0024,
+                        0.0024
+                    ],
+                    "color": [
+                        1.0,
+                        0.85,
+                        0.4
+                    ],
+                    "soft": 0.25,
+                    "roughness": 0.1,
+                    "_name": "string light"
+                },
+                {
+                    "kind": "ellipsoid",
+                    "at": [
+                        0.01914,
+                        0.00097,
+                        0.05897
+                    ],
+                    "half": [
+                        0.0024,
+                        0.0024,
+                        0.0024
+                    ],
+                    "color": [
+                        1.0,
+                        0.85,
+                        0.4
+                    ],
+                    "soft": 0.25,
+                    "roughness": 0.1,
+                    "_name": "string light"
+                },
+                {
+                    "kind": "ellipsoid",
+                    "at": [
+                        -0.00857,
+                        0.01308,
+                        0.07747
+                    ],
+                    "half": [
+                        0.0024,
+                        0.0024,
+                        0.0024
+                    ],
+                    "color": [
+                        1.0,
+                        0.85,
+                        0.4
+                    ],
+                    "soft": 0.25,
+                    "roughness": 0.1,
+                    "_name": "string light"
+                },
+                {
+                    "kind": "ellipsoid",
+                    "at": [
+                        -0.00195,
+                        -0.00393,
+                        0.11037
+                    ],
+                    "half": [
+                        0.0024,
+                        0.0024,
+                        0.0024
+                    ],
+                    "color": [
+                        1.0,
+                        0.85,
+                        0.4
+                    ],
+                    "soft": 0.25,
+                    "roughness": 0.1,
+                    "_name": "string light"
+                },
+                {
+                    "kind": "ellipsoid",
+                    "at": [
+                        0.02764,
+                        0.00186,
+                        0.03287
+                    ],
+                    "half": [
+                        0.0024,
+                        0.0024,
+                        0.0024
+                    ],
+                    "color": [
+                        1.0,
+                        0.85,
+                        0.4
+                    ],
+                    "soft": 0.25,
+                    "roughness": 0.1,
+                    "_name": "string light"
+                },
+                {
+                    "kind": "ellipsoid",
+                    "at": [
+                        -0.01394,
+                        0.02053,
+                        0.05137
+                    ],
+                    "half": [
+                        0.0024,
+                        0.0024,
+                        0.0024
+                    ],
+                    "color": [
+                        1.0,
+                        0.85,
+                        0.4
+                    ],
+                    "soft": 0.25,
+                    "roughness": 0.1,
+                    "_name": "string light"
+                },
+                {
+                    "kind": "ellipsoid",
+                    "at": [
+                        -0.00505,
+                        -0.01058,
+                        0.08427
+                    ],
+                    "half": [
+                        0.0024,
+                        0.0024,
+                        0.0024
+                    ],
+                    "color": [
+                        1.0,
+                        0.85,
+                        0.4
+                    ],
+                    "soft": 0.25,
+                    "roughness": 0.1,
+                    "_name": "string light"
+                },
+                {
+                    "kind": "ellipsoid",
+                    "at": [
+                        0.00747,
+                        0.00063,
+                        0.10277
+                    ],
+                    "half": [
+                        0.0024,
+                        0.0024,
+                        0.0024
+                    ],
+                    "color": [
+                        1.0,
+                        0.85,
+                        0.4
+                    ],
+                    "soft": 0.25,
+                    "roughness": 0.1,
+                    "_name": "string light"
+                },
+                {
+                    "kind": "ellipsoid",
+                    "at": [
+                        -0.01271,
+                        0.01806,
+                        0.03967
+                    ],
+                    "half": [
+                        0.0024,
+                        0.0024,
+                        0.0024
+                    ],
+                    "color": [
+                        1.0,
+                        0.85,
+                        0.4
+                    ],
+                    "soft": 0.25,
+                    "roughness": 0.1,
+                    "_name": "string light"
+                },
+                {
+                    "kind": "ellipsoid",
+                    "at": [
+                        -0.0082,
+                        -0.01795,
+                        0.05817
+                    ],
+                    "half": [
+                        0.0024,
+                        0.0024,
+                        0.0024
+                    ],
+                    "color": [
+                        1.0,
+                        0.85,
+                        0.4
+                    ],
+                    "soft": 0.25,
+                    "roughness": 0.1,
+                    "_name": "string light"
+                },
+                {
+                    "kind": "ellipsoid",
+                    "at": [
+                        0.01606,
+                        0.00163,
+                        0.07667
+                    ],
+                    "half": [
+                        0.0024,
+                        0.0024,
+                        0.0024
+                    ],
+                    "color": [
+                        1.0,
+                        0.85,
+                        0.4
+                    ],
+                    "soft": 0.25,
+                    "roughness": 0.1,
+                    "_name": "string light"
+                },
+                {
+                    "kind": "ellipsoid",
+                    "at": [
+                        -0.00276,
+                        0.00378,
+                        0.10956
+                    ],
+                    "half": [
+                        0.0024,
+                        0.0024,
+                        0.0024
+                    ],
+                    "color": [
+                        1.0,
+                        0.85,
+                        0.4
+                    ],
+                    "soft": 0.25,
+                    "roughness": 0.1,
+                    "_name": "string light"
+                },
+                {
+                    "kind": "ellipsoid",
+                    "at": [
+                        -0.01136,
+                        -0.02604,
+                        0.03206
+                    ],
+                    "half": [
+                        0.0024,
+                        0.0024,
+                        0.0024
+                    ],
+                    "color": [
+                        1.0,
+                        0.85,
+                        0.4
+                    ],
+                    "soft": 0.25,
+                    "roughness": 0.1,
+                    "_name": "string light"
+                },
+                {
+                    "kind": "ellipsoid",
+                    "at": [
+                        0.01511,
+                        0.00179,
+                        0.06496
+                    ],
+                    "half": [
+                        0.0024,
+                        0.0024,
+                        0.0024
+                    ],
+                    "color": [
+                        1.0,
+                        0.85,
+                        0.4
+                    ],
+                    "soft": 0.25,
+                    "roughness": 0.1,
+                    "_name": "string light"
+                },
+                {
+                    "kind": "ellipsoid",
+                    "at": [
+                        -0.00733,
+                        0.0097,
+                        0.08346
+                    ],
+                    "half": [
+                        0.0024,
+                        0.0024,
+                        0.0024
+                    ],
+                    "color": [
+                        1.0,
+                        0.85,
+                        0.4
+                    ],
+                    "soft": 0.25,
+                    "roughness": 0.1,
+                    "_name": "string light"
+                },
+                {
+                    "kind": "ellipsoid",
+                    "at": [
+                        -0.00302,
+                        -0.00726,
+                        0.10196
+                    ],
+                    "half": [
+                        0.0024,
+                        0.0024,
+                        0.0024
+                    ],
+                    "color": [
+                        1.0,
+                        0.85,
+                        0.4
+                    ],
+                    "soft": 0.25,
+                    "roughness": 0.1,
+                    "_name": "string light"
+                },
+                {
+                    "kind": "ellipsoid",
+                    "at": [
+                        0.02252,
+                        0.00305,
+                        0.03886
+                    ],
+                    "half": [
+                        0.0024,
+                        0.0024,
+                        0.0024
+                    ],
+                    "color": [
+                        1.0,
+                        0.85,
+                        0.4
+                    ],
+                    "soft": 0.25,
+                    "roughness": 0.1,
+                    "_name": "string light"
+                },
+                {
+                    "kind": "ellipsoid",
+                    "at": [
+                        -0.01251,
+                        0.016,
+                        0.05736
+                    ],
+                    "half": [
+                        0.0024,
+                        0.0024,
+                        0.0024
+                    ],
+                    "color": [
+                        1.0,
+                        0.85,
+                        0.4
+                    ],
+                    "soft": 0.25,
+                    "roughness": 0.1,
+                    "_name": "string light"
+                },
+                {
+                    "kind": "ellipsoid",
+                    "at": [
+                        -0.00614,
+                        -0.01547,
+                        0.07586
+                    ],
+                    "half": [
+                        0.0024,
+                        0.0024,
+                        0.0024
+                    ],
+                    "color": [
+                        1.0,
+                        0.85,
+                        0.4
+                    ],
+                    "soft": 0.25,
+                    "roughness": 0.1,
+                    "_name": "string light"
+                },
+                {
+                    "kind": "ellipsoid",
+                    "at": [
+                        0.00493,
+                        0.00075,
+                        0.10876
+                    ],
+                    "half": [
+                        0.0024,
+                        0.0024,
+                        0.0024
+                    ],
+                    "color": [
+                        1.0,
+                        0.85,
+                        0.4
+                    ],
+                    "soft": 0.25,
+                    "roughness": 0.1,
+                    "_name": "string light"
+                },
+                {
+                    "kind": "ellipsoid",
+                    "at": [
+                        -0.01832,
                         0.02263,
-                        0.03046
+                        0.03126
                     ],
                     "half": [
-                        0.0018,
-                        0.0018,
-                        0.0018
+                        0.0024,
+                        0.0024,
+                        0.0024
                     ],
                     "color": [
                         1.0,
                         0.85,
                         0.4
                     ],
-                    "soft": 0.2,
+                    "soft": 0.25,
                     "roughness": 0.1,
                     "_name": "string light"
                 },
                 {
                     "kind": "ellipsoid",
                     "at": [
-                        -0.00679,
-                        0.02702,
-                        0.03277
+                        -0.00555,
+                        -0.01471,
+                        0.06416
                     ],
                     "half": [
-                        0.0018,
-                        0.0018,
-                        0.0018
+                        0.0024,
+                        0.0024,
+                        0.0024
                     ],
                     "color": [
                         1.0,
                         0.85,
                         0.4
                     ],
-                    "soft": 0.2,
+                    "soft": 0.25,
                     "roughness": 0.1,
                     "_name": "string light"
                 },
                 {
                     "kind": "ellipsoid",
                     "at": [
-                        -0.02479,
-                        0.01121,
-                        0.03508
+                        0.01243,
+                        0.00211,
+                        0.08266
                     ],
                     "half": [
-                        0.0018,
-                        0.0018,
-                        0.0018
+                        0.0024,
+                        0.0024,
+                        0.0024
                     ],
                     "color": [
                         1.0,
                         0.85,
                         0.4
                     ],
-                    "soft": 0.2,
+                    "soft": 0.25,
                     "roughness": 0.1,
                     "_name": "string light"
                 },
                 {
                     "kind": "ellipsoid",
                     "at": [
-                        -0.0236,
-                        -0.01215,
-                        0.03738
+                        -0.00529,
+                        0.00632,
+                        0.10116
                     ],
                     "half": [
-                        0.0018,
-                        0.0018,
-                        0.0018
+                        0.0024,
+                        0.0024,
+                        0.0024
                     ],
                     "color": [
                         1.0,
                         0.85,
                         0.4
                     ],
-                    "soft": 0.2,
+                    "soft": 0.25,
                     "roughness": 0.1,
                     "_name": "string light"
                 },
                 {
                     "kind": "ellipsoid",
                     "at": [
-                        -0.00503,
-                        -0.02539,
-                        0.03969
+                        -0.00789,
+                        -0.022,
+                        0.03805
                     ],
                     "half": [
-                        0.0018,
-                        0.0018,
-                        0.0018
+                        0.0024,
+                        0.0024,
+                        0.0024
                     ],
                     "color": [
                         1.0,
                         0.85,
                         0.4
                     ],
-                    "soft": 0.2,
+                    "soft": 0.25,
                     "roughness": 0.1,
                     "_name": "string light"
                 },
                 {
                     "kind": "ellipsoid",
                     "at": [
-                        0.01634,
-                        -0.01922,
-                        0.042
+                        0.02053,
+                        0.00384,
+                        0.05655
                     ],
                     "half": [
-                        0.0018,
-                        0.0018,
-                        0.0018
+                        0.0024,
+                        0.0024,
+                        0.0024
                     ],
                     "color": [
                         1.0,
                         0.85,
                         0.4
                     ],
-                    "soft": 0.2,
+                    "soft": 0.25,
                     "roughness": 0.1,
                     "_name": "string light"
                 },
                 {
                     "kind": "ellipsoid",
                     "at": [
-                        0.02456,
-                        0.00083,
-                        0.04431
+                        -0.01124,
+                        0.01297,
+                        0.07505
                     ],
                     "half": [
-                        0.0018,
-                        0.0018,
-                        0.0018
+                        0.0024,
+                        0.0024,
+                        0.0024
                     ],
                     "color": [
                         1.0,
                         0.85,
                         0.4
                     ],
-                    "soft": 0.2,
+                    "soft": 0.25,
                     "roughness": 0.1,
                     "_name": "string light"
                 },
                 {
                     "kind": "ellipsoid",
                     "at": [
-                        0.01423,
-                        0.01922,
-                        0.04662
+                        -0.0017,
+                        -0.00502,
+                        0.10795
                     ],
                     "half": [
-                        0.0018,
-                        0.0018,
-                        0.0018
+                        0.0024,
+                        0.0024,
+                        0.0024
                     ],
                     "color": [
                         1.0,
                         0.85,
                         0.4
                     ],
-                    "soft": 0.2,
+                    "soft": 0.25,
                     "roughness": 0.1,
                     "_name": "string light"
                 },
                 {
                     "kind": "ellipsoid",
                     "at": [
-                        -0.00604,
-                        0.02246,
-                        0.04892
+                        0.02923,
+                        0.00598,
+                        0.03045
                     ],
                     "half": [
-                        0.0018,
-                        0.0018,
-                        0.0018
+                        0.0024,
+                        0.0024,
+                        0.0024
                     ],
                     "color": [
                         1.0,
                         0.85,
                         0.4
                     ],
-                    "soft": 0.2,
+                    "soft": 0.25,
                     "roughness": 0.1,
                     "_name": "string light"
                 },
                 {
                     "kind": "ellipsoid",
                     "at": [
-                        -0.02074,
-                        0.00897,
-                        0.05123
+                        -0.01084,
+                        0.01209,
+                        0.06335
                     ],
                     "half": [
-                        0.0018,
-                        0.0018,
-                        0.0018
+                        0.0024,
+                        0.0024,
+                        0.0024
                     ],
                     "color": [
                         1.0,
                         0.85,
                         0.4
                     ],
-                    "soft": 0.2,
+                    "soft": 0.25,
                     "roughness": 0.1,
                     "_name": "string light"
                 },
                 {
                     "kind": "ellipsoid",
                     "at": [
-                        -0.01934,
-                        -0.01037,
-                        0.05354
+                        -0.00399,
+                        -0.01243,
+                        0.08185
                     ],
                     "half": [
-                        0.0018,
-                        0.0018,
-                        0.0018
+                        0.0024,
+                        0.0024,
+                        0.0024
                     ],
                     "color": [
                         1.0,
                         0.85,
                         0.4
                     ],
-                    "soft": 0.2,
+                    "soft": 0.25,
                     "roughness": 0.1,
                     "_name": "string light"
                 },
                 {
                     "kind": "ellipsoid",
                     "at": [
-                        -0.00378,
-                        -0.02094,
-                        0.05585
+                        0.00843,
+                        0.00187,
+                        0.10035
                     ],
                     "half": [
-                        0.0018,
-                        0.0018,
-                        0.0018
+                        0.0024,
+                        0.0024,
+                        0.0024
                     ],
                     "color": [
                         1.0,
                         0.85,
                         0.4
                     ],
-                    "soft": 0.2,
+                    "soft": 0.25,
                     "roughness": 0.1,
                     "_name": "string light"
                 },
                 {
                     "kind": "ellipsoid",
                     "at": [
-                        0.01362,
-                        -0.01549,
-                        0.05815
+                        -0.01634,
+                        0.01761,
+                        0.03725
                     ],
                     "half": [
-                        0.0018,
-                        0.0018,
-                        0.0018
+                        0.0024,
+                        0.0024,
+                        0.0024
                     ],
                     "color": [
                         1.0,
                         0.85,
                         0.4
                     ],
-                    "soft": 0.2,
+                    "soft": 0.25,
                     "roughness": 0.1,
                     "_name": "string light"
                 },
                 {
                     "kind": "ellipsoid",
                     "at": [
-                        0.01994,
-                        0.00101,
-                        0.06046
+                        -0.00622,
+                        -0.02056,
+                        0.05575
                     ],
                     "half": [
-                        0.0018,
-                        0.0018,
-                        0.0018
+                        0.0024,
+                        0.0024,
+                        0.0024
                     ],
                     "color": [
                         1.0,
                         0.85,
                         0.4
                     ],
-                    "soft": 0.2,
+                    "soft": 0.25,
                     "roughness": 0.1,
                     "_name": "string light"
                 },
                 {
                     "kind": "ellipsoid",
                     "at": [
-                        0.01123,
-                        0.01571,
-                        0.06277
+                        0.00924,
+                        0.00222,
+                        0.08865
                     ],
                     "half": [
-                        0.0018,
-                        0.0018,
-                        0.0018
+                        0.0024,
+                        0.0024,
+                        0.0024
                     ],
                     "color": [
                         1.0,
                         0.85,
                         0.4
                     ],
-                    "soft": 0.2,
+                    "soft": 0.25,
                     "roughness": 0.1,
                     "_name": "string light"
                 },
                 {
                     "kind": "ellipsoid",
                     "at": [
-                        -0.00515,
-                        0.01793,
-                        0.06508
+                        -0.00389,
+                        0.00405,
+                        0.10715
                     ],
                     "half": [
-                        0.0018,
-                        0.0018,
-                        0.0018
+                        0.0024,
+                        0.0024,
+                        0.0024
                     ],
                     "color": [
                         1.0,
                         0.85,
                         0.4
                     ],
-                    "soft": 0.2,
+                    "soft": 0.25,
                     "roughness": 0.1,
                     "_name": "string light"
                 },
                 {
                     "kind": "ellipsoid",
                     "at": [
-                        -0.01664,
-                        0.00686,
-                        0.06738
+                        -0.00836,
+                        -0.0294,
+                        0.02964
                     ],
                     "half": [
-                        0.0018,
-                        0.0018,
-                        0.0018
+                        0.0024,
+                        0.0024,
+                        0.0024
                     ],
                     "color": [
                         1.0,
                         0.85,
                         0.4
                     ],
-                    "soft": 0.2,
+                    "soft": 0.25,
                     "roughness": 0.1,
                     "_name": "string light"
                 },
                 {
                     "kind": "ellipsoid",
                     "at": [
-                        -0.01514,
-                        -0.00845,
-                        0.06969
+                        0.01623,
+                        0.00418,
+                        0.06254
                     ],
                     "half": [
-                        0.0018,
-                        0.0018,
-                        0.0018
+                        0.0024,
+                        0.0024,
+                        0.0024
                     ],
                     "color": [
                         1.0,
                         0.85,
                         0.4
                     ],
-                    "soft": 0.2,
+                    "soft": 0.25,
                     "roughness": 0.1,
                     "_name": "string light"
                 },
                 {
                     "kind": "ellipsoid",
                     "at": [
-                        -0.00269,
-                        -0.01646,
-                        0.072
+                        -0.00952,
+                        0.00959,
+                        0.08104
                     ],
                     "half": [
-                        0.0018,
-                        0.0018,
-                        0.0018
+                        0.0024,
+                        0.0024,
+                        0.0024
                     ],
                     "color": [
                         1.0,
                         0.85,
                         0.4
                     ],
-                    "soft": 0.2,
+                    "soft": 0.25,
                     "roughness": 0.1,
                     "_name": "string light"
                 },
                 {
                     "kind": "ellipsoid",
                     "at": [
-                        0.01078,
-                        -0.01185,
-                        0.07431
+                        -0.00232,
+                        -0.00872,
+                        0.09954
                     ],
                     "half": [
-                        0.0018,
-                        0.0018,
-                        0.0018
+                        0.0024,
+                        0.0024,
+                        0.0024
                     ],
                     "color": [
                         1.0,
                         0.85,
                         0.4
                     ],
-                    "soft": 0.2,
+                    "soft": 0.25,
                     "roughness": 0.1,
                     "_name": "string light"
                 },
                 {
                     "kind": "ellipsoid",
                     "at": [
-                        0.01533,
-                        0.00103,
-                        0.07662
+                        0.0238,
+                        0.00656,
+                        0.03644
                     ],
                     "half": [
-                        0.0018,
-                        0.0018,
-                        0.0018
+                        0.0024,
+                        0.0024,
+                        0.0024
                     ],
                     "color": [
                         1.0,
                         0.85,
                         0.4
                     ],
-                    "soft": 0.2,
+                    "soft": 0.25,
                     "roughness": 0.1,
                     "_name": "string light"
                 },
                 {
                     "kind": "ellipsoid",
                     "at": [
-                        0.00835,
-                        0.01211,
-                        0.07892
+                        -0.01581,
+                        0.01541,
+                        0.05494
                     ],
                     "half": [
-                        0.0018,
-                        0.0018,
-                        0.0018
+                        0.0024,
+                        0.0024,
+                        0.0024
                     ],
                     "color": [
                         1.0,
                         0.85,
                         0.4
                     ],
-                    "soft": 0.2,
+                    "soft": 0.25,
                     "roughness": 0.1,
                     "_name": "string light"
                 },
                 {
                     "kind": "ellipsoid",
                     "at": [
-                        -0.0041,
-                        0.01344,
-                        0.08123
+                        -0.00238,
+                        -0.0096,
+                        0.08784
                     ],
                     "half": [
-                        0.0018,
-                        0.0018,
-                        0.0018
+                        0.0024,
+                        0.0024,
+                        0.0024
                     ],
                     "color": [
                         1.0,
                         0.85,
                         0.4
                     ],
-                    "soft": 0.2,
+                    "soft": 0.25,
                     "roughness": 0.1,
                     "_name": "string light"
                 },
                 {
                     "kind": "ellipsoid",
                     "at": [
-                        -0.01246,
-                        0.0049,
-                        0.08354
+                        0.00571,
+                        0.00168,
+                        0.10634
                     ],
                     "half": [
-                        0.0018,
-                        0.0018,
-                        0.0018
+                        0.0024,
+                        0.0024,
+                        0.0024
                     ],
                     "color": [
                         1.0,
                         0.85,
                         0.4
                     ],
-                    "soft": 0.2,
+                    "soft": 0.25,
                     "roughness": 0.1,
                     "_name": "string light"
                 },
                 {
                     "kind": "ellipsoid",
                     "at": [
-                        -0.01101,
-                        -0.00639,
-                        0.08585
+                        -0.02278,
+                        0.02147,
+                        0.02884
                     ],
                     "half": [
-                        0.0018,
-                        0.0018,
-                        0.0018
+                        0.0024,
+                        0.0024,
+                        0.0024
                     ],
                     "color": [
                         1.0,
                         0.85,
                         0.4
                     ],
-                    "soft": 0.2,
+                    "soft": 0.25,
                     "roughness": 0.1,
                     "_name": "string light"
                 },
                 {
                     "kind": "ellipsoid",
                     "at": [
-                        -0.00175,
-                        -0.01195,
-                        0.08815
+                        -0.00388,
+                        -0.01685,
+                        0.06174
                     ],
                     "half": [
-                        0.0018,
-                        0.0018,
-                        0.0018
+                        0.0024,
+                        0.0024,
+                        0.0024
                     ],
                     "color": [
                         1.0,
                         0.85,
                         0.4
                     ],
-                    "soft": 0.2,
+                    "soft": 0.25,
                     "roughness": 0.1,
                     "_name": "string light"
                 },
                 {
                     "kind": "ellipsoid",
                     "at": [
-                        0.00782,
-                        -0.00832,
-                        0.09046
+                        0.01334,
+                        0.00417,
+                        0.08024
                     ],
                     "half": [
-                        0.0018,
-                        0.0018,
-                        0.0018
+                        0.0024,
+                        0.0024,
+                        0.0024
                     ],
                     "color": [
                         1.0,
                         0.85,
                         0.4
                     ],
-                    "soft": 0.2,
+                    "soft": 0.25,
                     "roughness": 0.1,
                     "_name": "string light"
                 },
                 {
                     "kind": "ellipsoid",
                     "at": [
-                        0.01072,
-                        0.0009,
-                        0.09277
+                        -0.00253,
+                        0.00231,
+                        0.11314
                     ],
                     "half": [
-                        0.0018,
-                        0.0018,
-                        0.0018
+                        0.0024,
+                        0.0024,
+                        0.0024
                     ],
                     "color": [
                         1.0,
                         0.85,
                         0.4
                     ],
-                    "soft": 0.2,
+                    "soft": 0.25,
                     "roughness": 0.1,
                     "_name": "string light"
                 },
                 {
                     "kind": "ellipsoid",
                     "at": [
-                        0.00559,
-                        0.00841,
-                        0.09508
+                        0.03334,
+                        0.0141,
+                        0.02928
                     ],
                     "half": [
-                        0.0018,
-                        0.0018,
-                        0.0018
+                        0.0072,
+                        0.0072,
+                        0.0072
                     ],
                     "color": [
-                        1.0,
-                        0.85,
-                        0.4
+                        0.78,
+                        0.02,
+                        0.03
                     ],
-                    "soft": 0.2,
-                    "roughness": 0.1,
-                    "_name": "string light"
+                    "soft": 0.04,
+                    "roughness": 0.06,
+                    "metallic": 0.75,
+                    "_name": "bauble"
                 },
                 {
                     "kind": "ellipsoid",
                     "at": [
-                        -0.00291,
-                        0.00899,
-                        0.09738
+                        -0.0029,
+                        0.03373,
+                        0.03168
                     ],
                     "half": [
-                        0.0018,
-                        0.0018,
-                        0.0018
+                        0.0072,
+                        0.0072,
+                        0.0072
                     ],
                     "color": [
-                        1.0,
-                        0.85,
-                        0.4
+                        0.95,
+                        0.62,
+                        0.05
                     ],
-                    "soft": 0.2,
-                    "roughness": 0.1,
-                    "_name": "string light"
+                    "soft": 0.04,
+                    "roughness": 0.06,
+                    "metallic": 0.75,
+                    "_name": "bauble"
                 },
                 {
                     "kind": "ellipsoid",
                     "at": [
-                        -0.00823,
-                        0.00308,
-                        0.09969
+                        -0.03526,
+                        0.00819,
+                        0.02928
                     ],
                     "half": [
-                        0.0018,
-                        0.0018,
-                        0.0018
+                        0.0072,
+                        0.0072,
+                        0.0072
                     ],
                     "color": [
-                        1.0,
-                        0.85,
-                        0.4
+                        0.8,
+                        0.82,
+                        0.86
                     ],
-                    "soft": 0.2,
-                    "roughness": 0.1,
-                    "_name": "string light"
+                    "soft": 0.04,
+                    "roughness": 0.06,
+                    "metallic": 0.75,
+                    "_name": "bauble"
                 },
                 {
                     "kind": "ellipsoid",
                     "at": [
-                        -0.00696,
-                        -0.0042,
-                        0.102
+                        -0.01748,
+                        -0.029,
+                        0.03168
                     ],
                     "half": [
-                        0.0018,
-                        0.0018,
-                        0.0018
+                        0.0072,
+                        0.0072,
+                        0.0072
                     ],
                     "color": [
-                        1.0,
-                        0.85,
-                        0.4
+                        0.78,
+                        0.02,
+                        0.03
                     ],
-                    "soft": 0.2,
-                    "roughness": 0.1,
-                    "_name": "string light"
+                    "soft": 0.04,
+                    "roughness": 0.06,
+                    "metallic": 0.75,
+                    "_name": "bauble"
                 },
                 {
                     "kind": "ellipsoid",
                     "at": [
-                        0.03004,
-                        0.00929,
-                        0.016
+                        0.02371,
+                        -0.02735,
+                        0.02928
+                    ],
+                    "half": [
+                        0.0072,
+                        0.0072,
+                        0.0072
+                    ],
+                    "color": [
+                        0.95,
+                        0.62,
+                        0.05
+                    ],
+                    "soft": 0.04,
+                    "roughness": 0.06,
+                    "metallic": 0.75,
+                    "_name": "bauble"
+                },
+                {
+                    "kind": "ellipsoid",
+                    "at": [
+                        0.01496,
+                        0.02331,
+                        0.05328
                     ],
                     "half": [
                         0.0065,
@@ -1004,131 +1759,87 @@
                         0.0065
                     ],
                     "color": [
-                        0.75,
+                        0.8,
+                        0.82,
+                        0.86
+                    ],
+                    "soft": 0.04,
+                    "roughness": 0.06,
+                    "metallic": 0.75,
+                    "_name": "bauble"
+                },
+                {
+                    "kind": "ellipsoid",
+                    "at": [
+                        -0.02166,
+                        0.01391,
+                        0.05568
+                    ],
+                    "half": [
+                        0.0065,
+                        0.0065,
+                        0.0065
+                    ],
+                    "color": [
+                        0.78,
                         0.02,
                         0.03
                     ],
-                    "soft": 0.05,
-                    "roughness": 0.08,
-                    "metallic": 0.7,
+                    "soft": 0.04,
+                    "roughness": 0.06,
+                    "metallic": 0.75,
                     "_name": "bauble"
                 },
                 {
                     "kind": "ellipsoid",
                     "at": [
-                        -0.02702,
-                        0.01277,
-                        0.02147
+                        -0.01496,
+                        -0.02331,
+                        0.05328
                     ],
                     "half": [
-                        0.0064,
-                        0.0064,
-                        0.0064
+                        0.0065,
+                        0.0065,
+                        0.0065
                     ],
                     "color": [
-                        0.9,
-                        0.6,
+                        0.95,
+                        0.62,
                         0.05
                     ],
-                    "soft": 0.05,
-                    "roughness": 0.08,
-                    "metallic": 0.7,
+                    "soft": 0.04,
+                    "roughness": 0.06,
+                    "metallic": 0.75,
                     "_name": "bauble"
                 },
                 {
                     "kind": "ellipsoid",
                     "at": [
-                        0.01071,
-                        -0.02622,
-                        0.02693
+                        0.02166,
+                        -0.01391,
+                        0.05568
                     ],
                     "half": [
-                        0.0062,
-                        0.0062,
-                        0.0062
+                        0.0065,
+                        0.0065,
+                        0.0065
                     ],
                     "color": [
-                        0.75,
-                        0.02,
-                        0.03
+                        0.8,
+                        0.82,
+                        0.86
                     ],
-                    "soft": 0.05,
-                    "roughness": 0.08,
-                    "metallic": 0.7,
+                    "soft": 0.04,
+                    "roughness": 0.06,
+                    "metallic": 0.75,
                     "_name": "bauble"
                 },
                 {
                     "kind": "ellipsoid",
                     "at": [
-                        0.00928,
-                        0.02511,
-                        0.0324
-                    ],
-                    "half": [
-                        0.0061,
-                        0.0061,
-                        0.0061
-                    ],
-                    "color": [
-                        0.9,
-                        0.6,
-                        0.05
-                    ],
-                    "soft": 0.05,
-                    "roughness": 0.08,
-                    "metallic": 0.7,
-                    "_name": "bauble"
-                },
-                {
-                    "kind": "ellipsoid",
-                    "at": [
-                        -0.02241,
-                        -0.01153,
-                        0.03787
-                    ],
-                    "half": [
-                        0.006,
-                        0.006,
-                        0.006
-                    ],
-                    "color": [
-                        0.75,
-                        0.02,
-                        0.03
-                    ],
-                    "soft": 0.05,
-                    "roughness": 0.08,
-                    "metallic": 0.7,
-                    "_name": "bauble"
-                },
-                {
-                    "kind": "ellipsoid",
-                    "at": [
-                        0.02282,
-                        -0.00623,
-                        0.04333
-                    ],
-                    "half": [
-                        0.0058,
-                        0.0058,
-                        0.0058
-                    ],
-                    "color": [
-                        0.9,
-                        0.6,
-                        0.05
-                    ],
-                    "soft": 0.05,
-                    "roughness": 0.08,
-                    "metallic": 0.7,
-                    "_name": "bauble"
-                },
-                {
-                    "kind": "ellipsoid",
-                    "at": [
-                        -0.01179,
-                        0.01868,
-                        0.0488
+                        -0.00056,
+                        0.01919,
+                        0.07728
                     ],
                     "half": [
                         0.0057,
@@ -1136,109 +1847,65 @@
                         0.0057
                     ],
                     "color": [
-                        0.75,
+                        0.78,
                         0.02,
                         0.03
                     ],
-                    "soft": 0.05,
-                    "roughness": 0.08,
-                    "metallic": 0.7,
+                    "soft": 0.04,
+                    "roughness": 0.06,
+                    "metallic": 0.75,
                     "_name": "bauble"
                 },
                 {
                     "kind": "ellipsoid",
                     "at": [
-                        -0.00365,
-                        -0.02021,
-                        0.05427
+                        -0.01499,
+                        -0.00925,
+                        0.07968
                     ],
                     "half": [
-                        0.0056,
-                        0.0056,
-                        0.0056
+                        0.0057,
+                        0.0057,
+                        0.0057
                     ],
                     "color": [
-                        0.9,
-                        0.6,
+                        0.95,
+                        0.62,
                         0.05
                     ],
-                    "soft": 0.05,
-                    "roughness": 0.08,
-                    "metallic": 0.7,
+                    "soft": 0.04,
+                    "roughness": 0.06,
+                    "metallic": 0.75,
                     "_name": "bauble"
                 },
                 {
                     "kind": "ellipsoid",
                     "at": [
-                        0.0151,
-                        0.01149,
-                        0.05973
+                        0.0169,
+                        -0.00911,
+                        0.07728
                     ],
                     "half": [
-                        0.0054,
-                        0.0054,
-                        0.0054
+                        0.0057,
+                        0.0057,
+                        0.0057
                     ],
                     "color": [
-                        0.75,
-                        0.02,
-                        0.03
+                        0.8,
+                        0.82,
+                        0.86
                     ],
-                    "soft": 0.05,
-                    "roughness": 0.08,
-                    "metallic": 0.7,
+                    "soft": 0.04,
+                    "roughness": 0.06,
+                    "metallic": 0.75,
                     "_name": "bauble"
                 },
                 {
                     "kind": "ellipsoid",
                     "at": [
-                        -0.01735,
-                        0.00159,
-                        0.0652
-                    ],
-                    "half": [
-                        0.0053,
-                        0.0053,
-                        0.0053
-                    ],
-                    "color": [
-                        0.9,
-                        0.6,
-                        0.05
-                    ],
-                    "soft": 0.05,
-                    "roughness": 0.08,
-                    "metallic": 0.7,
-                    "_name": "bauble"
-                },
-                {
-                    "kind": "ellipsoid",
-                    "at": [
-                        0.01067,
-                        -0.01173,
-                        0.07067
-                    ],
-                    "half": [
-                        0.0052,
-                        0.0052,
-                        0.0052
-                    ],
-                    "color": [
-                        0.75,
-                        0.02,
-                        0.03
-                    ],
-                    "soft": 0.05,
-                    "roughness": 0.08,
-                    "metallic": 0.7,
-                    "_name": "bauble"
-                },
-                {
-                    "kind": "ellipsoid",
-                    "at": [
-                        5e-05,
-                        0.0143,
-                        0.07613
+                        -0.0063,
+                        0.00865,
+                        0.10128
                     ],
                     "half": [
                         0.005,
@@ -1246,101 +1913,35 @@
                         0.005
                     ],
                     "color": [
-                        0.9,
-                        0.6,
-                        0.05
-                    ],
-                    "soft": 0.05,
-                    "roughness": 0.08,
-                    "metallic": 0.7,
-                    "_name": "bauble"
-                },
-                {
-                    "kind": "ellipsoid",
-                    "at": [
-                        -0.00864,
-                        -0.00937,
-                        0.0816
-                    ],
-                    "half": [
-                        0.0049,
-                        0.0049,
-                        0.0049
-                    ],
-                    "color": [
-                        0.75,
+                        0.78,
                         0.02,
                         0.03
                     ],
-                    "soft": 0.05,
-                    "roughness": 0.08,
-                    "metallic": 0.7,
+                    "soft": 0.04,
+                    "roughness": 0.06,
+                    "metallic": 0.75,
                     "_name": "bauble"
                 },
                 {
                     "kind": "ellipsoid",
                     "at": [
-                        0.01115,
-                        0.00094,
-                        0.08707
+                        0.00559,
+                        -0.00768,
+                        0.10368
                     ],
                     "half": [
-                        0.0048,
-                        0.0048,
-                        0.0048
+                        0.005,
+                        0.005,
+                        0.005
                     ],
                     "color": [
-                        0.9,
-                        0.6,
+                        0.95,
+                        0.62,
                         0.05
                     ],
-                    "soft": 0.05,
-                    "roughness": 0.08,
-                    "metallic": 0.7,
-                    "_name": "bauble"
-                },
-                {
-                    "kind": "ellipsoid",
-                    "at": [
-                        -0.00762,
-                        0.00588,
-                        0.09253
-                    ],
-                    "half": [
-                        0.0046,
-                        0.0046,
-                        0.0046
-                    ],
-                    "color": [
-                        0.75,
-                        0.02,
-                        0.03
-                    ],
-                    "soft": 0.05,
-                    "roughness": 0.08,
-                    "metallic": 0.7,
-                    "_name": "bauble"
-                },
-                {
-                    "kind": "ellipsoid",
-                    "at": [
-                        0.00138,
-                        -0.00795,
-                        0.098
-                    ],
-                    "half": [
-                        0.0045,
-                        0.0045,
-                        0.0045
-                    ],
-                    "color": [
-                        0.9,
-                        0.6,
-                        0.05
-                    ],
-                    "soft": 0.05,
-                    "roughness": 0.08,
-                    "metallic": 0.7,
+                    "soft": 0.04,
+                    "roughness": 0.06,
+                    "metallic": 0.75,
                     "_name": "bauble"
                 },
                 {
@@ -1351,34 +1952,34 @@
                         0.12
                     ],
                     "half": [
-                        0.015,
-                        0.015,
-                        0.024
+                        0.013,
+                        0.013,
+                        0.016
                     ],
                     "color": [
-                        0.9,
-                        0.6,
+                        0.95,
+                        0.62,
                         0.05
                     ],
-                    "soft": 0.05,
-                    "roughness": 0.1,
+                    "soft": 0.03,
+                    "roughness": 0.08,
                     "metallic": 1.0,
                     "_name": "gold star (tip)"
                 }
             ],
             "mottle": {
-                "scale_mm": 3.0,
-                "amount": 0.35,
-                "detail": 4.0
+                "scale_mm": 1.4,
+                "amount": 0.55,
+                "detail": 6.0
             },
             "grain": {
-                "scale_mm": 0.6,
-                "coarse_mm": 2.5,
-                "color_var": 0.12,
-                "coarse_var": 0.12,
-                "bump": 0.9,
-                "pits": 0.3,
-                "pit_depth": 0.4,
+                "scale_mm": 0.35,
+                "coarse_mm": 1.6,
+                "color_var": 0.2,
+                "coarse_var": 0.18,
+                "bump": 1.0,
+                "pits": 0.45,
+                "pit_depth": 0.6,
                 "sparkle": 0.0
             }
         },
@@ -1386,9 +1987,9 @@
             "layers": [
                 {
                     "color": [
-                        0.01,
-                        0.1,
-                        0.03
+                        0.005,
+                        0.06,
+                        0.015
                     ],
                     "until": 0.93
                 },
@@ -1403,7 +2004,7 @@
                 {
                     "color": [
                         0.02,
-                        0.22,
+                        0.2,
                         0.05
                     ],
                     "until": 0.62
@@ -1418,64 +2019,105 @@
                 },
                 {
                     "color": [
-                        0.01,
-                        0.1,
-                        0.03
+                        0.005,
+                        0.06,
+                        0.015
                     ],
                     "until": 0.35
                 },
                 {
                     "color": [
-                        0.32,
-                        0.16,
-                        0.05
+                        0.3,
+                        0.14,
+                        0.04
                     ],
                     "until": 0.3
                 },
                 {
                     "color": [
-                        0.18,
-                        0.08,
+                        0.16,
+                        0.07,
                         0.02
                     ],
                     "until": 0.25
                 },
                 {
                     "color": [
-                        0.32,
-                        0.16,
-                        0.05
+                        0.3,
+                        0.14,
+                        0.04
                     ],
                     "until": 0.2
                 },
                 {
                     "color": [
-                        0.18,
-                        0.08,
+                        0.16,
+                        0.07,
                         0.02
                     ],
                     "until": 0.15
                 },
                 {
                     "color": [
-                        0.32,
-                        0.16,
-                        0.05
+                        0.3,
+                        0.14,
+                        0.04
                     ],
                     "until": 0.1
                 },
                 {
                     "color": [
-                        0.32,
-                        0.16,
-                        0.05
+                        0.3,
+                        0.14,
+                        0.04
                     ]
                 }
             ],
             "roughness": 0.6,
             "ring_power": 2,
             "along_x": 1.0,
-            "taper_z": 0.9,
+            "taper_z": {
+                "t": 0.93,
+                "tiers": 4,
+                "depth": 0.42,
+                "p": 0.78,
+                "from": -0.6,
+                "pot_top": -0.7333,
+                "pot_w": 0.44,
+                "trunk_w": 0.14
+            },
+            "z_bands": [
+                {
+                    "until_z": 0.0145,
+                    "color": [
+                        0.65,
+                        0.04,
+                        0.03
+                    ],
+                    "roughness": 0.4,
+                    "_name": "red pot wall"
+                },
+                {
+                    "until_z": 0.016,
+                    "color": [
+                        0.1,
+                        0.05,
+                        0.02
+                    ],
+                    "roughness": 0.9,
+                    "_name": "soil"
+                },
+                {
+                    "until_z": 0.024,
+                    "color": [
+                        0.3,
+                        0.14,
+                        0.04
+                    ],
+                    "roughness": 0.8,
+                    "_name": "trunk"
+                }
+            ],
             "ring_wobble": [
                 {
                     "scale_mm": 1.2,
@@ -1486,9 +2128,224 @@
                 {
                     "kind": "ellipsoid",
                     "at": [
-                        0.03004,
-                        0.00929,
-                        0.016
+                        0.03334,
+                        0.0141,
+                        0.02928
+                    ],
+                    "half": [
+                        0.0072,
+                        0.0072,
+                        0.0072
+                    ],
+                    "color": [
+                        0.78,
+                        0.02,
+                        0.03
+                    ],
+                    "soft": 0.04,
+                    "roughness": 0.06,
+                    "metallic": 0.75,
+                    "_name": "bauble"
+                },
+                {
+                    "kind": "ellipsoid",
+                    "at": [
+                        0.03334,
+                        0.0141,
+                        0.02928
+                    ],
+                    "half": [
+                        0.0055,
+                        0.0055,
+                        0.0055
+                    ],
+                    "color": [
+                        0.04,
+                        0.02,
+                        0.02
+                    ],
+                    "soft": 0.05,
+                    "roughness": 0.3,
+                    "_name": "bauble's hollow"
+                },
+                {
+                    "kind": "ellipsoid",
+                    "at": [
+                        -0.0029,
+                        0.03373,
+                        0.03168
+                    ],
+                    "half": [
+                        0.0072,
+                        0.0072,
+                        0.0072
+                    ],
+                    "color": [
+                        0.95,
+                        0.62,
+                        0.05
+                    ],
+                    "soft": 0.04,
+                    "roughness": 0.06,
+                    "metallic": 0.75,
+                    "_name": "bauble"
+                },
+                {
+                    "kind": "ellipsoid",
+                    "at": [
+                        -0.0029,
+                        0.03373,
+                        0.03168
+                    ],
+                    "half": [
+                        0.0055,
+                        0.0055,
+                        0.0055
+                    ],
+                    "color": [
+                        0.04,
+                        0.02,
+                        0.02
+                    ],
+                    "soft": 0.05,
+                    "roughness": 0.3,
+                    "_name": "bauble's hollow"
+                },
+                {
+                    "kind": "ellipsoid",
+                    "at": [
+                        -0.03526,
+                        0.00819,
+                        0.02928
+                    ],
+                    "half": [
+                        0.0072,
+                        0.0072,
+                        0.0072
+                    ],
+                    "color": [
+                        0.8,
+                        0.82,
+                        0.86
+                    ],
+                    "soft": 0.04,
+                    "roughness": 0.06,
+                    "metallic": 0.75,
+                    "_name": "bauble"
+                },
+                {
+                    "kind": "ellipsoid",
+                    "at": [
+                        -0.03526,
+                        0.00819,
+                        0.02928
+                    ],
+                    "half": [
+                        0.0055,
+                        0.0055,
+                        0.0055
+                    ],
+                    "color": [
+                        0.04,
+                        0.02,
+                        0.02
+                    ],
+                    "soft": 0.05,
+                    "roughness": 0.3,
+                    "_name": "bauble's hollow"
+                },
+                {
+                    "kind": "ellipsoid",
+                    "at": [
+                        -0.01748,
+                        -0.029,
+                        0.03168
+                    ],
+                    "half": [
+                        0.0072,
+                        0.0072,
+                        0.0072
+                    ],
+                    "color": [
+                        0.78,
+                        0.02,
+                        0.03
+                    ],
+                    "soft": 0.04,
+                    "roughness": 0.06,
+                    "metallic": 0.75,
+                    "_name": "bauble"
+                },
+                {
+                    "kind": "ellipsoid",
+                    "at": [
+                        -0.01748,
+                        -0.029,
+                        0.03168
+                    ],
+                    "half": [
+                        0.0055,
+                        0.0055,
+                        0.0055
+                    ],
+                    "color": [
+                        0.04,
+                        0.02,
+                        0.02
+                    ],
+                    "soft": 0.05,
+                    "roughness": 0.3,
+                    "_name": "bauble's hollow"
+                },
+                {
+                    "kind": "ellipsoid",
+                    "at": [
+                        0.02371,
+                        -0.02735,
+                        0.02928
+                    ],
+                    "half": [
+                        0.0072,
+                        0.0072,
+                        0.0072
+                    ],
+                    "color": [
+                        0.95,
+                        0.62,
+                        0.05
+                    ],
+                    "soft": 0.04,
+                    "roughness": 0.06,
+                    "metallic": 0.75,
+                    "_name": "bauble"
+                },
+                {
+                    "kind": "ellipsoid",
+                    "at": [
+                        0.02371,
+                        -0.02735,
+                        0.02928
+                    ],
+                    "half": [
+                        0.0055,
+                        0.0055,
+                        0.0055
+                    ],
+                    "color": [
+                        0.04,
+                        0.02,
+                        0.02
+                    ],
+                    "soft": 0.05,
+                    "roughness": 0.3,
+                    "_name": "bauble's hollow"
+                },
+                {
+                    "kind": "ellipsoid",
+                    "at": [
+                        0.01496,
+                        0.02331,
+                        0.05328
                     ],
                     "half": [
                         0.0065,
@@ -1496,515 +2353,21 @@
                         0.0065
                     ],
                     "color": [
-                        0.75,
-                        0.02,
-                        0.03
+                        0.8,
+                        0.82,
+                        0.86
                     ],
-                    "soft": 0.05,
-                    "roughness": 0.08,
-                    "metallic": 0.7,
+                    "soft": 0.04,
+                    "roughness": 0.06,
+                    "metallic": 0.75,
                     "_name": "bauble"
                 },
                 {
                     "kind": "ellipsoid",
                     "at": [
-                        0.03004,
-                        0.00929,
-                        0.016
-                    ],
-                    "half": [
-                        0.0051,
-                        0.0051,
-                        0.0051
-                    ],
-                    "color": [
-                        0.04,
-                        0.02,
-                        0.02
-                    ],
-                    "soft": 0.05,
-                    "roughness": 0.3,
-                    "_name": "bauble's hollow"
-                },
-                {
-                    "kind": "ellipsoid",
-                    "at": [
-                        -0.02702,
-                        0.01277,
-                        0.02147
-                    ],
-                    "half": [
-                        0.0064,
-                        0.0064,
-                        0.0064
-                    ],
-                    "color": [
-                        0.9,
-                        0.6,
-                        0.05
-                    ],
-                    "soft": 0.05,
-                    "roughness": 0.08,
-                    "metallic": 0.7,
-                    "_name": "bauble"
-                },
-                {
-                    "kind": "ellipsoid",
-                    "at": [
-                        -0.02702,
-                        0.01277,
-                        0.02147
-                    ],
-                    "half": [
-                        0.005,
-                        0.005,
-                        0.005
-                    ],
-                    "color": [
-                        0.04,
-                        0.02,
-                        0.02
-                    ],
-                    "soft": 0.05,
-                    "roughness": 0.3,
-                    "_name": "bauble's hollow"
-                },
-                {
-                    "kind": "ellipsoid",
-                    "at": [
-                        0.01071,
-                        -0.02622,
-                        0.02693
-                    ],
-                    "half": [
-                        0.0062,
-                        0.0062,
-                        0.0062
-                    ],
-                    "color": [
-                        0.75,
-                        0.02,
-                        0.03
-                    ],
-                    "soft": 0.05,
-                    "roughness": 0.08,
-                    "metallic": 0.7,
-                    "_name": "bauble"
-                },
-                {
-                    "kind": "ellipsoid",
-                    "at": [
-                        0.01071,
-                        -0.02622,
-                        0.02693
-                    ],
-                    "half": [
-                        0.0048,
-                        0.0048,
-                        0.0048
-                    ],
-                    "color": [
-                        0.04,
-                        0.02,
-                        0.02
-                    ],
-                    "soft": 0.05,
-                    "roughness": 0.3,
-                    "_name": "bauble's hollow"
-                },
-                {
-                    "kind": "ellipsoid",
-                    "at": [
-                        0.00928,
-                        0.02511,
-                        0.0324
-                    ],
-                    "half": [
-                        0.0061,
-                        0.0061,
-                        0.0061
-                    ],
-                    "color": [
-                        0.9,
-                        0.6,
-                        0.05
-                    ],
-                    "soft": 0.05,
-                    "roughness": 0.08,
-                    "metallic": 0.7,
-                    "_name": "bauble"
-                },
-                {
-                    "kind": "ellipsoid",
-                    "at": [
-                        0.00928,
-                        0.02511,
-                        0.0324
-                    ],
-                    "half": [
-                        0.0048,
-                        0.0048,
-                        0.0048
-                    ],
-                    "color": [
-                        0.04,
-                        0.02,
-                        0.02
-                    ],
-                    "soft": 0.05,
-                    "roughness": 0.3,
-                    "_name": "bauble's hollow"
-                },
-                {
-                    "kind": "ellipsoid",
-                    "at": [
-                        -0.02241,
-                        -0.01153,
-                        0.03787
-                    ],
-                    "half": [
-                        0.006,
-                        0.006,
-                        0.006
-                    ],
-                    "color": [
-                        0.75,
-                        0.02,
-                        0.03
-                    ],
-                    "soft": 0.05,
-                    "roughness": 0.08,
-                    "metallic": 0.7,
-                    "_name": "bauble"
-                },
-                {
-                    "kind": "ellipsoid",
-                    "at": [
-                        -0.02241,
-                        -0.01153,
-                        0.03787
-                    ],
-                    "half": [
-                        0.0047,
-                        0.0047,
-                        0.0047
-                    ],
-                    "color": [
-                        0.04,
-                        0.02,
-                        0.02
-                    ],
-                    "soft": 0.05,
-                    "roughness": 0.3,
-                    "_name": "bauble's hollow"
-                },
-                {
-                    "kind": "ellipsoid",
-                    "at": [
-                        0.02282,
-                        -0.00623,
-                        0.04333
-                    ],
-                    "half": [
-                        0.0058,
-                        0.0058,
-                        0.0058
-                    ],
-                    "color": [
-                        0.9,
-                        0.6,
-                        0.05
-                    ],
-                    "soft": 0.05,
-                    "roughness": 0.08,
-                    "metallic": 0.7,
-                    "_name": "bauble"
-                },
-                {
-                    "kind": "ellipsoid",
-                    "at": [
-                        0.02282,
-                        -0.00623,
-                        0.04333
-                    ],
-                    "half": [
-                        0.0045,
-                        0.0045,
-                        0.0045
-                    ],
-                    "color": [
-                        0.04,
-                        0.02,
-                        0.02
-                    ],
-                    "soft": 0.05,
-                    "roughness": 0.3,
-                    "_name": "bauble's hollow"
-                },
-                {
-                    "kind": "ellipsoid",
-                    "at": [
-                        -0.01179,
-                        0.01868,
-                        0.0488
-                    ],
-                    "half": [
-                        0.0057,
-                        0.0057,
-                        0.0057
-                    ],
-                    "color": [
-                        0.75,
-                        0.02,
-                        0.03
-                    ],
-                    "soft": 0.05,
-                    "roughness": 0.08,
-                    "metallic": 0.7,
-                    "_name": "bauble"
-                },
-                {
-                    "kind": "ellipsoid",
-                    "at": [
-                        -0.01179,
-                        0.01868,
-                        0.0488
-                    ],
-                    "half": [
-                        0.0044,
-                        0.0044,
-                        0.0044
-                    ],
-                    "color": [
-                        0.04,
-                        0.02,
-                        0.02
-                    ],
-                    "soft": 0.05,
-                    "roughness": 0.3,
-                    "_name": "bauble's hollow"
-                },
-                {
-                    "kind": "ellipsoid",
-                    "at": [
-                        -0.00365,
-                        -0.02021,
-                        0.05427
-                    ],
-                    "half": [
-                        0.0056,
-                        0.0056,
-                        0.0056
-                    ],
-                    "color": [
-                        0.9,
-                        0.6,
-                        0.05
-                    ],
-                    "soft": 0.05,
-                    "roughness": 0.08,
-                    "metallic": 0.7,
-                    "_name": "bauble"
-                },
-                {
-                    "kind": "ellipsoid",
-                    "at": [
-                        -0.00365,
-                        -0.02021,
-                        0.05427
-                    ],
-                    "half": [
-                        0.0044,
-                        0.0044,
-                        0.0044
-                    ],
-                    "color": [
-                        0.04,
-                        0.02,
-                        0.02
-                    ],
-                    "soft": 0.05,
-                    "roughness": 0.3,
-                    "_name": "bauble's hollow"
-                },
-                {
-                    "kind": "ellipsoid",
-                    "at": [
-                        0.0151,
-                        0.01149,
-                        0.05973
-                    ],
-                    "half": [
-                        0.0054,
-                        0.0054,
-                        0.0054
-                    ],
-                    "color": [
-                        0.75,
-                        0.02,
-                        0.03
-                    ],
-                    "soft": 0.05,
-                    "roughness": 0.08,
-                    "metallic": 0.7,
-                    "_name": "bauble"
-                },
-                {
-                    "kind": "ellipsoid",
-                    "at": [
-                        0.0151,
-                        0.01149,
-                        0.05973
-                    ],
-                    "half": [
-                        0.0042,
-                        0.0042,
-                        0.0042
-                    ],
-                    "color": [
-                        0.04,
-                        0.02,
-                        0.02
-                    ],
-                    "soft": 0.05,
-                    "roughness": 0.3,
-                    "_name": "bauble's hollow"
-                },
-                {
-                    "kind": "ellipsoid",
-                    "at": [
-                        -0.01735,
-                        0.00159,
-                        0.0652
-                    ],
-                    "half": [
-                        0.0053,
-                        0.0053,
-                        0.0053
-                    ],
-                    "color": [
-                        0.9,
-                        0.6,
-                        0.05
-                    ],
-                    "soft": 0.05,
-                    "roughness": 0.08,
-                    "metallic": 0.7,
-                    "_name": "bauble"
-                },
-                {
-                    "kind": "ellipsoid",
-                    "at": [
-                        -0.01735,
-                        0.00159,
-                        0.0652
-                    ],
-                    "half": [
-                        0.0041,
-                        0.0041,
-                        0.0041
-                    ],
-                    "color": [
-                        0.04,
-                        0.02,
-                        0.02
-                    ],
-                    "soft": 0.05,
-                    "roughness": 0.3,
-                    "_name": "bauble's hollow"
-                },
-                {
-                    "kind": "ellipsoid",
-                    "at": [
-                        0.01067,
-                        -0.01173,
-                        0.07067
-                    ],
-                    "half": [
-                        0.0052,
-                        0.0052,
-                        0.0052
-                    ],
-                    "color": [
-                        0.75,
-                        0.02,
-                        0.03
-                    ],
-                    "soft": 0.05,
-                    "roughness": 0.08,
-                    "metallic": 0.7,
-                    "_name": "bauble"
-                },
-                {
-                    "kind": "ellipsoid",
-                    "at": [
-                        0.01067,
-                        -0.01173,
-                        0.07067
-                    ],
-                    "half": [
-                        0.0041,
-                        0.0041,
-                        0.0041
-                    ],
-                    "color": [
-                        0.04,
-                        0.02,
-                        0.02
-                    ],
-                    "soft": 0.05,
-                    "roughness": 0.3,
-                    "_name": "bauble's hollow"
-                },
-                {
-                    "kind": "ellipsoid",
-                    "at": [
-                        5e-05,
-                        0.0143,
-                        0.07613
-                    ],
-                    "half": [
-                        0.005,
-                        0.005,
-                        0.005
-                    ],
-                    "color": [
-                        0.9,
-                        0.6,
-                        0.05
-                    ],
-                    "soft": 0.05,
-                    "roughness": 0.08,
-                    "metallic": 0.7,
-                    "_name": "bauble"
-                },
-                {
-                    "kind": "ellipsoid",
-                    "at": [
-                        5e-05,
-                        0.0143,
-                        0.07613
-                    ],
-                    "half": [
-                        0.0039,
-                        0.0039,
-                        0.0039
-                    ],
-                    "color": [
-                        0.04,
-                        0.02,
-                        0.02
-                    ],
-                    "soft": 0.05,
-                    "roughness": 0.3,
-                    "_name": "bauble's hollow"
-                },
-                {
-                    "kind": "ellipsoid",
-                    "at": [
-                        -0.00864,
-                        -0.00937,
-                        0.0816
+                        0.01496,
+                        0.02331,
+                        0.05328
                     ],
                     "half": [
                         0.0049,
@@ -2012,21 +2375,300 @@
                         0.0049
                     ],
                     "color": [
-                        0.75,
+                        0.04,
+                        0.02,
+                        0.02
+                    ],
+                    "soft": 0.05,
+                    "roughness": 0.3,
+                    "_name": "bauble's hollow"
+                },
+                {
+                    "kind": "ellipsoid",
+                    "at": [
+                        -0.02166,
+                        0.01391,
+                        0.05568
+                    ],
+                    "half": [
+                        0.0065,
+                        0.0065,
+                        0.0065
+                    ],
+                    "color": [
+                        0.78,
                         0.02,
                         0.03
                     ],
-                    "soft": 0.05,
-                    "roughness": 0.08,
-                    "metallic": 0.7,
+                    "soft": 0.04,
+                    "roughness": 0.06,
+                    "metallic": 0.75,
                     "_name": "bauble"
                 },
                 {
                     "kind": "ellipsoid",
                     "at": [
-                        -0.00864,
-                        -0.00937,
-                        0.0816
+                        -0.02166,
+                        0.01391,
+                        0.05568
+                    ],
+                    "half": [
+                        0.0049,
+                        0.0049,
+                        0.0049
+                    ],
+                    "color": [
+                        0.04,
+                        0.02,
+                        0.02
+                    ],
+                    "soft": 0.05,
+                    "roughness": 0.3,
+                    "_name": "bauble's hollow"
+                },
+                {
+                    "kind": "ellipsoid",
+                    "at": [
+                        -0.01496,
+                        -0.02331,
+                        0.05328
+                    ],
+                    "half": [
+                        0.0065,
+                        0.0065,
+                        0.0065
+                    ],
+                    "color": [
+                        0.95,
+                        0.62,
+                        0.05
+                    ],
+                    "soft": 0.04,
+                    "roughness": 0.06,
+                    "metallic": 0.75,
+                    "_name": "bauble"
+                },
+                {
+                    "kind": "ellipsoid",
+                    "at": [
+                        -0.01496,
+                        -0.02331,
+                        0.05328
+                    ],
+                    "half": [
+                        0.0049,
+                        0.0049,
+                        0.0049
+                    ],
+                    "color": [
+                        0.04,
+                        0.02,
+                        0.02
+                    ],
+                    "soft": 0.05,
+                    "roughness": 0.3,
+                    "_name": "bauble's hollow"
+                },
+                {
+                    "kind": "ellipsoid",
+                    "at": [
+                        0.02166,
+                        -0.01391,
+                        0.05568
+                    ],
+                    "half": [
+                        0.0065,
+                        0.0065,
+                        0.0065
+                    ],
+                    "color": [
+                        0.8,
+                        0.82,
+                        0.86
+                    ],
+                    "soft": 0.04,
+                    "roughness": 0.06,
+                    "metallic": 0.75,
+                    "_name": "bauble"
+                },
+                {
+                    "kind": "ellipsoid",
+                    "at": [
+                        0.02166,
+                        -0.01391,
+                        0.05568
+                    ],
+                    "half": [
+                        0.0049,
+                        0.0049,
+                        0.0049
+                    ],
+                    "color": [
+                        0.04,
+                        0.02,
+                        0.02
+                    ],
+                    "soft": 0.05,
+                    "roughness": 0.3,
+                    "_name": "bauble's hollow"
+                },
+                {
+                    "kind": "ellipsoid",
+                    "at": [
+                        -0.00056,
+                        0.01919,
+                        0.07728
+                    ],
+                    "half": [
+                        0.0057,
+                        0.0057,
+                        0.0057
+                    ],
+                    "color": [
+                        0.78,
+                        0.02,
+                        0.03
+                    ],
+                    "soft": 0.04,
+                    "roughness": 0.06,
+                    "metallic": 0.75,
+                    "_name": "bauble"
+                },
+                {
+                    "kind": "ellipsoid",
+                    "at": [
+                        -0.00056,
+                        0.01919,
+                        0.07728
+                    ],
+                    "half": [
+                        0.0044,
+                        0.0044,
+                        0.0044
+                    ],
+                    "color": [
+                        0.04,
+                        0.02,
+                        0.02
+                    ],
+                    "soft": 0.05,
+                    "roughness": 0.3,
+                    "_name": "bauble's hollow"
+                },
+                {
+                    "kind": "ellipsoid",
+                    "at": [
+                        -0.01499,
+                        -0.00925,
+                        0.07968
+                    ],
+                    "half": [
+                        0.0057,
+                        0.0057,
+                        0.0057
+                    ],
+                    "color": [
+                        0.95,
+                        0.62,
+                        0.05
+                    ],
+                    "soft": 0.04,
+                    "roughness": 0.06,
+                    "metallic": 0.75,
+                    "_name": "bauble"
+                },
+                {
+                    "kind": "ellipsoid",
+                    "at": [
+                        -0.01499,
+                        -0.00925,
+                        0.07968
+                    ],
+                    "half": [
+                        0.0044,
+                        0.0044,
+                        0.0044
+                    ],
+                    "color": [
+                        0.04,
+                        0.02,
+                        0.02
+                    ],
+                    "soft": 0.05,
+                    "roughness": 0.3,
+                    "_name": "bauble's hollow"
+                },
+                {
+                    "kind": "ellipsoid",
+                    "at": [
+                        0.0169,
+                        -0.00911,
+                        0.07728
+                    ],
+                    "half": [
+                        0.0057,
+                        0.0057,
+                        0.0057
+                    ],
+                    "color": [
+                        0.8,
+                        0.82,
+                        0.86
+                    ],
+                    "soft": 0.04,
+                    "roughness": 0.06,
+                    "metallic": 0.75,
+                    "_name": "bauble"
+                },
+                {
+                    "kind": "ellipsoid",
+                    "at": [
+                        0.0169,
+                        -0.00911,
+                        0.07728
+                    ],
+                    "half": [
+                        0.0044,
+                        0.0044,
+                        0.0044
+                    ],
+                    "color": [
+                        0.04,
+                        0.02,
+                        0.02
+                    ],
+                    "soft": 0.05,
+                    "roughness": 0.3,
+                    "_name": "bauble's hollow"
+                },
+                {
+                    "kind": "ellipsoid",
+                    "at": [
+                        -0.0063,
+                        0.00865,
+                        0.10128
+                    ],
+                    "half": [
+                        0.005,
+                        0.005,
+                        0.005
+                    ],
+                    "color": [
+                        0.78,
+                        0.02,
+                        0.03
+                    ],
+                    "soft": 0.04,
+                    "roughness": 0.06,
+                    "metallic": 0.75,
+                    "_name": "bauble"
+                },
+                {
+                    "kind": "ellipsoid",
+                    "at": [
+                        -0.0063,
+                        0.00865,
+                        0.10128
                     ],
                     "half": [
                         0.0038,
@@ -2045,122 +2687,36 @@
                 {
                     "kind": "ellipsoid",
                     "at": [
-                        0.01115,
-                        0.00094,
-                        0.08707
+                        0.00559,
+                        -0.00768,
+                        0.10368
                     ],
                     "half": [
-                        0.0048,
-                        0.0048,
-                        0.0048
+                        0.005,
+                        0.005,
+                        0.005
                     ],
                     "color": [
-                        0.9,
-                        0.6,
+                        0.95,
+                        0.62,
                         0.05
                     ],
-                    "soft": 0.05,
-                    "roughness": 0.08,
-                    "metallic": 0.7,
+                    "soft": 0.04,
+                    "roughness": 0.06,
+                    "metallic": 0.75,
                     "_name": "bauble"
                 },
                 {
                     "kind": "ellipsoid",
                     "at": [
-                        0.01115,
-                        0.00094,
-                        0.08707
+                        0.00559,
+                        -0.00768,
+                        0.10368
                     ],
                     "half": [
-                        0.0037,
-                        0.0037,
-                        0.0037
-                    ],
-                    "color": [
-                        0.04,
-                        0.02,
-                        0.02
-                    ],
-                    "soft": 0.05,
-                    "roughness": 0.3,
-                    "_name": "bauble's hollow"
-                },
-                {
-                    "kind": "ellipsoid",
-                    "at": [
-                        -0.00762,
-                        0.00588,
-                        0.09253
-                    ],
-                    "half": [
-                        0.0046,
-                        0.0046,
-                        0.0046
-                    ],
-                    "color": [
-                        0.75,
-                        0.02,
-                        0.03
-                    ],
-                    "soft": 0.05,
-                    "roughness": 0.08,
-                    "metallic": 0.7,
-                    "_name": "bauble"
-                },
-                {
-                    "kind": "ellipsoid",
-                    "at": [
-                        -0.00762,
-                        0.00588,
-                        0.09253
-                    ],
-                    "half": [
-                        0.0036,
-                        0.0036,
-                        0.0036
-                    ],
-                    "color": [
-                        0.04,
-                        0.02,
-                        0.02
-                    ],
-                    "soft": 0.05,
-                    "roughness": 0.3,
-                    "_name": "bauble's hollow"
-                },
-                {
-                    "kind": "ellipsoid",
-                    "at": [
-                        0.00138,
-                        -0.00795,
-                        0.098
-                    ],
-                    "half": [
-                        0.0045,
-                        0.0045,
-                        0.0045
-                    ],
-                    "color": [
-                        0.9,
-                        0.6,
-                        0.05
-                    ],
-                    "soft": 0.05,
-                    "roughness": 0.08,
-                    "metallic": 0.7,
-                    "_name": "bauble"
-                },
-                {
-                    "kind": "ellipsoid",
-                    "at": [
-                        0.00138,
-                        -0.00795,
-                        0.098
-                    ],
-                    "half": [
-                        0.0035,
-                        0.0035,
-                        0.0035
+                        0.0038,
+                        0.0038,
+                        0.0038
                     ],
                     "color": [
                         0.04,
@@ -2189,18 +2745,18 @@
                 0.08
             ],
             [
-                0.01,
-                0.1,
-                0.03
+                0.005,
+                0.06,
+                0.015
             ],
             [
-                0.75,
+                0.78,
                 0.02,
                 0.03
             ],
             [
-                0.9,
-                0.6,
+                0.95,
+                0.62,
                 0.05
             ],
             [
@@ -2233,13 +2789,13 @@
                 0.08
             ],
             [
-                0.75,
+                0.78,
                 0.02,
                 0.03
             ],
             [
-                0.9,
-                0.6,
+                0.95,
+                0.62,
                 0.05
             ]
         ],

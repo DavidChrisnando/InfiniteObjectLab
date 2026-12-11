@@ -1,0 +1,360 @@
+{
+ "template": "v6",
+ "variant": "v6+hold",
+ "tracker": [
+  "1",
+  "10",
+  "50",
+  "250",
+  "10K"
+ ],
+ "rounds": [
+  {
+   "cuts": 1,
+   "seconds": 1.5,
+   "split": [
+    0,
+    0,
+    1
+   ],
+   "cut_in_frame0": true,
+   "release": "halves",
+   "burst_delay": 0,
+   "burst_s": 0.1,
+   "collapse_s": 1.2,
+   "hold_s": 0.2,
+   "look": "cubes",
+   "friction": 4.0,
+   "angular_damping": 0.9,
+   "substeps": 20,
+   "sim_cube_m": 0.25
+  },
+  {
+   "cuts": 10,
+   "seconds": 5.5,
+   "collapse_s": 0.8,
+   "hold_s": 0.3,
+   "look": "cubes",
+   "friction": 4.0,
+   "sim_cube_m": 0.25,
+   "angular_damping": 0.95,
+   "substeps": 20,
+   "release": "rows",
+   "lengthwise_s": 1.0
+  },
+  {
+   "cuts": 50,
+   "seconds": 8.5,
+   "collapse_s": 0.8,
+   "hold_s": 0.3,
+   "look": "small_cubes",
+   "friction": 3.0,
+   "sim_cube_m": 0.25,
+   "angular_damping": 0.95,
+   "substeps": 40,
+   "release": "burst",
+   "lengthwise_s": 1.0,
+   "hold_share": 0.58,
+   "wave_s": 1.2,
+   "burst_push": 0.6
+  },
+  {
+   "cuts": 250,
+   "seconds": 11.0,
+   "collapse_s": 0.8,
+   "hold_s": 0.3,
+   "look": "small_cubes",
+   "visual_cuts": 80,
+   "restitution": 0.12,
+   "friction": 5.0,
+   "sim_cube_m": 0.25,
+   "angular_damping": 0.96,
+   "substeps": 20,
+   "_about": "250 round: real cube physics on an 80-cut visual grid (cubes ~1.7 mm, readable on a phone); the knife and CUBES use the real 250-cut plan",
+   "release": "burst",
+   "lengthwise_s": 1.0,
+   "hold_share": 0.58,
+   "wave_s": 1.2,
+   "burst_push": 0.6
+  },
+  {
+   "cuts": 10000,
+   "seconds": 6.0,
+   "collapse_s": 0.6,
+   "hold_s": 3.0,
+   "burst_s": 0.5,
+   "burst_delay": 9,
+   "look": "powder",
+   "finale": "drop",
+   "_about": "10K finale (v6.2): cross-led knife smear, dust falls behind the knife from the first stroke into a low, wide, grainy heap in the object's footprint; 0.7 s hold; the loop plays the drop backwards",
+   "follow": true,
+   "order": "cross_led",
+   "stroke_frames": 1,
+   "smear": 2,
+   "heap": "footprint",
+   "hold_share": 0.58,
+   "wave_s": 1.2
+  }
+ ],
+ "lighting": {
+  "style": "spot",
+  "tilt_deg": 0,
+  "energy": 30.0,
+  "pool": 2.03,
+  "blend": 0.4,
+  "kelvin": 6000,
+  "world": 0.012,
+  "darken": 0.45,
+  "rim": 0.12,
+  "exposure": 0.3,
+  "knife_dim": 0.65,
+  "_about": "standard lighting from 26 Nov 2026 (your pick: A + B's rim, 35% wider softer pool, +0.3 EV, knife 35% dimmer, no haze); pool sized to the screen (radius = 0.731 x the frame-0 camera width), matched to the approved 012 watermelon frame 0",
+  "darken_backdrop": [
+   0.03,
+   0.1,
+   0.08
+  ],
+  "no_knife_shadow_before_first_cut": true,
+  "pool_screen": 0.7312,
+  "_own": "own element: tropical green background tone"
+ },
+ "sound_profile": "soft",
+ "test_number": 64,
+ "title": "1 Cut vs 10,000 Cuts: Mango",
+ "object": {
+  "shape": "mango",
+  "size": [
+   0.0801,
+   0.0587,
+   0.049
+  ],
+  "roundness": 1.0,
+  "egg": 0.12,
+  "dent_mm": 0.4,
+  "_about": "mango lying on its flatter side, stem end at +X: oval, flattened (H < W), a little wider toward the stem (egg taper, also the knife's model), gentle dents"
+ },
+ "camera": {
+  "yaw_deg": 12,
+  "elevation_deg": 45,
+  "width_cm": 12.1,
+  "aim_z_cm": 2.8,
+  "aim_x_cm": 0.0,
+  "pull_back": {
+   "to_width_cm": 15.7,
+   "frames": [
+    28,
+    100
+   ],
+   "to_aim_x_cm": 0.3
+  },
+  "knife_start": {
+   "tilt_deg": -45,
+   "yaw_deg": 40,
+   "lift_cm": 0.8
+  }
+ },
+ "material": {
+  "_about": "Mango v6.2 (7 Dec 2026, from v1 of 26 Nov): satin green skin, red blush, yellow flush; deep orange flesh, a thin green-red skin edge, a large flat pale stone.",
+  "outer": {
+   "color": [
+    0.22,
+    0.42,
+    0.05
+   ],
+   "roughness": 0.38,
+   "coat": 0.2,
+   "coat_roughness": 0.3,
+   "specular": 0.35,
+   "grain": {
+    "scale_mm": 1.2,
+    "coarse_mm": 3.0,
+    "color_var": 0.03,
+    "coarse_var": 0.05,
+    "bump": 0.05,
+    "pits": 0.04,
+    "pit_depth": -0.8,
+    "sparkle": 0.0
+   },
+   "mottle": {
+    "scale_mm": 12.0,
+    "amount": 0.1,
+    "detail": 3
+   },
+   "spot": [
+    {
+     "at": [
+      0.0107,
+      0.0036,
+      0.049
+     ],
+     "half": [
+      0.0356,
+      0.0285,
+      0.0178
+     ],
+     "color": [
+      0.62,
+      0.06,
+      0.05
+     ],
+     "soft": 0.9,
+     "wobble": 0.25
+    },
+    {
+     "at": [
+      -0.0133,
+      -0.0178,
+      0.0053
+     ],
+     "half": [
+      0.0356,
+      0.0312,
+      0.0196
+     ],
+     "color": [
+      0.85,
+      0.48,
+      0.04
+     ],
+     "soft": 0.9,
+     "wobble": 0.2
+    }
+   ]
+  },
+  "inside": {
+   "layers": [
+    {
+     "color": [
+      0.3,
+      0.32,
+      0.04
+     ],
+     "until": 0.975,
+     "_name": "green-red skin edge"
+    },
+    {
+     "color": [
+      0.98,
+      0.42,
+      0.01
+     ],
+     "_name": "flesh"
+    }
+   ],
+   "roughness": 0.28,
+   "subsurface": 0.4,
+   "along_x": 1.0,
+   "ring_power": 2,
+   "egg": 0.12,
+   "spot": [
+    {
+     "at": [
+      0.0,
+      0.0,
+      0.0245
+     ],
+     "half": [
+      0.0303,
+      0.0169,
+      0.0058
+     ],
+     "color": [
+      0.9,
+      0.86,
+      0.72
+     ],
+     "soft": 0.08,
+     "roughness": 0.85,
+     "subsurface": 0.0,
+     "crumb": {
+      "mm": 0.8,
+      "bump": 0.6,
+      "var": 0.1
+     }
+    }
+   ]
+  },
+  "powder_colors": [
+   [
+    0.98,
+    0.42,
+    0.01
+   ],
+   [
+    0.9,
+    0.86,
+    0.72
+   ],
+   [
+    0.22,
+    0.42,
+    0.05
+   ],
+   [
+    0.62,
+    0.06,
+    0.05
+   ]
+  ],
+  "powder_look": {
+   "sheen": 0.0,
+   "shares": [
+    0.78,
+    0.1,
+    0.07,
+    0.05
+   ],
+   "glint_rough": 0.5,
+   "patch_mix": 5.0,
+   "patch_scale": 60.0,
+   "grain_mix": 0.15,
+   "color_cell_mm": 1.0
+  }
+ },
+ "flecks": {
+  "colors": [
+   [
+    0.98,
+    0.42,
+    0.01
+   ],
+   [
+    0.9,
+    0.5,
+    0.05
+   ]
+  ],
+  "juice": [
+   0.95,
+   0.5,
+   0.05
+  ],
+  "_about": "flesh flecks and orange juice"
+ },
+ "board": {
+  "grain_stretch": 2.5,
+  "fibre_mix": 0.3,
+  "bump": 0.14,
+  "fibre_stretch": 0.8,
+  "grey_fibres": true
+ },
+ "particles": "juice",
+ "_about": "#064 mango (7 Dec 2026, viewer request): a whole mango lying on its flatter side, green skin with a red blush and a yellow flush; inside deep orange flesh around a large flat white stone.",
+ "_about_v6": "27 Dec to 2 Jan batch (5 Dec 2026): built by scripts/new_batch2.py from 035_pomegranate_v6.json (rounds, tracker, finale, loop)",
+ "end_card": true,
+ "_about_end_card": "5 Dec 2026 (chat Claude growth plan, point 4): 1.0 s 'Follow for tomorrow's object' card before the loop point (finish.END_CARD).",
+ "score_open": {
+  "width_x": 2.2,
+  "color": "outer",
+  "_about": "the cut lines keep the skin's own colours"
+ },
+ "finale_camera": {
+  "width_cm": 19.0,
+  "in_s": 3.0,
+  "aim_z_cm": 0.8,
+  "_about": "v6.2: pull back gently during the 10K round so the heap clears the CUBES counter and the end-card line; the loop takes it back to frame 0's framing"
+ },
+ "_about_v62": "v6.2 (6 Dec 2026, chat Claude, CHAT_NOTES.md): made from 064_mango_v6 by scripts/make_v62.py. Camera 12.1 cm wide (object about 9.1 cm across, 8.7 cm tall on screen).",
+ "freeze_s": 3.0,
+ "_about_hold": "+hold (11 Dec 2026, chat Claude 10:40): made from 064_mango_v62 by scripts/make_hold.py; rounds from 50 cuts hold whole (CUBES 0) for 58% of their cuts, then collapse in one 1.2 s wave from the knife's side; a 3 s final freeze with the follow line at the bottom, no loop"
+}

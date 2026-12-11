@@ -93,6 +93,23 @@ def taper_w(zn, t):
     if not t:
         return 1.0 if not hasattr(zn, "shape") else zn * 0 + 1.0
     import numpy as np
+    if isinstance(t, dict):
+        # tiered tree (11 Dec 2026, tree try 3): {"t": taper, "tiers": k, "depth": d, "p": p, "from": z0,
+        # "pot_top": zp, "pot_w": wp, "trunk_w": wt}. Below zp a narrow pot, from zp to z0 a trunk; above,
+        # the cone split into k tiers: each tier is widest at its bottom, narrows by d over the share p
+        # of its height, then flares back out underneath the next tier (its overhanging branches)
+        arr = np.asarray(zn, float)
+        z0 = t.get("from", -1.0)
+        u = np.clip((arr - z0) / (1 - z0), 0.0, 1.0)
+        base = np.maximum(1 - t["t"] * u, 0.02)
+        k, d, pp = t.get("tiers", 0), t.get("depth", 0.0), t.get("p", 0.8)
+        if k:
+            f = np.mod(u * k, 1.0)
+            base = base * (1 - d * np.minimum(f, pp) + d * pp / (1 - pp) * np.maximum(f - pp, 0.0))
+        if "pot_top" in t:
+            base = np.where(arr < z0, t.get("trunk_w", 0.12), base)
+            base = np.where(arr < t["pot_top"], t.get("pot_w", 0.4), base)
+        return base if hasattr(zn, "shape") else float(base)
     return np.maximum(1 - t * (np.asarray(zn) + 1) / 2, 0.02) if hasattr(zn, "shape") else max(1 - t * (zn + 1) / 2, 0.02)
 
 
@@ -361,10 +378,26 @@ def plan(recipe, fps=30):
         elif r == len(rounds_spec) and not v5:
             end = last + collapse + round(rs.get("end_hold_s", 1.0) * fps)
         v5_keys = {}
+        hs = rs.get("hold_share")
+        if hs:
+            # "+hold" (11 Dec 2026, chat Claude 10:40, point 1, from Cut Count's hits): the knife keeps
+            # passing and leaving cut lines, but the object stays whole and CUBES stays 0 for the first
+            # share of the round's cuts; then it gives way in one wave, starting on the knife side, over
+            # "wave_s", and CUBES races up to the total. The rest of the cuts go on through the heap.
+            ic = max(1, min(N, math.ceil(hs * N)))
+            burst = frames[ic - 1] + 2
+            nw = max(1, round(rs.get("wave_s", 1.2) * fps))
+            kc = cuts[ic - 1]
+            xk = kc["pos"] if kc["kind"] == "X" else X / 2
+            v5_keys = {"burst": burst, "burst_frames": nw + 10, "wave_frames": nw, "wave": True,
+                       "wave_x": xk, "release": "burst"}
+            if rs.get("follow"):
+                v5_keys["follow"] = True
+            end = max(end, burst + nw + 10 + hold)
         # "fall as you cut" (4 Dec 2026, chat Claude, #039 test): "release": "rows" turns a v5/v6 cube
         # round back into v4's rows-fall-as-freed (no hold, no burst), so a pile grows beside the
         # shrinking object while it is cut
-        if v5 and rs.get("release") != "rows":
+        if v5 and rs.get("release") != "rows" and not hs:
             # v5 "hold, then collapse" (STRATEGY.md, 28 Nov 2026): the object keeps its shape through
             # every cut of the round; one burst a few frames after the last cut (the knife lifting
             # away) collapses it all at once. CUBES stays 0 until then and counts up over the burst.
@@ -401,7 +434,9 @@ def plan(recipe, fps=30):
                     **{k: rs[k] for k in ("friction", "tip", "sim_cube_m", "substeps", "angular_damping", "slide_cells",
                                           "cut_in_frame0", "visual_cuts", "restitution", "top_first", "burst_push", "clear_core",
                                           "finale", "static_hiss", "crunch", "halves_lean_deg", "halves_push_mm",
-                                          "order", "stroke_frames", "smear", "heap", "halves_flat", "lengthwise_s") if k in rs}})
+                                          "order", "stroke_frames", "smear", "heap", "halves_flat", "lengthwise_s",
+                                          "halves_restitution", "halves_angular_damping", "halves_linear_damping",
+                                          "halves_friction", "halves_settle_frames", "burst_push") if k in rs}})
         frame = end + 1
     return out
 
@@ -453,8 +488,10 @@ def counts_at(rd, f):
             u = 1 - k
         if u <= 0:
             return cuts, 0
-        if u >= 1 or n < 1000:
+        if u >= 1:
             return cuts, n
+        if n < 1000:
+            return cuts, (int(round(n * u)) if rd.get("wave") else n)
         return cuts, int(round(10 ** (u * math.log10(n))))
     crosses = cuts - rd["lengthwise"]
     cubes = rd["cubes_after_cross"][crosses - 1] if crosses > 0 else 0
