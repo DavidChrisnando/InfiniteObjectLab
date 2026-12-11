@@ -42,7 +42,7 @@ Chat Claude posts and schedules everything; Claude Code never posts. Times are M
 | Tue 29 Dec | 074 | Watermelon | not built yet (v6.2, chat Claude 10 Dec); was open (#058 moved: 60 s test at 9am, chat Claude 8 Dec 20:15) |
 | Wed 30 Dec | 075 | Horned Melon (Kiwano) | not built yet (v6.2, chat Claude 10 Dec); was open (#059 moved: 60 s test at 9am, chat Claude 8 Dec 20:15) |
 | Thu 31 Dec | 076 | Battenberg Cake | not built yet (v6.2, chat Claude 10 Dec); was open (#060 moved: 60 s test at 9am, chat Claude 8 Dec 20:15) |
-| Fri 1 Jan | 077 | Disco Ball | not built yet (v6.2, chat Claude 10 Dec); was open (#061 moved: 6pm Sat 19 Dec, chat Claude 8 Dec 20:15) |
+| Fri 1 Jan | 093 | Party Popper | try 2 stills queued (v6.2). Swapped in 11 Dec for #077 Disco Ball, which failed twice (ERRORS.md) |
 | Sat 2 Jan | 078 | Red Dragon Fruit | not built yet (v6.2, chat Claude 10 Dec); was open (#062 moved: 60 s test at 9am, chat Claude 8 Dec 20:15) |
 | Sun 3 Jan | 079 | Baseball | not built yet (v6.2, chat Claude 10 Dec); was open (#063 moved: 60 s test at 9am, chat Claude 8 Dec 20:15) |
 <!-- BRIGHT TABLE END -->
@@ -108,7 +108,7 @@ Unused re-cuts, in fallback order:
 | Tue 29 Dec | **v6.2 (all three platforms): #074 Watermelon v6.2**: **not built yet** |  | **#087 Candy-Stripe Beetroot v6.2** (6pm, chat Claude 10 Dec 21:00: pink and white rings): **not built yet**. Title `1 Cut vs 10,000 Cuts: Candy-Stripe Beetroot` | 8pm: #087 Candy-Stripe Beetroot bright |
 | Wed 30 Dec | **v6.2 (all three platforms): #075 Horned Melon (Kiwano) v6.2** (spiky orange skin, bright green jelly and seeds): **not built yet** |  | **#088 Mooncake v6.2** (6pm, chat Claude 10 Dec 21:00: salted egg yolk inside): **not built yet**. Title `1 Cut vs 10,000 Cuts: Mooncake` | 8pm: #088 Mooncake bright |
 | Thu 31 Dec | **v6.2 (all three platforms): #076 Battenberg Cake v6.2** (pink and yellow checkerboard): **not built yet** |  | **#089 Light Bulb v6.2** (6pm, chat Claude 10 Dec 21:00: glass and filament): **not built yet**; round-1 stills go to chat Claude before the full render. Title `1 Cut vs 10,000 Cuts: Light Bulb` | 8pm: #089 Light Bulb bright |
-| Fri 1 Jan | **v6.2 (all three platforms): #077 Disco Ball v6.2** (mirror tiles, for New Year): **not built yet** |  | **#090 Starfruit v6.2** (6pm, chat Claude 10 Dec 21:00: star-shaped slices): **not built yet**. Title `1 Cut vs 10,000 Cuts: Starfruit` | 8pm: #090 Starfruit bright |
+| Fri 1 Jan | **v6.2 (all three platforms): #093 Party Popper v6.2** (gold foil cone packed with confetti, for New Year; replaces #077 Disco Ball, failed twice, 11 Dec): **not rendered yet** |  | **#090 Starfruit v6.2** (6pm, chat Claude 10 Dec 21:00: star-shaped slices): **not built yet**. Title `1 Cut vs 10,000 Cuts: Starfruit` | 8pm: #090 Starfruit bright |
 | Sat 2 Jan | **v6.2 (all three platforms): #078 Red Dragon Fruit v6.2** (magenta flesh, black seeds): **not built yet** |  | **#091 Crayon Bundle v6.2** (6pm, chat Claude 10 Dec 21:00: every colour): **not built yet**. Title `1 Cut vs 10,000 Cuts: Crayon Bundle` | 8pm: #091 Crayon Bundle bright |
 | Sun 3 Jan | **v6.2 (all three platforms): #079 Baseball v6.2** (cork core, wool windings, red stitches): **not built yet** |  | **#092 Retro Flip Phone v6.2** (6pm, chat Claude 10 Dec 21:00: screen, keypad, circuit board and battery inside (chat Claude 10 Dec 21:05: no kinetic sand)): **not built yet**; round-1 stills go to chat Claude before the full render. Title `1 Cut vs 10,000 Cuts: Retro Flip Phone` | 8pm: #092 Retro Flip Phone bright |
 
