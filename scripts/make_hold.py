@@ -35,7 +35,7 @@ def convert(r, name):
     last.pop("loop_s", None)
     last["hold_s"] = FREEZE_S
     r["freeze_s"] = FREEZE_S
-    r["variant"] = r.get("variant", "v62") + "+hold"
+    r["variant"] = r.get("variant", "v6") + "+hold"
     r["_about_hold"] = (f"+hold (11 Dec 2026, chat Claude 10:40): made from {name} by scripts/make_hold.py; rounds "
                         f"from 50 cuts hold whole (CUBES 0) for {SHARE:.0%} of their cuts, then collapse in one "
                         f"{WAVE_S} s wave from the knife's side; a {FREEZE_S:.0f} s final freeze with the follow line "

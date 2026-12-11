@@ -195,9 +195,17 @@ def check(out_dir, rounds, rows, hits, frames_dir, first, last, mp4, full, audio
     if whole_video and (first, last) == (1, rounds[-1]["end"]):
         secs = (last - first + 1) / 30
         # six rounds (10 to 1,000 cuts), no end scrape (24 Nov 2026): about 68 to 69 s, always over 60 s
-        if rounds[-1].get("finale") == "drop" and rounds[-1].get("order") == "cross_led" and len(rounds) == 6:
+        if rounds[-1].get("finale") == "drop" and rounds[-1].get("order") == "cross_led" and len(rounds) == 4:
+            # the 26 s test v7_26s (11 Dec 2026, chat Claude 10:40): four rounds with the 3 s freeze, 26 to 28 s
+            add("VIDEO length", 25 <= secs <= 29, f"{secs:.1f} s (v7_26s: 25 to 29 s)")
+        elif (rounds[-1].get("finale") == "drop" and rounds[-1].get("order") == "cross_led" and len(rounds) == 5
+              and not rounds[-1].get("loop_start")):
+            # v6.2 "+hold" (11 Dec 2026): no loop, a 3 s final freeze
+            add("VIDEO length", 31 <= secs <= 40, f"{secs:.1f} s (v6.2 +hold: 31 to 40 s)")
+        elif rounds[-1].get("finale") == "drop" and rounds[-1].get("order") == "cross_led" and len(rounds) == 6:
             # the v6.2 60 s test (8 Dec 2026, chat Claude's 20:15 note): six rounds, 55 to 60 s
-            add("VIDEO length", 55 <= secs <= 60, f"{secs:.1f} s (v6.2 60 s test: 55 to 60 s)")
+            add("VIDEO length", 55 <= secs <= (62.5 if not rounds[-1].get("loop_start") else 60),
+                f"{secs:.1f} s (v6.2 60 s test: 55 to 60 s; +hold up to 62.5 s)")
         elif rounds[-1].get("finale") == "drop" and rounds[-1].get("order") == "cross_led":
             # v6.2 (6 Dec 2026, chat Claude's review in CHAT_NOTES.md): 33 to 40 s
             add("VIDEO length", 33 <= secs <= 40, f"{secs:.1f} s (v6.2: 33 to 40 s)")
