@@ -87,21 +87,31 @@
     "test_number": 89,
     "title": "1 Cut vs 10,000 Cuts: Light Bulb",
     "object": {
-        "shape": "egg",
+        "shape": "cake",
         "size": [
-            0.1,
             0.06,
-            0.06
+            0.06,
+            0.105
         ],
         "roundness": 1.0,
-        "egg": -0.3,
-        "_about": "a 10 cm bulb lying on its side, the screw base at the narrow +X end"
+        "roundness_x": 1.0,
+        "roundness_z": 0.12,
+        "taper_z": {
+            "t": 0.0,
+            "dome": 1.0,
+            "dome_cut": 0.88,
+            "from": -0.5427000000000001,
+            "pot_top": -0.5429,
+            "pot_w": 0.44,
+            "trunk_w": 0.44
+        },
+        "_about": "an A19 bulb 10.5 cm tall standing on its screw base (2.6 cm across, 2.4 cm tall); the glass narrows into a neck and swells to a 6 cm pear-shaped globe"
     },
     "camera": {
         "yaw_deg": 12,
         "elevation_deg": 45,
         "width_cm": 15.0,
-        "aim_z_cm": 3.2,
+        "aim_z_cm": 5.0,
         "aim_x_cm": 0.0,
         "pull_back": {
             "to_width_cm": 22.0,
@@ -118,204 +128,368 @@
         }
     },
     "material": {
-        "_about": "light bulb: frosted glass, silver screw base; inside dark gas, glowing filament, wires, stem",
+        "_about": "A19 light bulb: clear glass with stem, wires and glowing coil filament showing through, silver threaded screw base, black insulator; inside dark gas, a glass rim, the glowing filament, wires, stem",
         "outer": {
             "color": [
-                0.9,
-                0.88,
-                0.82
+                0.03,
+                0.03,
+                0.035
             ],
-            "roughness": 0.25,
-            "coat": 0.8,
-            "coat_roughness": 0.05,
-            "specular": 0.6,
-            "axis_bands": {
-                "axis": "X",
-                "from": -0.05,
-                "soft": 0.0006,
-                "bands": [
-                    {
-                        "until": 0.019,
-                        "color": [
-                            0.9,
-                            0.88,
-                            0.82
-                        ],
-                        "_name": "glass"
-                    },
-                    {
-                        "until": 0.042,
-                        "color": [
-                            0.72,
-                            0.72,
-                            0.75
-                        ],
-                        "_name": "screw base"
-                    },
-                    {
-                        "until": 0.047,
-                        "color": [
-                            0.03,
-                            0.03,
-                            0.03
-                        ],
-                        "_name": "black insulator"
-                    },
-                    {
-                        "color": [
-                            0.8,
-                            0.55,
-                            0.15
-                        ],
-                        "_name": "brass tip"
-                    }
-                ]
-            },
-            "spot": [
+            "roughness": 0.02,
+            "coat": 1.0,
+            "coat_roughness": 0.01,
+            "specular": 0.9,
+            "z_bands": [
                 {
-                    "kind": "box",
-                    "at": [
-                        0.033,
-                        0.0,
-                        0.03
-                    ],
-                    "half": [
-                        0.009,
-                        1.0,
-                        1.0
-                    ],
+                    "until_z": 0.003,
                     "color": [
-                        0.72,
-                        0.72,
-                        0.75
-                    ],
-                    "soft": 0.0,
-                    "palette": [
-                        [
-                            0.72,
-                            0.72,
-                            0.75
-                        ],
-                        [
-                            0.5,
-                            0.5,
-                            0.53
-                        ]
-                    ],
-                    "piece_mm": 2.0,
-                    "gap": 0.0,
-                    "metallic": 1.0,
-                    "roughness": 0.25,
-                    "_name": "screw threads"
-                }
-            ],
-            "grain": {
-                "scale_mm": 0.3,
-                "coarse_mm": 2.0,
-                "color_var": 0.01,
-                "coarse_var": 0.01,
-                "bump": 0.0,
-                "pits": 0.0,
-                "pit_depth": 0.0,
-                "sparkle": 0.0
-            }
-        },
-        "inside": {
-            "layers": [
-                {
-                    "color": [
-                        0.9,
-                        0.88,
-                        0.82
-                    ],
-                    "until": 0.9
-                },
-                {
-                    "color": [
-                        0.015,
-                        0.015,
-                        0.02
-                    ]
-                }
-            ],
-            "roughness": 0.2,
-            "along_x": 1.0,
-            "ring_power": 2,
-            "axis_bands": {
-                "axis": "X",
-                "from": -0.05,
-                "soft": 0.0006,
-                "bands": [
-                    {
-                        "until": 0.019,
-                        "color": [
-                            0.015,
-                            0.015,
-                            0.02
-                        ],
-                        "_name": "inside the glass"
-                    },
-                    {
-                        "until": 0.042,
-                        "color": [
-                            0.72,
-                            0.72,
-                            0.75
-                        ],
-                        "_name": "screw base"
-                    },
-                    {
-                        "until": 0.047,
-                        "color": [
-                            0.03,
-                            0.03,
-                            0.03
-                        ],
-                        "_name": "black insulator"
-                    },
-                    {
-                        "color": [
-                            0.8,
-                            0.55,
-                            0.15
-                        ],
-                        "_name": "brass tip"
-                    }
-                ]
-            },
-            "spot": [
-                {
-                    "kind": "ellipsoid",
-                    "at": [
-                        0.0,
-                        0.0,
-                        0.032
-                    ],
-                    "half": [
-                        0.014,
-                        0.027,
-                        0.016
-                    ],
-                    "color": [
-                        0.3,
-                        0.12,
-                        0.02
-                    ],
-                    "soft": 0.7,
-                    "roughness": 0.4,
-                    "_name": "warm glow round the filament"
-                },
-                {
-                    "kind": "ellipsoid",
-                    "at": [
-                        0.0,
-                        0.0,
-                        0.032
-                    ],
-                    "half": [
-                        0.0045,
                         0.02,
-                        0.0055
+                        0.02,
+                        0.02
+                    ],
+                    "roughness": 0.4,
+                    "_name": "black insulator"
+                },
+                {
+                    "until_z": 0.0041,
+                    "color": [
+                        0.75,
+                        0.75,
+                        0.78
+                    ],
+                    "roughness": 0.2,
+                    "_name": "screw thread",
+                    "metallic": 1.0
+                },
+                {
+                    "until_z": 0.0048,
+                    "color": [
+                        0.42,
+                        0.42,
+                        0.45
+                    ],
+                    "roughness": 0.3,
+                    "_name": "thread groove",
+                    "metallic": 1.0
+                },
+                {
+                    "until_z": 0.0059,
+                    "color": [
+                        0.75,
+                        0.75,
+                        0.78
+                    ],
+                    "roughness": 0.2,
+                    "_name": "screw thread",
+                    "metallic": 1.0
+                },
+                {
+                    "until_z": 0.0066,
+                    "color": [
+                        0.42,
+                        0.42,
+                        0.45
+                    ],
+                    "roughness": 0.3,
+                    "_name": "thread groove",
+                    "metallic": 1.0
+                },
+                {
+                    "until_z": 0.0077,
+                    "color": [
+                        0.75,
+                        0.75,
+                        0.78
+                    ],
+                    "roughness": 0.2,
+                    "_name": "screw thread",
+                    "metallic": 1.0
+                },
+                {
+                    "until_z": 0.0084,
+                    "color": [
+                        0.42,
+                        0.42,
+                        0.45
+                    ],
+                    "roughness": 0.3,
+                    "_name": "thread groove",
+                    "metallic": 1.0
+                },
+                {
+                    "until_z": 0.0095,
+                    "color": [
+                        0.75,
+                        0.75,
+                        0.78
+                    ],
+                    "roughness": 0.2,
+                    "_name": "screw thread",
+                    "metallic": 1.0
+                },
+                {
+                    "until_z": 0.0102,
+                    "color": [
+                        0.42,
+                        0.42,
+                        0.45
+                    ],
+                    "roughness": 0.3,
+                    "_name": "thread groove",
+                    "metallic": 1.0
+                },
+                {
+                    "until_z": 0.0113,
+                    "color": [
+                        0.75,
+                        0.75,
+                        0.78
+                    ],
+                    "roughness": 0.2,
+                    "_name": "screw thread",
+                    "metallic": 1.0
+                },
+                {
+                    "until_z": 0.012,
+                    "color": [
+                        0.42,
+                        0.42,
+                        0.45
+                    ],
+                    "roughness": 0.3,
+                    "_name": "thread groove",
+                    "metallic": 1.0
+                },
+                {
+                    "until_z": 0.0131,
+                    "color": [
+                        0.75,
+                        0.75,
+                        0.78
+                    ],
+                    "roughness": 0.2,
+                    "_name": "screw thread",
+                    "metallic": 1.0
+                },
+                {
+                    "until_z": 0.0138,
+                    "color": [
+                        0.42,
+                        0.42,
+                        0.45
+                    ],
+                    "roughness": 0.3,
+                    "_name": "thread groove",
+                    "metallic": 1.0
+                },
+                {
+                    "until_z": 0.0149,
+                    "color": [
+                        0.75,
+                        0.75,
+                        0.78
+                    ],
+                    "roughness": 0.2,
+                    "_name": "screw thread",
+                    "metallic": 1.0
+                },
+                {
+                    "until_z": 0.0156,
+                    "color": [
+                        0.42,
+                        0.42,
+                        0.45
+                    ],
+                    "roughness": 0.3,
+                    "_name": "thread groove",
+                    "metallic": 1.0
+                },
+                {
+                    "until_z": 0.0167,
+                    "color": [
+                        0.75,
+                        0.75,
+                        0.78
+                    ],
+                    "roughness": 0.2,
+                    "_name": "screw thread",
+                    "metallic": 1.0
+                },
+                {
+                    "until_z": 0.0174,
+                    "color": [
+                        0.42,
+                        0.42,
+                        0.45
+                    ],
+                    "roughness": 0.3,
+                    "_name": "thread groove",
+                    "metallic": 1.0
+                },
+                {
+                    "until_z": 0.0185,
+                    "color": [
+                        0.75,
+                        0.75,
+                        0.78
+                    ],
+                    "roughness": 0.2,
+                    "_name": "screw thread",
+                    "metallic": 1.0
+                },
+                {
+                    "until_z": 0.0192,
+                    "color": [
+                        0.42,
+                        0.42,
+                        0.45
+                    ],
+                    "roughness": 0.3,
+                    "_name": "thread groove",
+                    "metallic": 1.0
+                },
+                {
+                    "until_z": 0.0203,
+                    "color": [
+                        0.75,
+                        0.75,
+                        0.78
+                    ],
+                    "roughness": 0.2,
+                    "_name": "screw thread",
+                    "metallic": 1.0
+                },
+                {
+                    "until_z": 0.021,
+                    "color": [
+                        0.42,
+                        0.42,
+                        0.45
+                    ],
+                    "roughness": 0.3,
+                    "_name": "thread groove",
+                    "metallic": 1.0
+                },
+                {
+                    "until_z": 0.0221,
+                    "color": [
+                        0.75,
+                        0.75,
+                        0.78
+                    ],
+                    "roughness": 0.2,
+                    "_name": "screw thread",
+                    "metallic": 1.0
+                },
+                {
+                    "until_z": 0.0228,
+                    "color": [
+                        0.42,
+                        0.42,
+                        0.45
+                    ],
+                    "roughness": 0.3,
+                    "_name": "thread groove",
+                    "metallic": 1.0
+                },
+                {
+                    "until_z": 0.024,
+                    "color": [
+                        0.75,
+                        0.75,
+                        0.78
+                    ],
+                    "roughness": 0.2,
+                    "_name": "base rim",
+                    "metallic": 1.0
+                },
+                {
+                    "color": [
+                        0.03,
+                        0.03,
+                        0.035
+                    ],
+                    "roughness": 0.02,
+                    "_name": "clear glass"
+                }
+            ],
+            "spot": [
+                {
+                    "kind": "ellipsoid",
+                    "at": [
+                        0.0,
+                        0.0,
+                        0.045
+                    ],
+                    "half": [
+                        0.0032,
+                        0.04,
+                        0.017
+                    ],
+                    "color": [
+                        0.5,
+                        0.55,
+                        0.6
+                    ],
+                    "soft": 0.15,
+                    "roughness": 0.03,
+                    "_name": "the glass stem through the glass"
+                },
+                {
+                    "kind": "ellipsoid",
+                    "at": [
+                        -0.0065,
+                        0.0,
+                        0.066
+                    ],
+                    "half": [
+                        0.0007,
+                        0.04,
+                        0.012
+                    ],
+                    "color": [
+                        0.55,
+                        0.55,
+                        0.58
+                    ],
+                    "soft": 0.1,
+                    "roughness": 0.03,
+                    "metallic": 1.0,
+                    "_name": "left support wire"
+                },
+                {
+                    "kind": "ellipsoid",
+                    "at": [
+                        0.0065,
+                        0.0,
+                        0.066
+                    ],
+                    "half": [
+                        0.0007,
+                        0.04,
+                        0.012
+                    ],
+                    "color": [
+                        0.55,
+                        0.55,
+                        0.58
+                    ],
+                    "soft": 0.1,
+                    "roughness": 0.03,
+                    "metallic": 1.0,
+                    "_name": "right support wire"
+                },
+                {
+                    "kind": "ellipsoid",
+                    "at": [
+                        0.0,
+                        0.0,
+                        0.077
+                    ],
+                    "half": [
+                        0.0072,
+                        0.04,
+                        0.0013
                     ],
                     "color": [
                         1.0,
@@ -345,88 +519,222 @@
                             0.02
                         ]
                     ],
-                    "piece_mm": 0.9,
+                    "piece_mm": 0.7,
                     "gap": 0.2,
-                    "roughness": 0.3,
-                    "_name": "glowing coil filament across the middle"
-                },
+                    "roughness": 0.2,
+                    "emit": 3.0,
+                    "_name": "the coiled filament, glowing"
+                }
+            ],
+            "grain": {
+                "scale_mm": 0.3,
+                "coarse_mm": 2.0,
+                "color_var": 0.01,
+                "coarse_var": 0.01,
+                "bump": 0.0,
+                "pits": 0.0,
+                "pit_depth": 0.0,
+                "sparkle": 0.0
+            }
+        },
+        "inside": {
+            "layers": [
                 {
-                    "kind": "ellipsoid",
-                    "at": [
-                        0.012,
-                        -0.009,
-                        0.031
-                    ],
-                    "half": [
-                        0.016,
-                        0.0012,
-                        0.0012
-                    ],
                     "color": [
-                        0.45,
-                        0.45,
-                        0.48
+                        0.85,
+                        0.88,
+                        0.9
                     ],
-                    "soft": 0.1,
-                    "metallic": 1.0,
-                    "roughness": 0.3,
-                    "_name": "support wire"
+                    "until": 0.93
                 },
                 {
-                    "kind": "ellipsoid",
-                    "at": [
-                        0.012,
-                        0.009,
-                        0.031
-                    ],
-                    "half": [
-                        0.016,
-                        0.0012,
-                        0.0012
-                    ],
                     "color": [
-                        0.45,
-                        0.45,
-                        0.48
+                        0.012,
+                        0.012,
+                        0.016
+                    ]
+                }
+            ],
+            "roughness": 0.2,
+            "along_x": 1.0,
+            "ring_power": 2,
+            "taper_z": {
+                "t": 0.0,
+                "dome": 1.0,
+                "dome_cut": 0.88,
+                "from": -0.5427000000000001,
+                "pot_top": -0.5429,
+                "pot_w": 0.44,
+                "trunk_w": 0.44
+            },
+            "z_bands": [
+                {
+                    "until_z": 0.003,
+                    "color": [
+                        0.02,
+                        0.02,
+                        0.02
                     ],
-                    "soft": 0.1,
-                    "metallic": 1.0,
-                    "roughness": 0.3,
-                    "_name": "support wire"
+                    "roughness": 0.4,
+                    "_name": "insulator"
                 },
+                {
+                    "until_z": 0.024,
+                    "color": [
+                        0.75,
+                        0.75,
+                        0.78
+                    ],
+                    "roughness": 0.25,
+                    "_name": "metal base"
+                }
+            ],
+            "spot": [
                 {
                     "kind": "ellipsoid",
                     "at": [
-                        0.026,
                         0.0,
-                        0.03
+                        0.0,
+                        0.077
                     ],
                     "half": [
-                        0.014,
-                        0.004,
-                        0.004
+                        0.012,
+                        0.016,
+                        0.01
                     ],
                     "color": [
-                        0.6,
-                        0.66,
-                        0.7
+                        0.35,
+                        0.14,
+                        0.02
                     ],
-                    "soft": 0.08,
+                    "soft": 0.7,
+                    "roughness": 0.4,
+                    "emit": 1.0,
+                    "_name": "warm glow round the filament"
+                },
+                {
+                    "kind": "ellipsoid",
+                    "at": [
+                        0.0,
+                        0.0,
+                        0.045
+                    ],
+                    "half": [
+                        0.004,
+                        0.0045,
+                        0.018
+                    ],
+                    "color": [
+                        0.75,
+                        0.8,
+                        0.85
+                    ],
+                    "soft": 0.1,
                     "roughness": 0.05,
                     "_name": "glass stem"
+                },
+                {
+                    "kind": "ellipsoid",
+                    "at": [
+                        0.0,
+                        -0.0065,
+                        0.066
+                    ],
+                    "half": [
+                        0.0012,
+                        0.0009,
+                        0.012
+                    ],
+                    "color": [
+                        0.55,
+                        0.55,
+                        0.58
+                    ],
+                    "soft": 0.1,
+                    "metallic": 1.0,
+                    "roughness": 0.3,
+                    "_name": "support wire"
+                },
+                {
+                    "kind": "ellipsoid",
+                    "at": [
+                        0.0,
+                        0.0065,
+                        0.066
+                    ],
+                    "half": [
+                        0.0012,
+                        0.0009,
+                        0.012
+                    ],
+                    "color": [
+                        0.55,
+                        0.55,
+                        0.58
+                    ],
+                    "soft": 0.1,
+                    "metallic": 1.0,
+                    "roughness": 0.3,
+                    "_name": "support wire"
+                },
+                {
+                    "kind": "ellipsoid",
+                    "at": [
+                        0.0,
+                        0.0,
+                        0.077
+                    ],
+                    "half": [
+                        0.0018,
+                        0.0075,
+                        0.0016
+                    ],
+                    "color": [
+                        1.0,
+                        0.55,
+                        0.05
+                    ],
+                    "soft": 0.1,
+                    "palette": [
+                        [
+                            1.0,
+                            0.55,
+                            0.05
+                        ],
+                        [
+                            1.0,
+                            0.82,
+                            0.3
+                        ],
+                        [
+                            1.0,
+                            0.55,
+                            0.05
+                        ],
+                        [
+                            0.9,
+                            0.3,
+                            0.02
+                        ]
+                    ],
+                    "piece_mm": 0.6,
+                    "gap": 0.2,
+                    "roughness": 0.3,
+                    "emit": 4.0,
+                    "_name": "glowing coiled filament, along the cut"
                 }
             ]
         },
         "powder_colors": [
             [
-                0.015,
-                0.015,
-                0.02
+                0.012,
+                0.012,
+                0.016
             ],
             [
-                0.9,
+                0.85,
                 0.88,
-                0.82
+                0.9
             ],
             [
                 1.0,
@@ -434,9 +742,9 @@
                 0.05
             ],
             [
-                0.72,
-                0.72,
-                0.75
+                0.75,
+                0.75,
+                0.78
             ]
         ],
         "powder_look": {
@@ -457,9 +765,9 @@
     "flecks": {
         "colors": [
             [
-                0.9,
+                0.85,
                 0.88,
-                0.82
+                0.9
             ],
             [
                 1.0,
@@ -475,6 +783,10 @@
     "_about_v6": "chat Claude 10 Dec 2026 (21:00 / 21:05 notes): built by scripts/new_batch4.py from 035_pomegranate_v6.json",
     "end_card": true,
     "_about_end_card": "5 Dec 2026 (chat Claude growth plan, point 4): 1.0 s 'Follow for tomorrow's object' card before the loop point (finish.END_CARD).",
+    "frame0_rest": {
+        "z": 1.06,
+        "_about": "frame 0: the knife's edge just above the bulb, so the filament shows"
+    },
     "overlay_light_bg": true,
     "_about_bright": "TikTok bright version: made from 089_light_bulb_v6.json by scripts/new_batch.py, removed: lighting, board. Same animation, timing and audio."
 }

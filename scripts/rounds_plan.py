@@ -101,7 +101,12 @@ def taper_w(zn, t):
         arr = np.asarray(zn, float)
         z0 = t.get("from", -1.0)
         u = np.clip((arr - z0) / (1 - z0), 0.0, 1.0)
-        if t.get("dome"):
+        if t.get("profile"):
+            # any outline (12 Dec 2026, the matryoshka): [[u, w], ...] from the base (u 0) to the top (u 1),
+            # straight lines between the points (materials.py draws the same with a vector-handle Float Curve)
+            pu, pw = zip(*t["profile"])
+            base = np.maximum(np.interp(u, pu, pw), 0.02)
+        elif t.get("dome"):
             # snow globe (12 Dec 2026): above the base a round glass dome, a sphere of width share "dome"
             # whose bottom is cut off by the base ("dome_cut": how far below its equator)
             a = t.get("dome_cut", 0.3)

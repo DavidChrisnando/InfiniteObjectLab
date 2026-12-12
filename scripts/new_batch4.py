@@ -603,43 +603,75 @@ def matryoshka():
     r = _base("054_christmas_pudding_v6", 72, "1 Cut vs 10,000 Cuts: Matryoshka Doll",
               "#072 matryoshka doll (10 Dec 2026, chat Claude: Tue 22 Dec main): a painted wooden doll; the halving "
               "shows four smaller painted dolls nested inside, each in its own colour.")
+    # try 2 (12 Dec, chat Claude 11 Dec 20:15: "the cut face passes, frame 0 reads as a red egg"): the doll
+    # shape (a round head narrower than the body, a waist between), a painted face (eyes, rosy cheeks, red lips,
+    # hair), a headscarf, a floral apron, glossy lacquer; inside, the nested shells follow the doll's outline
+    # (the cone family's "profile") with thin near-black gaps between them, so it reads as dolls inside dolls
+    import math
     X, W, H = 0.056, 0.056, 0.088
-    r["object"] = {"shape": "cake", "size": [X, W, H], "roundness": 1.0, "roundness_x": 1.0, "roundness_z": 1.0,
-                   "_about": "a doll 8.8 cm tall, 5.6 cm wide: round in plan, a dome top, a flat bottom"}
+    prof = []
+    for k in range(41):
+        u = k / 40
+        body = math.sqrt(max(0.0, 1 - ((u - 0.3) / 0.42) ** 2))
+        head = 0.74 * math.sqrt(max(0.0, 1 - ((u - 0.775) / 0.235) ** 2))
+        w = (body ** 6 + head ** 6) ** (1 / 6)          # a smooth union: the waist eases into the head
+        prof.append([round(u, 4), round(max(w, 0.03), 4)])
+    PROF = {"t": 0.0, "profile": prof, "from": -1.0}
+    r["object"] = {"shape": "cake", "size": [X, W, H], "roundness": 1.0, "roundness_x": 1.0, "roundness_z": 0.12,
+                   "taper_z": PROF,
+                   "_about": "a matryoshka 8.8 cm tall: a 5.6 cm round body, a waist and a 4.1 cm round head"}
     RED, GOLD, SKIN, BLACK, WOOD, GAP = ([0.7, 0.03, 0.03], [0.85, 0.55, 0.05], [0.95, 0.72, 0.55],
-                                         [0.02, 0.02, 0.02], [0.85, 0.62, 0.35], [0.05, 0.03, 0.02])
+                                         [0.02, 0.02, 0.02], [0.85, 0.62, 0.35], [0.008, 0.005, 0.003])
     BLUE, GREEN, YEL, PINK = [0.03, 0.18, 0.7], [0.03, 0.45, 0.12], [0.95, 0.7, 0.03], [0.85, 0.15, 0.4]
-    front = -W / 2
-    face = [{"kind": "ellipsoid", "at": [0.0, front, 0.064], "half": [0.012, 0.006, 0.011], "color": SKIN,
-             "soft": 0.08, "roughness": 0.35, "_name": "face"},
-            {"kind": "ellipsoid", "at": [-0.0055, front, 0.061], "half": [0.003, 0.004, 0.0025], "color": [0.9, 0.3, 0.3],
-             "soft": 0.3, "roughness": 0.35, "_name": "left cheek"},
-            {"kind": "ellipsoid", "at": [0.0055, front, 0.061], "half": [0.003, 0.004, 0.0025], "color": [0.9, 0.3, 0.3],
-             "soft": 0.3, "roughness": 0.35, "_name": "right cheek"},
-            {"kind": "ellipsoid", "at": [-0.0045, front, 0.066], "half": [0.0012, 0.004, 0.0012], "color": BLACK,
-             "soft": 0.1, "roughness": 0.3, "_name": "left eye"},
-            {"kind": "ellipsoid", "at": [0.0045, front, 0.066], "half": [0.0012, 0.004, 0.0012], "color": BLACK,
-             "soft": 0.1, "roughness": 0.3, "_name": "right eye"},
-            {"kind": "ellipsoid", "at": [0.0, front, 0.028], "half": [0.017, 0.008, 0.02], "color": [0.95, 0.92, 0.8],
-             "soft": 0.06, "roughness": 0.35, "_name": "apron"},
-            {"kind": "ellipsoid", "at": [0.0, front, 0.03], "half": [0.008, 0.009, 0.008], "color": PINK,
-             "soft": 0.1, "roughness": 0.35, "palette": [PINK, YEL, PINK, [0.95, 0.4, 0.1]], "piece_mm": 3.0,
-             "gap": 0.15, "_name": "flower on the apron"}]
-    bands = zband_list([(0.05, RED, 0.25, "red dress"), (0.053, GOLD, 0.2, "gold band"),
-                        (None, RED, 0.25, "red headscarf")])
+    HAIR, CREAM, LIPS, ROSE = [0.18, 0.07, 0.02], [0.96, 0.92, 0.8], [0.8, 0.02, 0.05], [0.95, 0.35, 0.35]
+    fy, hz = -0.02, 0.0682                    # the face: on the head's front
+    face = [{"kind": "ellipsoid", "at": [0.0, fy, hz], "half": [0.0115, 0.012, 0.0125], "color": SKIN,
+             "soft": 0.06, "roughness": 0.2, "_name": "face"},
+            {"kind": "ellipsoid", "at": [0.0, fy, hz + 0.0102], "half": [0.0118, 0.012, 0.0045], "color": HAIR,
+             "soft": 0.1, "roughness": 0.25, "_name": "hair"},
+            {"kind": "ellipsoid", "at": [-0.0042, fy, hz + 0.0012], "half": [0.0014, 0.012, 0.0017], "color": BLACK,
+             "soft": 0.1, "roughness": 0.2, "_name": "left eye"},
+            {"kind": "ellipsoid", "at": [0.0042, fy, hz + 0.0012], "half": [0.0014, 0.012, 0.0017], "color": BLACK,
+             "soft": 0.1, "roughness": 0.2, "_name": "right eye"},
+            {"kind": "ellipsoid", "at": [-0.0063, fy, hz - 0.0035], "half": [0.0028, 0.012, 0.0024], "color": ROSE,
+             "soft": 0.4, "roughness": 0.2, "_name": "left rosy cheek"},
+            {"kind": "ellipsoid", "at": [0.0063, fy, hz - 0.0035], "half": [0.0028, 0.012, 0.0024], "color": ROSE,
+             "soft": 0.4, "roughness": 0.2, "_name": "right rosy cheek"},
+            {"kind": "ellipsoid", "at": [0.0, fy, hz - 0.0068], "half": [0.0027, 0.012, 0.0012], "color": LIPS,
+             "soft": 0.15, "roughness": 0.2, "_name": "red lips"},
+            {"kind": "ellipsoid", "at": [0.0, -0.028, 0.025], "half": [0.016, 0.012, 0.02], "color": CREAM,
+             "soft": 0.05, "roughness": 0.2, "_name": "apron"}]
+    for (x, z, c) in ((0.0, 0.03, PINK), (-0.0075, 0.019, BLUE), (0.0075, 0.019, YEL), (0.0, 0.012, PINK)):
+        face += [{"kind": "ellipsoid", "at": [x, -0.03, z], "half": [0.0042, 0.012, 0.0042], "color": c, "soft": 0.1,
+                  "roughness": 0.2, "palette": [c, c, GOLD], "piece_mm": 2.0, "gap": 0.15, "_name": "flower on the apron"},
+                 {"kind": "ellipsoid", "at": [x, -0.03, z], "half": [0.0013, 0.012, 0.0013], "color": GOLD, "soft": 0.1,
+                  "roughness": 0.2, "_name": "flower's centre"}]
+    for k in range(10):                        # the headscarf's little gold flowers, round the head
+        a = 2 * math.pi * k / 10 + 0.3
+        if abs(math.sin(a) + 1) < 0.45:        # (not over the face, which is at the front: -y)
+            continue
+        face.append({"kind": "ellipsoid", "at": [round(0.0205 * math.cos(a), 5), round(0.0205 * math.sin(a), 5), 0.071],
+                     "half": [0.0024, 0.0024, 0.0024], "color": GOLD, "soft": 0.2, "roughness": 0.2,
+                     "_name": "gold flower on the headscarf"})
+    bands = zband_list([(0.051, RED, 0.18, "red dress"), (0.0545, GOLD, 0.15, "gold band at the waist"),
+                        (None, RED, 0.18, "red headscarf")])
+    for b_ in bands:
+        if b_.get("_name", "").startswith("gold"):
+            b_["metallic"] = 0.7
     shells, u = [], 0.985
     for col in (RED, BLUE, GREEN, YEL):
-        shells += [{"color": col, "until": round(u - 0.025, 3)}, {"color": WOOD, "until": round(u - 0.07, 3)},
-                   {"color": GAP, "until": round(u - 0.15, 3)}]
+        shells += [{"color": col, "until": round(u - 0.03, 3)}, {"color": WOOD, "until": round(u - 0.085, 3)},
+                   {"color": GAP, "until": round(u - 0.13, 3)}]
         u -= 0.17
-    shells += [{"color": PINK, "until": round(u - 0.03, 3)}, {"color": WOOD}]
+    shells += [{"color": PINK, "until": round(u - 0.04, 3)}, {"color": WOOD}]
     r["material"] = {
-        "_about": "matryoshka: glossy painted wood; inside four nested painted shells and a solid little doll",
-        "outer": {"color": RED, "roughness": 0.22, "coat": 0.8, "coat_roughness": 0.1, "specular": 0.5,
+        "_about": "matryoshka: glossy lacquered painted wood, a face, hair, headscarf, floral apron; inside four nested "
+                  "painted shells following the doll's outline with dark gaps, and a solid little doll",
+        "outer": {"color": RED, "roughness": 0.15, "coat": 1.0, "coat_roughness": 0.04, "specular": 0.5,
                   "z_bands": bands, "spot": face,
                   "grain": {"scale_mm": 0.5, "coarse_mm": 4.0, "color_var": 0.02, "coarse_var": 0.03, "bump": 0.02,
                             "pits": 0.0, "pit_depth": 0.0, "sparkle": 0.0}},
-        "inside": {"layers": shells, "roughness": 0.5, "ring_power": 2,
+        "inside": {"layers": shells, "roughness": 0.5, "ring_power": 2, "along_x": 1.0, "taper_z": PROF,
                    "grain": {"scale_mm": 0.3, "coarse_mm": 1.5, "color_var": 0.05, "coarse_var": 0.05, "bump": 0.1,
                              "pits": 0.0, "pit_depth": 0.0}},
         **_look([RED, BLUE, GREEN, YEL, WOOD], [0.24, 0.2, 0.2, 0.18, 0.18])}
@@ -647,6 +679,7 @@ def matryoshka():
     r["flecks"] = {"colors": [RED, WOOD, BLUE], "juice": None, "_about": "painted wood chips"}
     r["sound_profile"] = "hard"
     r["camera"].update({"aim_z_cm": 4.2})
+    r["frame0_rest"] = {"z": 1.06, "_about": "frame 0: the knife's edge just above the head, so the face shows"}
     _tone(r, [0.02, 0.06, 0.1], "deep teal")
     return r
 
@@ -758,45 +791,75 @@ def light_bulb():
               "#089 light bulb (10 Dec 2026, chat Claude: Thu 31 Dec 6pm): a frosted bulb with a screw base; the "
               "halving shows the glowing filament, the wires and the glass stem inside.")
     r.pop("frame0_rest", None)
-    # try 2 (11 Dec 05:40 review: the cut face read as a solid dark-blue disc with a tiny filament, and
-    # the screw base hardly showed): near-black gas, a thick white glass rim, a big filament with a soft
-    # orange glow round it, a gentler taper so the screw base is bigger
-    X, W, H = 0.1, 0.06, 0.06
-    r["object"] = {"shape": "egg", "size": [X, W, H], "roundness": 1.0, "egg": -0.3,
-                   "_about": "a 10 cm bulb lying on its side, the screw base at the narrow +X end"}
-    GLASS, GAS, FIL, FIL2, WIRE, STEM, SILV, INS, BRASS = ([0.9, 0.88, 0.82], [0.015, 0.015, 0.02], [1.0, 0.55, 0.05],
-                                                          [1.0, 0.82, 0.3], [0.45, 0.45, 0.48], [0.6, 0.66, 0.7],
-                                                          [0.72, 0.72, 0.75], [0.03, 0.03, 0.03], [0.8, 0.55, 0.15])
-    xb = 0.019                                         # where the screw base starts
-    ab = {"axis": "X", "from": -X / 2, "soft": 0.0006,
-          "bands": [{"until": xb, "color": GLASS, "_name": "glass"}, {"until": 0.042, "color": SILV, "_name": "screw base"},
-                    {"until": 0.047, "color": INS, "_name": "black insulator"}, {"color": BRASS, "_name": "brass tip"}]}
-    threads = [{"kind": "box", "at": [0.033, 0.0, 0.03], "half": [0.009, 1.0, 1.0], "color": SILV, "soft": 0.0,
-                "palette": [SILV, [0.5, 0.5, 0.53]], "piece_mm": 2.0, "gap": 0.0, "metallic": 1.0, "roughness": 0.25,
-                "_name": "screw threads"}]
-    inner = [{"kind": "ellipsoid", "at": [0.0, 0.0, 0.032], "half": [0.0045, 0.02, 0.0055], "color": FIL, "soft": 0.1,
-              "palette": [FIL, FIL2, FIL, [0.9, 0.3, 0.02]], "piece_mm": 0.9, "gap": 0.2, "roughness": 0.3,
-              "_name": "glowing coil filament across the middle"}] + \
-            [{"kind": "ellipsoid", "at": [0.012, s * 0.009, 0.031], "half": [0.016, 0.0012, 0.0012], "color": WIRE,
-              "soft": 0.1, "metallic": 1.0, "roughness": 0.3, "_name": "support wire"} for s in (-1, 1)] + \
-            [{"kind": "ellipsoid", "at": [0.026, 0.0, 0.03], "half": [0.014, 0.004, 0.004], "color": STEM, "soft": 0.08,
-              "roughness": 0.05, "_name": "glass stem"}]
+    # try 3 (12 Dec, chat Claude 11 Dec 20:15: "a white egg with a black cap"): a real A19 bulb standing on its
+    # screw base. The cone family's "dome" form: a straight silver screw base, then a sphere cut far below its
+    # equator, so a narrow neck flares into the pear-shaped globe. Clear glass (dark, the room behind it)
+    # with the glass stem, two support wires and the coiled filament showing through; silver base with spiral
+    # threads, a black insulator ring and (on the board) a brass tip. The cut face keeps the warm glow.
+    import math
+    X = W = 0.06
+    H = 0.105
+    BASE_H = 0.024
+    zn = lambda z: round(-1 + 2 * z / H, 4)
+    DOME = {"t": 0.0, "dome": 1.0, "dome_cut": 0.88, "from": zn(BASE_H) + 0.0002, "pot_top": zn(BASE_H),
+            "pot_w": 0.44, "trunk_w": 0.44}
+    r["object"] = {"shape": "cake", "size": [X, W, H], "roundness": 1.0, "roundness_x": 1.0, "roundness_z": 0.12,
+                   "taper_z": DOME,
+                   "_about": "an A19 bulb 10.5 cm tall standing on its screw base (2.6 cm across, 2.4 cm tall); the "
+                             "glass narrows into a neck and swells to a 6 cm pear-shaped globe"}
+    CLEAR, GAS, FIL, FIL2, WIRE, STEM = ([0.03, 0.03, 0.035], [0.012, 0.012, 0.016], [1.0, 0.55, 0.05],
+                                         [1.0, 0.82, 0.3], [0.55, 0.55, 0.58], [0.75, 0.8, 0.85])
+    SILV, SILV2, INS, GLASS = [0.75, 0.75, 0.78], [0.42, 0.42, 0.45], [0.02, 0.02, 0.02], [0.85, 0.88, 0.9]
+    base = [(0.003, INS, 0.4, "black insulator")]
+    z = 0.003
+    while z < BASE_H - 0.0016:
+        base += [(round(z + 0.0011, 4), SILV, 0.2, "screw thread"), (round(z + 0.0018, 4), SILV2, 0.3, "thread groove")]
+        z += 0.0018
+    base.append((BASE_H, SILV, 0.2, "base rim"))
+    outer_bands = zband_list(base + [(None, CLEAR, 0.02, "clear glass")])
+    for b in outer_bands:
+        if b.get("_name") in ("screw thread", "thread groove", "base rim"):
+            b["metallic"] = 1.0
+    D = 0.04                                            # painted through the glass, front to back
+    FZ = 0.077                                          # the filament's height
+    seen = [
+        {"kind": "ellipsoid", "at": [0.0, 0.0, 0.045], "half": [0.0032, D, 0.017], "color": [0.5, 0.55, 0.6],
+         "soft": 0.15, "roughness": 0.03, "_name": "the glass stem through the glass"},
+        {"kind": "ellipsoid", "at": [-0.0065, 0.0, 0.066], "half": [0.0007, D, 0.012], "color": WIRE, "soft": 0.1,
+         "roughness": 0.03, "metallic": 1.0, "_name": "left support wire"},
+        {"kind": "ellipsoid", "at": [0.0065, 0.0, 0.066], "half": [0.0007, D, 0.012], "color": WIRE, "soft": 0.1,
+         "roughness": 0.03, "metallic": 1.0, "_name": "right support wire"},
+        {"kind": "ellipsoid", "at": [0.0, 0.0, FZ], "half": [0.0072, D, 0.0013], "color": FIL, "soft": 0.1,
+         "palette": [FIL, FIL2, FIL, [0.9, 0.3, 0.02]], "piece_mm": 0.7, "gap": 0.2, "roughness": 0.2, "emit": 3.0,
+         "_name": "the coiled filament, glowing"}]
+    inner = [{"kind": "ellipsoid", "at": [0.0, 0.0, FZ], "half": [0.012, 0.016, 0.01], "color": [0.35, 0.14, 0.02],
+              "soft": 0.7, "roughness": 0.4, "emit": 1.0, "_name": "warm glow round the filament"},
+             {"kind": "ellipsoid", "at": [0.0, 0.0, 0.045], "half": [0.004, 0.0045, 0.018], "color": STEM, "soft": 0.1,
+              "roughness": 0.05, "_name": "glass stem"},
+             {"kind": "ellipsoid", "at": [0.0, -0.0065, 0.066], "half": [0.0012, 0.0009, 0.012], "color": WIRE,
+              "soft": 0.1, "metallic": 1.0, "roughness": 0.3, "_name": "support wire"},
+             {"kind": "ellipsoid", "at": [0.0, 0.0065, 0.066], "half": [0.0012, 0.0009, 0.012], "color": WIRE,
+              "soft": 0.1, "metallic": 1.0, "roughness": 0.3, "_name": "support wire"},
+             {"kind": "ellipsoid", "at": [0.0, 0.0, FZ], "half": [0.0018, 0.0075, 0.0016], "color": FIL, "soft": 0.1,
+              "palette": [FIL, FIL2, FIL, [0.9, 0.3, 0.02]], "piece_mm": 0.6, "gap": 0.2, "roughness": 0.3,
+              "emit": 4.0, "_name": "glowing coiled filament, along the cut"}]
     r["material"] = {
-        "_about": "light bulb: frosted glass, silver screw base; inside dark gas, glowing filament, wires, stem",
-        "outer": {"color": GLASS, "roughness": 0.25, "coat": 0.8, "coat_roughness": 0.05, "specular": 0.6,
-                  "axis_bands": ab, "spot": threads,
+        "_about": "A19 light bulb: clear glass with stem, wires and glowing coil filament showing through, silver "
+                  "threaded screw base, black insulator; inside dark gas, a glass rim, the glowing filament, wires, stem",
+        "outer": {"color": CLEAR, "roughness": 0.02, "coat": 1.0, "coat_roughness": 0.01, "specular": 0.9,
+                  "z_bands": outer_bands, "spot": seen,
                   "grain": {"scale_mm": 0.3, "coarse_mm": 2.0, "color_var": 0.01, "coarse_var": 0.01, "bump": 0.0,
                             "pits": 0.0, "pit_depth": 0.0, "sparkle": 0.0}},
-        "inside": {"layers": [{"color": GLASS, "until": 0.9}, {"color": GAS}], "roughness": 0.2, "along_x": 1.0,
-                   "ring_power": 2, "axis_bands": {**ab, "bands": [{"until": xb, "color": GAS, "_name": "inside the glass"}] + ab["bands"][1:]},
-                   "spot": [{"kind": "ellipsoid", "at": [0.0, 0.0, 0.032], "half": [0.014, 0.027, 0.016],
-                             "color": [0.3, 0.12, 0.02], "soft": 0.7, "roughness": 0.4,
-                             "_name": "warm glow round the filament"}] + inner},
+        "inside": {"layers": [{"color": GLASS, "until": 0.93}, {"color": GAS}], "roughness": 0.2, "along_x": 1.0,
+                   "ring_power": 2, "taper_z": DOME,
+                   "z_bands": zband_list([(0.003, INS, 0.4, "insulator"), (BASE_H, SILV, 0.25, "metal base")]),
+                   "spot": inner},
         **_look([GAS, GLASS, FIL, SILV], [0.35, 0.3, 0.2, 0.15])}
     r["particles"] = "crumbs"
     r["flecks"] = {"colors": [GLASS, FIL], "juice": None, "_about": "glass chips and filament sparks"}
     r["sound_profile"] = "hard"
-    r["camera"].update({"aim_z_cm": 3.2})
+    r["camera"].update({"aim_z_cm": 5.0})
+    r["frame0_rest"] = {"z": 1.06, "_about": "frame 0: the knife's edge just above the bulb, so the filament shows"}
     _tone(r, [0.08, 0.05, 0.01], "warm amber")
     return r
 

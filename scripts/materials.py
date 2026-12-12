@@ -1713,7 +1713,23 @@ def inside_from_recipe(name, spec, half_size, centre):
             # tiered tree (rounds_plan.taper_w, same formula): pot, trunk, then k tiers
             z0 = t.get("from", -1.0)
             u = M("MINIMUM", M("MAXIMUM", M("DIVIDE", M("SUBTRACT", sp.outputs["Z"], z0), 1 - z0), 0.0), 1.0)
-            if t.get("dome"):
+            if t.get("profile"):
+                fc = nt.nodes.new("ShaderNodeFloatCurve")
+                fc.inputs["Factor"].default_value = 1.0
+                nt.links.new(u, fc.inputs["Value"])
+                cm = fc.mapping
+                cm.use_clip = False
+                cm.clip_min_y, cm.clip_max_y = 0.0, 2.0
+                crv = cm.curves[0]
+                pts = t["profile"]
+                while len(crv.points) < len(pts):
+                    crv.points.new(0.5, 0.5)
+                for pt, (pu, pw) in zip(crv.points, pts):
+                    pt.location = (pu, pw)
+                    pt.handle_type = "VECTOR"
+                cm.update()
+                w = M("MAXIMUM", fc.outputs["Value"], 0.02)
+            elif t.get("dome"):
                 a = t.get("dome_cut", 0.3)
                 q = M("SUBTRACT", M("MULTIPLY", u, 1 + a), a)
                 w = M("MULTIPLY", M("POWER", M("MAXIMUM", M("SUBTRACT", 1.0, M("MULTIPLY", q, q)), 0.0004), 0.5), t["dome"])
