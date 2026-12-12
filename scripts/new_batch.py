@@ -303,9 +303,9 @@ def pudding():
                              "half": [0.0038, 0.0038, 0.0036] if k % 3 == 0 else [0.0042, 0.0024, 0.0024],
                              "color": (CHERRY, GPEEL, OPEEL)[k % 3], "soft": 0.15, "roughness": 0.15,
                              "_name": ("glace cherry", "green peel", "orange peel")[k % 3]} for k in range(48)],
-                   "strands": {"color": [0.6, 0.3, 0.05], "core_half": [0.034, 0.034, 0.02], "core_centre": [0, 0, 0.02],
-                               "len_mm": 2.6, "w_mm": 1.8, "share": 0.3, "roughness": 0.4},   # preview 2: fruit pieces you can see
-                   "grain": {"scale_mm": 0.4, "coarse_mm": 1.5, "color_var": 0.18, "coarse_var": 0.12, "bump": 0.4,
+                   "strands": {"color": [0.16, 0.025, 0.01], "core_half": [0.034, 0.034, 0.02], "core_centre": [0, 0, 0.02],
+                               "len_mm": 2.6, "w_mm": 1.8, "share": 0.2, "roughness": 0.4},   # 12 Dec try 3: dark raisins (tan strands made the cut read tan)
+                   "grain": {"scale_mm": 0.4, "coarse_mm": 1.5, "color_var": 0.08, "coarse_var": 0.06, "bump": 0.4,
                              "pits": 0.1, "pit_depth": 0.4}},
         "powder_colors": [[0.11, 0.04, 0.018], ICE, CHERRY, GPEEL, OPEEL],
         "powder_look": {"sheen": 0.15, "shares": [0.5, 0.24, 0.1, 0.08, 0.08], "glint_rough": 0.5,

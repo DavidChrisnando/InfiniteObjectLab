@@ -2452,9 +2452,9 @@
    ],
    "strands": {
     "color": [
-     0.6,
-     0.3,
-     0.05
+     0.16,
+     0.025,
+     0.01
     ],
     "core_half": [
      0.034,
@@ -2468,14 +2468,14 @@
     ],
     "len_mm": 2.6,
     "w_mm": 1.8,
-    "share": 0.3,
+    "share": 0.2,
     "roughness": 0.4
    },
    "grain": {
     "scale_mm": 0.4,
     "coarse_mm": 1.5,
-    "color_var": 0.18,
-    "coarse_var": 0.12,
+    "color_var": 0.08,
+    "coarse_var": 0.06,
     "bump": 0.4,
     "pits": 0.1,
     "pit_depth": 0.4
