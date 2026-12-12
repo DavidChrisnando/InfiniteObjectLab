@@ -1,0 +1,394 @@
+{
+ "template": "v6",
+ "variant": "v7_26s",
+ "tracker": [
+  "10",
+  "100",
+  "1K",
+  "10K"
+ ],
+ "rounds": [
+  {
+   "cuts": 10,
+   "seconds": 3.5,
+   "collapse_s": 0.8,
+   "hold_s": 0.2,
+   "look": "cubes",
+   "friction": 4.0,
+   "sim_cube_m": 0.25,
+   "angular_damping": 0.95,
+   "substeps": 20,
+   "release": "rows",
+   "lengthwise_s": 0.6,
+   "cut_in_frame0": true
+  },
+  {
+   "cuts": 100,
+   "seconds": 6.5,
+   "collapse_s": 0.8,
+   "hold_s": 0.2,
+   "look": "small_cubes",
+   "visual_cuts": 60,
+   "restitution": 0.12,
+   "friction": 5.0,
+   "sim_cube_m": 0.25,
+   "angular_damping": 0.96,
+   "substeps": 20,
+   "_about": "250 round: real cube physics on an 80-cut visual grid (cubes ~1.7 mm, readable on a phone); the knife and CUBES use the real 250-cut plan",
+   "release": "rows",
+   "lengthwise_s": 0.8
+  },
+  {
+   "cuts": 1000,
+   "seconds": 7.0,
+   "collapse_s": 0.6,
+   "hold_s": 0.2,
+   "look": "powder",
+   "follow": true,
+   "order": "cross_led",
+   "stroke_frames": 2,
+   "smear": 1,
+   "finale": "drop",
+   "heap": "footprint",
+   "burst_s": 0.5,
+   "burst_delay": 9,
+   "_about": "60 s test: the 1,000 round, the 10K's powder drop (each slab falls as grains the moment the knife frees it, into a low footprint heap) with slower strokes (one every 2 frames, a light smear), so it reads as a step between the 250 cubes and the 10K dust. 9 Dec review: without the drop the footprint heap was a thin sprinkle, and the plain ridge popped into a tall cone at the end"
+  },
+  {
+   "cuts": 10000,
+   "seconds": 8.5,
+   "collapse_s": 0.6,
+   "hold_s": 3.0,
+   "burst_s": 0.5,
+   "burst_delay": 9,
+   "look": "powder",
+   "finale": "drop",
+   "_about": "10K finale (v6.2): cross-led knife smear, dust falls behind the knife from the first stroke into a low, wide, grainy heap in the object's footprint; 0.7 s hold; the loop plays the drop backwards",
+   "follow": true,
+   "order": "cross_led",
+   "stroke_frames": 1,
+   "smear": 2,
+   "heap": "footprint"
+  }
+ ],
+ "sound_profile": "hard",
+ "test_number": 79,
+ "title": "1 Cut vs 10,000 Cuts: Baseball",
+ "object": {
+  "shape": "sphere",
+  "size": [
+   0.062,
+   0.062,
+   0.062
+  ],
+  "roundness": 1.0
+ },
+ "camera": {
+  "yaw_deg": 12,
+  "elevation_deg": 45,
+  "width_cm": 11.1,
+  "aim_z_cm": 3.1,
+  "aim_x_cm": 0.0,
+  "pull_back": {
+   "to_width_cm": 14.4,
+   "frames": [
+    28,
+    100
+   ],
+   "to_aim_x_cm": 0.3
+  },
+  "knife_start": {
+   "tilt_deg": -45,
+   "yaw_deg": 40,
+   "lift_cm": 0.8
+  }
+ },
+ "material": {
+  "_about": "baseball: white leather, red stitches; leather shell, wool windings, red rubber, cork core",
+  "outer": {
+   "color": [
+    0.86,
+    0.84,
+    0.78
+   ],
+   "roughness": 0.45,
+   "coat": 0.2,
+   "specular": 0.35,
+   "spot": [
+    {
+     "kind": "ring",
+     "at": [
+      0.0,
+      -0.017,
+      0.031
+     ],
+     "R": 0.026,
+     "half": [
+      0.0022,
+      0.0022,
+      0.0
+     ],
+     "color": [
+      0.72,
+      0.03,
+      0.03
+     ],
+     "soft": 0.1,
+     "roughness": 0.5,
+     "palette": [
+      [
+       0.72,
+       0.03,
+       0.03
+      ],
+      [
+       0.72,
+       0.03,
+       0.03
+      ],
+      [
+       0.86,
+       0.84,
+       0.78
+      ]
+     ],
+     "piece_mm": 1.4,
+     "gap": 0.15,
+     "_name": "red stitched seam"
+    },
+    {
+     "kind": "ring",
+     "at": [
+      0.0,
+      0.017,
+      0.031
+     ],
+     "R": 0.026,
+     "half": [
+      0.0022,
+      0.0022,
+      0.0
+     ],
+     "color": [
+      0.72,
+      0.03,
+      0.03
+     ],
+     "soft": 0.1,
+     "roughness": 0.5,
+     "palette": [
+      [
+       0.72,
+       0.03,
+       0.03
+      ],
+      [
+       0.72,
+       0.03,
+       0.03
+      ],
+      [
+       0.86,
+       0.84,
+       0.78
+      ]
+     ],
+     "piece_mm": 1.4,
+     "gap": 0.15,
+     "_name": "red stitched seam"
+    }
+   ],
+   "grain": {
+    "scale_mm": 0.5,
+    "coarse_mm": 3.0,
+    "color_var": 0.03,
+    "coarse_var": 0.04,
+    "bump": 0.2,
+    "pits": 0.15,
+    "pit_depth": 0.15,
+    "sparkle": 0.0
+   }
+  },
+  "inside": {
+   "layers": [
+    {
+     "color": [
+      0.86,
+      0.84,
+      0.78
+     ],
+     "until": 0.955
+    },
+    {
+     "color": [
+      0.78,
+      0.72,
+      0.58
+     ],
+     "until": 0.895
+    },
+    {
+     "color": [
+      0.42,
+      0.42,
+      0.45
+     ],
+     "until": 0.835
+    },
+    {
+     "color": [
+      0.7,
+      0.7,
+      0.68
+     ],
+     "until": 0.775
+    },
+    {
+     "color": [
+      0.78,
+      0.72,
+      0.58
+     ],
+     "until": 0.715
+    },
+    {
+     "color": [
+      0.42,
+      0.42,
+      0.45
+     ],
+     "until": 0.655
+    },
+    {
+     "color": [
+      0.7,
+      0.7,
+      0.68
+     ],
+     "until": 0.595
+    },
+    {
+     "color": [
+      0.78,
+      0.72,
+      0.58
+     ],
+     "until": 0.535
+    },
+    {
+     "color": [
+      0.55,
+      0.04,
+      0.03
+     ],
+     "until": 0.36
+    },
+    {
+     "color": [
+      0.5,
+      0.3,
+      0.12
+     ]
+    }
+   ],
+   "roughness": 0.7,
+   "ring_power": 2,
+   "ring_wobble": [
+    {
+     "scale_mm": 1.5,
+     "amount": 0.012
+    }
+   ],
+   "grain": {
+    "scale_mm": 0.3,
+    "coarse_mm": 1.0,
+    "color_var": 0.08,
+    "coarse_var": 0.06,
+    "bump": 0.3,
+    "pits": 0.2,
+    "pit_depth": 0.3
+   }
+  },
+  "powder_colors": [
+   [
+    0.78,
+    0.72,
+    0.58
+   ],
+   [
+    0.42,
+    0.42,
+    0.45
+   ],
+   [
+    0.72,
+    0.03,
+    0.03
+   ],
+   [
+    0.5,
+    0.3,
+    0.12
+   ]
+  ],
+  "powder_look": {
+   "sheen": 0.0,
+   "shares": [
+    0.45,
+    0.3,
+    0.12,
+    0.13
+   ],
+   "glint_rough": 0.5,
+   "patch_mix": 5.0,
+   "patch_scale": 60.0,
+   "grain_mix": 0.15,
+   "color_cell_mm": 1.0
+  }
+ },
+ "flecks": {
+  "colors": [
+   [
+    0.78,
+    0.72,
+    0.58
+   ],
+   [
+    0.42,
+    0.42,
+    0.45
+   ],
+   [
+    0.5,
+    0.3,
+    0.12
+   ]
+  ],
+  "juice": null,
+  "_about": "yarn fluff and cork crumbs"
+ },
+ "frame0_rest": {
+  "z": 0.97
+ },
+ "particles": "crumbs",
+ "_about": "#079 baseball (10 Dec 2026, chat Claude: Sun 3 Jan main): white leather and red stitches; the halving shows the wool windings, the red rubber and the cork core.",
+ "_about_v6": "chat Claude 10 Dec 2026 (21:00 / 21:05 notes): built by scripts/new_batch4.py from 037_golf_ball_v6.json",
+ "end_card": true,
+ "_about_end_card": "5 Dec 2026 (chat Claude growth plan, point 4): 1.0 s 'Follow for tomorrow's object' card before the loop point (finish.END_CARD).",
+ "score_open": {
+  "width_x": 2.2,
+  "color": "outer",
+  "_about": "the cut lines keep the outside colour"
+ },
+ "overlay_light_bg": true,
+ "_about_bright": "TikTok bright version: made from 079_baseball_v6.json by scripts/new_batch.py, removed: lighting, board. Same animation, timing and audio.",
+ "finale_camera": {
+  "width_cm": 17.4,
+  "in_s": 3.0,
+  "aim_z_cm": 0.8,
+  "_about": "v6.2: pull back gently during the 10K round so the heap clears the CUBES counter and the end-card line; the loop takes it back to frame 0's framing"
+ },
+ "_about_v62": "v6.2 (6 Dec 2026, chat Claude, CHAT_NOTES.md): made from 079_baseball_v6 by scripts/make_v62.py. Camera 11.1 cm wide (object about 58% of the frame width at frame 0; about 7.4 cm across, 9.6 cm tall on screen).",
+ "freeze_s": 3.0,
+ "_about_v7_26s": "26 s test (11 Dec 2026, chat Claude 10:40, point 3): made from 079_baseball_v62 by scripts/make_v7_26s.py; four rounds 10 · 100 · 1,000 · 10,000, about 29 s with the 3 s final freeze, no loop"
+}

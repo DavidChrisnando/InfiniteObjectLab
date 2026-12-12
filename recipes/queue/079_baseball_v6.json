@@ -419,5 +419,10 @@
     "_about": "#079 baseball (10 Dec 2026, chat Claude: Sun 3 Jan main): white leather and red stitches; the halving shows the wool windings, the red rubber and the cork core.",
     "_about_v6": "chat Claude 10 Dec 2026 (21:00 / 21:05 notes): built by scripts/new_batch4.py from 037_golf_ball_v6.json",
     "end_card": true,
-    "_about_end_card": "5 Dec 2026 (chat Claude growth plan, point 4): 1.0 s 'Follow for tomorrow's object' card before the loop point (finish.END_CARD)."
+    "_about_end_card": "5 Dec 2026 (chat Claude growth plan, point 4): 1.0 s 'Follow for tomorrow's object' card before the loop point (finish.END_CARD).",
+    "score_open": {
+        "width_x": 2.2,
+        "color": "outer",
+        "_about": "the cut lines keep the outside colour"
+    }
 }

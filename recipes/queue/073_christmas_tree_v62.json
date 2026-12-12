@@ -3098,6 +3098,11 @@
  "_about_v6": "chat Claude 10 Dec 2026 (21:00 / 21:05 notes): built by scripts/new_batch4.py from 054_christmas_pudding_v6.json",
  "end_card": true,
  "_about_end_card": "5 Dec 2026 (chat Claude growth plan, point 4): 1.0 s 'Follow for tomorrow's object' card before the loop point (finish.END_CARD).",
+ "score_open": {
+  "width_x": 2.2,
+  "color": "outer",
+  "_about": "the cut lines keep the outside colour"
+ },
  "camera_v62": {
   "width_cm": 9.8,
   "pull_back": {

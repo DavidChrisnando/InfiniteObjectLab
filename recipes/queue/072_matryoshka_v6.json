@@ -1302,5 +1302,10 @@
     "_about": "#072 matryoshka doll (10 Dec 2026, chat Claude: Tue 22 Dec main): a painted wooden doll; the halving shows four smaller painted dolls nested inside, each in its own colour.",
     "_about_v6": "chat Claude 10 Dec 2026 (21:00 / 21:05 notes): built by scripts/new_batch4.py from 054_christmas_pudding_v6.json",
     "end_card": true,
-    "_about_end_card": "5 Dec 2026 (chat Claude growth plan, point 4): 1.0 s 'Follow for tomorrow's object' card before the loop point (finish.END_CARD)."
+    "_about_end_card": "5 Dec 2026 (chat Claude growth plan, point 4): 1.0 s 'Follow for tomorrow's object' card before the loop point (finish.END_CARD).",
+    "score_open": {
+        "width_x": 2.2,
+        "color": "outer",
+        "_about": "the cut lines keep the outside colour"
+    }
 }

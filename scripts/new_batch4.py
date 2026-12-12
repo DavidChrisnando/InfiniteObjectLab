@@ -21,6 +21,9 @@ ABOUT = "chat Claude 10 Dec 2026 (21:00 / 21:05 notes): built by scripts/new_bat
 def _base(stem, num, title, about):
     r = base_from(stem, num, title, about)
     r["_about_v6"] = ABOUT.format(stem + ".json")
+    # 12 Dec 2026: base_from drops the parent's score_open, so each object starts with the usual one
+    # (checklist 3c); an object that wants another sets its own
+    r["score_open"] = {"width_x": 2.2, "color": "outer", "_about": "the cut lines keep the outside colour"}
     return r
 
 

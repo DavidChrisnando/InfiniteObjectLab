@@ -345,5 +345,10 @@
     "_about": "#076 Battenberg cake (10 Dec 2026, chat Claude: Thu 31 Dec main): a marzipan-wrapped block; every cut shows the pink and yellow checkerboard.",
     "_about_v6": "chat Claude 10 Dec 2026 (21:00 / 21:05 notes): built by scripts/new_batch4.py from 040_dubai_chocolate_v6.json",
     "end_card": true,
-    "_about_end_card": "5 Dec 2026 (chat Claude growth plan, point 4): 1.0 s 'Follow for tomorrow's object' card before the loop point (finish.END_CARD)."
+    "_about_end_card": "5 Dec 2026 (chat Claude growth plan, point 4): 1.0 s 'Follow for tomorrow's object' card before the loop point (finish.END_CARD).",
+    "score_open": {
+        "width_x": 2.2,
+        "color": "outer",
+        "_about": "the cut lines keep the outside colour"
+    }
 }
