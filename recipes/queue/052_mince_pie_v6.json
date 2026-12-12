@@ -1,2194 +1,4294 @@
 {
- "template": "v6",
- "variant": "v6",
- "tracker": [
-  "1",
-  "10",
-  "50",
-  "250",
-  "10K"
- ],
- "rounds": [
-  {
-   "cuts": 1,
-   "seconds": 1.5,
-   "split": [
-    0,
-    0,
-    1
-   ],
-   "cut_in_frame0": true,
-   "release": "halves",
-   "burst_delay": 0,
-   "burst_s": 0.1,
-   "collapse_s": 1.2,
-   "hold_s": 0.2,
-   "look": "cubes",
-   "friction": 4.0,
-   "angular_damping": 0.9,
-   "substeps": 20,
-   "sim_cube_m": 0.25
-  },
-  {
-   "cuts": 10,
-   "seconds": 6.5,
-   "collapse_s": 1.2,
-   "hold_s": 0.3,
-   "burst_s": 0.2,
-   "look": "cubes",
-   "friction": 4.0,
-   "sim_cube_m": 0.25,
-   "angular_damping": 0.95,
-   "substeps": 20
-  },
-  {
-   "cuts": 50,
-   "seconds": 8.5,
-   "collapse_s": 1.4,
-   "hold_s": 0.3,
-   "burst_s": 0.3,
-   "look": "small_cubes",
-   "friction": 3.0,
-   "sim_cube_m": 0.25,
-   "angular_damping": 0.95,
-   "substeps": 40
-  },
-  {
-   "cuts": 250,
-   "seconds": 11,
-   "collapse_s": 2.0,
-   "hold_s": 0.3,
-   "burst_s": 0.5,
-   "look": "small_cubes",
-   "visual_cuts": 80,
-   "restitution": 0.12,
-   "top_first": 10,
-   "burst_push": 0.2,
-   "friction": 5.0,
-   "sim_cube_m": 0.25,
-   "angular_damping": 0.96,
-   "substeps": 20,
-   "_about": "250 round: real cube physics on an 80-cut visual grid (cubes ~1.7 mm, readable on a phone); the knife and CUBES use the real 250-cut plan"
-  },
-  {
-   "cuts": 10000,
-   "seconds": 8.5,
-   "collapse_s": 0.8,
-   "hold_s": 0.7,
-   "burst_s": 0.5,
-   "burst_delay": 9,
-   "look": "powder",
-   "finale": "drop",
-   "loop_s": 0.9,
-   "_about": "10K finale (v6, corrected 1 Dec 2026): fast cuts with vertical marks only; the shape holds 0.3 s after the last cut (burst_delay 9 frames), then the whole object collapses at once, straight down, and settles into a heap in 0.5 s (grains keep their layer's colour, the heap in colour patches); 0.7 s hold with \u2248X BILLION; the loop plays the drop backwards (~0.6 s), then the knife drops back in (0.33 s) into frame 0"
-  }
- ],
- "lighting": {
-  "style": "spot",
-  "tilt_deg": 0,
-  "energy": 30.0,
-  "pool": 2.03,
-  "blend": 0.4,
-  "kelvin": 6000,
-  "world": 0.012,
-  "darken": 0.45,
-  "rim": 0.12,
-  "exposure": 0.3,
-  "knife_dim": 0.65,
-  "_about": "standard lighting from 26 Nov 2026 (your pick: A + B's rim, 35% wider softer pool, +0.3 EV, knife 35% dimmer, no haze); pool sized to the screen (radius = 0.731 x the frame-0 camera width), matched to the approved 012 watermelon frame 0",
-  "darken_backdrop": [
-   0.16,
-   0.05,
-   0.05
-  ],
-  "no_knife_shadow_before_first_cut": true,
-  "pool_screen": 0.7312,
-  "_own": "own element: deep cranberry background tone"
- },
- "sound_profile": "soft",
- "test_number": 52,
- "title": "1 Cut vs 10,000 Cuts: Mince Pie",
- "object": {
-  "shape": "cake",
-  "size": [
-   0.072,
-   0.072,
-   0.03
-  ],
-  "roundness": 1.0,
-  "roundness_x": 1.0,
-  "roundness_z": 0.35,
-  "_about": "a round pie 7.2 cm across and 3 cm tall, softly rounded top edge"
- },
- "camera": {
-  "yaw_deg": 12,
-  "elevation_deg": 52,
-  "width_cm": 11.5,
-  "aim_z_cm": 1.5,
-  "aim_x_cm": 0.0,
-  "pull_back": {
-   "to_width_cm": 18.5,
-   "frames": [
-    28,
-    100
-   ],
-   "to_aim_x_cm": 0.3
-  },
-  "knife_start": {
-   "tilt_deg": -45,
-   "yaw_deg": 40,
-   "lift_cm": 0.8
-  }
- },
- "material": {
-  "_about": "mince pie: golden crimped pastry, dark mincemeat top with a pastry star, icing sugar",
-  "outer": {
-   "color": [
-    0.78,
-    0.48,
-    0.17
-   ],
-   "roughness": 0.65,
-   "coat": 0.05,
-   "specular": 0.35,
-   "grain": {
-    "scale_mm": 0.7,
-    "coarse_mm": 4.0,
-    "color_var": 0.07,
-    "coarse_var": 0.12,
-    "bump": 0.35,
-    "pits": 0.15,
-    "pit_depth": 0.3,
-    "sparkle": 0.0
-   },
-   "mottle": {
-    "scale_mm": 4.0,
-    "amount": 0.25,
-    "detail": 3
-   },
-   "spot": [
-    {
-     "at": [
-      0.0,
-      0.0,
-      0.03
-     ],
-     "half": [
-      0.0265,
-      0.0265,
-      0.004
-     ],
-     "color": [
-      0.12,
-      0.03,
-      0.015
-     ],
-     "soft": 0.08,
-     "wobble": 0.12,
-     "roughness": 0.3,
-     "_name": "mincemeat showing on top"
-    },
-    {
-     "at": [
-      0.031,
-      0.0,
-      0.029
-     ],
-     "half": [
-      0.0024,
-      0.0024,
-      0.004
-     ],
-     "color": [
-      0.55,
-      0.28,
-      0.08
-     ],
-     "soft": 0.5,
-     "roughness": 0.6,
-     "_name": "crimp"
-    },
-    {
-     "at": [
-      0.03022,
-      0.0069,
-      0.029
-     ],
-     "half": [
-      0.0024,
-      0.0024,
-      0.004
-     ],
-     "color": [
-      0.55,
-      0.28,
-      0.08
-     ],
-     "soft": 0.5,
-     "roughness": 0.6,
-     "_name": "crimp"
-    },
-    {
-     "at": [
-      0.02793,
-      0.01345,
-      0.029
-     ],
-     "half": [
-      0.0024,
-      0.0024,
-      0.004
-     ],
-     "color": [
-      0.55,
-      0.28,
-      0.08
-     ],
-     "soft": 0.5,
-     "roughness": 0.6,
-     "_name": "crimp"
-    },
-    {
-     "at": [
-      0.02424,
-      0.01933,
-      0.029
-     ],
-     "half": [
-      0.0024,
-      0.0024,
-      0.004
-     ],
-     "color": [
-      0.55,
-      0.28,
-      0.08
-     ],
-     "soft": 0.5,
-     "roughness": 0.6,
-     "_name": "crimp"
-    },
-    {
-     "at": [
-      0.01933,
-      0.02424,
-      0.029
-     ],
-     "half": [
-      0.0024,
-      0.0024,
-      0.004
-     ],
-     "color": [
-      0.55,
-      0.28,
-      0.08
-     ],
-     "soft": 0.5,
-     "roughness": 0.6,
-     "_name": "crimp"
-    },
-    {
-     "at": [
-      0.01345,
-      0.02793,
-      0.029
-     ],
-     "half": [
-      0.0024,
-      0.0024,
-      0.004
-     ],
-     "color": [
-      0.55,
-      0.28,
-      0.08
-     ],
-     "soft": 0.5,
-     "roughness": 0.6,
-     "_name": "crimp"
-    },
-    {
-     "at": [
-      0.0069,
-      0.03022,
-      0.029
-     ],
-     "half": [
-      0.0024,
-      0.0024,
-      0.004
-     ],
-     "color": [
-      0.55,
-      0.28,
-      0.08
-     ],
-     "soft": 0.5,
-     "roughness": 0.6,
-     "_name": "crimp"
-    },
-    {
-     "at": [
-      0.0,
-      0.031,
-      0.029
-     ],
-     "half": [
-      0.0024,
-      0.0024,
-      0.004
-     ],
-     "color": [
-      0.55,
-      0.28,
-      0.08
-     ],
-     "soft": 0.5,
-     "roughness": 0.6,
-     "_name": "crimp"
-    },
-    {
-     "at": [
-      -0.0069,
-      0.03022,
-      0.029
-     ],
-     "half": [
-      0.0024,
-      0.0024,
-      0.004
-     ],
-     "color": [
-      0.55,
-      0.28,
-      0.08
-     ],
-     "soft": 0.5,
-     "roughness": 0.6,
-     "_name": "crimp"
-    },
-    {
-     "at": [
-      -0.01345,
-      0.02793,
-      0.029
-     ],
-     "half": [
-      0.0024,
-      0.0024,
-      0.004
-     ],
-     "color": [
-      0.55,
-      0.28,
-      0.08
-     ],
-     "soft": 0.5,
-     "roughness": 0.6,
-     "_name": "crimp"
-    },
-    {
-     "at": [
-      -0.01933,
-      0.02424,
-      0.029
-     ],
-     "half": [
-      0.0024,
-      0.0024,
-      0.004
-     ],
-     "color": [
-      0.55,
-      0.28,
-      0.08
-     ],
-     "soft": 0.5,
-     "roughness": 0.6,
-     "_name": "crimp"
-    },
-    {
-     "at": [
-      -0.02424,
-      0.01933,
-      0.029
-     ],
-     "half": [
-      0.0024,
-      0.0024,
-      0.004
-     ],
-     "color": [
-      0.55,
-      0.28,
-      0.08
-     ],
-     "soft": 0.5,
-     "roughness": 0.6,
-     "_name": "crimp"
-    },
-    {
-     "at": [
-      -0.02793,
-      0.01345,
-      0.029
-     ],
-     "half": [
-      0.0024,
-      0.0024,
-      0.004
-     ],
-     "color": [
-      0.55,
-      0.28,
-      0.08
-     ],
-     "soft": 0.5,
-     "roughness": 0.6,
-     "_name": "crimp"
-    },
-    {
-     "at": [
-      -0.03022,
-      0.0069,
-      0.029
-     ],
-     "half": [
-      0.0024,
-      0.0024,
-      0.004
-     ],
-     "color": [
-      0.55,
-      0.28,
-      0.08
-     ],
-     "soft": 0.5,
-     "roughness": 0.6,
-     "_name": "crimp"
-    },
-    {
-     "at": [
-      -0.031,
-      0.0,
-      0.029
-     ],
-     "half": [
-      0.0024,
-      0.0024,
-      0.004
-     ],
-     "color": [
-      0.55,
-      0.28,
-      0.08
-     ],
-     "soft": 0.5,
-     "roughness": 0.6,
-     "_name": "crimp"
-    },
-    {
-     "at": [
-      -0.03022,
-      -0.0069,
-      0.029
-     ],
-     "half": [
-      0.0024,
-      0.0024,
-      0.004
-     ],
-     "color": [
-      0.55,
-      0.28,
-      0.08
-     ],
-     "soft": 0.5,
-     "roughness": 0.6,
-     "_name": "crimp"
-    },
-    {
-     "at": [
-      -0.02793,
-      -0.01345,
-      0.029
-     ],
-     "half": [
-      0.0024,
-      0.0024,
-      0.004
-     ],
-     "color": [
-      0.55,
-      0.28,
-      0.08
-     ],
-     "soft": 0.5,
-     "roughness": 0.6,
-     "_name": "crimp"
-    },
-    {
-     "at": [
-      -0.02424,
-      -0.01933,
-      0.029
-     ],
-     "half": [
-      0.0024,
-      0.0024,
-      0.004
-     ],
-     "color": [
-      0.55,
-      0.28,
-      0.08
-     ],
-     "soft": 0.5,
-     "roughness": 0.6,
-     "_name": "crimp"
-    },
-    {
-     "at": [
-      -0.01933,
-      -0.02424,
-      0.029
-     ],
-     "half": [
-      0.0024,
-      0.0024,
-      0.004
-     ],
-     "color": [
-      0.55,
-      0.28,
-      0.08
-     ],
-     "soft": 0.5,
-     "roughness": 0.6,
-     "_name": "crimp"
-    },
-    {
-     "at": [
-      -0.01345,
-      -0.02793,
-      0.029
-     ],
-     "half": [
-      0.0024,
-      0.0024,
-      0.004
-     ],
-     "color": [
-      0.55,
-      0.28,
-      0.08
-     ],
-     "soft": 0.5,
-     "roughness": 0.6,
-     "_name": "crimp"
-    },
-    {
-     "at": [
-      -0.0069,
-      -0.03022,
-      0.029
-     ],
-     "half": [
-      0.0024,
-      0.0024,
-      0.004
-     ],
-     "color": [
-      0.55,
-      0.28,
-      0.08
-     ],
-     "soft": 0.5,
-     "roughness": 0.6,
-     "_name": "crimp"
-    },
-    {
-     "at": [
-      -0.0,
-      -0.031,
-      0.029
-     ],
-     "half": [
-      0.0024,
-      0.0024,
-      0.004
-     ],
-     "color": [
-      0.55,
-      0.28,
-      0.08
-     ],
-     "soft": 0.5,
-     "roughness": 0.6,
-     "_name": "crimp"
-    },
-    {
-     "at": [
-      0.0069,
-      -0.03022,
-      0.029
-     ],
-     "half": [
-      0.0024,
-      0.0024,
-      0.004
-     ],
-     "color": [
-      0.55,
-      0.28,
-      0.08
-     ],
-     "soft": 0.5,
-     "roughness": 0.6,
-     "_name": "crimp"
-    },
-    {
-     "at": [
-      0.01345,
-      -0.02793,
-      0.029
-     ],
-     "half": [
-      0.0024,
-      0.0024,
-      0.004
-     ],
-     "color": [
-      0.55,
-      0.28,
-      0.08
-     ],
-     "soft": 0.5,
-     "roughness": 0.6,
-     "_name": "crimp"
-    },
-    {
-     "at": [
-      0.01933,
-      -0.02424,
-      0.029
-     ],
-     "half": [
-      0.0024,
-      0.0024,
-      0.004
-     ],
-     "color": [
-      0.55,
-      0.28,
-      0.08
-     ],
-     "soft": 0.5,
-     "roughness": 0.6,
-     "_name": "crimp"
-    },
-    {
-     "at": [
-      0.02424,
-      -0.01933,
-      0.029
-     ],
-     "half": [
-      0.0024,
-      0.0024,
-      0.004
-     ],
-     "color": [
-      0.55,
-      0.28,
-      0.08
-     ],
-     "soft": 0.5,
-     "roughness": 0.6,
-     "_name": "crimp"
-    },
-    {
-     "at": [
-      0.02793,
-      -0.01345,
-      0.029
-     ],
-     "half": [
-      0.0024,
-      0.0024,
-      0.004
-     ],
-     "color": [
-      0.55,
-      0.28,
-      0.08
-     ],
-     "soft": 0.5,
-     "roughness": 0.6,
-     "_name": "crimp"
-    },
-    {
-     "at": [
-      0.03022,
-      -0.0069,
-      0.029
-     ],
-     "half": [
-      0.0024,
-      0.0024,
-      0.004
-     ],
-     "color": [
-      0.55,
-      0.28,
-      0.08
-     ],
-     "soft": 0.5,
-     "roughness": 0.6,
-     "_name": "crimp"
-    },
-    {
-     "at": [
-      0.0,
-      -0.001,
-      0.03
-     ],
-     "half": [
-      0.0075,
-      0.0075,
-      0.0045
-     ],
-     "color": [
-      0.85,
-      0.56,
-      0.2
-     ],
-     "soft": 0.1,
-     "roughness": 0.55,
-     "_name": "pastry star"
-    },
-    {
-     "at": [
-      0.0,
-      0.006,
-      0.03
-     ],
-     "half": [
-      0.0058,
-      0.0058,
-      0.0045
-     ],
-     "color": [
-      0.85,
-      0.56,
-      0.2
-     ],
-     "soft": 0.1,
-     "roughness": 0.55,
-     "_name": "pastry star"
-    },
-    {
-     "at": [
-      0.0,
-      0.011,
-      0.03
-     ],
-     "half": [
-      0.0043,
-      0.0043,
-      0.0045
-     ],
-     "color": [
-      0.85,
-      0.56,
-      0.2
-     ],
-     "soft": 0.1,
-     "roughness": 0.55,
-     "_name": "pastry star"
-    },
-    {
-     "at": [
-      0.0,
-      0.015,
-      0.03
-     ],
-     "half": [
-      0.003,
-      0.003,
-      0.0045
-     ],
-     "color": [
-      0.85,
-      0.56,
-      0.2
-     ],
-     "soft": 0.1,
-     "roughness": 0.55,
-     "_name": "pastry star"
-    },
-    {
-     "at": [
-      0.0,
-      0.0182,
-      0.03
-     ],
-     "half": [
-      0.0018,
-      0.0018,
-      0.0045
-     ],
-     "color": [
-      0.85,
-      0.56,
-      0.2
-     ],
-     "soft": 0.1,
-     "roughness": 0.55,
-     "_name": "pastry star"
-    },
-    {
-     "at": [
-      -0.0,
-      -0.001,
-      0.03
-     ],
-     "half": [
-      0.0075,
-      0.0075,
-      0.0045
-     ],
-     "color": [
-      0.85,
-      0.56,
-      0.2
-     ],
-     "soft": 0.1,
-     "roughness": 0.55,
-     "_name": "pastry star"
-    },
-    {
-     "at": [
-      -0.00666,
-      0.00116,
-      0.03
-     ],
-     "half": [
-      0.0058,
-      0.0058,
-      0.0045
-     ],
-     "color": [
-      0.85,
-      0.56,
-      0.2
-     ],
-     "soft": 0.1,
-     "roughness": 0.55,
-     "_name": "pastry star"
-    },
-    {
-     "at": [
-      -0.01141,
-      0.00271,
-      0.03
-     ],
-     "half": [
-      0.0043,
-      0.0043,
-      0.0045
-     ],
-     "color": [
-      0.85,
-      0.56,
-      0.2
-     ],
-     "soft": 0.1,
-     "roughness": 0.55,
-     "_name": "pastry star"
-    },
-    {
-     "at": [
-      -0.01522,
-      0.00394,
-      0.03
-     ],
-     "half": [
-      0.003,
-      0.003,
-      0.0045
-     ],
-     "color": [
-      0.85,
-      0.56,
-      0.2
-     ],
-     "soft": 0.1,
-     "roughness": 0.55,
-     "_name": "pastry star"
-    },
-    {
-     "at": [
-      -0.01826,
-      0.00493,
-      0.03
-     ],
-     "half": [
-      0.0018,
-      0.0018,
-      0.0045
-     ],
-     "color": [
-      0.85,
-      0.56,
-      0.2
-     ],
-     "soft": 0.1,
-     "roughness": 0.55,
-     "_name": "pastry star"
-    },
-    {
-     "at": [
-      -0.0,
-      -0.001,
-      0.03
-     ],
-     "half": [
-      0.0075,
-      0.0075,
-      0.0045
-     ],
-     "color": [
-      0.85,
-      0.56,
-      0.2
-     ],
-     "soft": 0.1,
-     "roughness": 0.55,
-     "_name": "pastry star"
-    },
-    {
-     "at": [
-      -0.00411,
-      -0.00666,
-      0.03
-     ],
-     "half": [
-      0.0058,
-      0.0058,
-      0.0045
-     ],
-     "color": [
-      0.85,
-      0.56,
-      0.2
-     ],
-     "soft": 0.1,
-     "roughness": 0.55,
-     "_name": "pastry star"
-    },
-    {
-     "at": [
-      -0.00705,
-      -0.01071,
-      0.03
-     ],
-     "half": [
-      0.0043,
-      0.0043,
-      0.0045
-     ],
-     "color": [
-      0.85,
-      0.56,
-      0.2
-     ],
-     "soft": 0.1,
-     "roughness": 0.55,
-     "_name": "pastry star"
-    },
-    {
-     "at": [
-      -0.0094,
-      -0.01394,
-      0.03
-     ],
-     "half": [
-      0.003,
-      0.003,
-      0.0045
-     ],
-     "color": [
-      0.85,
-      0.56,
-      0.2
-     ],
-     "soft": 0.1,
-     "roughness": 0.55,
-     "_name": "pastry star"
-    },
-    {
-     "at": [
-      -0.01129,
-      -0.01653,
-      0.03
-     ],
-     "half": [
-      0.0018,
-      0.0018,
-      0.0045
-     ],
-     "color": [
-      0.85,
-      0.56,
-      0.2
-     ],
-     "soft": 0.1,
-     "roughness": 0.55,
-     "_name": "pastry star"
-    },
-    {
-     "at": [
-      0.0,
-      -0.001,
-      0.03
-     ],
-     "half": [
-      0.0075,
-      0.0075,
-      0.0045
-     ],
-     "color": [
-      0.85,
-      0.56,
-      0.2
-     ],
-     "soft": 0.1,
-     "roughness": 0.55,
-     "_name": "pastry star"
-    },
-    {
-     "at": [
-      0.00411,
-      -0.00666,
-      0.03
-     ],
-     "half": [
-      0.0058,
-      0.0058,
-      0.0045
-     ],
-     "color": [
-      0.85,
-      0.56,
-      0.2
-     ],
-     "soft": 0.1,
-     "roughness": 0.55,
-     "_name": "pastry star"
-    },
-    {
-     "at": [
-      0.00705,
-      -0.01071,
-      0.03
-     ],
-     "half": [
-      0.0043,
-      0.0043,
-      0.0045
-     ],
-     "color": [
-      0.85,
-      0.56,
-      0.2
-     ],
-     "soft": 0.1,
-     "roughness": 0.55,
-     "_name": "pastry star"
-    },
-    {
-     "at": [
-      0.0094,
-      -0.01394,
-      0.03
-     ],
-     "half": [
-      0.003,
-      0.003,
-      0.0045
-     ],
-     "color": [
-      0.85,
-      0.56,
-      0.2
-     ],
-     "soft": 0.1,
-     "roughness": 0.55,
-     "_name": "pastry star"
-    },
-    {
-     "at": [
-      0.01129,
-      -0.01653,
-      0.03
-     ],
-     "half": [
-      0.0018,
-      0.0018,
-      0.0045
-     ],
-     "color": [
-      0.85,
-      0.56,
-      0.2
-     ],
-     "soft": 0.1,
-     "roughness": 0.55,
-     "_name": "pastry star"
-    },
-    {
-     "at": [
-      0.0,
-      -0.001,
-      0.03
-     ],
-     "half": [
-      0.0075,
-      0.0075,
-      0.0045
-     ],
-     "color": [
-      0.85,
-      0.56,
-      0.2
-     ],
-     "soft": 0.1,
-     "roughness": 0.55,
-     "_name": "pastry star"
-    },
-    {
-     "at": [
-      0.00666,
-      0.00116,
-      0.03
-     ],
-     "half": [
-      0.0058,
-      0.0058,
-      0.0045
-     ],
-     "color": [
-      0.85,
-      0.56,
-      0.2
-     ],
-     "soft": 0.1,
-     "roughness": 0.55,
-     "_name": "pastry star"
-    },
-    {
-     "at": [
-      0.01141,
-      0.00271,
-      0.03
-     ],
-     "half": [
-      0.0043,
-      0.0043,
-      0.0045
-     ],
-     "color": [
-      0.85,
-      0.56,
-      0.2
-     ],
-     "soft": 0.1,
-     "roughness": 0.55,
-     "_name": "pastry star"
-    },
-    {
-     "at": [
-      0.01522,
-      0.00394,
-      0.03
-     ],
-     "half": [
-      0.003,
-      0.003,
-      0.0045
-     ],
-     "color": [
-      0.85,
-      0.56,
-      0.2
-     ],
-     "soft": 0.1,
-     "roughness": 0.55,
-     "_name": "pastry star"
-    },
-    {
-     "at": [
-      0.01826,
-      0.00493,
-      0.03
-     ],
-     "half": [
-      0.0018,
-      0.0018,
-      0.0045
-     ],
-     "color": [
-      0.85,
-      0.56,
-      0.2
-     ],
-     "soft": 0.1,
-     "roughness": 0.55,
-     "_name": "pastry star"
-    },
-    {
-     "at": [
-      0.03206,
-      -0.00439,
-      0.03
-     ],
-     "half": [
-      0.0008,
-      0.0008,
-      0.005
-     ],
-     "color": [
-      0.95,
-      0.94,
-      0.92
-     ],
-     "soft": 0.5,
-     "roughness": 0.8,
-     "_name": "icing sugar"
-    },
-    {
-     "at": [
-      0.00273,
-      -0.00352,
-      0.03
-     ],
-     "half": [
-      0.0008,
-      0.0008,
-      0.005
-     ],
-     "color": [
-      0.95,
-      0.94,
-      0.92
-     ],
-     "soft": 0.5,
-     "roughness": 0.8,
-     "_name": "icing sugar"
-    },
-    {
-     "at": [
-      0.00645,
-      0.01004,
-      0.03
-     ],
-     "half": [
-      0.0008,
-      0.0008,
-      0.005
-     ],
-     "color": [
-      0.95,
-      0.94,
-      0.92
-     ],
-     "soft": 0.5,
-     "roughness": 0.8,
-     "_name": "icing sugar"
-    },
-    {
-     "at": [
-      0.02734,
-      -0.00607,
-      0.03
-     ],
-     "half": [
-      0.0008,
-      0.0008,
-      0.005
-     ],
-     "color": [
-      0.95,
-      0.94,
-      0.92
-     ],
-     "soft": 0.5,
-     "roughness": 0.8,
-     "_name": "icing sugar"
-    },
-    {
-     "at": [
-      -0.02678,
-      0.01101,
-      0.03
-     ],
-     "half": [
-      0.0008,
-      0.0008,
-      0.005
-     ],
-     "color": [
-      0.95,
-      0.94,
-      0.92
-     ],
-     "soft": 0.5,
-     "roughness": 0.8,
-     "_name": "icing sugar"
-    },
-    {
-     "at": [
-      0.00397,
-      0.03243,
-      0.03
-     ],
-     "half": [
-      0.0008,
-      0.0008,
-      0.005
-     ],
-     "color": [
-      0.95,
-      0.94,
-      0.92
-     ],
-     "soft": 0.5,
-     "roughness": 0.8,
-     "_name": "icing sugar"
-    },
-    {
-     "at": [
-      0.02273,
-      0.02212,
-      0.03
-     ],
-     "half": [
-      0.0008,
-      0.0008,
-      0.005
-     ],
-     "color": [
-      0.95,
-      0.94,
-      0.92
-     ],
-     "soft": 0.5,
-     "roughness": 0.8,
-     "_name": "icing sugar"
-    },
-    {
-     "at": [
-      0.03031,
-      -0.01034,
-      0.03
-     ],
-     "half": [
-      0.0008,
-      0.0008,
-      0.005
-     ],
-     "color": [
-      0.95,
-      0.94,
-      0.92
-     ],
-     "soft": 0.5,
-     "roughness": 0.8,
-     "_name": "icing sugar"
-    },
-    {
-     "at": [
-      -0.00164,
-      -0.00046,
-      0.03
-     ],
-     "half": [
-      0.0008,
-      0.0008,
-      0.005
-     ],
-     "color": [
-      0.95,
-      0.94,
-      0.92
-     ],
-     "soft": 0.5,
-     "roughness": 0.8,
-     "_name": "icing sugar"
-    },
-    {
-     "at": [
-      -0.00613,
-      0.03214,
-      0.03
-     ],
-     "half": [
-      0.0008,
-      0.0008,
-      0.005
-     ],
-     "color": [
-      0.95,
-      0.94,
-      0.92
-     ],
-     "soft": 0.5,
-     "roughness": 0.8,
-     "_name": "icing sugar"
-    },
-    {
-     "at": [
-      0.00301,
-      -0.00728,
-      0.03
-     ],
-     "half": [
-      0.0008,
-      0.0008,
-      0.005
-     ],
-     "color": [
-      0.95,
-      0.94,
-      0.92
-     ],
-     "soft": 0.5,
-     "roughness": 0.8,
-     "_name": "icing sugar"
-    },
-    {
-     "at": [
-      0.00963,
-      0.03086,
-      0.03
-     ],
-     "half": [
-      0.0008,
-      0.0008,
-      0.005
-     ],
-     "color": [
-      0.95,
-      0.94,
-      0.92
-     ],
-     "soft": 0.5,
-     "roughness": 0.8,
-     "_name": "icing sugar"
-    },
-    {
-     "at": [
-      -0.00198,
-      0.00055,
-      0.03
-     ],
-     "half": [
-      0.0008,
-      0.0008,
-      0.005
-     ],
-     "color": [
-      0.95,
-      0.94,
-      0.92
-     ],
-     "soft": 0.5,
-     "roughness": 0.8,
-     "_name": "icing sugar"
-    },
-    {
-     "at": [
-      0.00646,
-      0.00394,
-      0.03
-     ],
-     "half": [
-      0.0008,
-      0.0008,
-      0.005
-     ],
-     "color": [
-      0.95,
-      0.94,
-      0.92
-     ],
-     "soft": 0.5,
-     "roughness": 0.8,
-     "_name": "icing sugar"
-    },
-    {
-     "at": [
-      -0.00485,
-      -0.00174,
-      0.03
-     ],
-     "half": [
-      0.0008,
-      0.0008,
-      0.005
-     ],
-     "color": [
-      0.95,
-      0.94,
-      0.92
-     ],
-     "soft": 0.5,
-     "roughness": 0.8,
-     "_name": "icing sugar"
-    },
-    {
-     "at": [
-      0.01951,
-      0.02676,
-      0.03
-     ],
-     "half": [
-      0.0008,
-      0.0008,
-      0.005
-     ],
-     "color": [
-      0.95,
-      0.94,
-      0.92
-     ],
-     "soft": 0.5,
-     "roughness": 0.8,
-     "_name": "icing sugar"
-    },
-    {
-     "at": [
-      -0.02735,
-      -0.0192,
-      0.03
-     ],
-     "half": [
-      0.0008,
-      0.0008,
-      0.005
-     ],
-     "color": [
-      0.95,
-      0.94,
-      0.92
-     ],
-     "soft": 0.5,
-     "roughness": 0.8,
-     "_name": "icing sugar"
-    },
-    {
-     "at": [
-      -0.00792,
-      -0.00146,
-      0.03
-     ],
-     "half": [
-      0.0008,
-      0.0008,
-      0.005
-     ],
-     "color": [
-      0.95,
-      0.94,
-      0.92
-     ],
-     "soft": 0.5,
-     "roughness": 0.8,
-     "_name": "icing sugar"
-    },
-    {
-     "at": [
-      0.02704,
-      0.00735,
-      0.03
-     ],
-     "half": [
-      0.0008,
-      0.0008,
-      0.005
-     ],
-     "color": [
-      0.95,
-      0.94,
-      0.92
-     ],
-     "soft": 0.5,
-     "roughness": 0.8,
-     "_name": "icing sugar"
-    },
-    {
-     "at": [
-      0.00047,
-      0.00022,
-      0.03
-     ],
-     "half": [
-      0.0008,
-      0.0008,
-      0.005
-     ],
-     "color": [
-      0.95,
-      0.94,
-      0.92
-     ],
-     "soft": 0.5,
-     "roughness": 0.8,
-     "_name": "icing sugar"
-    },
-    {
-     "at": [
-      0.00694,
-      0.00546,
-      0.03
-     ],
-     "half": [
-      0.0008,
-      0.0008,
-      0.005
-     ],
-     "color": [
-      0.95,
-      0.94,
-      0.92
-     ],
-     "soft": 0.5,
-     "roughness": 0.8,
-     "_name": "icing sugar"
-    },
-    {
-     "at": [
-      0.00321,
-      0.00447,
-      0.03
-     ],
-     "half": [
-      0.0008,
-      0.0008,
-      0.005
-     ],
-     "color": [
-      0.95,
-      0.94,
-      0.92
-     ],
-     "soft": 0.5,
-     "roughness": 0.8,
-     "_name": "icing sugar"
-    },
-    {
-     "at": [
-      0.0005,
-      -0.00178,
-      0.03
-     ],
-     "half": [
-      0.0008,
-      0.0008,
-      0.005
-     ],
-     "color": [
-      0.95,
-      0.94,
-      0.92
-     ],
-     "soft": 0.5,
-     "roughness": 0.8,
-     "_name": "icing sugar"
-    },
-    {
-     "at": [
-      -0.00111,
-      0.00224,
-      0.03
-     ],
-     "half": [
-      0.0008,
-      0.0008,
-      0.005
-     ],
-     "color": [
-      0.95,
-      0.94,
-      0.92
-     ],
-     "soft": 0.5,
-     "roughness": 0.8,
-     "_name": "icing sugar"
-    },
-    {
-     "at": [
-      0.00814,
-      0.00451,
-      0.03
-     ],
-     "half": [
-      0.0008,
-      0.0008,
-      0.005
-     ],
-     "color": [
-      0.95,
-      0.94,
-      0.92
-     ],
-     "soft": 0.5,
-     "roughness": 0.8,
-     "_name": "icing sugar"
-    },
-    {
-     "at": [
-      0.02212,
-      -0.01899,
-      0.03
-     ],
-     "half": [
-      0.0008,
-      0.0008,
-      0.005
-     ],
-     "color": [
-      0.95,
-      0.94,
-      0.92
-     ],
-     "soft": 0.5,
-     "roughness": 0.8,
-     "_name": "icing sugar"
-    },
-    {
-     "at": [
-      -0.00428,
-      0.00959,
-      0.03
-     ],
-     "half": [
-      0.0008,
-      0.0008,
-      0.005
-     ],
-     "color": [
-      0.95,
-      0.94,
-      0.92
-     ],
-     "soft": 0.5,
-     "roughness": 0.8,
-     "_name": "icing sugar"
-    },
-    {
-     "at": [
-      -0.00131,
-      -0.00281,
-      0.03
-     ],
-     "half": [
-      0.0008,
-      0.0008,
-      0.005
-     ],
-     "color": [
-      0.95,
-      0.94,
-      0.92
-     ],
-     "soft": 0.5,
-     "roughness": 0.8,
-     "_name": "icing sugar"
-    },
-    {
-     "at": [
-      -0.0156,
-      0.02977,
-      0.03
-     ],
-     "half": [
-      0.0008,
-      0.0008,
-      0.005
-     ],
-     "color": [
-      0.95,
-      0.94,
-      0.92
-     ],
-     "soft": 0.5,
-     "roughness": 0.8,
-     "_name": "icing sugar"
-    },
-    {
-     "at": [
-      -0.02119,
-      0.02407,
-      0.03
-     ],
-     "half": [
-      0.0008,
-      0.0008,
-      0.005
-     ],
-     "color": [
-      0.95,
-      0.94,
-      0.92
-     ],
-     "soft": 0.5,
-     "roughness": 0.8,
-     "_name": "icing sugar"
-    },
-    {
-     "at": [
-      -0.01966,
-      -0.02656,
-      0.03
-     ],
-     "half": [
-      0.0008,
-      0.0008,
-      0.005
-     ],
-     "color": [
-      0.95,
-      0.94,
-      0.92
-     ],
-     "soft": 0.5,
-     "roughness": 0.8,
-     "_name": "icing sugar"
-    },
-    {
-     "at": [
-      -0.00089,
-      0.00782,
-      0.03
-     ],
-     "half": [
-      0.0008,
-      0.0008,
-      0.005
-     ],
-     "color": [
-      0.95,
-      0.94,
-      0.92
-     ],
-     "soft": 0.5,
-     "roughness": 0.8,
-     "_name": "icing sugar"
-    },
-    {
-     "at": [
-      -0.03313,
-      0.00327,
-      0.03
-     ],
-     "half": [
-      0.0008,
-      0.0008,
-      0.005
-     ],
-     "color": [
-      0.95,
-      0.94,
-      0.92
-     ],
-     "soft": 0.5,
-     "roughness": 0.8,
-     "_name": "icing sugar"
-    },
-    {
-     "at": [
-      0.02292,
-      -0.01668,
-      0.03
-     ],
-     "half": [
-      0.0008,
-      0.0008,
-      0.005
-     ],
-     "color": [
-      0.95,
-      0.94,
-      0.92
-     ],
-     "soft": 0.5,
-     "roughness": 0.8,
-     "_name": "icing sugar"
-    },
-    {
-     "at": [
-      0.00112,
-      -0.00173,
-      0.03
-     ],
-     "half": [
-      0.0008,
-      0.0008,
-      0.005
-     ],
-     "color": [
-      0.95,
-      0.94,
-      0.92
-     ],
-     "soft": 0.5,
-     "roughness": 0.8,
-     "_name": "icing sugar"
-    },
-    {
-     "at": [
-      0.00198,
-      0.00753,
-      0.03
-     ],
-     "half": [
-      0.0008,
-      0.0008,
-      0.005
-     ],
-     "color": [
-      0.95,
-      0.94,
-      0.92
-     ],
-     "soft": 0.5,
-     "roughness": 0.8,
-     "_name": "icing sugar"
-    },
-    {
-     "at": [
-      -0.0034,
-      -0.00936,
-      0.03
-     ],
-     "half": [
-      0.0008,
-      0.0008,
-      0.005
-     ],
-     "color": [
-      0.95,
-      0.94,
-      0.92
-     ],
-     "soft": 0.5,
-     "roughness": 0.8,
-     "_name": "icing sugar"
-    },
-    {
-     "at": [
-      0.00774,
-      -0.02856,
-      0.03
-     ],
-     "half": [
-      0.0008,
-      0.0008,
-      0.005
-     ],
-     "color": [
-      0.95,
-      0.94,
-      0.92
-     ],
-     "soft": 0.5,
-     "roughness": 0.8,
-     "_name": "icing sugar"
-    },
-    {
-     "at": [
-      -0.03319,
-      -0.00427,
-      0.03
-     ],
-     "half": [
-      0.0008,
-      0.0008,
-      0.005
-     ],
-     "color": [
-      0.95,
-      0.94,
-      0.92
-     ],
-     "soft": 0.5,
-     "roughness": 0.8,
-     "_name": "icing sugar"
-    },
-    {
-     "at": [
-      0.00021,
-      0.00021,
-      0.03
-     ],
-     "half": [
-      0.0008,
-      0.0008,
-      0.005
-     ],
-     "color": [
-      0.95,
-      0.94,
-      0.92
-     ],
-     "soft": 0.5,
-     "roughness": 0.8,
-     "_name": "icing sugar"
-    }
-   ]
-  },
-  "inside": {
-   "layers": [
-    {
-     "color": [
-      0.12,
-      0.03,
-      0.015
-     ]
-    }
-   ],
-   "roughness": 0.5,
-   "z_bands": [
-    {
-     "until_z": 0.005,
-     "color": [
-      0.78,
-      0.48,
-      0.17
-     ],
-     "roughness": 0.7,
-     "_name": "pastry base"
-    },
-    {
-     "color": [
-      0.12,
-      0.03,
-      0.015
-     ],
-     "roughness": 0.4,
-     "_name": "mincemeat"
-    }
-   ],
-   "strands": {
-    "color": [
-     0.55,
-     0.22,
-     0.05
+    "template": "v6",
+    "variant": "v6",
+    "tracker": [
+        "1",
+        "10",
+        "50",
+        "250",
+        "10K"
     ],
-    "core_half": [
-     0.033,
-     0.033,
-     0.011
+    "rounds": [
+        {
+            "cuts": 1,
+            "seconds": 1.5,
+            "split": [
+                0,
+                0,
+                1
+            ],
+            "cut_in_frame0": true,
+            "release": "halves",
+            "burst_delay": 0,
+            "burst_s": 0.1,
+            "collapse_s": 1.2,
+            "hold_s": 0.2,
+            "look": "cubes",
+            "friction": 4.0,
+            "angular_damping": 0.9,
+            "substeps": 20,
+            "sim_cube_m": 0.25
+        },
+        {
+            "cuts": 10,
+            "seconds": 6.5,
+            "collapse_s": 1.2,
+            "hold_s": 0.3,
+            "burst_s": 0.2,
+            "look": "cubes",
+            "friction": 4.0,
+            "sim_cube_m": 0.25,
+            "angular_damping": 0.95,
+            "substeps": 20
+        },
+        {
+            "cuts": 50,
+            "seconds": 8.5,
+            "collapse_s": 1.4,
+            "hold_s": 0.3,
+            "burst_s": 0.3,
+            "look": "small_cubes",
+            "friction": 3.0,
+            "sim_cube_m": 0.25,
+            "angular_damping": 0.95,
+            "substeps": 40
+        },
+        {
+            "cuts": 250,
+            "seconds": 11,
+            "collapse_s": 2.0,
+            "hold_s": 0.3,
+            "burst_s": 0.5,
+            "look": "small_cubes",
+            "visual_cuts": 80,
+            "restitution": 0.12,
+            "top_first": 10,
+            "burst_push": 0.2,
+            "friction": 5.0,
+            "sim_cube_m": 0.25,
+            "angular_damping": 0.96,
+            "substeps": 20,
+            "_about": "250 round: real cube physics on an 80-cut visual grid (cubes ~1.7 mm, readable on a phone); the knife and CUBES use the real 250-cut plan"
+        },
+        {
+            "cuts": 10000,
+            "seconds": 8.5,
+            "collapse_s": 0.8,
+            "hold_s": 0.7,
+            "burst_s": 0.5,
+            "burst_delay": 9,
+            "look": "powder",
+            "finale": "drop",
+            "loop_s": 0.9,
+            "_about": "10K finale (v6, corrected 1 Dec 2026): fast cuts with vertical marks only; the shape holds 0.3 s after the last cut (burst_delay 9 frames), then the whole object collapses at once, straight down, and settles into a heap in 0.5 s (grains keep their layer's colour, the heap in colour patches); 0.7 s hold with ≈X BILLION; the loop plays the drop backwards (~0.6 s), then the knife drops back in (0.33 s) into frame 0"
+        }
     ],
-    "core_centre": [
-     0,
-     0,
-     0.017
-    ],
-    "len_mm": 2.4,
-    "w_mm": 1.4,
-    "share": 0.18,
-    "roughness": 0.4
-   },
-   "grain": {
-    "scale_mm": 0.35,
-    "coarse_mm": 1.2,
-    "color_var": 0.14,
-    "coarse_var": 0.1,
-    "bump": 0.4,
-    "pits": 0.08,
-    "pit_depth": 0.4
-   }
-  },
-  "powder_colors": [
-   [
-    0.12,
-    0.03,
-    0.015
-   ],
-   [
-    0.78,
-    0.48,
-    0.17
-   ],
-   [
-    0.55,
-    0.22,
-    0.05
-   ],
-   [
-    0.95,
-    0.94,
-    0.92
-   ]
-  ],
-  "powder_look": {
-   "sheen": 0.0,
-   "shares": [
-    0.45,
-    0.38,
-    0.12,
-    0.05
-   ],
-   "glint_rough": 0.5,
-   "patch_mix": 5.0,
-   "patch_scale": 60.0,
-   "grain_mix": 0.15,
-   "color_cell_mm": 1.0
-  }
- },
- "flecks": {
-  "colors": [
-   [
-    0.78,
-    0.48,
-    0.17
-   ],
-   [
-    0.12,
-    0.03,
-    0.015
-   ],
-   [
-    0.95,
-    0.94,
-    0.92
-   ]
-  ],
-  "juice": null,
-  "_about": "pastry crumbs"
- },
- "frame0_rest": {
-  "z": 0.97
- },
- "board": {
-  "grain_stretch": 2.5,
-  "fibre_mix": 0.3,
-  "bump": 0.14,
-  "fibre_stretch": 0.8,
-  "grey_fibres": true
- },
- "_about": "#052 mince pie (4 Dec 2026): a golden crimped pastry case, dark fruity mincemeat showing on top under a golden pastry star, dusted with icing sugar; pastry base and mincemeat in every cut.",
- "_about_v6": "15 to 26 Dec batch (3 Dec 2026): built by scripts/new_batch.py from 031_rainbow_cake_v6.json (rounds, tracker, finale, loop)",
- "score_open": {
-  "width_x": 2.2,
-  "color": "outer",
-  "_about": "the cut lines keep the pastry golden"
- },
- "particles": "crumbs",
- "end_card": true,
- "_about_end_card": "5 Dec 2026 (chat Claude growth plan, point 4): 1.0 s 'Follow for tomorrow's object' card before the loop point (finish.END_CARD)."
+    "lighting": {
+        "style": "spot",
+        "tilt_deg": 0,
+        "energy": 30.0,
+        "pool": 2.03,
+        "blend": 0.4,
+        "kelvin": 6000,
+        "world": 0.012,
+        "darken": 0.45,
+        "rim": 0.12,
+        "exposure": 0.3,
+        "knife_dim": 0.65,
+        "_about": "standard lighting from 26 Nov 2026 (your pick: A + B's rim, 35% wider softer pool, +0.3 EV, knife 35% dimmer, no haze); pool sized to the screen (radius = 0.731 x the frame-0 camera width), matched to the approved 012 watermelon frame 0",
+        "darken_backdrop": [
+            0.16,
+            0.05,
+            0.05
+        ],
+        "no_knife_shadow_before_first_cut": true,
+        "pool_screen": 0.7312,
+        "_own": "own element: deep cranberry background tone"
+    },
+    "sound_profile": "soft",
+    "test_number": 52,
+    "title": "1 Cut vs 10,000 Cuts: Mince Pie",
+    "object": {
+        "shape": "cake",
+        "size": [
+            0.072,
+            0.072,
+            0.03
+        ],
+        "roundness": 1.0,
+        "roundness_x": 1.0,
+        "roundness_z": 0.35,
+        "_about": "a round pie 7.2 cm across and 3 cm tall, softly rounded top edge"
+    },
+    "camera": {
+        "yaw_deg": 12,
+        "elevation_deg": 52,
+        "width_cm": 11.5,
+        "aim_z_cm": 1.5,
+        "aim_x_cm": 0.0,
+        "pull_back": {
+            "to_width_cm": 18.5,
+            "frames": [
+                28,
+                100
+            ],
+            "to_aim_x_cm": 0.3
+        },
+        "knife_start": {
+            "tilt_deg": -45,
+            "yaw_deg": 40,
+            "lift_cm": 0.8
+        }
+    },
+    "material": {
+        "_about": "mince pie: golden crimped pastry, dark mincemeat top with a pastry star, icing sugar",
+        "outer": {
+            "color": [
+                0.88,
+                0.58,
+                0.2
+            ],
+            "roughness": 0.65,
+            "coat": 0.05,
+            "specular": 0.35,
+            "grain": {
+                "scale_mm": 0.7,
+                "coarse_mm": 4.0,
+                "color_var": 0.07,
+                "coarse_var": 0.12,
+                "bump": 0.35,
+                "pits": 0.15,
+                "pit_depth": 0.3,
+                "sparkle": 0.0
+            },
+            "mottle": {
+                "scale_mm": 4.0,
+                "amount": 0.25,
+                "detail": 3
+            },
+            "spot": [
+                {
+                    "at": [
+                        0.0,
+                        0.0,
+                        0.03
+                    ],
+                    "half": [
+                        0.0265,
+                        0.0265,
+                        0.004
+                    ],
+                    "color": [
+                        0.32,
+                        0.02,
+                        0.02
+                    ],
+                    "soft": 0.08,
+                    "wobble": 0.12,
+                    "roughness": 0.3,
+                    "_name": "mincemeat showing on top"
+                },
+                {
+                    "at": [
+                        0.031,
+                        0.0,
+                        0.029
+                    ],
+                    "half": [
+                        0.0024,
+                        0.0024,
+                        0.004
+                    ],
+                    "color": [
+                        0.62,
+                        0.34,
+                        0.09
+                    ],
+                    "soft": 0.5,
+                    "roughness": 0.6,
+                    "_name": "crimp"
+                },
+                {
+                    "at": [
+                        0.03022,
+                        0.0069,
+                        0.029
+                    ],
+                    "half": [
+                        0.0024,
+                        0.0024,
+                        0.004
+                    ],
+                    "color": [
+                        0.62,
+                        0.34,
+                        0.09
+                    ],
+                    "soft": 0.5,
+                    "roughness": 0.6,
+                    "_name": "crimp"
+                },
+                {
+                    "at": [
+                        0.02793,
+                        0.01345,
+                        0.029
+                    ],
+                    "half": [
+                        0.0024,
+                        0.0024,
+                        0.004
+                    ],
+                    "color": [
+                        0.62,
+                        0.34,
+                        0.09
+                    ],
+                    "soft": 0.5,
+                    "roughness": 0.6,
+                    "_name": "crimp"
+                },
+                {
+                    "at": [
+                        0.02424,
+                        0.01933,
+                        0.029
+                    ],
+                    "half": [
+                        0.0024,
+                        0.0024,
+                        0.004
+                    ],
+                    "color": [
+                        0.62,
+                        0.34,
+                        0.09
+                    ],
+                    "soft": 0.5,
+                    "roughness": 0.6,
+                    "_name": "crimp"
+                },
+                {
+                    "at": [
+                        0.01933,
+                        0.02424,
+                        0.029
+                    ],
+                    "half": [
+                        0.0024,
+                        0.0024,
+                        0.004
+                    ],
+                    "color": [
+                        0.62,
+                        0.34,
+                        0.09
+                    ],
+                    "soft": 0.5,
+                    "roughness": 0.6,
+                    "_name": "crimp"
+                },
+                {
+                    "at": [
+                        0.01345,
+                        0.02793,
+                        0.029
+                    ],
+                    "half": [
+                        0.0024,
+                        0.0024,
+                        0.004
+                    ],
+                    "color": [
+                        0.62,
+                        0.34,
+                        0.09
+                    ],
+                    "soft": 0.5,
+                    "roughness": 0.6,
+                    "_name": "crimp"
+                },
+                {
+                    "at": [
+                        0.0069,
+                        0.03022,
+                        0.029
+                    ],
+                    "half": [
+                        0.0024,
+                        0.0024,
+                        0.004
+                    ],
+                    "color": [
+                        0.62,
+                        0.34,
+                        0.09
+                    ],
+                    "soft": 0.5,
+                    "roughness": 0.6,
+                    "_name": "crimp"
+                },
+                {
+                    "at": [
+                        0.0,
+                        0.031,
+                        0.029
+                    ],
+                    "half": [
+                        0.0024,
+                        0.0024,
+                        0.004
+                    ],
+                    "color": [
+                        0.62,
+                        0.34,
+                        0.09
+                    ],
+                    "soft": 0.5,
+                    "roughness": 0.6,
+                    "_name": "crimp"
+                },
+                {
+                    "at": [
+                        -0.0069,
+                        0.03022,
+                        0.029
+                    ],
+                    "half": [
+                        0.0024,
+                        0.0024,
+                        0.004
+                    ],
+                    "color": [
+                        0.62,
+                        0.34,
+                        0.09
+                    ],
+                    "soft": 0.5,
+                    "roughness": 0.6,
+                    "_name": "crimp"
+                },
+                {
+                    "at": [
+                        -0.01345,
+                        0.02793,
+                        0.029
+                    ],
+                    "half": [
+                        0.0024,
+                        0.0024,
+                        0.004
+                    ],
+                    "color": [
+                        0.62,
+                        0.34,
+                        0.09
+                    ],
+                    "soft": 0.5,
+                    "roughness": 0.6,
+                    "_name": "crimp"
+                },
+                {
+                    "at": [
+                        -0.01933,
+                        0.02424,
+                        0.029
+                    ],
+                    "half": [
+                        0.0024,
+                        0.0024,
+                        0.004
+                    ],
+                    "color": [
+                        0.62,
+                        0.34,
+                        0.09
+                    ],
+                    "soft": 0.5,
+                    "roughness": 0.6,
+                    "_name": "crimp"
+                },
+                {
+                    "at": [
+                        -0.02424,
+                        0.01933,
+                        0.029
+                    ],
+                    "half": [
+                        0.0024,
+                        0.0024,
+                        0.004
+                    ],
+                    "color": [
+                        0.62,
+                        0.34,
+                        0.09
+                    ],
+                    "soft": 0.5,
+                    "roughness": 0.6,
+                    "_name": "crimp"
+                },
+                {
+                    "at": [
+                        -0.02793,
+                        0.01345,
+                        0.029
+                    ],
+                    "half": [
+                        0.0024,
+                        0.0024,
+                        0.004
+                    ],
+                    "color": [
+                        0.62,
+                        0.34,
+                        0.09
+                    ],
+                    "soft": 0.5,
+                    "roughness": 0.6,
+                    "_name": "crimp"
+                },
+                {
+                    "at": [
+                        -0.03022,
+                        0.0069,
+                        0.029
+                    ],
+                    "half": [
+                        0.0024,
+                        0.0024,
+                        0.004
+                    ],
+                    "color": [
+                        0.62,
+                        0.34,
+                        0.09
+                    ],
+                    "soft": 0.5,
+                    "roughness": 0.6,
+                    "_name": "crimp"
+                },
+                {
+                    "at": [
+                        -0.031,
+                        0.0,
+                        0.029
+                    ],
+                    "half": [
+                        0.0024,
+                        0.0024,
+                        0.004
+                    ],
+                    "color": [
+                        0.62,
+                        0.34,
+                        0.09
+                    ],
+                    "soft": 0.5,
+                    "roughness": 0.6,
+                    "_name": "crimp"
+                },
+                {
+                    "at": [
+                        -0.03022,
+                        -0.0069,
+                        0.029
+                    ],
+                    "half": [
+                        0.0024,
+                        0.0024,
+                        0.004
+                    ],
+                    "color": [
+                        0.62,
+                        0.34,
+                        0.09
+                    ],
+                    "soft": 0.5,
+                    "roughness": 0.6,
+                    "_name": "crimp"
+                },
+                {
+                    "at": [
+                        -0.02793,
+                        -0.01345,
+                        0.029
+                    ],
+                    "half": [
+                        0.0024,
+                        0.0024,
+                        0.004
+                    ],
+                    "color": [
+                        0.62,
+                        0.34,
+                        0.09
+                    ],
+                    "soft": 0.5,
+                    "roughness": 0.6,
+                    "_name": "crimp"
+                },
+                {
+                    "at": [
+                        -0.02424,
+                        -0.01933,
+                        0.029
+                    ],
+                    "half": [
+                        0.0024,
+                        0.0024,
+                        0.004
+                    ],
+                    "color": [
+                        0.62,
+                        0.34,
+                        0.09
+                    ],
+                    "soft": 0.5,
+                    "roughness": 0.6,
+                    "_name": "crimp"
+                },
+                {
+                    "at": [
+                        -0.01933,
+                        -0.02424,
+                        0.029
+                    ],
+                    "half": [
+                        0.0024,
+                        0.0024,
+                        0.004
+                    ],
+                    "color": [
+                        0.62,
+                        0.34,
+                        0.09
+                    ],
+                    "soft": 0.5,
+                    "roughness": 0.6,
+                    "_name": "crimp"
+                },
+                {
+                    "at": [
+                        -0.01345,
+                        -0.02793,
+                        0.029
+                    ],
+                    "half": [
+                        0.0024,
+                        0.0024,
+                        0.004
+                    ],
+                    "color": [
+                        0.62,
+                        0.34,
+                        0.09
+                    ],
+                    "soft": 0.5,
+                    "roughness": 0.6,
+                    "_name": "crimp"
+                },
+                {
+                    "at": [
+                        -0.0069,
+                        -0.03022,
+                        0.029
+                    ],
+                    "half": [
+                        0.0024,
+                        0.0024,
+                        0.004
+                    ],
+                    "color": [
+                        0.62,
+                        0.34,
+                        0.09
+                    ],
+                    "soft": 0.5,
+                    "roughness": 0.6,
+                    "_name": "crimp"
+                },
+                {
+                    "at": [
+                        -0.0,
+                        -0.031,
+                        0.029
+                    ],
+                    "half": [
+                        0.0024,
+                        0.0024,
+                        0.004
+                    ],
+                    "color": [
+                        0.62,
+                        0.34,
+                        0.09
+                    ],
+                    "soft": 0.5,
+                    "roughness": 0.6,
+                    "_name": "crimp"
+                },
+                {
+                    "at": [
+                        0.0069,
+                        -0.03022,
+                        0.029
+                    ],
+                    "half": [
+                        0.0024,
+                        0.0024,
+                        0.004
+                    ],
+                    "color": [
+                        0.62,
+                        0.34,
+                        0.09
+                    ],
+                    "soft": 0.5,
+                    "roughness": 0.6,
+                    "_name": "crimp"
+                },
+                {
+                    "at": [
+                        0.01345,
+                        -0.02793,
+                        0.029
+                    ],
+                    "half": [
+                        0.0024,
+                        0.0024,
+                        0.004
+                    ],
+                    "color": [
+                        0.62,
+                        0.34,
+                        0.09
+                    ],
+                    "soft": 0.5,
+                    "roughness": 0.6,
+                    "_name": "crimp"
+                },
+                {
+                    "at": [
+                        0.01933,
+                        -0.02424,
+                        0.029
+                    ],
+                    "half": [
+                        0.0024,
+                        0.0024,
+                        0.004
+                    ],
+                    "color": [
+                        0.62,
+                        0.34,
+                        0.09
+                    ],
+                    "soft": 0.5,
+                    "roughness": 0.6,
+                    "_name": "crimp"
+                },
+                {
+                    "at": [
+                        0.02424,
+                        -0.01933,
+                        0.029
+                    ],
+                    "half": [
+                        0.0024,
+                        0.0024,
+                        0.004
+                    ],
+                    "color": [
+                        0.62,
+                        0.34,
+                        0.09
+                    ],
+                    "soft": 0.5,
+                    "roughness": 0.6,
+                    "_name": "crimp"
+                },
+                {
+                    "at": [
+                        0.02793,
+                        -0.01345,
+                        0.029
+                    ],
+                    "half": [
+                        0.0024,
+                        0.0024,
+                        0.004
+                    ],
+                    "color": [
+                        0.62,
+                        0.34,
+                        0.09
+                    ],
+                    "soft": 0.5,
+                    "roughness": 0.6,
+                    "_name": "crimp"
+                },
+                {
+                    "at": [
+                        0.03022,
+                        -0.0069,
+                        0.029
+                    ],
+                    "half": [
+                        0.0024,
+                        0.0024,
+                        0.004
+                    ],
+                    "color": [
+                        0.62,
+                        0.34,
+                        0.09
+                    ],
+                    "soft": 0.5,
+                    "roughness": 0.6,
+                    "_name": "crimp"
+                },
+                {
+                    "at": [
+                        0.0,
+                        -0.001,
+                        0.03
+                    ],
+                    "half": [
+                        0.0095,
+                        0.0095,
+                        0.0045
+                    ],
+                    "color": [
+                        0.92,
+                        0.64,
+                        0.24
+                    ],
+                    "soft": 0.1,
+                    "roughness": 0.55,
+                    "_name": "pastry star"
+                },
+                {
+                    "at": [
+                        0.0,
+                        0.0075,
+                        0.03
+                    ],
+                    "half": [
+                        0.0074,
+                        0.0074,
+                        0.0045
+                    ],
+                    "color": [
+                        0.92,
+                        0.64,
+                        0.24
+                    ],
+                    "soft": 0.1,
+                    "roughness": 0.55,
+                    "_name": "pastry star"
+                },
+                {
+                    "at": [
+                        0.0,
+                        0.0138,
+                        0.03
+                    ],
+                    "half": [
+                        0.0056,
+                        0.0056,
+                        0.0045
+                    ],
+                    "color": [
+                        0.92,
+                        0.64,
+                        0.24
+                    ],
+                    "soft": 0.1,
+                    "roughness": 0.55,
+                    "_name": "pastry star"
+                },
+                {
+                    "at": [
+                        0.0,
+                        0.0188,
+                        0.03
+                    ],
+                    "half": [
+                        0.004,
+                        0.004,
+                        0.0045
+                    ],
+                    "color": [
+                        0.92,
+                        0.64,
+                        0.24
+                    ],
+                    "soft": 0.1,
+                    "roughness": 0.55,
+                    "_name": "pastry star"
+                },
+                {
+                    "at": [
+                        0.0,
+                        0.023,
+                        0.03
+                    ],
+                    "half": [
+                        0.0024,
+                        0.0024,
+                        0.0045
+                    ],
+                    "color": [
+                        0.92,
+                        0.64,
+                        0.24
+                    ],
+                    "soft": 0.1,
+                    "roughness": 0.55,
+                    "_name": "pastry star"
+                },
+                {
+                    "at": [
+                        -0.0,
+                        -0.001,
+                        0.03
+                    ],
+                    "half": [
+                        0.0095,
+                        0.0095,
+                        0.0045
+                    ],
+                    "color": [
+                        0.92,
+                        0.64,
+                        0.24
+                    ],
+                    "soft": 0.1,
+                    "roughness": 0.55,
+                    "_name": "pastry star"
+                },
+                {
+                    "at": [
+                        -0.00808,
+                        0.00163,
+                        0.03
+                    ],
+                    "half": [
+                        0.0074,
+                        0.0074,
+                        0.0045
+                    ],
+                    "color": [
+                        0.92,
+                        0.64,
+                        0.24
+                    ],
+                    "soft": 0.1,
+                    "roughness": 0.55,
+                    "_name": "pastry star"
+                },
+                {
+                    "at": [
+                        -0.01408,
+                        0.00357,
+                        0.03
+                    ],
+                    "half": [
+                        0.0056,
+                        0.0056,
+                        0.0045
+                    ],
+                    "color": [
+                        0.92,
+                        0.64,
+                        0.24
+                    ],
+                    "soft": 0.1,
+                    "roughness": 0.55,
+                    "_name": "pastry star"
+                },
+                {
+                    "at": [
+                        -0.01883,
+                        0.00512,
+                        0.03
+                    ],
+                    "half": [
+                        0.004,
+                        0.004,
+                        0.0045
+                    ],
+                    "color": [
+                        0.92,
+                        0.64,
+                        0.24
+                    ],
+                    "soft": 0.1,
+                    "roughness": 0.55,
+                    "_name": "pastry star"
+                },
+                {
+                    "at": [
+                        -0.02283,
+                        0.00642,
+                        0.03
+                    ],
+                    "half": [
+                        0.0024,
+                        0.0024,
+                        0.0045
+                    ],
+                    "color": [
+                        0.92,
+                        0.64,
+                        0.24
+                    ],
+                    "soft": 0.1,
+                    "roughness": 0.55,
+                    "_name": "pastry star"
+                },
+                {
+                    "at": [
+                        -0.0,
+                        -0.001,
+                        0.03
+                    ],
+                    "half": [
+                        0.0095,
+                        0.0095,
+                        0.0045
+                    ],
+                    "color": [
+                        0.92,
+                        0.64,
+                        0.24
+                    ],
+                    "soft": 0.1,
+                    "roughness": 0.55,
+                    "_name": "pastry star"
+                },
+                {
+                    "at": [
+                        -0.005,
+                        -0.00788,
+                        0.03
+                    ],
+                    "half": [
+                        0.0074,
+                        0.0074,
+                        0.0045
+                    ],
+                    "color": [
+                        0.92,
+                        0.64,
+                        0.24
+                    ],
+                    "soft": 0.1,
+                    "roughness": 0.55,
+                    "_name": "pastry star"
+                },
+                {
+                    "at": [
+                        -0.0087,
+                        -0.01297,
+                        0.03
+                    ],
+                    "half": [
+                        0.0056,
+                        0.0056,
+                        0.0045
+                    ],
+                    "color": [
+                        0.92,
+                        0.64,
+                        0.24
+                    ],
+                    "soft": 0.1,
+                    "roughness": 0.55,
+                    "_name": "pastry star"
+                },
+                {
+                    "at": [
+                        -0.01164,
+                        -0.01702,
+                        0.03
+                    ],
+                    "half": [
+                        0.004,
+                        0.004,
+                        0.0045
+                    ],
+                    "color": [
+                        0.92,
+                        0.64,
+                        0.24
+                    ],
+                    "soft": 0.1,
+                    "roughness": 0.55,
+                    "_name": "pastry star"
+                },
+                {
+                    "at": [
+                        -0.01411,
+                        -0.02042,
+                        0.03
+                    ],
+                    "half": [
+                        0.0024,
+                        0.0024,
+                        0.0045
+                    ],
+                    "color": [
+                        0.92,
+                        0.64,
+                        0.24
+                    ],
+                    "soft": 0.1,
+                    "roughness": 0.55,
+                    "_name": "pastry star"
+                },
+                {
+                    "at": [
+                        0.0,
+                        -0.001,
+                        0.03
+                    ],
+                    "half": [
+                        0.0095,
+                        0.0095,
+                        0.0045
+                    ],
+                    "color": [
+                        0.92,
+                        0.64,
+                        0.24
+                    ],
+                    "soft": 0.1,
+                    "roughness": 0.55,
+                    "_name": "pastry star"
+                },
+                {
+                    "at": [
+                        0.005,
+                        -0.00788,
+                        0.03
+                    ],
+                    "half": [
+                        0.0074,
+                        0.0074,
+                        0.0045
+                    ],
+                    "color": [
+                        0.92,
+                        0.64,
+                        0.24
+                    ],
+                    "soft": 0.1,
+                    "roughness": 0.55,
+                    "_name": "pastry star"
+                },
+                {
+                    "at": [
+                        0.0087,
+                        -0.01297,
+                        0.03
+                    ],
+                    "half": [
+                        0.0056,
+                        0.0056,
+                        0.0045
+                    ],
+                    "color": [
+                        0.92,
+                        0.64,
+                        0.24
+                    ],
+                    "soft": 0.1,
+                    "roughness": 0.55,
+                    "_name": "pastry star"
+                },
+                {
+                    "at": [
+                        0.01164,
+                        -0.01702,
+                        0.03
+                    ],
+                    "half": [
+                        0.004,
+                        0.004,
+                        0.0045
+                    ],
+                    "color": [
+                        0.92,
+                        0.64,
+                        0.24
+                    ],
+                    "soft": 0.1,
+                    "roughness": 0.55,
+                    "_name": "pastry star"
+                },
+                {
+                    "at": [
+                        0.01411,
+                        -0.02042,
+                        0.03
+                    ],
+                    "half": [
+                        0.0024,
+                        0.0024,
+                        0.0045
+                    ],
+                    "color": [
+                        0.92,
+                        0.64,
+                        0.24
+                    ],
+                    "soft": 0.1,
+                    "roughness": 0.55,
+                    "_name": "pastry star"
+                },
+                {
+                    "at": [
+                        0.0,
+                        -0.001,
+                        0.03
+                    ],
+                    "half": [
+                        0.0095,
+                        0.0095,
+                        0.0045
+                    ],
+                    "color": [
+                        0.92,
+                        0.64,
+                        0.24
+                    ],
+                    "soft": 0.1,
+                    "roughness": 0.55,
+                    "_name": "pastry star"
+                },
+                {
+                    "at": [
+                        0.00808,
+                        0.00163,
+                        0.03
+                    ],
+                    "half": [
+                        0.0074,
+                        0.0074,
+                        0.0045
+                    ],
+                    "color": [
+                        0.92,
+                        0.64,
+                        0.24
+                    ],
+                    "soft": 0.1,
+                    "roughness": 0.55,
+                    "_name": "pastry star"
+                },
+                {
+                    "at": [
+                        0.01408,
+                        0.00357,
+                        0.03
+                    ],
+                    "half": [
+                        0.0056,
+                        0.0056,
+                        0.0045
+                    ],
+                    "color": [
+                        0.92,
+                        0.64,
+                        0.24
+                    ],
+                    "soft": 0.1,
+                    "roughness": 0.55,
+                    "_name": "pastry star"
+                },
+                {
+                    "at": [
+                        0.01883,
+                        0.00512,
+                        0.03
+                    ],
+                    "half": [
+                        0.004,
+                        0.004,
+                        0.0045
+                    ],
+                    "color": [
+                        0.92,
+                        0.64,
+                        0.24
+                    ],
+                    "soft": 0.1,
+                    "roughness": 0.55,
+                    "_name": "pastry star"
+                },
+                {
+                    "at": [
+                        0.02283,
+                        0.00642,
+                        0.03
+                    ],
+                    "half": [
+                        0.0024,
+                        0.0024,
+                        0.0045
+                    ],
+                    "color": [
+                        0.92,
+                        0.64,
+                        0.24
+                    ],
+                    "soft": 0.1,
+                    "roughness": 0.55,
+                    "_name": "pastry star"
+                },
+                {
+                    "at": [
+                        0.0,
+                        -0.001,
+                        0.03
+                    ],
+                    "half": [
+                        0.0125,
+                        0.0125,
+                        0.0046
+                    ],
+                    "color": [
+                        0.98,
+                        0.98,
+                        0.97
+                    ],
+                    "soft": 0.6,
+                    "roughness": 0.85,
+                    "_name": "icing sugar dusting the star's middle"
+                },
+                {
+                    "at": [
+                        0.01438,
+                        -0.00197,
+                        0.03
+                    ],
+                    "half": [
+                        0.0011,
+                        0.0011,
+                        0.005
+                    ],
+                    "color": [
+                        0.98,
+                        0.98,
+                        0.97
+                    ],
+                    "soft": 0.5,
+                    "roughness": 0.85,
+                    "_name": "icing sugar"
+                },
+                {
+                    "at": [
+                        -0.00265,
+                        0.00176,
+                        0.03
+                    ],
+                    "half": [
+                        0.0011,
+                        0.0011,
+                        0.005
+                    ],
+                    "color": [
+                        0.98,
+                        0.98,
+                        0.97
+                    ],
+                    "soft": 0.5,
+                    "roughness": 0.85,
+                    "_name": "icing sugar"
+                },
+                {
+                    "at": [
+                        0.01358,
+                        -0.02449,
+                        0.03
+                    ],
+                    "half": [
+                        0.0011,
+                        0.0011,
+                        0.005
+                    ],
+                    "color": [
+                        0.98,
+                        0.98,
+                        0.97
+                    ],
+                    "soft": 0.5,
+                    "roughness": 0.85,
+                    "_name": "icing sugar"
+                },
+                {
+                    "at": [
+                        -0.00017,
+                        0.00014,
+                        0.03
+                    ],
+                    "half": [
+                        0.0011,
+                        0.0011,
+                        0.005
+                    ],
+                    "color": [
+                        0.98,
+                        0.98,
+                        0.97
+                    ],
+                    "soft": 0.5,
+                    "roughness": 0.85,
+                    "_name": "icing sugar"
+                },
+                {
+                    "at": [
+                        -0.00691,
+                        -0.00691,
+                        0.03
+                    ],
+                    "half": [
+                        0.0011,
+                        0.0011,
+                        0.005
+                    ],
+                    "color": [
+                        0.98,
+                        0.98,
+                        0.97
+                    ],
+                    "soft": 0.5,
+                    "roughness": 0.85,
+                    "_name": "icing sugar"
+                },
+                {
+                    "at": [
+                        0.02527,
+                        -0.01873,
+                        0.03
+                    ],
+                    "half": [
+                        0.0011,
+                        0.0011,
+                        0.005
+                    ],
+                    "color": [
+                        0.98,
+                        0.98,
+                        0.97
+                    ],
+                    "soft": 0.5,
+                    "roughness": 0.85,
+                    "_name": "icing sugar"
+                },
+                {
+                    "at": [
+                        0.0237,
+                        -0.019,
+                        0.03
+                    ],
+                    "half": [
+                        0.0011,
+                        0.0011,
+                        0.005
+                    ],
+                    "color": [
+                        0.98,
+                        0.98,
+                        0.97
+                    ],
+                    "soft": 0.5,
+                    "roughness": 0.85,
+                    "_name": "icing sugar"
+                },
+                {
+                    "at": [
+                        -0.02859,
+                        -0.00547,
+                        0.03
+                    ],
+                    "half": [
+                        0.0011,
+                        0.0011,
+                        0.005
+                    ],
+                    "color": [
+                        0.98,
+                        0.98,
+                        0.97
+                    ],
+                    "soft": 0.5,
+                    "roughness": 0.85,
+                    "_name": "icing sugar"
+                },
+                {
+                    "at": [
+                        -0.00997,
+                        0.00521,
+                        0.03
+                    ],
+                    "half": [
+                        0.0011,
+                        0.0011,
+                        0.005
+                    ],
+                    "color": [
+                        0.98,
+                        0.98,
+                        0.97
+                    ],
+                    "soft": 0.5,
+                    "roughness": 0.85,
+                    "_name": "icing sugar"
+                },
+                {
+                    "at": [
+                        0.01309,
+                        0.00035,
+                        0.03
+                    ],
+                    "half": [
+                        0.0011,
+                        0.0011,
+                        0.005
+                    ],
+                    "color": [
+                        0.98,
+                        0.98,
+                        0.97
+                    ],
+                    "soft": 0.5,
+                    "roughness": 0.85,
+                    "_name": "icing sugar"
+                },
+                {
+                    "at": [
+                        -0.00255,
+                        -0.01503,
+                        0.03
+                    ],
+                    "half": [
+                        0.0011,
+                        0.0011,
+                        0.005
+                    ],
+                    "color": [
+                        0.98,
+                        0.98,
+                        0.97
+                    ],
+                    "soft": 0.5,
+                    "roughness": 0.85,
+                    "_name": "icing sugar"
+                },
+                {
+                    "at": [
+                        -0.01098,
+                        0.0293,
+                        0.03
+                    ],
+                    "half": [
+                        0.0011,
+                        0.0011,
+                        0.005
+                    ],
+                    "color": [
+                        0.98,
+                        0.98,
+                        0.97
+                    ],
+                    "soft": 0.5,
+                    "roughness": 0.85,
+                    "_name": "icing sugar"
+                },
+                {
+                    "at": [
+                        -0.00101,
+                        -0.00415,
+                        0.03
+                    ],
+                    "half": [
+                        0.0011,
+                        0.0011,
+                        0.005
+                    ],
+                    "color": [
+                        0.98,
+                        0.98,
+                        0.97
+                    ],
+                    "soft": 0.5,
+                    "roughness": 0.85,
+                    "_name": "icing sugar"
+                },
+                {
+                    "at": [
+                        0.00385,
+                        -0.0082,
+                        0.03
+                    ],
+                    "half": [
+                        0.0011,
+                        0.0011,
+                        0.005
+                    ],
+                    "color": [
+                        0.98,
+                        0.98,
+                        0.97
+                    ],
+                    "soft": 0.5,
+                    "roughness": 0.85,
+                    "_name": "icing sugar"
+                },
+                {
+                    "at": [
+                        -0.01327,
+                        -0.00224,
+                        0.03
+                    ],
+                    "half": [
+                        0.0011,
+                        0.0011,
+                        0.005
+                    ],
+                    "color": [
+                        0.98,
+                        0.98,
+                        0.97
+                    ],
+                    "soft": 0.5,
+                    "roughness": 0.85,
+                    "_name": "icing sugar"
+                },
+                {
+                    "at": [
+                        -0.0132,
+                        -0.00244,
+                        0.03
+                    ],
+                    "half": [
+                        0.0011,
+                        0.0011,
+                        0.005
+                    ],
+                    "color": [
+                        0.98,
+                        0.98,
+                        0.97
+                    ],
+                    "soft": 0.5,
+                    "roughness": 0.85,
+                    "_name": "icing sugar"
+                },
+                {
+                    "at": [
+                        8e-05,
+                        2e-05,
+                        0.03
+                    ],
+                    "half": [
+                        0.0011,
+                        0.0011,
+                        0.005
+                    ],
+                    "color": [
+                        0.98,
+                        0.98,
+                        0.97
+                    ],
+                    "soft": 0.5,
+                    "roughness": 0.85,
+                    "_name": "icing sugar"
+                },
+                {
+                    "at": [
+                        0.03124,
+                        0.00872,
+                        0.03
+                    ],
+                    "half": [
+                        0.0011,
+                        0.0011,
+                        0.005
+                    ],
+                    "color": [
+                        0.98,
+                        0.98,
+                        0.97
+                    ],
+                    "soft": 0.5,
+                    "roughness": 0.85,
+                    "_name": "icing sugar"
+                },
+                {
+                    "at": [
+                        -0.01203,
+                        0.01194,
+                        0.03
+                    ],
+                    "half": [
+                        0.0011,
+                        0.0011,
+                        0.005
+                    ],
+                    "color": [
+                        0.98,
+                        0.98,
+                        0.97
+                    ],
+                    "soft": 0.5,
+                    "roughness": 0.85,
+                    "_name": "icing sugar"
+                },
+                {
+                    "at": [
+                        0.01115,
+                        0.02626,
+                        0.03
+                    ],
+                    "half": [
+                        0.0011,
+                        0.0011,
+                        0.005
+                    ],
+                    "color": [
+                        0.98,
+                        0.98,
+                        0.97
+                    ],
+                    "soft": 0.5,
+                    "roughness": 0.85,
+                    "_name": "icing sugar"
+                },
+                {
+                    "at": [
+                        0.00647,
+                        -0.00024,
+                        0.03
+                    ],
+                    "half": [
+                        0.0011,
+                        0.0011,
+                        0.005
+                    ],
+                    "color": [
+                        0.98,
+                        0.98,
+                        0.97
+                    ],
+                    "soft": 0.5,
+                    "roughness": 0.85,
+                    "_name": "icing sugar"
+                },
+                {
+                    "at": [
+                        0.02845,
+                        0.01578,
+                        0.03
+                    ],
+                    "half": [
+                        0.0011,
+                        0.0011,
+                        0.005
+                    ],
+                    "color": [
+                        0.98,
+                        0.98,
+                        0.97
+                    ],
+                    "soft": 0.5,
+                    "roughness": 0.85,
+                    "_name": "icing sugar"
+                },
+                {
+                    "at": [
+                        0.0063,
+                        -0.00897,
+                        0.03
+                    ],
+                    "half": [
+                        0.0011,
+                        0.0011,
+                        0.005
+                    ],
+                    "color": [
+                        0.98,
+                        0.98,
+                        0.97
+                    ],
+                    "soft": 0.5,
+                    "roughness": 0.85,
+                    "_name": "icing sugar"
+                },
+                {
+                    "at": [
+                        -0.00094,
+                        0.00324,
+                        0.03
+                    ],
+                    "half": [
+                        0.0011,
+                        0.0011,
+                        0.005
+                    ],
+                    "color": [
+                        0.98,
+                        0.98,
+                        0.97
+                    ],
+                    "soft": 0.5,
+                    "roughness": 0.85,
+                    "_name": "icing sugar"
+                },
+                {
+                    "at": [
+                        0.00615,
+                        -0.01362,
+                        0.03
+                    ],
+                    "half": [
+                        0.0011,
+                        0.0011,
+                        0.005
+                    ],
+                    "color": [
+                        0.98,
+                        0.98,
+                        0.97
+                    ],
+                    "soft": 0.5,
+                    "roughness": 0.85,
+                    "_name": "icing sugar"
+                },
+                {
+                    "at": [
+                        -0.00216,
+                        0.03126,
+                        0.03
+                    ],
+                    "half": [
+                        0.0011,
+                        0.0011,
+                        0.005
+                    ],
+                    "color": [
+                        0.98,
+                        0.98,
+                        0.97
+                    ],
+                    "soft": 0.5,
+                    "roughness": 0.85,
+                    "_name": "icing sugar"
+                },
+                {
+                    "at": [
+                        0.03087,
+                        0.00105,
+                        0.03
+                    ],
+                    "half": [
+                        0.0011,
+                        0.0011,
+                        0.005
+                    ],
+                    "color": [
+                        0.98,
+                        0.98,
+                        0.97
+                    ],
+                    "soft": 0.5,
+                    "roughness": 0.85,
+                    "_name": "icing sugar"
+                },
+                {
+                    "at": [
+                        0.00092,
+                        0.00079,
+                        0.03
+                    ],
+                    "half": [
+                        0.0011,
+                        0.0011,
+                        0.005
+                    ],
+                    "color": [
+                        0.98,
+                        0.98,
+                        0.97
+                    ],
+                    "soft": 0.5,
+                    "roughness": 0.85,
+                    "_name": "icing sugar"
+                },
+                {
+                    "at": [
+                        0.03267,
+                        -0.00692,
+                        0.03
+                    ],
+                    "half": [
+                        0.0011,
+                        0.0011,
+                        0.005
+                    ],
+                    "color": [
+                        0.98,
+                        0.98,
+                        0.97
+                    ],
+                    "soft": 0.5,
+                    "roughness": 0.85,
+                    "_name": "icing sugar"
+                },
+                {
+                    "at": [
+                        0.00502,
+                        -0.00284,
+                        0.03
+                    ],
+                    "half": [
+                        0.0011,
+                        0.0011,
+                        0.005
+                    ],
+                    "color": [
+                        0.98,
+                        0.98,
+                        0.97
+                    ],
+                    "soft": 0.5,
+                    "roughness": 0.85,
+                    "_name": "icing sugar"
+                },
+                {
+                    "at": [
+                        0.00199,
+                        -0.00446,
+                        0.03
+                    ],
+                    "half": [
+                        0.0011,
+                        0.0011,
+                        0.005
+                    ],
+                    "color": [
+                        0.98,
+                        0.98,
+                        0.97
+                    ],
+                    "soft": 0.5,
+                    "roughness": 0.85,
+                    "_name": "icing sugar"
+                },
+                {
+                    "at": [
+                        -0.00445,
+                        0.00119,
+                        0.03
+                    ],
+                    "half": [
+                        0.0011,
+                        0.0011,
+                        0.005
+                    ],
+                    "color": [
+                        0.98,
+                        0.98,
+                        0.97
+                    ],
+                    "soft": 0.5,
+                    "roughness": 0.85,
+                    "_name": "icing sugar"
+                },
+                {
+                    "at": [
+                        -0.02915,
+                        -0.00511,
+                        0.03
+                    ],
+                    "half": [
+                        0.0011,
+                        0.0011,
+                        0.005
+                    ],
+                    "color": [
+                        0.98,
+                        0.98,
+                        0.97
+                    ],
+                    "soft": 0.5,
+                    "roughness": 0.85,
+                    "_name": "icing sugar"
+                },
+                {
+                    "at": [
+                        -0.00132,
+                        -0.00567,
+                        0.03
+                    ],
+                    "half": [
+                        0.0011,
+                        0.0011,
+                        0.005
+                    ],
+                    "color": [
+                        0.98,
+                        0.98,
+                        0.97
+                    ],
+                    "soft": 0.5,
+                    "roughness": 0.85,
+                    "_name": "icing sugar"
+                },
+                {
+                    "at": [
+                        0.03081,
+                        -0.00673,
+                        0.03
+                    ],
+                    "half": [
+                        0.0011,
+                        0.0011,
+                        0.005
+                    ],
+                    "color": [
+                        0.98,
+                        0.98,
+                        0.97
+                    ],
+                    "soft": 0.5,
+                    "roughness": 0.85,
+                    "_name": "icing sugar"
+                },
+                {
+                    "at": [
+                        0.00257,
+                        0.00622,
+                        0.03
+                    ],
+                    "half": [
+                        0.0011,
+                        0.0011,
+                        0.005
+                    ],
+                    "color": [
+                        0.98,
+                        0.98,
+                        0.97
+                    ],
+                    "soft": 0.5,
+                    "roughness": 0.85,
+                    "_name": "icing sugar"
+                },
+                {
+                    "at": [
+                        0.00245,
+                        0.00021,
+                        0.03
+                    ],
+                    "half": [
+                        0.0011,
+                        0.0011,
+                        0.005
+                    ],
+                    "color": [
+                        0.98,
+                        0.98,
+                        0.97
+                    ],
+                    "soft": 0.5,
+                    "roughness": 0.85,
+                    "_name": "icing sugar"
+                },
+                {
+                    "at": [
+                        0.01783,
+                        0.02794,
+                        0.03
+                    ],
+                    "half": [
+                        0.0011,
+                        0.0011,
+                        0.005
+                    ],
+                    "color": [
+                        0.98,
+                        0.98,
+                        0.97
+                    ],
+                    "soft": 0.5,
+                    "roughness": 0.85,
+                    "_name": "icing sugar"
+                },
+                {
+                    "at": [
+                        -0.01271,
+                        0.00853,
+                        0.03
+                    ],
+                    "half": [
+                        0.0011,
+                        0.0011,
+                        0.005
+                    ],
+                    "color": [
+                        0.98,
+                        0.98,
+                        0.97
+                    ],
+                    "soft": 0.5,
+                    "roughness": 0.85,
+                    "_name": "icing sugar"
+                },
+                {
+                    "at": [
+                        0.00959,
+                        -0.01626,
+                        0.03
+                    ],
+                    "half": [
+                        0.0011,
+                        0.0011,
+                        0.005
+                    ],
+                    "color": [
+                        0.98,
+                        0.98,
+                        0.97
+                    ],
+                    "soft": 0.5,
+                    "roughness": 0.85,
+                    "_name": "icing sugar"
+                },
+                {
+                    "at": [
+                        0.00074,
+                        -0.00208,
+                        0.03
+                    ],
+                    "half": [
+                        0.0011,
+                        0.0011,
+                        0.005
+                    ],
+                    "color": [
+                        0.98,
+                        0.98,
+                        0.97
+                    ],
+                    "soft": 0.5,
+                    "roughness": 0.85,
+                    "_name": "icing sugar"
+                },
+                {
+                    "at": [
+                        -0.02614,
+                        -0.01186,
+                        0.03
+                    ],
+                    "half": [
+                        0.0011,
+                        0.0011,
+                        0.005
+                    ],
+                    "color": [
+                        0.98,
+                        0.98,
+                        0.97
+                    ],
+                    "soft": 0.5,
+                    "roughness": 0.85,
+                    "_name": "icing sugar"
+                },
+                {
+                    "at": [
+                        -0.00365,
+                        0.00678,
+                        0.03
+                    ],
+                    "half": [
+                        0.0011,
+                        0.0011,
+                        0.005
+                    ],
+                    "color": [
+                        0.98,
+                        0.98,
+                        0.97
+                    ],
+                    "soft": 0.5,
+                    "roughness": 0.85,
+                    "_name": "icing sugar"
+                },
+                {
+                    "at": [
+                        -0.00656,
+                        -0.00757,
+                        0.03
+                    ],
+                    "half": [
+                        0.0011,
+                        0.0011,
+                        0.005
+                    ],
+                    "color": [
+                        0.98,
+                        0.98,
+                        0.97
+                    ],
+                    "soft": 0.5,
+                    "roughness": 0.85,
+                    "_name": "icing sugar"
+                },
+                {
+                    "at": [
+                        -0.00432,
+                        -0.01826,
+                        0.03
+                    ],
+                    "half": [
+                        0.0011,
+                        0.0011,
+                        0.005
+                    ],
+                    "color": [
+                        0.98,
+                        0.98,
+                        0.97
+                    ],
+                    "soft": 0.5,
+                    "roughness": 0.85,
+                    "_name": "icing sugar"
+                },
+                {
+                    "at": [
+                        0.01493,
+                        0.02829,
+                        0.03
+                    ],
+                    "half": [
+                        0.0011,
+                        0.0011,
+                        0.005
+                    ],
+                    "color": [
+                        0.98,
+                        0.98,
+                        0.97
+                    ],
+                    "soft": 0.5,
+                    "roughness": 0.85,
+                    "_name": "icing sugar"
+                },
+                {
+                    "at": [
+                        -0.0092,
+                        0.00179,
+                        0.03
+                    ],
+                    "half": [
+                        0.0011,
+                        0.0011,
+                        0.005
+                    ],
+                    "color": [
+                        0.98,
+                        0.98,
+                        0.97
+                    ],
+                    "soft": 0.5,
+                    "roughness": 0.85,
+                    "_name": "icing sugar"
+                },
+                {
+                    "at": [
+                        -0.00409,
+                        0.00224,
+                        0.03
+                    ],
+                    "half": [
+                        0.0011,
+                        0.0011,
+                        0.005
+                    ],
+                    "color": [
+                        0.98,
+                        0.98,
+                        0.97
+                    ],
+                    "soft": 0.5,
+                    "roughness": 0.85,
+                    "_name": "icing sugar"
+                },
+                {
+                    "at": [
+                        0.00789,
+                        0.01625,
+                        0.03
+                    ],
+                    "half": [
+                        0.0011,
+                        0.0011,
+                        0.005
+                    ],
+                    "color": [
+                        0.98,
+                        0.98,
+                        0.97
+                    ],
+                    "soft": 0.5,
+                    "roughness": 0.85,
+                    "_name": "icing sugar"
+                },
+                {
+                    "at": [
+                        0.03028,
+                        0.00194,
+                        0.03
+                    ],
+                    "half": [
+                        0.0011,
+                        0.0011,
+                        0.005
+                    ],
+                    "color": [
+                        0.98,
+                        0.98,
+                        0.97
+                    ],
+                    "soft": 0.5,
+                    "roughness": 0.85,
+                    "_name": "icing sugar"
+                },
+                {
+                    "at": [
+                        0.0307,
+                        0.00719,
+                        0.03
+                    ],
+                    "half": [
+                        0.0011,
+                        0.0011,
+                        0.005
+                    ],
+                    "color": [
+                        0.98,
+                        0.98,
+                        0.97
+                    ],
+                    "soft": 0.5,
+                    "roughness": 0.85,
+                    "_name": "icing sugar"
+                },
+                {
+                    "at": [
+                        0.01716,
+                        -0.00155,
+                        0.03
+                    ],
+                    "half": [
+                        0.0011,
+                        0.0011,
+                        0.005
+                    ],
+                    "color": [
+                        0.98,
+                        0.98,
+                        0.97
+                    ],
+                    "soft": 0.5,
+                    "roughness": 0.85,
+                    "_name": "icing sugar"
+                },
+                {
+                    "at": [
+                        -0.02324,
+                        -0.01968,
+                        0.03
+                    ],
+                    "half": [
+                        0.0011,
+                        0.0011,
+                        0.005
+                    ],
+                    "color": [
+                        0.98,
+                        0.98,
+                        0.97
+                    ],
+                    "soft": 0.5,
+                    "roughness": 0.85,
+                    "_name": "icing sugar"
+                },
+                {
+                    "at": [
+                        -0.01501,
+                        0.01167,
+                        0.03
+                    ],
+                    "half": [
+                        0.0011,
+                        0.0011,
+                        0.005
+                    ],
+                    "color": [
+                        0.98,
+                        0.98,
+                        0.97
+                    ],
+                    "soft": 0.5,
+                    "roughness": 0.85,
+                    "_name": "icing sugar"
+                },
+                {
+                    "at": [
+                        -0.00366,
+                        0.03167,
+                        0.03
+                    ],
+                    "half": [
+                        0.0011,
+                        0.0011,
+                        0.005
+                    ],
+                    "color": [
+                        0.98,
+                        0.98,
+                        0.97
+                    ],
+                    "soft": 0.5,
+                    "roughness": 0.85,
+                    "_name": "icing sugar"
+                },
+                {
+                    "at": [
+                        -0.00389,
+                        0.00773,
+                        0.03
+                    ],
+                    "half": [
+                        0.0011,
+                        0.0011,
+                        0.005
+                    ],
+                    "color": [
+                        0.98,
+                        0.98,
+                        0.97
+                    ],
+                    "soft": 0.5,
+                    "roughness": 0.85,
+                    "_name": "icing sugar"
+                },
+                {
+                    "at": [
+                        -0.00384,
+                        0.01,
+                        0.03
+                    ],
+                    "half": [
+                        0.0011,
+                        0.0011,
+                        0.005
+                    ],
+                    "color": [
+                        0.98,
+                        0.98,
+                        0.97
+                    ],
+                    "soft": 0.5,
+                    "roughness": 0.85,
+                    "_name": "icing sugar"
+                },
+                {
+                    "at": [
+                        0.01014,
+                        0.00413,
+                        0.03
+                    ],
+                    "half": [
+                        0.0011,
+                        0.0011,
+                        0.005
+                    ],
+                    "color": [
+                        0.98,
+                        0.98,
+                        0.97
+                    ],
+                    "soft": 0.5,
+                    "roughness": 0.85,
+                    "_name": "icing sugar"
+                },
+                {
+                    "at": [
+                        -0.00017,
+                        0.0069,
+                        0.03
+                    ],
+                    "half": [
+                        0.0011,
+                        0.0011,
+                        0.005
+                    ],
+                    "color": [
+                        0.98,
+                        0.98,
+                        0.97
+                    ],
+                    "soft": 0.5,
+                    "roughness": 0.85,
+                    "_name": "icing sugar"
+                },
+                {
+                    "at": [
+                        -0.02706,
+                        -0.00999,
+                        0.03
+                    ],
+                    "half": [
+                        0.0011,
+                        0.0011,
+                        0.005
+                    ],
+                    "color": [
+                        0.98,
+                        0.98,
+                        0.97
+                    ],
+                    "soft": 0.5,
+                    "roughness": 0.85,
+                    "_name": "icing sugar"
+                },
+                {
+                    "at": [
+                        -0.00806,
+                        0.01253,
+                        0.03
+                    ],
+                    "half": [
+                        0.0011,
+                        0.0011,
+                        0.005
+                    ],
+                    "color": [
+                        0.98,
+                        0.98,
+                        0.97
+                    ],
+                    "soft": 0.5,
+                    "roughness": 0.85,
+                    "_name": "icing sugar"
+                },
+                {
+                    "at": [
+                        -0.01061,
+                        0.01004,
+                        0.03
+                    ],
+                    "half": [
+                        0.0011,
+                        0.0011,
+                        0.005
+                    ],
+                    "color": [
+                        0.98,
+                        0.98,
+                        0.97
+                    ],
+                    "soft": 0.5,
+                    "roughness": 0.85,
+                    "_name": "icing sugar"
+                },
+                {
+                    "at": [
+                        0.00047,
+                        0.00073,
+                        0.03
+                    ],
+                    "half": [
+                        0.0011,
+                        0.0011,
+                        0.005
+                    ],
+                    "color": [
+                        0.98,
+                        0.98,
+                        0.97
+                    ],
+                    "soft": 0.5,
+                    "roughness": 0.85,
+                    "_name": "icing sugar"
+                },
+                {
+                    "at": [
+                        0.00666,
+                        0.01857,
+                        0.03
+                    ],
+                    "half": [
+                        0.0011,
+                        0.0011,
+                        0.005
+                    ],
+                    "color": [
+                        0.98,
+                        0.98,
+                        0.97
+                    ],
+                    "soft": 0.5,
+                    "roughness": 0.85,
+                    "_name": "icing sugar"
+                },
+                {
+                    "at": [
+                        -0.01396,
+                        -0.02725,
+                        0.03
+                    ],
+                    "half": [
+                        0.0011,
+                        0.0011,
+                        0.005
+                    ],
+                    "color": [
+                        0.98,
+                        0.98,
+                        0.97
+                    ],
+                    "soft": 0.5,
+                    "roughness": 0.85,
+                    "_name": "icing sugar"
+                },
+                {
+                    "at": [
+                        0.01293,
+                        -0.00918,
+                        0.03
+                    ],
+                    "half": [
+                        0.0011,
+                        0.0011,
+                        0.005
+                    ],
+                    "color": [
+                        0.98,
+                        0.98,
+                        0.97
+                    ],
+                    "soft": 0.5,
+                    "roughness": 0.85,
+                    "_name": "icing sugar"
+                },
+                {
+                    "at": [
+                        -0.00202,
+                        -0.02922,
+                        0.03
+                    ],
+                    "half": [
+                        0.0011,
+                        0.0011,
+                        0.005
+                    ],
+                    "color": [
+                        0.98,
+                        0.98,
+                        0.97
+                    ],
+                    "soft": 0.5,
+                    "roughness": 0.85,
+                    "_name": "icing sugar"
+                },
+                {
+                    "at": [
+                        0.01586,
+                        -0.00446,
+                        0.03
+                    ],
+                    "half": [
+                        0.0011,
+                        0.0011,
+                        0.005
+                    ],
+                    "color": [
+                        0.98,
+                        0.98,
+                        0.97
+                    ],
+                    "soft": 0.5,
+                    "roughness": 0.85,
+                    "_name": "icing sugar"
+                },
+                {
+                    "at": [
+                        0.02496,
+                        0.02216,
+                        0.03
+                    ],
+                    "half": [
+                        0.0011,
+                        0.0011,
+                        0.005
+                    ],
+                    "color": [
+                        0.98,
+                        0.98,
+                        0.97
+                    ],
+                    "soft": 0.5,
+                    "roughness": 0.85,
+                    "_name": "icing sugar"
+                },
+                {
+                    "at": [
+                        0.00607,
+                        -0.0091,
+                        0.03
+                    ],
+                    "half": [
+                        0.0011,
+                        0.0011,
+                        0.005
+                    ],
+                    "color": [
+                        0.98,
+                        0.98,
+                        0.97
+                    ],
+                    "soft": 0.5,
+                    "roughness": 0.85,
+                    "_name": "icing sugar"
+                },
+                {
+                    "at": [
+                        0.01441,
+                        0.02576,
+                        0.03
+                    ],
+                    "half": [
+                        0.0011,
+                        0.0011,
+                        0.005
+                    ],
+                    "color": [
+                        0.98,
+                        0.98,
+                        0.97
+                    ],
+                    "soft": 0.5,
+                    "roughness": 0.85,
+                    "_name": "icing sugar"
+                },
+                {
+                    "at": [
+                        0.00831,
+                        0.00468,
+                        0.03
+                    ],
+                    "half": [
+                        0.0011,
+                        0.0011,
+                        0.005
+                    ],
+                    "color": [
+                        0.98,
+                        0.98,
+                        0.97
+                    ],
+                    "soft": 0.5,
+                    "roughness": 0.85,
+                    "_name": "icing sugar"
+                },
+                {
+                    "at": [
+                        -0.02466,
+                        -0.01611,
+                        0.03
+                    ],
+                    "half": [
+                        0.0011,
+                        0.0011,
+                        0.005
+                    ],
+                    "color": [
+                        0.98,
+                        0.98,
+                        0.97
+                    ],
+                    "soft": 0.5,
+                    "roughness": 0.85,
+                    "_name": "icing sugar"
+                },
+                {
+                    "at": [
+                        0.00131,
+                        0.00562,
+                        0.03
+                    ],
+                    "half": [
+                        0.0011,
+                        0.0011,
+                        0.005
+                    ],
+                    "color": [
+                        0.98,
+                        0.98,
+                        0.97
+                    ],
+                    "soft": 0.5,
+                    "roughness": 0.85,
+                    "_name": "icing sugar"
+                },
+                {
+                    "at": [
+                        -0.02446,
+                        0.01633,
+                        0.03
+                    ],
+                    "half": [
+                        0.0011,
+                        0.0011,
+                        0.005
+                    ],
+                    "color": [
+                        0.98,
+                        0.98,
+                        0.97
+                    ],
+                    "soft": 0.5,
+                    "roughness": 0.85,
+                    "_name": "icing sugar"
+                },
+                {
+                    "at": [
+                        0.00062,
+                        -0.00108,
+                        0.03
+                    ],
+                    "half": [
+                        0.0011,
+                        0.0011,
+                        0.005
+                    ],
+                    "color": [
+                        0.98,
+                        0.98,
+                        0.97
+                    ],
+                    "soft": 0.5,
+                    "roughness": 0.85,
+                    "_name": "icing sugar"
+                },
+                {
+                    "at": [
+                        0.00963,
+                        -0.0316,
+                        0.03
+                    ],
+                    "half": [
+                        0.0011,
+                        0.0011,
+                        0.005
+                    ],
+                    "color": [
+                        0.98,
+                        0.98,
+                        0.97
+                    ],
+                    "soft": 0.5,
+                    "roughness": 0.85,
+                    "_name": "icing sugar"
+                },
+                {
+                    "at": [
+                        0.00442,
+                        0.008,
+                        0.03
+                    ],
+                    "half": [
+                        0.0011,
+                        0.0011,
+                        0.005
+                    ],
+                    "color": [
+                        0.98,
+                        0.98,
+                        0.97
+                    ],
+                    "soft": 0.5,
+                    "roughness": 0.85,
+                    "_name": "icing sugar"
+                },
+                {
+                    "at": [
+                        -0.0007,
+                        0.00861,
+                        0.03
+                    ],
+                    "half": [
+                        0.0011,
+                        0.0011,
+                        0.005
+                    ],
+                    "color": [
+                        0.98,
+                        0.98,
+                        0.97
+                    ],
+                    "soft": 0.5,
+                    "roughness": 0.85,
+                    "_name": "icing sugar"
+                },
+                {
+                    "at": [
+                        -0.01869,
+                        0.00176,
+                        0.03
+                    ],
+                    "half": [
+                        0.0011,
+                        0.0011,
+                        0.005
+                    ],
+                    "color": [
+                        0.98,
+                        0.98,
+                        0.97
+                    ],
+                    "soft": 0.5,
+                    "roughness": 0.85,
+                    "_name": "icing sugar"
+                },
+                {
+                    "at": [
+                        -0.02466,
+                        0.01614,
+                        0.03
+                    ],
+                    "half": [
+                        0.0011,
+                        0.0011,
+                        0.005
+                    ],
+                    "color": [
+                        0.98,
+                        0.98,
+                        0.97
+                    ],
+                    "soft": 0.5,
+                    "roughness": 0.85,
+                    "_name": "icing sugar"
+                },
+                {
+                    "at": [
+                        0.0002,
+                        0.00786,
+                        0.03
+                    ],
+                    "half": [
+                        0.0011,
+                        0.0011,
+                        0.005
+                    ],
+                    "color": [
+                        0.98,
+                        0.98,
+                        0.97
+                    ],
+                    "soft": 0.5,
+                    "roughness": 0.85,
+                    "_name": "icing sugar"
+                },
+                {
+                    "at": [
+                        -0.00053,
+                        -0.00153,
+                        0.03
+                    ],
+                    "half": [
+                        0.0011,
+                        0.0011,
+                        0.005
+                    ],
+                    "color": [
+                        0.98,
+                        0.98,
+                        0.97
+                    ],
+                    "soft": 0.5,
+                    "roughness": 0.85,
+                    "_name": "icing sugar"
+                },
+                {
+                    "at": [
+                        0.03046,
+                        0.00952,
+                        0.03
+                    ],
+                    "half": [
+                        0.0011,
+                        0.0011,
+                        0.005
+                    ],
+                    "color": [
+                        0.98,
+                        0.98,
+                        0.97
+                    ],
+                    "soft": 0.5,
+                    "roughness": 0.85,
+                    "_name": "icing sugar"
+                },
+                {
+                    "at": [
+                        -0.02229,
+                        0.01733,
+                        0.03
+                    ],
+                    "half": [
+                        0.0011,
+                        0.0011,
+                        0.005
+                    ],
+                    "color": [
+                        0.98,
+                        0.98,
+                        0.97
+                    ],
+                    "soft": 0.5,
+                    "roughness": 0.85,
+                    "_name": "icing sugar"
+                },
+                {
+                    "at": [
+                        -0.01267,
+                        0.00723,
+                        0.03
+                    ],
+                    "half": [
+                        0.0011,
+                        0.0011,
+                        0.005
+                    ],
+                    "color": [
+                        0.98,
+                        0.98,
+                        0.97
+                    ],
+                    "soft": 0.5,
+                    "roughness": 0.85,
+                    "_name": "icing sugar"
+                },
+                {
+                    "at": [
+                        -0.00776,
+                        0.01276,
+                        0.03
+                    ],
+                    "half": [
+                        0.0011,
+                        0.0011,
+                        0.005
+                    ],
+                    "color": [
+                        0.98,
+                        0.98,
+                        0.97
+                    ],
+                    "soft": 0.5,
+                    "roughness": 0.85,
+                    "_name": "icing sugar"
+                },
+                {
+                    "at": [
+                        0.00378,
+                        0.00267,
+                        0.03
+                    ],
+                    "half": [
+                        0.0011,
+                        0.0011,
+                        0.005
+                    ],
+                    "color": [
+                        0.98,
+                        0.98,
+                        0.97
+                    ],
+                    "soft": 0.5,
+                    "roughness": 0.85,
+                    "_name": "icing sugar"
+                },
+                {
+                    "at": [
+                        0.0318,
+                        -1e-05,
+                        0.03
+                    ],
+                    "half": [
+                        0.0011,
+                        0.0011,
+                        0.005
+                    ],
+                    "color": [
+                        0.98,
+                        0.98,
+                        0.97
+                    ],
+                    "soft": 0.5,
+                    "roughness": 0.85,
+                    "_name": "icing sugar"
+                },
+                {
+                    "at": [
+                        0.00091,
+                        -0.00199,
+                        0.03
+                    ],
+                    "half": [
+                        0.0011,
+                        0.0011,
+                        0.005
+                    ],
+                    "color": [
+                        0.98,
+                        0.98,
+                        0.97
+                    ],
+                    "soft": 0.5,
+                    "roughness": 0.85,
+                    "_name": "icing sugar"
+                },
+                {
+                    "at": [
+                        0.00529,
+                        0.00274,
+                        0.03
+                    ],
+                    "half": [
+                        0.0011,
+                        0.0011,
+                        0.005
+                    ],
+                    "color": [
+                        0.98,
+                        0.98,
+                        0.97
+                    ],
+                    "soft": 0.5,
+                    "roughness": 0.85,
+                    "_name": "icing sugar"
+                },
+                {
+                    "at": [
+                        -0.01593,
+                        0.02988,
+                        0.03
+                    ],
+                    "half": [
+                        0.0011,
+                        0.0011,
+                        0.005
+                    ],
+                    "color": [
+                        0.98,
+                        0.98,
+                        0.97
+                    ],
+                    "soft": 0.5,
+                    "roughness": 0.85,
+                    "_name": "icing sugar"
+                },
+                {
+                    "at": [
+                        -0.02906,
+                        0.01378,
+                        0.03
+                    ],
+                    "half": [
+                        0.0011,
+                        0.0011,
+                        0.005
+                    ],
+                    "color": [
+                        0.98,
+                        0.98,
+                        0.97
+                    ],
+                    "soft": 0.5,
+                    "roughness": 0.85,
+                    "_name": "icing sugar"
+                },
+                {
+                    "at": [
+                        -0.02764,
+                        0.01342,
+                        0.03
+                    ],
+                    "half": [
+                        0.0011,
+                        0.0011,
+                        0.005
+                    ],
+                    "color": [
+                        0.98,
+                        0.98,
+                        0.97
+                    ],
+                    "soft": 0.5,
+                    "roughness": 0.85,
+                    "_name": "icing sugar"
+                },
+                {
+                    "at": [
+                        0.01255,
+                        0.01373,
+                        0.03
+                    ],
+                    "half": [
+                        0.0011,
+                        0.0011,
+                        0.005
+                    ],
+                    "color": [
+                        0.98,
+                        0.98,
+                        0.97
+                    ],
+                    "soft": 0.5,
+                    "roughness": 0.85,
+                    "_name": "icing sugar"
+                },
+                {
+                    "at": [
+                        0.00361,
+                        -0.03302,
+                        0.03
+                    ],
+                    "half": [
+                        0.0011,
+                        0.0011,
+                        0.005
+                    ],
+                    "color": [
+                        0.98,
+                        0.98,
+                        0.97
+                    ],
+                    "soft": 0.5,
+                    "roughness": 0.85,
+                    "_name": "icing sugar"
+                },
+                {
+                    "at": [
+                        -0.00097,
+                        -0.01282,
+                        0.03
+                    ],
+                    "half": [
+                        0.0011,
+                        0.0011,
+                        0.005
+                    ],
+                    "color": [
+                        0.98,
+                        0.98,
+                        0.97
+                    ],
+                    "soft": 0.5,
+                    "roughness": 0.85,
+                    "_name": "icing sugar"
+                },
+                {
+                    "at": [
+                        -0.01451,
+                        0.0066,
+                        0.03
+                    ],
+                    "half": [
+                        0.0011,
+                        0.0011,
+                        0.005
+                    ],
+                    "color": [
+                        0.98,
+                        0.98,
+                        0.97
+                    ],
+                    "soft": 0.5,
+                    "roughness": 0.85,
+                    "_name": "icing sugar"
+                },
+                {
+                    "at": [
+                        0.00093,
+                        0.00036,
+                        0.03
+                    ],
+                    "half": [
+                        0.0011,
+                        0.0011,
+                        0.005
+                    ],
+                    "color": [
+                        0.98,
+                        0.98,
+                        0.97
+                    ],
+                    "soft": 0.5,
+                    "roughness": 0.85,
+                    "_name": "icing sugar"
+                },
+                {
+                    "at": [
+                        -0.02124,
+                        0.01939,
+                        0.03
+                    ],
+                    "half": [
+                        0.0011,
+                        0.0011,
+                        0.005
+                    ],
+                    "color": [
+                        0.98,
+                        0.98,
+                        0.97
+                    ],
+                    "soft": 0.5,
+                    "roughness": 0.85,
+                    "_name": "icing sugar"
+                },
+                {
+                    "at": [
+                        0.0004,
+                        -0.00154,
+                        0.03
+                    ],
+                    "half": [
+                        0.0011,
+                        0.0011,
+                        0.005
+                    ],
+                    "color": [
+                        0.98,
+                        0.98,
+                        0.97
+                    ],
+                    "soft": 0.5,
+                    "roughness": 0.85,
+                    "_name": "icing sugar"
+                },
+                {
+                    "at": [
+                        0.02699,
+                        -0.01576,
+                        0.03
+                    ],
+                    "half": [
+                        0.0011,
+                        0.0011,
+                        0.005
+                    ],
+                    "color": [
+                        0.98,
+                        0.98,
+                        0.97
+                    ],
+                    "soft": 0.5,
+                    "roughness": 0.85,
+                    "_name": "icing sugar"
+                },
+                {
+                    "at": [
+                        0.01069,
+                        -0.00032,
+                        0.03
+                    ],
+                    "half": [
+                        0.0011,
+                        0.0011,
+                        0.005
+                    ],
+                    "color": [
+                        0.98,
+                        0.98,
+                        0.97
+                    ],
+                    "soft": 0.5,
+                    "roughness": 0.85,
+                    "_name": "icing sugar"
+                },
+                {
+                    "at": [
+                        -0.00379,
+                        -0.00729,
+                        0.03
+                    ],
+                    "half": [
+                        0.0011,
+                        0.0011,
+                        0.005
+                    ],
+                    "color": [
+                        0.98,
+                        0.98,
+                        0.97
+                    ],
+                    "soft": 0.5,
+                    "roughness": 0.85,
+                    "_name": "icing sugar"
+                },
+                {
+                    "at": [
+                        0.00367,
+                        0.00975,
+                        0.03
+                    ],
+                    "half": [
+                        0.0011,
+                        0.0011,
+                        0.005
+                    ],
+                    "color": [
+                        0.98,
+                        0.98,
+                        0.97
+                    ],
+                    "soft": 0.5,
+                    "roughness": 0.85,
+                    "_name": "icing sugar"
+                },
+                {
+                    "at": [
+                        0.00569,
+                        0.0025,
+                        0.03
+                    ],
+                    "half": [
+                        0.0011,
+                        0.0011,
+                        0.005
+                    ],
+                    "color": [
+                        0.98,
+                        0.98,
+                        0.97
+                    ],
+                    "soft": 0.5,
+                    "roughness": 0.85,
+                    "_name": "icing sugar"
+                },
+                {
+                    "at": [
+                        -0.03061,
+                        -0.0023,
+                        0.03
+                    ],
+                    "half": [
+                        0.0011,
+                        0.0011,
+                        0.005
+                    ],
+                    "color": [
+                        0.98,
+                        0.98,
+                        0.97
+                    ],
+                    "soft": 0.5,
+                    "roughness": 0.85,
+                    "_name": "icing sugar"
+                },
+                {
+                    "at": [
+                        -0.03367,
+                        -0.00083,
+                        0.03
+                    ],
+                    "half": [
+                        0.0011,
+                        0.0011,
+                        0.005
+                    ],
+                    "color": [
+                        0.98,
+                        0.98,
+                        0.97
+                    ],
+                    "soft": 0.5,
+                    "roughness": 0.85,
+                    "_name": "icing sugar"
+                },
+                {
+                    "at": [
+                        -0.00561,
+                        -0.01783,
+                        0.03
+                    ],
+                    "half": [
+                        0.0011,
+                        0.0011,
+                        0.005
+                    ],
+                    "color": [
+                        0.98,
+                        0.98,
+                        0.97
+                    ],
+                    "soft": 0.5,
+                    "roughness": 0.85,
+                    "_name": "icing sugar"
+                },
+                {
+                    "at": [
+                        -0.01721,
+                        8e-05,
+                        0.03
+                    ],
+                    "half": [
+                        0.0011,
+                        0.0011,
+                        0.005
+                    ],
+                    "color": [
+                        0.98,
+                        0.98,
+                        0.97
+                    ],
+                    "soft": 0.5,
+                    "roughness": 0.85,
+                    "_name": "icing sugar"
+                }
+            ]
+        },
+        "inside": {
+            "layers": [
+                {
+                    "color": [
+                        0.32,
+                        0.02,
+                        0.02
+                    ]
+                }
+            ],
+            "roughness": 0.15,
+            "z_bands": [
+                {
+                    "until_z": 0.005,
+                    "color": [
+                        0.88,
+                        0.58,
+                        0.2
+                    ],
+                    "roughness": 0.7,
+                    "_name": "pastry base"
+                },
+                {
+                    "color": [
+                        0.32,
+                        0.02,
+                        0.02
+                    ],
+                    "roughness": 0.15,
+                    "_name": "glossy mincemeat"
+                }
+            ],
+            "strands": {
+                "color": [
+                    0.92,
+                    0.45,
+                    0.03
+                ],
+                "core_half": [
+                    0.033,
+                    0.033,
+                    0.011
+                ],
+                "core_centre": [
+                    0,
+                    0,
+                    0.017
+                ],
+                "len_mm": 2.8,
+                "w_mm": 1.5,
+                "share": 0.26,
+                "roughness": 0.15
+            },
+            "spot": [
+                {
+                    "at": [
+                        0.01134,
+                        0.0,
+                        0.009
+                    ],
+                    "half": [
+                        0.0019,
+                        0.0019,
+                        0.0017
+                    ],
+                    "color": [
+                        0.07,
+                        0.01,
+                        0.008
+                    ],
+                    "soft": 0.2,
+                    "roughness": 0.2,
+                    "_name": "raisin"
+                },
+                {
+                    "at": [
+                        -0.01182,
+                        0.01083,
+                        0.0115
+                    ],
+                    "half": [
+                        0.0019,
+                        0.0019,
+                        0.0017
+                    ],
+                    "color": [
+                        0.07,
+                        0.01,
+                        0.008
+                    ],
+                    "soft": 0.2,
+                    "roughness": 0.2,
+                    "_name": "raisin"
+                },
+                {
+                    "at": [
+                        0.00172,
+                        -0.01956,
+                        0.014
+                    ],
+                    "half": [
+                        0.0019,
+                        0.0019,
+                        0.0017
+                    ],
+                    "color": [
+                        0.07,
+                        0.01,
+                        0.008
+                    ],
+                    "soft": 0.2,
+                    "roughness": 0.2,
+                    "_name": "raisin"
+                },
+                {
+                    "at": [
+                        0.0138,
+                        0.018,
+                        0.0165
+                    ],
+                    "half": [
+                        0.0019,
+                        0.0019,
+                        0.0017
+                    ],
+                    "color": [
+                        0.07,
+                        0.01,
+                        0.008
+                    ],
+                    "soft": 0.2,
+                    "roughness": 0.2,
+                    "_name": "raisin"
+                },
+                {
+                    "at": [
+                        -0.02497,
+                        -0.00442,
+                        0.019
+                    ],
+                    "half": [
+                        0.0019,
+                        0.0019,
+                        0.0017
+                    ],
+                    "color": [
+                        0.07,
+                        0.01,
+                        0.008
+                    ],
+                    "soft": 0.2,
+                    "roughness": 0.2,
+                    "_name": "raisin"
+                },
+                {
+                    "at": [
+                        0.02344,
+                        -0.0149,
+                        0.0215
+                    ],
+                    "half": [
+                        0.0019,
+                        0.0019,
+                        0.0017
+                    ],
+                    "color": [
+                        0.07,
+                        0.01,
+                        0.008
+                    ],
+                    "soft": 0.2,
+                    "roughness": 0.2,
+                    "_name": "raisin"
+                },
+                {
+                    "at": [
+                        -0.00779,
+                        0.02897,
+                        0.009
+                    ],
+                    "half": [
+                        0.0019,
+                        0.0019,
+                        0.0017
+                    ],
+                    "color": [
+                        0.07,
+                        0.01,
+                        0.008
+                    ],
+                    "soft": 0.2,
+                    "roughness": 0.2,
+                    "_name": "raisin"
+                },
+                {
+                    "at": [
+                        -0.00522,
+                        -0.01006,
+                        0.0115
+                    ],
+                    "half": [
+                        0.0019,
+                        0.0019,
+                        0.0017
+                    ],
+                    "color": [
+                        0.07,
+                        0.01,
+                        0.008
+                    ],
+                    "soft": 0.2,
+                    "roughness": 0.2,
+                    "_name": "raisin"
+                },
+                {
+                    "at": [
+                        0.01506,
+                        0.00551,
+                        0.014
+                    ],
+                    "half": [
+                        0.0019,
+                        0.0019,
+                        0.0017
+                    ],
+                    "color": [
+                        0.07,
+                        0.01,
+                        0.008
+                    ],
+                    "soft": 0.2,
+                    "roughness": 0.2,
+                    "_name": "raisin"
+                },
+                {
+                    "at": [
+                        -0.01816,
+                        0.00749,
+                        0.0165
+                    ],
+                    "half": [
+                        0.0019,
+                        0.0019,
+                        0.0017
+                    ],
+                    "color": [
+                        0.07,
+                        0.01,
+                        0.008
+                    ],
+                    "soft": 0.2,
+                    "roughness": 0.2,
+                    "_name": "raisin"
+                },
+                {
+                    "at": [
+                        0.00962,
+                        -0.02054,
+                        0.019
+                    ],
+                    "half": [
+                        0.0019,
+                        0.0019,
+                        0.0017
+                    ],
+                    "color": [
+                        0.07,
+                        0.01,
+                        0.008
+                    ],
+                    "soft": 0.2,
+                    "roughness": 0.2,
+                    "_name": "raisin"
+                },
+                {
+                    "at": [
+                        0.00758,
+                        0.0242,
+                        0.0215
+                    ],
+                    "half": [
+                        0.0019,
+                        0.0019,
+                        0.0017
+                    ],
+                    "color": [
+                        0.07,
+                        0.01,
+                        0.008
+                    ],
+                    "soft": 0.2,
+                    "roughness": 0.2,
+                    "_name": "raisin"
+                },
+                {
+                    "at": [
+                        -0.02402,
+                        -0.01394,
+                        0.009
+                    ],
+                    "half": [
+                        0.0019,
+                        0.0019,
+                        0.0017
+                    ],
+                    "color": [
+                        0.07,
+                        0.01,
+                        0.008
+                    ],
+                    "soft": 0.2,
+                    "roughness": 0.2,
+                    "_name": "raisin"
+                },
+                {
+                    "at": [
+                        0.0293,
+                        -0.00643,
+                        0.0115
+                    ],
+                    "half": [
+                        0.0019,
+                        0.0019,
+                        0.0017
+                    ],
+                    "color": [
+                        0.07,
+                        0.01,
+                        0.008
+                    ],
+                    "soft": 0.2,
+                    "roughness": 0.2,
+                    "_name": "raisin"
+                },
+                {
+                    "at": [
+                        -0.00653,
+                        0.00927,
+                        0.014
+                    ],
+                    "half": [
+                        0.0019,
+                        0.0019,
+                        0.0017
+                    ],
+                    "color": [
+                        0.07,
+                        0.01,
+                        0.008
+                    ],
+                    "soft": 0.2,
+                    "roughness": 0.2,
+                    "_name": "raisin"
+                },
+                {
+                    "at": [
+                        -0.00205,
+                        -0.0159,
+                        0.0165
+                    ],
+                    "half": [
+                        0.0019,
+                        0.0019,
+                        0.0017
+                    ],
+                    "color": [
+                        0.07,
+                        0.01,
+                        0.008
+                    ],
+                    "soft": 0.2,
+                    "roughness": 0.2,
+                    "_name": "raisin"
+                },
+                {
+                    "at": [
+                        0.01501,
+                        0.01267,
+                        0.019
+                    ],
+                    "half": [
+                        0.0019,
+                        0.0019,
+                        0.0017
+                    ],
+                    "color": [
+                        0.07,
+                        0.01,
+                        0.008
+                    ],
+                    "soft": 0.2,
+                    "roughness": 0.2,
+                    "_name": "raisin"
+                },
+                {
+                    "at": [
+                        -0.02266,
+                        0.00092,
+                        0.0215
+                    ],
+                    "half": [
+                        0.0019,
+                        0.0019,
+                        0.0017
+                    ],
+                    "color": [
+                        0.07,
+                        0.01,
+                        0.008
+                    ],
+                    "soft": 0.2,
+                    "roughness": 0.2,
+                    "_name": "raisin"
+                },
+                {
+                    "at": [
+                        0.01798,
+                        -0.01787,
+                        0.009
+                    ],
+                    "half": [
+                        0.0019,
+                        0.0019,
+                        0.0017
+                    ],
+                    "color": [
+                        0.07,
+                        0.01,
+                        0.008
+                    ],
+                    "soft": 0.2,
+                    "roughness": 0.2,
+                    "_name": "raisin"
+                },
+                {
+                    "at": [
+                        -0.0013,
+                        0.02774,
+                        0.0115
+                    ],
+                    "half": [
+                        0.0019,
+                        0.0019,
+                        0.0017
+                    ],
+                    "color": [
+                        0.07,
+                        0.01,
+                        0.008
+                    ],
+                    "soft": 0.2,
+                    "roughness": 0.2,
+                    "_name": "raisin"
+                },
+                {
+                    "at": [
+                        -0.0192,
+                        -0.02305,
+                        0.014
+                    ],
+                    "half": [
+                        0.0019,
+                        0.0019,
+                        0.0017
+                    ],
+                    "color": [
+                        0.07,
+                        0.01,
+                        0.008
+                    ],
+                    "soft": 0.2,
+                    "roughness": 0.2,
+                    "_name": "raisin"
+                },
+                {
+                    "at": [
+                        0.01124,
+                        0.00152,
+                        0.0165
+                    ],
+                    "half": [
+                        0.0019,
+                        0.0019,
+                        0.0017
+                    ],
+                    "color": [
+                        0.07,
+                        0.01,
+                        0.008
+                    ],
+                    "soft": 0.2,
+                    "roughness": 0.2,
+                    "_name": "raisin"
+                },
+                {
+                    "at": [
+                        -0.01317,
+                        0.00915,
+                        0.019
+                    ],
+                    "half": [
+                        0.0019,
+                        0.0019,
+                        0.0017
+                    ],
+                    "color": [
+                        0.07,
+                        0.01,
+                        0.008
+                    ],
+                    "soft": 0.2,
+                    "roughness": 0.2,
+                    "_name": "raisin"
+                },
+                {
+                    "at": [
+                        0.00433,
+                        -0.01916,
+                        0.0215
+                    ],
+                    "half": [
+                        0.0019,
+                        0.0019,
+                        0.0017
+                    ],
+                    "color": [
+                        0.07,
+                        0.01,
+                        0.008
+                    ],
+                    "soft": 0.2,
+                    "roughness": 0.2,
+                    "_name": "raisin"
+                },
+                {
+                    "at": [
+                        0.01126,
+                        0.01969,
+                        0.009
+                    ],
+                    "half": [
+                        0.0019,
+                        0.0019,
+                        0.0017
+                    ],
+                    "color": [
+                        0.07,
+                        0.01,
+                        0.008
+                    ],
+                    "soft": 0.2,
+                    "roughness": 0.2,
+                    "_name": "raisin"
+                },
+                {
+                    "at": [
+                        -0.02415,
+                        -0.00773,
+                        0.0115
+                    ],
+                    "half": [
+                        0.0019,
+                        0.0019,
+                        0.0017
+                    ],
+                    "color": [
+                        0.07,
+                        0.01,
+                        0.008
+                    ],
+                    "soft": 0.2,
+                    "roughness": 0.2,
+                    "_name": "raisin"
+                },
+                {
+                    "at": [
+                        0.02522,
+                        -0.01163,
+                        0.014
+                    ],
+                    "half": [
+                        0.0019,
+                        0.0019,
+                        0.0017
+                    ],
+                    "color": [
+                        0.07,
+                        0.01,
+                        0.008
+                    ],
+                    "soft": 0.2,
+                    "roughness": 0.2,
+                    "_name": "raisin"
+                },
+                {
+                    "at": [
+                        -0.01161,
+                        0.02766,
+                        0.0165
+                    ],
+                    "half": [
+                        0.0019,
+                        0.0019,
+                        0.0017
+                    ],
+                    "color": [
+                        0.07,
+                        0.01,
+                        0.008
+                    ],
+                    "soft": 0.2,
+                    "roughness": 0.2,
+                    "_name": "raisin"
+                },
+                {
+                    "at": [
+                        -0.00383,
+                        -0.01067,
+                        0.019
+                    ],
+                    "half": [
+                        0.0019,
+                        0.0019,
+                        0.0017
+                    ],
+                    "color": [
+                        0.07,
+                        0.01,
+                        0.008
+                    ],
+                    "soft": 0.2,
+                    "roughness": 0.2,
+                    "_name": "raisin"
+                },
+                {
+                    "at": [
+                        0.01419,
+                        0.00748,
+                        0.0215
+                    ],
+                    "half": [
+                        0.0019,
+                        0.0019,
+                        0.0017
+                    ],
+                    "color": [
+                        0.07,
+                        0.01,
+                        0.008
+                    ],
+                    "soft": 0.2,
+                    "roughness": 0.2,
+                    "_name": "raisin"
+                },
+                {
+                    "at": [
+                        -0.019,
+                        0.00498,
+                        0.009
+                    ],
+                    "half": [
+                        0.0019,
+                        0.0019,
+                        0.0017
+                    ],
+                    "color": [
+                        0.07,
+                        0.01,
+                        0.008
+                    ],
+                    "soft": 0.2,
+                    "roughness": 0.2,
+                    "_name": "raisin"
+                },
+                {
+                    "at": [
+                        0.01229,
+                        -0.01906,
+                        0.0115
+                    ],
+                    "half": [
+                        0.0019,
+                        0.0019,
+                        0.0017
+                    ],
+                    "color": [
+                        0.07,
+                        0.01,
+                        0.008
+                    ],
+                    "soft": 0.2,
+                    "roughness": 0.2,
+                    "_name": "raisin"
+                },
+                {
+                    "at": [
+                        0.00427,
+                        0.02499,
+                        0.014
+                    ],
+                    "half": [
+                        0.0019,
+                        0.0019,
+                        0.0017
+                    ],
+                    "color": [
+                        0.07,
+                        0.01,
+                        0.008
+                    ],
+                    "soft": 0.2,
+                    "roughness": 0.2,
+                    "_name": "raisin"
+                },
+                {
+                    "at": [
+                        -0.02194,
+                        -0.01703,
+                        0.0165
+                    ],
+                    "half": [
+                        0.0019,
+                        0.0019,
+                        0.0017
+                    ],
+                    "color": [
+                        0.07,
+                        0.01,
+                        0.008
+                    ],
+                    "soft": 0.2,
+                    "roughness": 0.2,
+                    "_name": "raisin"
+                }
+            ],
+            "grain": {
+                "scale_mm": 0.35,
+                "coarse_mm": 1.2,
+                "color_var": 0.14,
+                "coarse_var": 0.1,
+                "bump": 0.4,
+                "pits": 0.08,
+                "pit_depth": 0.4
+            }
+        },
+        "powder_colors": [
+            [
+                0.88,
+                0.58,
+                0.2
+            ],
+            [
+                0.32,
+                0.02,
+                0.02
+            ],
+            [
+                0.92,
+                0.45,
+                0.03
+            ],
+            [
+                0.98,
+                0.98,
+                0.97
+            ]
+        ],
+        "powder_look": {
+            "sheen": 0.1,
+            "shares": [
+                0.45,
+                0.32,
+                0.15,
+                0.08
+            ],
+            "glint_rough": 0.5,
+            "patch_mix": 5.0,
+            "patch_scale": 60.0,
+            "grain_mix": 0.15,
+            "color_cell_mm": 1.0
+        }
+    },
+    "flecks": {
+        "colors": [
+            [
+                0.88,
+                0.58,
+                0.2
+            ],
+            [
+                0.32,
+                0.02,
+                0.02
+            ],
+            [
+                0.98,
+                0.98,
+                0.97
+            ]
+        ],
+        "juice": null,
+        "_about": "pastry crumbs"
+    },
+    "frame0_rest": {
+        "z": 0.97
+    },
+    "board": {
+        "grain_stretch": 2.5,
+        "fibre_mix": 0.3,
+        "bump": 0.14,
+        "fibre_stretch": 0.8,
+        "grey_fibres": true
+    },
+    "_about": "#052 mince pie (4 Dec 2026): a golden crimped pastry case, dark fruity mincemeat showing on top under a golden pastry star, dusted with icing sugar; pastry base and mincemeat in every cut.",
+    "_about_v6": "15 to 26 Dec batch (3 Dec 2026): built by scripts/new_batch.py from 031_rainbow_cake_v6.json (rounds, tracker, finale, loop)",
+    "score_open": {
+        "width_x": 2.2,
+        "color": "outer",
+        "_about": "the cut lines keep the pastry golden"
+    },
+    "particles": "crumbs"
 }

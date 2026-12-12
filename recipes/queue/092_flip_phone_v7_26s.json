@@ -20,7 +20,8 @@
    "substeps": 20,
    "crunch": true,
    "release": "rows",
-   "lengthwise_s": 0.6
+   "lengthwise_s": 0.6,
+   "cut_in_frame0": true
   },
   {
    "cuts": 100,

@@ -258,17 +258,22 @@ def pudding():
     rz = 0.9
     r["object"] = {"shape": "cake", "size": S, "roundness": 1.0, "roundness_x": 1.0, "roundness_z": rz,
                    "_about": "a round pudding dome (the cake shape with a round top), 7.2 cm across, 5.6 cm tall"}
-    BODY, ICE, LEAF, BERRY = [0.07, 0.025, 0.012], [0.92, 0.9, 0.86], [0.03, 0.3, 0.06], [0.75, 0.02, 0.02]
+    # 12 Dec 2026 (chat Claude 16:55, breakout rules): a bigger white brandy-butter cap with long drips down
+    # the sides, holly with red berries; the cut a dark glossy cake studded with red glace cherries and green
+    # and orange peel
+    BODY, ICE, LEAF, BERRY = [0.07, 0.025, 0.012], [0.96, 0.93, 0.84], [0.03, 0.3, 0.06], [0.8, 0.02, 0.02]
     FRUIT = [[0.35, 0.12, 0.03], [0.02, 0.008, 0.005], [0.6, 0.3, 0.05], [0.45, 0.03, 0.03]]
+    CHERRY, GPEEL, OPEEL = [0.85, 0.02, 0.05], [0.2, 0.6, 0.06], [0.98, 0.5, 0.03]
+    CAP = 0.014                                             # the cap reaches this far down from the top
     spots = []
     rng = random.Random(54)
-    for i in range(14):                                     # drips of icing hanging below its edge
-        a = 2 * math.pi * i / 14 + rng.uniform(-0.12, 0.12)
-        rr = 0.026   # preview 2: drips hang from the smaller cap edge (z 0.047 at r 0.027)
+    rr = next(q / 1000 for q in range(36, 0, -1) if dome_z(q / 1000, 0, S, rz) >= S[2] - CAP)   # the cap's edge radius
+    for i in range(16):                                     # drips of brandy butter hanging below its edge
+        a = 2 * math.pi * i / 16 + rng.uniform(-0.12, 0.12)
         z = dome_z(rr * math.cos(a), rr * math.sin(a), S, rz)
-        spots.append({"kind": "ellipsoid", "at": [round(rr * math.cos(a), 5), round(rr * math.sin(a), 5), round(z - 0.004, 5)],
-                      "half": [0.0042, 0.0042, rng.uniform(0.006, 0.0095)], "color": ICE, "soft": 0.15,
-                      "roughness": 0.25, "_name": "icing drip"})
+        spots.append({"kind": "ellipsoid", "at": [round(rr * math.cos(a), 5), round(rr * math.sin(a), 5), round(z - 0.005, 5)],
+                      "half": [0.0045, 0.0045, rng.uniform(0.008, 0.0135)], "color": ICE, "soft": 0.12,
+                      "roughness": 0.2, "_name": "brandy butter drip"})
     for _ in range(40):                                     # fruit in the pudding's surface
         a, rr = rng.uniform(0, 2 * math.pi), rng.uniform(0.02, 0.036)
         x, y = rr * math.cos(a), rr * math.sin(a)
@@ -282,23 +287,28 @@ def pudding():
     for x, y in ((0.0, -0.0055), (-0.005, -0.0088), (0.0054, -0.0092)):
         spots.append({"kind": "ellipsoid", "at": [x, y, S[2]], "half": [0.0036, 0.0036, 0.004], "color": BERRY, "soft": 0.1,
                       "roughness": 0.15, "_name": "holly berry"})
-    bands = [(round(S[2] - 0.009, 4), BODY, 0.6, "pudding"), (None, ICE, 0.3, "icing")]   # preview 2: a smaller icing cap, more dark pudding showing
+    bands = [(round(S[2] - CAP, 4), BODY, 0.3, "glossy pudding"), (None, ICE, 0.2, "brandy butter cap")]   # preview 2: a smaller icing cap, more dark pudding showing
     r["material"] = {
         "_about": "Christmas pudding: dark fruity dome, white icing poured over the top with drips, holly on top",
-        "outer": {"color": BODY, "roughness": 0.55, "coat": 0.15, "coat_roughness": 0.3, "specular": 0.4,
+        "outer": {"color": BODY, "roughness": 0.3, "coat": 0.5, "coat_roughness": 0.15, "specular": 0.5,
                   "z_bands": zband_list(bands),
                   "grain": {"scale_mm": 0.8, "coarse_mm": 3.0, "color_var": 0.08, "coarse_var": 0.1, "bump": 0.3,
                             "pits": 0.08, "pit_depth": 0.3, "sparkle": 0.0},
                   "mottle": {"scale_mm": 4.0, "amount": 0.25, "detail": 3},
                   "spot": spots},
-        "inside": {"layers": [{"color": BODY}], "roughness": 0.65,
-                   "z_bands": zband_list([(round(S[2] - 0.009, 4), [0.11, 0.04, 0.018], 0.65, "pudding"), (None, ICE, 0.35, "icing")]),
+        "inside": {"layers": [{"color": BODY}], "roughness": 0.3,
+                   "z_bands": zband_list([(round(S[2] - CAP, 4), [0.11, 0.04, 0.018], 0.3, "glossy pudding"), (None, ICE, 0.25, "brandy butter")]),
+                   "spot": [{"at": [round(0.031 * math.cos(2.4 * k) * ((k % 9 + 1) / 9) ** 0.5, 5),
+                             round(0.031 * math.sin(2.4 * k) * ((k % 9 + 1) / 9) ** 0.5, 5), round(0.006 + 0.0034 * (k % 10), 5)],
+                             "half": [0.0024, 0.0024, 0.0022] if k % 3 == 0 else [0.0026, 0.0014, 0.0014],
+                             "color": (CHERRY, GPEEL, OPEEL)[k % 3], "soft": 0.15, "roughness": 0.15,
+                             "_name": ("glace cherry", "green peel", "orange peel")[k % 3]} for k in range(48)],
                    "strands": {"color": [0.6, 0.3, 0.05], "core_half": [0.034, 0.034, 0.02], "core_centre": [0, 0, 0.02],
                                "len_mm": 2.6, "w_mm": 1.8, "share": 0.3, "roughness": 0.4},   # preview 2: fruit pieces you can see
                    "grain": {"scale_mm": 0.4, "coarse_mm": 1.5, "color_var": 0.18, "coarse_var": 0.12, "bump": 0.4,
                              "pits": 0.1, "pit_depth": 0.4}},
-        "powder_colors": [[0.11, 0.04, 0.018], ICE, [0.6, 0.3, 0.05], LEAF, BERRY],
-        "powder_look": {"sheen": 0.0, "shares": [0.55, 0.22, 0.1, 0.07, 0.06], "glint_rough": 0.5,
+        "powder_colors": [[0.11, 0.04, 0.018], ICE, CHERRY, GPEEL, OPEEL],
+        "powder_look": {"sheen": 0.15, "shares": [0.5, 0.24, 0.1, 0.08, 0.08], "glint_rough": 0.5,
                         "patch_mix": 5.0, "patch_scale": 60.0, "grain_mix": 0.15, "color_cell_mm": 1.0}}
     r["score_open"] = {"width_x": 2.2, "color": "outer", "_about": "the cut lines keep the icing white and the pudding dark"}
     r["particles"] = "crumbs"
@@ -492,46 +502,58 @@ def swiss_roll():
 
 # ------------------------------------------------------------------ 051 chocolate bauble (4 Dec 2026)
 def bauble():
-    r = base_from("035_pomegranate_v6", 51, "1 Cut vs 10,000 Cuts: Chocolate Bauble",
-                  "#051 chocolate bauble (4 Dec 2026): a glossy red chocolate Christmas bauble lying on its side, a gold "
-                  "cap and a gold band with white snow dots; inside a red shell, dark chocolate, then a milk truffle "
-                  "and a white chocolate heart.")
-    X, D = 0.072, 0.07
-    r["object"] = {"shape": "pomegranate", "size": [X, D, D], "roundness": 1.0, "v_segments": 192, "facets": 6,
-                   "facet_mm": 0.0, "dent_mm": 0.0, "crown_r": 0.24, "crown_mm": 6.0, "crown_tips": 6, "tip_mm": 0.0,
-                   "_about": "the pomegranate's round body with no facets, dents or tips: a smooth ball and a short "
-                             "cap tube at +X (toward the camera side)"}
-    RED, GOLD, DARK, MILK, WHITE = [0.5, 0.01, 0.025], [0.85, 0.55, 0.12], [0.1, 0.035, 0.015], [0.38, 0.17, 0.06], [0.92, 0.88, 0.78]
-    sp = [{"kind": "box", "at": [round(X / 2, 5), 0.0, round(D / 2, 5)], "half": [0.0085, 0.012, 0.012], "color": GOLD,
-           "soft": 0.03, "roughness": 0.22, "metallic": 0.8, "_name": "gold cap"},
-          {"kind": "box", "at": [0.004, 0.0, round(D / 2, 5)], "half": [0.003, 0.05, 0.05], "color": GOLD,
-           "soft": 0.03, "roughness": 0.25, "metallic": 0.7, "_name": "gold band round the middle"}]
-    rng = random.Random(51)
-    for _ in range(26):     # white snow dots, off the band
-        a, x = rng.uniform(-2.6, 2.6), rng.choice([rng.uniform(-0.03, -0.006), rng.uniform(0.012, 0.026)])
-        rad = (D / 2) * max(0.2, (1 - (2 * x / X) ** 2)) ** 0.5
-        sp.append({"at": [round(x, 5), round(rad * math.sin(a), 5), round(D / 2 + rad * math.cos(a), 5)],
-                   "half": [0.0014, 0.0014, 0.0014], "color": WHITE, "soft": 0.1, "roughness": 0.4, "_name": "snow dot"})
+    r = base_from("054_christmas_pudding_v6", 51, "1 Cut vs 10,000 Cuts: Chocolate Bauble",
+                  "#051 chocolate bauble (12 Dec 2026 upgrade): a glossy red foil-wrapped chocolate bauble standing "
+                  "up, a gold cap and hanger knob on top and a gold band; the cut shows a thin chocolate shell round "
+                  "a bright golden salted caramel filling.")
+    # 12 Dec 2026 (chat Claude 16:55, breakout rules): frame 0 a glossy red foil bauble with its hanger on top
+    # (the lathe mesh can't make a real loop, a ring with a hole, so a gold cap and a round hanger knob); the
+    # cut a thin dark chocolate shell round glossy golden caramel. The cake shape with the cone family's
+    # "profile": a ball resting on a small flat, the cap, a short neck and the knob.
+    import math
+    D, X = 0.07, 0.07
+    H = D + 0.0125
+    pts = []
+    for k in range(34):                                    # the ball, from its small resting flat to the cap
+        z = (D - 0.005) * (1 - math.cos(math.pi * k / 33)) / 2
+        w = math.sqrt(max(0.0, 1 - ((z - D / 2) / (D / 2)) ** 2))
+        pts.append([z, max(w, 0.18)])
+    for z, w in ((D - 0.005, 0.24), (D + 0.005, 0.24), (D + 0.0052, 0.06), (D + 0.0078, 0.06),
+                 (D + 0.0085, 0.1), (D + 0.0103, 0.12), (D + 0.0118, 0.09), (H, 0.03)):
+        pts.append([z, w])
+    prof = [[round(z / H, 5), round(w, 4)] for z, w in pts]
+    PROF = {"t": 0.0, "profile": prof, "from": -1.0}
+    r["object"] = {"shape": "cake", "size": [X, X, H], "roundness": 1.0, "roundness_x": 1.0, "roundness_z": 0.12,
+                   "taper_z": PROF,
+                   "_about": "a 7 cm bauble standing up, a 1.7 cm gold cap and a round hanger knob on top, 8.3 cm tall"}
+    RED, RED2, GOLD, DARK = [0.62, 0.008, 0.02], [0.4, 0.004, 0.012], [0.95, 0.62, 0.12], [0.08, 0.028, 0.012]
+    CARAMEL, CARAMEL2 = [0.95, 0.48, 0.05], [1.0, 0.66, 0.18]
+    bands = zband_list([(round(D / 2 - 0.0022, 4), RED, 0.18, "red foil"), (round(D / 2 + 0.0022, 4), GOLD, 0.15, "gold band"),
+                        (round(D - 0.005, 4), RED, 0.18, "red foil"), (None, GOLD, 0.12, "gold cap and hanger")])
+    for b in bands:
+        b["metallic"] = 1.0 if b["_name"].startswith("gold") else 0.55
     r["material"] = {
-        "_about": "chocolate bauble: glossy red shell, gold cap and band, white dots; layers of chocolate inside",
-        "outer": {"color": RED, "roughness": 0.12, "metallic": 0.0, "coat": 0.7, "coat_roughness": 0.08,
-                  "specular": 0.55,
-                  "grain": {"scale_mm": 1.5, "coarse_mm": 8.0, "color_var": 0.02, "coarse_var": 0.02, "bump": 0.03,
+        "_about": "chocolate bauble: crinkled glossy red foil, gold band, cap and hanger; inside a thin chocolate shell "
+                  "round golden salted caramel",
+        "outer": {"color": RED, "roughness": 0.18, "metallic": 0.55, "coat": 0.5, "coat_roughness": 0.08,
+                  "specular": 0.6, "z_bands": bands,
+                  "grain": {"scale_mm": 0.9, "coarse_mm": 3.5, "color_var": 0.06, "coarse_var": 0.1, "bump": 0.35,
                             "pits": 0.0, "pit_depth": 0.0, "sparkle": 0.0},
-                  "spot": sp},
-        "inside": {"layers": [{"color": RED, "until": 0.97, "_name": "red shell"}, {"color": DARK, "until": 0.8, "_name": "dark chocolate"},
-                              {"color": MILK, "until": 0.35, "_name": "milk truffle"}, {"color": WHITE, "_name": "white chocolate heart"}],
-                   "roughness": 0.45, "specular": 0.4, "along_x": 1.0, "ring_power": 2,
-                   "grain": {"scale_mm": 0.3, "coarse_mm": 1.0, "color_var": 0.05, "coarse_var": 0.05, "bump": 0.25,
-                             "pits": 0.04, "pit_depth": 0.3}},
-        "powder_colors": [DARK, MILK, RED, WHITE, GOLD],
-        "powder_look": {"sheen": 0.1, "shares": [0.36, 0.3, 0.16, 0.12, 0.06], "glint_rough": 0.4,
+                  "mottle": {"scale_mm": 2.5, "amount": 0.2, "detail": 4}},
+        "inside": {"layers": [{"color": RED, "until": 0.985, "_name": "foil"}, {"color": DARK, "until": 0.87, "_name": "thin chocolate shell"},
+                              {"color": CARAMEL, "until": 0.4, "_name": "salted caramel"}, {"color": CARAMEL2, "_name": "caramel heart"}],
+                   "roughness": 0.12, "specular": 0.55, "ring_power": 2, "along_x": 1.0, "taper_z": PROF,
+                   "grain": {"scale_mm": 0.4, "coarse_mm": 2.0, "color_var": 0.04, "coarse_var": 0.05, "bump": 0.05,
+                             "pits": 0.0, "pit_depth": 0.0}},
+        "powder_colors": [CARAMEL, RED, DARK, GOLD],
+        "powder_look": {"sheen": 0.25, "shares": [0.4, 0.32, 0.2, 0.08], "glint_rough": 0.3,
                         "patch_mix": 5.0, "patch_scale": 60.0, "grain_mix": 0.15, "color_cell_mm": 1.0}}
-    r["score_open"] = {"width_x": 2.2, "color": "outer", "_about": "the cut lines keep the red shell red"}
+    r["score_open"] = {"width_x": 2.2, "color": "outer", "_about": "the cut lines keep the red foil red"}
     r["particles"] = "crumbs"
-    r["flecks"] = {"colors": [DARK, RED, MILK], "juice": None, "_about": "chocolate shards"}
+    r["flecks"] = {"colors": [DARK, RED, CARAMEL], "juice": None, "_about": "chocolate shards and caramel"}
     r["sound_profile"] = "soft"
-    r["camera"].update({"width_cm": 14.0, "aim_z_cm": 3.0})
+    r["camera"].update({"width_cm": 12.5, "aim_z_cm": 4.0})
+    r["frame0_rest"] = {"z": 1.08, "_about": "frame 0: the knife's edge just above the hanger, so the cap shows"}
     tone(r, [0.04, 0.12, 0.07], "Christmas-tree green")
     return r
 
@@ -545,8 +567,10 @@ def mince_pie():
     H = S[2]
     r["object"] = {"shape": "cake", "size": S, "roundness": 1.0, "roundness_x": 1.0, "roundness_z": 0.35,
                    "_about": "a round pie 7.2 cm across and 3 cm tall, softly rounded top edge"}
-    PASTRY, CRIMP, MINCE, STAR, SUGAR = [0.78, 0.48, 0.17], [0.55, 0.28, 0.08], [0.12, 0.03, 0.015], [0.85, 0.56, 0.2], [0.95, 0.94, 0.92]
-    FRUIT = [0.55, 0.22, 0.05]
+    # 12 Dec 2026 (chat Claude 16:55, breakout rules): a golden crust, a big star lid dusted bright white with
+    # icing sugar; the cut shows a glossy deep red and amber fruit filling with raisins and orange peel
+    PASTRY, CRIMP, MINCE, STAR, SUGAR = [0.88, 0.58, 0.2], [0.62, 0.34, 0.09], [0.32, 0.02, 0.02], [0.92, 0.64, 0.24], [0.98, 0.98, 0.97]
+    FRUIT, RAISIN = [0.92, 0.45, 0.03], [0.07, 0.01, 0.008]
     sp = [{"at": [0.0, 0.0, H], "half": [0.0265, 0.0265, 0.004], "color": MINCE, "soft": 0.08, "wobble": 0.12,
            "roughness": 0.3, "_name": "mincemeat showing on top"}]
     for k in range(28):     # crimped rim: darker baked ridges all round the top edge
@@ -555,15 +579,17 @@ def mince_pie():
                    "half": [0.0024, 0.0024, 0.004], "color": CRIMP, "soft": 0.5, "roughness": 0.6, "_name": "crimp"})
     for arm in range(5):    # the pastry star: five arms of tapering dots (spots can't rotate)
         a = math.pi / 2 + 2 * math.pi * arm / 5
-        for j, (d, rad) in enumerate(((0.0, 0.0075), (0.007, 0.0058), (0.012, 0.0043), (0.016, 0.003), (0.0192, 0.0018))):
+        for j, (d, rad) in enumerate(((0.0, 0.0095), (0.0085, 0.0074), (0.0148, 0.0056), (0.0198, 0.004), (0.024, 0.0024))):
             sp.append({"at": [round(d * math.cos(a), 5), round(d * math.sin(a) - 0.001, 5), H], "half": [rad, rad, 0.0045],
                        "color": STAR, "soft": 0.1, "roughness": 0.55, "_name": "pastry star"})
     rng = random.Random(52)
-    for _ in range(40):     # icing sugar on the star and the rim
-        a, rr = rng.uniform(0, 2 * math.pi), rng.choice([rng.uniform(0.0, 0.012), rng.uniform(0.028, 0.034)])
-        sp.append({"at": [round(rr * math.cos(a), 5), round(rr * math.sin(a), 5), H], "half": [0.0008, 0.0008, 0.005],
-                   "color": SUGAR, "soft": 0.5, "roughness": 0.8, "_name": "icing sugar"})
-    bands = [(0.005, PASTRY, 0.7, "pastry base"), (None, MINCE, 0.4, "mincemeat")]
+    sp.append({"at": [0.0, -0.001, H], "half": [0.0125, 0.0125, 0.0046], "color": SUGAR, "soft": 0.6, "roughness": 0.85,
+               "_name": "icing sugar dusting the star's middle"})
+    for _ in range(110):    # icing sugar dusted over the star and the rim
+        a, rr = rng.uniform(0, 2 * math.pi), rng.choice([rng.uniform(0.0, 0.02), rng.uniform(0.0, 0.02), rng.uniform(0.028, 0.034)])
+        sp.append({"at": [round(rr * math.cos(a), 5), round(rr * math.sin(a), 5), H], "half": [0.0011, 0.0011, 0.005],
+                   "color": SUGAR, "soft": 0.5, "roughness": 0.85, "_name": "icing sugar"})
+    bands = [(0.005, PASTRY, 0.7, "pastry base"), (None, MINCE, 0.15, "glossy mincemeat")]
     r["material"] = {
         "_about": "mince pie: golden crimped pastry, dark mincemeat top with a pastry star, icing sugar",
         "outer": {"color": PASTRY, "roughness": 0.65, "coat": 0.05, "specular": 0.35,
@@ -571,13 +597,17 @@ def mince_pie():
                             "pits": 0.15, "pit_depth": 0.3, "sparkle": 0.0},
                   "mottle": {"scale_mm": 4.0, "amount": 0.25, "detail": 3},
                   "spot": sp},
-        "inside": {"layers": [{"color": MINCE}], "roughness": 0.5, "z_bands": zband_list(bands),
+        "inside": {"layers": [{"color": MINCE}], "roughness": 0.15, "z_bands": zband_list(bands),
                    "strands": {"color": FRUIT, "core_half": [0.033, 0.033, 0.011], "core_centre": [0, 0, 0.017],
-                               "len_mm": 2.4, "w_mm": 1.4, "share": 0.18, "roughness": 0.4},
+                               "len_mm": 2.8, "w_mm": 1.5, "share": 0.26, "roughness": 0.15},
+                   "spot": [{"at": [round(0.03 * math.cos(2.4 * k) * ((k % 7 + 1) / 7) ** 0.5, 5),
+                             round(0.03 * math.sin(2.4 * k) * ((k % 7 + 1) / 7) ** 0.5, 5), round(0.009 + 0.0025 * (k % 6), 5)],
+                             "half": [0.0019, 0.0019, 0.0017], "color": RAISIN, "soft": 0.2, "roughness": 0.2,
+                             "_name": "raisin"} for k in range(34)],
                    "grain": {"scale_mm": 0.35, "coarse_mm": 1.2, "color_var": 0.14, "coarse_var": 0.1, "bump": 0.4,
                              "pits": 0.08, "pit_depth": 0.4}},
-        "powder_colors": [MINCE, PASTRY, FRUIT, SUGAR],
-        "powder_look": {"sheen": 0.0, "shares": [0.45, 0.38, 0.12, 0.05], "glint_rough": 0.5,
+        "powder_colors": [PASTRY, MINCE, FRUIT, SUGAR],
+        "powder_look": {"sheen": 0.1, "shares": [0.45, 0.32, 0.15, 0.08], "glint_rough": 0.5,
                         "patch_mix": 5.0, "patch_scale": 60.0, "grain_mix": 0.15, "color_cell_mm": 1.0}}
     r["score_open"] = {"width_x": 2.2, "color": "outer", "_about": "the cut lines keep the pastry golden"}
     r["particles"] = "crumbs"

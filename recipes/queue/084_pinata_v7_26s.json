@@ -19,7 +19,8 @@
    "angular_damping": 0.95,
    "substeps": 20,
    "release": "rows",
-   "lengthwise_s": 0.6
+   "lengthwise_s": 0.6,
+   "cut_in_frame0": true
   },
   {
    "cuts": 100,

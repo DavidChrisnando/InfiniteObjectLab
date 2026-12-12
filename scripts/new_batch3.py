@@ -202,26 +202,33 @@ def chocolate_cheesecake():
     # 8 Dec preview 1: the cream rosettes read as polka dots and the top was not dark enough. No rosettes,
     # a near-black glossy ganache top over a lighter milk chocolate body, so the three layers contrast.
     BASE, BODY, GANACHE, CREAM = [0.5, 0.28, 0.1], [0.42, 0.2, 0.08], [0.025, 0.009, 0.004], [0.94, 0.88, 0.76]
-    bands = [(0.006, BASE, 0.8, "biscuit base"), (0.0235, BODY, 0.45, "chocolate cheesecake"),
-             (None, GANACHE, 0.12, "dark ganache")]
+    # 12 Dec 2026 (chat Claude 16:55, breakout rules: no all-brown frame 0): a glossy red berry layer on top,
+    # over a thin ganache line, with raspberries and blueberries on it
+    BERRY, RASP, BLUE = [0.55, 0.008, 0.03], [0.8, 0.03, 0.08], [0.05, 0.04, 0.22]
+    bands = [(0.006, BASE, 0.8, "biscuit base"), (0.0205, BODY, 0.45, "chocolate cheesecake"),
+             (0.0235, GANACHE, 0.12, "dark ganache"), (None, BERRY, 0.04, "glossy red berry layer")]
     spots = []
-    for x, y in ((0.0, -0.018), (-0.012, 0.004), (0.012, 0.006), (0.0, 0.024)):
-        spots.append({"at": [x, y, H], "half": [0.0045, 0.0045, 0.0025], "color": CREAM, "soft": 0.25, "wobble": 0.15,
-                      "roughness": 0.5, "_name": "cream rosette"})
+    rng = __import__("random").Random(69)
+    for k in range(16):
+        x, y = rng.uniform(-0.02, 0.02), rng.uniform(-0.03, 0.035)
+        col = RASP if k % 3 else BLUE
+        spots.append({"at": [round(x, 5), round(y, 5), H], "half": [0.0032, 0.0032, 0.0025], "color": col, "soft": 0.2,
+                      "palette": [col, [c * 0.7 for c in col], col], "piece_mm": 0.9, "gap": 0.15,
+                      "roughness": 0.15, "_name": "raspberry" if k % 3 else "blueberry"})
     r["material"] = {
         "_about": "chocolate cheesecake: biscuit base, milk chocolate body, glossy dark ganache with cream rosettes",
         "outer": {"color": BODY, "roughness": 0.45, "coat": 0.35, "coat_roughness": 0.12, "specular": 0.5,
                   "z_bands": zband_list(bands),
                   "grain": {"scale_mm": 0.5, "coarse_mm": 3.0, "color_var": 0.03, "coarse_var": 0.05, "bump": 0.1,
                             "pits": 0.02, "pit_depth": 0.2, "sparkle": 0.0},
-                  "mottle": {"scale_mm": 6.0, "amount": 0.06, "detail": 3}},
+                  "mottle": {"scale_mm": 6.0, "amount": 0.06, "detail": 3}, "spot": spots},
         "inside": {"layers": [{"color": BODY}], "roughness": 0.55, "z_bands": zband_list(bands),
                    "grain": {"scale_mm": 0.3, "coarse_mm": 1.0, "color_var": 0.05, "coarse_var": 0.05, "bump": 0.3,
                              "pits": 0.05, "pit_depth": 0.3}},
-        **_look([BODY, BASE, GANACHE], [0.55, 0.25, 0.2])}
+        **_look([BODY, BERRY, BASE, GANACHE], [0.45, 0.25, 0.18, 0.12])}
     r["score_open"] = {"width_x": 2.2, "color": "outer", "_about": "the cut lines keep each layer's colour"}
     r["particles"] = "crumbs"
-    r["flecks"] = {"colors": [BASE, BODY, GANACHE], "juice": None, "_about": "biscuit and chocolate crumbs"}
+    r["flecks"] = {"colors": [BASE, BODY, BERRY], "juice": None, "_about": "biscuit and chocolate crumbs"}
     r["sound_profile"] = "soft"
     _tone(r, [0.14, 0.08, 0.04], "warm caramel")
     return r

@@ -29,7 +29,10 @@ def convert(r, stem):
     assert len(rd) == 5 and rd[1]["cuts"] == 10 and rd[3]["cuts"] == 250 and rd[4]["cuts"] == 10000, \
         f"{stem}: expected the five v6.2 rounds"
     ten = rd[1]
-    ten.update({"seconds": 3.5, "hold_s": 0.2, "lengthwise_s": 0.6})
+    ten.update({"seconds": 3.5, "hold_s": 0.2, "lengthwise_s": 0.6,
+                # 12 Dec 2026: frame 0 like v6.2's: the knife already coming down into the first cut (waiting
+                # upright above the object it read as a thin bar across the top of the frame)
+                "cut_in_frame0": True})
     hundred = copy.deepcopy(rd[3])
     hundred.update({"cuts": 100, "seconds": 6.5, "hold_s": 0.2, "visual_cuts": 60, "lengthwise_s": 0.8})
     thousand = copy.deepcopy(THOUSAND)

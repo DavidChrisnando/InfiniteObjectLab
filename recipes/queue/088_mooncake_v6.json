@@ -141,35 +141,637 @@
         }
     },
     "material": {
-        "_about": "mooncake: glossy golden-brown crust, lotus seed paste, a salted egg yolk",
+        "_about": "mooncake: glossy golden crust with a pressed flower pattern, lotus seed paste, a bright salted egg yolk",
         "outer": {
             "color": [
-                0.55,
-                0.25,
-                0.04
+                0.78,
+                0.42,
+                0.07
             ],
-            "roughness": 0.3,
-            "coat": 0.4,
-            "coat_roughness": 0.25,
-            "specular": 0.45,
+            "roughness": 0.22,
+            "coat": 0.6,
+            "coat_roughness": 0.15,
+            "specular": 0.5,
+            "spot": [
+                {
+                    "at": [
+                        0.0,
+                        0.0,
+                        0.04
+                    ],
+                    "half": [
+                        0.0105,
+                        0.0105,
+                        0.004
+                    ],
+                    "color": [
+                        0.36,
+                        0.14,
+                        0.02
+                    ],
+                    "soft": 0.08,
+                    "roughness": 0.3,
+                    "_name": "pressed centre ring"
+                },
+                {
+                    "at": [
+                        0.0,
+                        0.0,
+                        0.04
+                    ],
+                    "half": [
+                        0.0078,
+                        0.0078,
+                        0.0045
+                    ],
+                    "color": [
+                        0.95,
+                        0.62,
+                        0.15
+                    ],
+                    "soft": 0.1,
+                    "roughness": 0.2,
+                    "_name": "raised centre motif"
+                },
+                {
+                    "at": [
+                        0.0175,
+                        0.0,
+                        0.04
+                    ],
+                    "half": [
+                        0.0048,
+                        0.0048,
+                        0.004
+                    ],
+                    "color": [
+                        0.95,
+                        0.62,
+                        0.15
+                    ],
+                    "soft": 0.12,
+                    "roughness": 0.2,
+                    "_name": "raised petal"
+                },
+                {
+                    "at": [
+                        0.01237,
+                        0.01237,
+                        0.04
+                    ],
+                    "half": [
+                        0.0048,
+                        0.0048,
+                        0.004
+                    ],
+                    "color": [
+                        0.95,
+                        0.62,
+                        0.15
+                    ],
+                    "soft": 0.12,
+                    "roughness": 0.2,
+                    "_name": "raised petal"
+                },
+                {
+                    "at": [
+                        0.0,
+                        0.0175,
+                        0.04
+                    ],
+                    "half": [
+                        0.0048,
+                        0.0048,
+                        0.004
+                    ],
+                    "color": [
+                        0.95,
+                        0.62,
+                        0.15
+                    ],
+                    "soft": 0.12,
+                    "roughness": 0.2,
+                    "_name": "raised petal"
+                },
+                {
+                    "at": [
+                        -0.01237,
+                        0.01237,
+                        0.04
+                    ],
+                    "half": [
+                        0.0048,
+                        0.0048,
+                        0.004
+                    ],
+                    "color": [
+                        0.95,
+                        0.62,
+                        0.15
+                    ],
+                    "soft": 0.12,
+                    "roughness": 0.2,
+                    "_name": "raised petal"
+                },
+                {
+                    "at": [
+                        -0.0175,
+                        0.0,
+                        0.04
+                    ],
+                    "half": [
+                        0.0048,
+                        0.0048,
+                        0.004
+                    ],
+                    "color": [
+                        0.95,
+                        0.62,
+                        0.15
+                    ],
+                    "soft": 0.12,
+                    "roughness": 0.2,
+                    "_name": "raised petal"
+                },
+                {
+                    "at": [
+                        -0.01237,
+                        -0.01237,
+                        0.04
+                    ],
+                    "half": [
+                        0.0048,
+                        0.0048,
+                        0.004
+                    ],
+                    "color": [
+                        0.95,
+                        0.62,
+                        0.15
+                    ],
+                    "soft": 0.12,
+                    "roughness": 0.2,
+                    "_name": "raised petal"
+                },
+                {
+                    "at": [
+                        -0.0,
+                        -0.0175,
+                        0.04
+                    ],
+                    "half": [
+                        0.0048,
+                        0.0048,
+                        0.004
+                    ],
+                    "color": [
+                        0.95,
+                        0.62,
+                        0.15
+                    ],
+                    "soft": 0.12,
+                    "roughness": 0.2,
+                    "_name": "raised petal"
+                },
+                {
+                    "at": [
+                        0.01237,
+                        -0.01237,
+                        0.04
+                    ],
+                    "half": [
+                        0.0048,
+                        0.0048,
+                        0.004
+                    ],
+                    "color": [
+                        0.95,
+                        0.62,
+                        0.15
+                    ],
+                    "soft": 0.12,
+                    "roughness": 0.2,
+                    "_name": "raised petal"
+                },
+                {
+                    "at": [
+                        0.02815,
+                        0.00446,
+                        0.04
+                    ],
+                    "half": [
+                        0.0025,
+                        0.0025,
+                        0.0045
+                    ],
+                    "color": [
+                        0.36,
+                        0.14,
+                        0.02
+                    ],
+                    "soft": 0.2,
+                    "roughness": 0.35,
+                    "_name": "scallop dent"
+                },
+                {
+                    "at": [
+                        0.02539,
+                        0.01294,
+                        0.04
+                    ],
+                    "half": [
+                        0.0025,
+                        0.0025,
+                        0.0045
+                    ],
+                    "color": [
+                        0.36,
+                        0.14,
+                        0.02
+                    ],
+                    "soft": 0.2,
+                    "roughness": 0.35,
+                    "_name": "scallop dent"
+                },
+                {
+                    "at": [
+                        0.02015,
+                        0.02015,
+                        0.04
+                    ],
+                    "half": [
+                        0.0025,
+                        0.0025,
+                        0.0045
+                    ],
+                    "color": [
+                        0.36,
+                        0.14,
+                        0.02
+                    ],
+                    "soft": 0.2,
+                    "roughness": 0.35,
+                    "_name": "scallop dent"
+                },
+                {
+                    "at": [
+                        0.01294,
+                        0.02539,
+                        0.04
+                    ],
+                    "half": [
+                        0.0025,
+                        0.0025,
+                        0.0045
+                    ],
+                    "color": [
+                        0.36,
+                        0.14,
+                        0.02
+                    ],
+                    "soft": 0.2,
+                    "roughness": 0.35,
+                    "_name": "scallop dent"
+                },
+                {
+                    "at": [
+                        0.00446,
+                        0.02815,
+                        0.04
+                    ],
+                    "half": [
+                        0.0025,
+                        0.0025,
+                        0.0045
+                    ],
+                    "color": [
+                        0.36,
+                        0.14,
+                        0.02
+                    ],
+                    "soft": 0.2,
+                    "roughness": 0.35,
+                    "_name": "scallop dent"
+                },
+                {
+                    "at": [
+                        -0.00446,
+                        0.02815,
+                        0.04
+                    ],
+                    "half": [
+                        0.0025,
+                        0.0025,
+                        0.0045
+                    ],
+                    "color": [
+                        0.36,
+                        0.14,
+                        0.02
+                    ],
+                    "soft": 0.2,
+                    "roughness": 0.35,
+                    "_name": "scallop dent"
+                },
+                {
+                    "at": [
+                        -0.01294,
+                        0.02539,
+                        0.04
+                    ],
+                    "half": [
+                        0.0025,
+                        0.0025,
+                        0.0045
+                    ],
+                    "color": [
+                        0.36,
+                        0.14,
+                        0.02
+                    ],
+                    "soft": 0.2,
+                    "roughness": 0.35,
+                    "_name": "scallop dent"
+                },
+                {
+                    "at": [
+                        -0.02015,
+                        0.02015,
+                        0.04
+                    ],
+                    "half": [
+                        0.0025,
+                        0.0025,
+                        0.0045
+                    ],
+                    "color": [
+                        0.36,
+                        0.14,
+                        0.02
+                    ],
+                    "soft": 0.2,
+                    "roughness": 0.35,
+                    "_name": "scallop dent"
+                },
+                {
+                    "at": [
+                        -0.02539,
+                        0.01294,
+                        0.04
+                    ],
+                    "half": [
+                        0.0025,
+                        0.0025,
+                        0.0045
+                    ],
+                    "color": [
+                        0.36,
+                        0.14,
+                        0.02
+                    ],
+                    "soft": 0.2,
+                    "roughness": 0.35,
+                    "_name": "scallop dent"
+                },
+                {
+                    "at": [
+                        -0.02815,
+                        0.00446,
+                        0.04
+                    ],
+                    "half": [
+                        0.0025,
+                        0.0025,
+                        0.0045
+                    ],
+                    "color": [
+                        0.36,
+                        0.14,
+                        0.02
+                    ],
+                    "soft": 0.2,
+                    "roughness": 0.35,
+                    "_name": "scallop dent"
+                },
+                {
+                    "at": [
+                        -0.02815,
+                        -0.00446,
+                        0.04
+                    ],
+                    "half": [
+                        0.0025,
+                        0.0025,
+                        0.0045
+                    ],
+                    "color": [
+                        0.36,
+                        0.14,
+                        0.02
+                    ],
+                    "soft": 0.2,
+                    "roughness": 0.35,
+                    "_name": "scallop dent"
+                },
+                {
+                    "at": [
+                        -0.02539,
+                        -0.01294,
+                        0.04
+                    ],
+                    "half": [
+                        0.0025,
+                        0.0025,
+                        0.0045
+                    ],
+                    "color": [
+                        0.36,
+                        0.14,
+                        0.02
+                    ],
+                    "soft": 0.2,
+                    "roughness": 0.35,
+                    "_name": "scallop dent"
+                },
+                {
+                    "at": [
+                        -0.02015,
+                        -0.02015,
+                        0.04
+                    ],
+                    "half": [
+                        0.0025,
+                        0.0025,
+                        0.0045
+                    ],
+                    "color": [
+                        0.36,
+                        0.14,
+                        0.02
+                    ],
+                    "soft": 0.2,
+                    "roughness": 0.35,
+                    "_name": "scallop dent"
+                },
+                {
+                    "at": [
+                        -0.01294,
+                        -0.02539,
+                        0.04
+                    ],
+                    "half": [
+                        0.0025,
+                        0.0025,
+                        0.0045
+                    ],
+                    "color": [
+                        0.36,
+                        0.14,
+                        0.02
+                    ],
+                    "soft": 0.2,
+                    "roughness": 0.35,
+                    "_name": "scallop dent"
+                },
+                {
+                    "at": [
+                        -0.00446,
+                        -0.02815,
+                        0.04
+                    ],
+                    "half": [
+                        0.0025,
+                        0.0025,
+                        0.0045
+                    ],
+                    "color": [
+                        0.36,
+                        0.14,
+                        0.02
+                    ],
+                    "soft": 0.2,
+                    "roughness": 0.35,
+                    "_name": "scallop dent"
+                },
+                {
+                    "at": [
+                        0.00446,
+                        -0.02815,
+                        0.04
+                    ],
+                    "half": [
+                        0.0025,
+                        0.0025,
+                        0.0045
+                    ],
+                    "color": [
+                        0.36,
+                        0.14,
+                        0.02
+                    ],
+                    "soft": 0.2,
+                    "roughness": 0.35,
+                    "_name": "scallop dent"
+                },
+                {
+                    "at": [
+                        0.01294,
+                        -0.02539,
+                        0.04
+                    ],
+                    "half": [
+                        0.0025,
+                        0.0025,
+                        0.0045
+                    ],
+                    "color": [
+                        0.36,
+                        0.14,
+                        0.02
+                    ],
+                    "soft": 0.2,
+                    "roughness": 0.35,
+                    "_name": "scallop dent"
+                },
+                {
+                    "at": [
+                        0.02015,
+                        -0.02015,
+                        0.04
+                    ],
+                    "half": [
+                        0.0025,
+                        0.0025,
+                        0.0045
+                    ],
+                    "color": [
+                        0.36,
+                        0.14,
+                        0.02
+                    ],
+                    "soft": 0.2,
+                    "roughness": 0.35,
+                    "_name": "scallop dent"
+                },
+                {
+                    "at": [
+                        0.02539,
+                        -0.01294,
+                        0.04
+                    ],
+                    "half": [
+                        0.0025,
+                        0.0025,
+                        0.0045
+                    ],
+                    "color": [
+                        0.36,
+                        0.14,
+                        0.02
+                    ],
+                    "soft": 0.2,
+                    "roughness": 0.35,
+                    "_name": "scallop dent"
+                },
+                {
+                    "at": [
+                        0.02815,
+                        -0.00446,
+                        0.04
+                    ],
+                    "half": [
+                        0.0025,
+                        0.0025,
+                        0.0045
+                    ],
+                    "color": [
+                        0.36,
+                        0.14,
+                        0.02
+                    ],
+                    "soft": 0.2,
+                    "roughness": 0.35,
+                    "_name": "scallop dent"
+                }
+            ],
             "z_bands": [
                 {
                     "until_z": 0.034,
                     "color": [
-                        0.55,
-                        0.25,
-                        0.04
+                        0.78,
+                        0.42,
+                        0.07
                     ],
-                    "roughness": 0.35,
+                    "roughness": 0.25,
                     "_name": "crust side"
                 },
                 {
                     "color": [
-                        0.4,
-                        0.15,
-                        0.02
+                        0.7,
+                        0.36,
+                        0.05
                     ],
-                    "roughness": 0.3,
+                    "roughness": 0.2,
                     "_name": "glazed top"
                 }
             ],
@@ -188,9 +790,9 @@
             "layers": [
                 {
                     "color": [
-                        0.55,
-                        0.25,
-                        0.04
+                        0.78,
+                        0.42,
+                        0.07
                     ],
                     "until": 0.94
                 },
@@ -217,12 +819,12 @@
                         0.012
                     ],
                     "color": [
-                        0.92,
-                        0.25,
+                        1.0,
+                        0.42,
                         0.0
                     ],
                     "soft": 0.03,
-                    "roughness": 0.35,
+                    "roughness": 0.15,
                     "_name": "salted egg yolk"
                 }
             ],
@@ -243,14 +845,14 @@
                 0.02
             ],
             [
-                0.92,
-                0.25,
+                1.0,
+                0.42,
                 0.0
             ],
             [
-                0.55,
-                0.25,
-                0.04
+                0.78,
+                0.42,
+                0.07
             ]
         ],
         "powder_look": {
@@ -275,13 +877,13 @@
                 0.02
             ],
             [
-                0.55,
-                0.25,
-                0.04
+                0.78,
+                0.42,
+                0.07
             ],
             [
-                0.92,
-                0.25,
+                1.0,
+                0.42,
                 0.0
             ]
         ],
@@ -302,5 +904,10 @@
     "_about": "#088 mooncake (10 Dec 2026, chat Claude: Wed 30 Dec 6pm): a golden baked mooncake; the halving shows the smooth lotus paste and the bright orange salted egg yolk.",
     "_about_v6": "chat Claude 10 Dec 2026 (21:00 / 21:05 notes): built by scripts/new_batch4.py from 054_christmas_pudding_v6.json",
     "end_card": true,
-    "_about_end_card": "5 Dec 2026 (chat Claude growth plan, point 4): 1.0 s 'Follow for tomorrow's object' card before the loop point (finish.END_CARD)."
+    "_about_end_card": "5 Dec 2026 (chat Claude growth plan, point 4): 1.0 s 'Follow for tomorrow's object' card before the loop point (finish.END_CARD).",
+    "score_open": {
+        "width_x": 2.2,
+        "color": "outer",
+        "_about": "the cut lines keep the golden crust"
+    }
 }

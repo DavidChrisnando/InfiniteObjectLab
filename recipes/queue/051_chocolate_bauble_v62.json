@@ -115,31 +115,199 @@
  "test_number": 51,
  "title": "1 Cut vs 10,000 Cuts: Chocolate Bauble",
  "object": {
-  "shape": "pomegranate",
+  "shape": "cake",
   "size": [
-   0.072,
    0.07,
-   0.07
+   0.07,
+   0.0825
   ],
   "roundness": 1.0,
-  "v_segments": 192,
-  "facets": 6,
-  "facet_mm": 0.0,
-  "dent_mm": 0.0,
-  "crown_r": 0.24,
-  "crown_mm": 6.0,
-  "crown_tips": 6,
-  "tip_mm": 0.0,
-  "_about": "the pomegranate's round body with no facets, dents or tips: a smooth ball and a short cap tube at +X (toward the camera side)"
+  "roundness_x": 1.0,
+  "roundness_z": 0.12,
+  "taper_z": {
+   "t": 0.0,
+   "profile": [
+    [
+     0.0,
+     0.18
+    ],
+    [
+     0.00178,
+     0.18
+    ],
+    [
+     0.00712,
+     0.1824
+    ],
+    [
+     0.01596,
+     0.2717
+    ],
+    [
+     0.02822,
+     0.3586
+    ],
+    [
+     0.04379,
+     0.4425
+    ],
+    [
+     0.06254,
+     0.5226
+    ],
+    [
+     0.08428,
+     0.5982
+    ],
+    [
+     0.10883,
+     0.6688
+    ],
+    [
+     0.13596,
+     0.7337
+    ],
+    [
+     0.16543,
+     0.7924
+    ],
+    [
+     0.19697,
+     0.8444
+    ],
+    [
+     0.23029,
+     0.8894
+    ],
+    [
+     0.26509,
+     0.927
+    ],
+    [
+     0.30106,
+     0.9569
+    ],
+    [
+     0.33788,
+     0.9791
+    ],
+    [
+     0.3752,
+     0.9933
+    ],
+    [
+     0.41268,
+     0.9996
+    ],
+    [
+     0.45,
+     0.9982
+    ],
+    [
+     0.48681,
+     0.9891
+    ],
+    [
+     0.52278,
+     0.9726
+    ],
+    [
+     0.55759,
+     0.9493
+    ],
+    [
+     0.59091,
+     0.9196
+    ],
+    [
+     0.62245,
+     0.8842
+    ],
+    [
+     0.65191,
+     0.8438
+    ],
+    [
+     0.67905,
+     0.7995
+    ],
+    [
+     0.7036,
+     0.7526
+    ],
+    [
+     0.72534,
+     0.7045
+    ],
+    [
+     0.74409,
+     0.657
+    ],
+    [
+     0.75966,
+     0.6123
+    ],
+    [
+     0.77192,
+     0.573
+    ],
+    [
+     0.78076,
+     0.542
+    ],
+    [
+     0.78609,
+     0.522
+    ],
+    [
+     0.78788,
+     0.5151
+    ],
+    [
+     0.78788,
+     0.24
+    ],
+    [
+     0.90909,
+     0.24
+    ],
+    [
+     0.91152,
+     0.06
+    ],
+    [
+     0.94303,
+     0.06
+    ],
+    [
+     0.95152,
+     0.1
+    ],
+    [
+     0.97333,
+     0.12
+    ],
+    [
+     0.99152,
+     0.09
+    ],
+    [
+     1.0,
+     0.03
+    ]
+   ],
+   "from": -1.0
+  },
+  "_about": "a 7 cm bauble standing up, a 1.7 cm gold cap and a round hanger knob on top, 8.3 cm tall"
  },
  "camera": {
   "yaw_deg": 12,
   "elevation_deg": 45,
-  "width_cm": 12.6,
-  "aim_z_cm": 3.0,
+  "width_cm": 13.5,
+  "aim_z_cm": 4.0,
   "aim_x_cm": 0.0,
   "pull_back": {
-   "to_width_cm": 16.4,
+   "to_width_cm": 17.6,
    "frames": [
     28,
     100
@@ -153,684 +321,336 @@
   }
  },
  "material": {
-  "_about": "chocolate bauble: glossy red shell, gold cap and band, white dots; layers of chocolate inside",
+  "_about": "chocolate bauble: crinkled glossy red foil, gold band, cap and hanger; inside a thin chocolate shell round golden salted caramel",
   "outer": {
    "color": [
-    0.5,
-    0.01,
-    0.025
+    0.62,
+    0.008,
+    0.02
    ],
-   "roughness": 0.12,
-   "metallic": 0.0,
-   "coat": 0.7,
+   "roughness": 0.18,
+   "metallic": 0.55,
+   "coat": 0.5,
    "coat_roughness": 0.08,
-   "specular": 0.55,
+   "specular": 0.6,
+   "z_bands": [
+    {
+     "until_z": 0.0328,
+     "color": [
+      0.62,
+      0.008,
+      0.02
+     ],
+     "roughness": 0.18,
+     "_name": "red foil",
+     "metallic": 0.55
+    },
+    {
+     "until_z": 0.0372,
+     "color": [
+      0.95,
+      0.62,
+      0.12
+     ],
+     "roughness": 0.15,
+     "_name": "gold band",
+     "metallic": 1.0
+    },
+    {
+     "until_z": 0.065,
+     "color": [
+      0.62,
+      0.008,
+      0.02
+     ],
+     "roughness": 0.18,
+     "_name": "red foil",
+     "metallic": 0.55
+    },
+    {
+     "color": [
+      0.95,
+      0.62,
+      0.12
+     ],
+     "roughness": 0.12,
+     "_name": "gold cap and hanger",
+     "metallic": 1.0
+    }
+   ],
    "grain": {
-    "scale_mm": 1.5,
-    "coarse_mm": 8.0,
-    "color_var": 0.02,
-    "coarse_var": 0.02,
-    "bump": 0.03,
+    "scale_mm": 0.9,
+    "coarse_mm": 3.5,
+    "color_var": 0.06,
+    "coarse_var": 0.1,
+    "bump": 0.35,
     "pits": 0.0,
     "pit_depth": 0.0,
     "sparkle": 0.0
    },
-   "spot": [
-    {
-     "kind": "box",
-     "at": [
-      0.036,
-      0.0,
-      0.035
-     ],
-     "half": [
-      0.0085,
-      0.012,
-      0.012
-     ],
-     "color": [
-      0.85,
-      0.55,
-      0.12
-     ],
-     "soft": 0.03,
-     "roughness": 0.22,
-     "metallic": 0.8,
-     "_name": "gold cap"
-    },
-    {
-     "kind": "box",
-     "at": [
-      0.004,
-      0.0,
-      0.035
-     ],
-     "half": [
-      0.003,
-      0.05,
-      0.05
-     ],
-     "color": [
-      0.85,
-      0.55,
-      0.12
-     ],
-     "soft": 0.03,
-     "roughness": 0.25,
-     "metallic": 0.7,
-     "_name": "gold band round the middle"
-    },
-    {
-     "at": [
-      -0.01795,
-      -0.02949,
-      0.04213
-     ],
-     "half": [
-      0.0014,
-      0.0014,
-      0.0014
-     ],
-     "color": [
-      0.92,
-      0.88,
-      0.78
-     ],
-     "soft": 0.1,
-     "roughness": 0.4,
-     "_name": "snow dot"
-    },
-    {
-     "at": [
-      0.02414,
-      0.02564,
-      0.0309
-     ],
-     "half": [
-      0.0014,
-      0.0014,
-      0.0014
-     ],
-     "color": [
-      0.92,
-      0.88,
-      0.78
-     ],
-     "soft": 0.1,
-     "roughness": 0.4,
-     "_name": "snow dot"
-    },
-    {
-     "at": [
-      0.0208,
-      0.02666,
-      0.04525
-     ],
-     "half": [
-      0.0014,
-      0.0014,
-      0.0014
-     ],
-     "color": [
-      0.92,
-      0.88,
-      0.78
-     ],
-     "soft": 0.1,
-     "roughness": 0.4,
-     "_name": "snow dot"
-    },
-    {
-     "at": [
-      -0.02334,
-      -0.0148,
-      0.05716
-     ],
-     "half": [
-      0.0014,
-      0.0014,
-      0.0014
-     ],
-     "color": [
-      0.92,
-      0.88,
-      0.78
-     ],
-     "soft": 0.1,
-     "roughness": 0.4,
-     "_name": "snow dot"
-    },
-    {
-     "at": [
-      0.01561,
-      0.03046,
-      0.02681
-     ],
-     "half": [
-      0.0014,
-      0.0014,
-      0.0014
-     ],
-     "color": [
-      0.92,
-      0.88,
-      0.78
-     ],
-     "soft": 0.1,
-     "roughness": 0.4,
-     "_name": "snow dot"
-    },
-    {
-     "at": [
-      0.01686,
-      0.02451,
-      0.05386
-     ],
-     "half": [
-      0.0014,
-      0.0014,
-      0.0014
-     ],
-     "color": [
-      0.92,
-      0.88,
-      0.78
-     ],
-     "soft": 0.1,
-     "roughness": 0.4,
-     "_name": "snow dot"
-    },
-    {
-     "at": [
-      -0.01114,
-      -0.0212,
-      0.06066
-     ],
-     "half": [
-      0.0014,
-      0.0014,
-      0.0014
-     ],
-     "color": [
-      0.92,
-      0.88,
-      0.78
-     ],
-     "soft": 0.1,
-     "roughness": 0.4,
-     "_name": "snow dot"
-    },
-    {
-     "at": [
-      -0.02929,
-      0.01995,
-      0.03897
-     ],
-     "half": [
-      0.0014,
-      0.0014,
-      0.0014
-     ],
-     "color": [
-      0.92,
-      0.88,
-      0.78
-     ],
-     "soft": 0.1,
-     "roughness": 0.4,
-     "_name": "snow dot"
-    },
-    {
-     "at": [
-      -0.00824,
-      -0.00527,
-      0.06866
-     ],
-     "half": [
-      0.0014,
-      0.0014,
-      0.0014
-     ],
-     "color": [
-      0.92,
-      0.88,
-      0.78
-     ],
-     "soft": 0.1,
-     "roughness": 0.4,
-     "_name": "snow dot"
-    },
-    {
-     "at": [
-      -0.00633,
-      -0.03421,
-      0.03088
-     ],
-     "half": [
-      0.0014,
-      0.0014,
-      0.0014
-     ],
-     "color": [
-      0.92,
-      0.88,
-      0.78
-     ],
-     "soft": 0.1,
-     "roughness": 0.4,
-     "_name": "snow dot"
-    },
-    {
-     "at": [
-      0.02476,
-      0.02072,
-      0.0497
-     ],
-     "half": [
-      0.0014,
-      0.0014,
-      0.0014
-     ],
-     "color": [
-      0.92,
-      0.88,
-      0.78
-     ],
-     "soft": 0.1,
-     "roughness": 0.4,
-     "_name": "snow dot"
-    },
-    {
-     "at": [
-      -0.0083,
-      -0.03072,
-      0.02029
-     ],
-     "half": [
-      0.0014,
-      0.0014,
-      0.0014
-     ],
-     "color": [
-      0.92,
-      0.88,
-      0.78
-     ],
-     "soft": 0.1,
-     "roughness": 0.4,
-     "_name": "snow dot"
-    },
-    {
-     "at": [
-      0.01893,
-      0.01335,
-      0.06161
-     ],
-     "half": [
-      0.0014,
-      0.0014,
-      0.0014
-     ],
-     "color": [
-      0.92,
-      0.88,
-      0.78
-     ],
-     "soft": 0.1,
-     "roughness": 0.4,
-     "_name": "snow dot"
-    },
-    {
-     "at": [
-      -0.00642,
-      0.02442,
-      0.05928
-     ],
-     "half": [
-      0.0014,
-      0.0014,
-      0.0014
-     ],
-     "color": [
-      0.92,
-      0.88,
-      0.78
-     ],
-     "soft": 0.1,
-     "roughness": 0.4,
-     "_name": "snow dot"
-    },
-    {
-     "at": [
-      -0.00763,
-      0.0181,
-      0.00598
-     ],
-     "half": [
-      0.0014,
-      0.0014,
-      0.0014
-     ],
-     "color": [
-      0.92,
-      0.88,
-      0.78
-     ],
-     "soft": 0.1,
-     "roughness": 0.4,
-     "_name": "snow dot"
-    },
-    {
-     "at": [
-      0.02495,
-      0.00311,
-      0.06003
-     ],
-     "half": [
-      0.0014,
-      0.0014,
-      0.0014
-     ],
-     "color": [
-      0.92,
-      0.88,
-      0.78
-     ],
-     "soft": 0.1,
-     "roughness": 0.4,
-     "_name": "snow dot"
-    },
-    {
-     "at": [
-      -0.02934,
-      0.0199,
-      0.03111
-     ],
-     "half": [
-      0.0014,
-      0.0014,
-      0.0014
-     ],
-     "color": [
-      0.92,
-      0.88,
-      0.78
-     ],
-     "soft": 0.1,
-     "roughness": 0.4,
-     "_name": "snow dot"
-    },
-    {
-     "at": [
-      0.01772,
-      0.02804,
-      0.02309
-     ],
-     "half": [
-      0.0014,
-      0.0014,
-      0.0014
-     ],
-     "color": [
-      0.92,
-      0.88,
-      0.78
-     ],
-     "soft": 0.1,
-     "roughness": 0.4,
-     "_name": "snow dot"
-    },
-    {
-     "at": [
-      -0.01251,
-      -0.0325,
-      0.03959
-     ],
-     "half": [
-      0.0014,
-      0.0014,
-      0.0014
-     ],
-     "color": [
-      0.92,
-      0.88,
-      0.78
-     ],
-     "soft": 0.1,
-     "roughness": 0.4,
-     "_name": "snow dot"
-    },
-    {
-     "at": [
-      0.01652,
-      0.03107,
-      0.03358
-     ],
-     "half": [
-      0.0014,
-      0.0014,
-      0.0014
-     ],
-     "color": [
-      0.92,
-      0.88,
-      0.78
-     ],
-     "soft": 0.1,
-     "roughness": 0.4,
-     "_name": "snow dot"
-    },
-    {
-     "at": [
-      0.02575,
-      0.0045,
-      0.05904
-     ],
-     "half": [
-      0.0014,
-      0.0014,
-      0.0014
-     ],
-     "color": [
-      0.92,
-      0.88,
-      0.78
-     ],
-     "soft": 0.1,
-     "roughness": 0.4,
-     "_name": "snow dot"
-    },
-    {
-     "at": [
-      -0.02293,
-      0.02441,
-      0.02352
-     ],
-     "half": [
-      0.0014,
-      0.0014,
-      0.0014
-     ],
-     "color": [
-      0.92,
-      0.88,
-      0.78
-     ],
-     "soft": 0.1,
-     "roughness": 0.4,
-     "_name": "snow dot"
-    },
-    {
-     "at": [
-      -0.00878,
-      0.00872,
-      0.0678
-     ],
-     "half": [
-      0.0014,
-      0.0014,
-      0.0014
-     ],
-     "color": [
-      0.92,
-      0.88,
-      0.78
-     ],
-     "soft": 0.1,
-     "roughness": 0.4,
-     "_name": "snow dot"
-    },
-    {
-     "at": [
-      -0.01886,
-      -0.02692,
-      0.02218
-     ],
-     "half": [
-      0.0014,
-      0.0014,
-      0.0014
-     ],
-     "color": [
-      0.92,
-      0.88,
-      0.78
-     ],
-     "soft": 0.1,
-     "roughness": 0.4,
-     "_name": "snow dot"
-    },
-    {
-     "at": [
-      -0.02624,
-      0.01847,
-      0.05027
-     ],
-     "half": [
-      0.0014,
-      0.0014,
-      0.0014
-     ],
-     "color": [
-      0.92,
-      0.88,
-      0.78
-     ],
-     "soft": 0.1,
-     "roughness": 0.4,
-     "_name": "snow dot"
-    },
-    {
-     "at": [
-      0.02543,
-      0.00728,
-      0.05868
-     ],
-     "half": [
-      0.0014,
-      0.0014,
-      0.0014
-     ],
-     "color": [
-      0.92,
-      0.88,
-      0.78
-     ],
-     "soft": 0.1,
-     "roughness": 0.4,
-     "_name": "snow dot"
-    }
-   ]
+   "mottle": {
+    "scale_mm": 2.5,
+    "amount": 0.2,
+    "detail": 4
+   }
   },
   "inside": {
    "layers": [
     {
      "color": [
-      0.5,
-      0.01,
-      0.025
+      0.62,
+      0.008,
+      0.02
      ],
-     "until": 0.97,
-     "_name": "red shell"
+     "until": 0.985,
+     "_name": "foil"
     },
     {
      "color": [
-      0.1,
-      0.035,
-      0.015
+      0.08,
+      0.028,
+      0.012
      ],
-     "until": 0.8,
-     "_name": "dark chocolate"
+     "until": 0.87,
+     "_name": "thin chocolate shell"
     },
     {
      "color": [
-      0.38,
-      0.17,
-      0.06
+      0.95,
+      0.48,
+      0.05
      ],
-     "until": 0.35,
-     "_name": "milk truffle"
+     "until": 0.4,
+     "_name": "salted caramel"
     },
     {
      "color": [
-      0.92,
-      0.88,
-      0.78
+      1.0,
+      0.66,
+      0.18
      ],
-     "_name": "white chocolate heart"
+     "_name": "caramel heart"
     }
    ],
-   "roughness": 0.45,
-   "specular": 0.4,
-   "along_x": 1.0,
+   "roughness": 0.12,
+   "specular": 0.55,
    "ring_power": 2,
+   "along_x": 1.0,
+   "taper_z": {
+    "t": 0.0,
+    "profile": [
+     [
+      0.0,
+      0.18
+     ],
+     [
+      0.00178,
+      0.18
+     ],
+     [
+      0.00712,
+      0.1824
+     ],
+     [
+      0.01596,
+      0.2717
+     ],
+     [
+      0.02822,
+      0.3586
+     ],
+     [
+      0.04379,
+      0.4425
+     ],
+     [
+      0.06254,
+      0.5226
+     ],
+     [
+      0.08428,
+      0.5982
+     ],
+     [
+      0.10883,
+      0.6688
+     ],
+     [
+      0.13596,
+      0.7337
+     ],
+     [
+      0.16543,
+      0.7924
+     ],
+     [
+      0.19697,
+      0.8444
+     ],
+     [
+      0.23029,
+      0.8894
+     ],
+     [
+      0.26509,
+      0.927
+     ],
+     [
+      0.30106,
+      0.9569
+     ],
+     [
+      0.33788,
+      0.9791
+     ],
+     [
+      0.3752,
+      0.9933
+     ],
+     [
+      0.41268,
+      0.9996
+     ],
+     [
+      0.45,
+      0.9982
+     ],
+     [
+      0.48681,
+      0.9891
+     ],
+     [
+      0.52278,
+      0.9726
+     ],
+     [
+      0.55759,
+      0.9493
+     ],
+     [
+      0.59091,
+      0.9196
+     ],
+     [
+      0.62245,
+      0.8842
+     ],
+     [
+      0.65191,
+      0.8438
+     ],
+     [
+      0.67905,
+      0.7995
+     ],
+     [
+      0.7036,
+      0.7526
+     ],
+     [
+      0.72534,
+      0.7045
+     ],
+     [
+      0.74409,
+      0.657
+     ],
+     [
+      0.75966,
+      0.6123
+     ],
+     [
+      0.77192,
+      0.573
+     ],
+     [
+      0.78076,
+      0.542
+     ],
+     [
+      0.78609,
+      0.522
+     ],
+     [
+      0.78788,
+      0.5151
+     ],
+     [
+      0.78788,
+      0.24
+     ],
+     [
+      0.90909,
+      0.24
+     ],
+     [
+      0.91152,
+      0.06
+     ],
+     [
+      0.94303,
+      0.06
+     ],
+     [
+      0.95152,
+      0.1
+     ],
+     [
+      0.97333,
+      0.12
+     ],
+     [
+      0.99152,
+      0.09
+     ],
+     [
+      1.0,
+      0.03
+     ]
+    ],
+    "from": -1.0
+   },
    "grain": {
-    "scale_mm": 0.3,
-    "coarse_mm": 1.0,
-    "color_var": 0.05,
+    "scale_mm": 0.4,
+    "coarse_mm": 2.0,
+    "color_var": 0.04,
     "coarse_var": 0.05,
-    "bump": 0.25,
-    "pits": 0.04,
-    "pit_depth": 0.3
+    "bump": 0.05,
+    "pits": 0.0,
+    "pit_depth": 0.0
    }
   },
   "powder_colors": [
    [
-    0.1,
-    0.035,
-    0.015
+    0.95,
+    0.48,
+    0.05
    ],
    [
-    0.38,
-    0.17,
-    0.06
+    0.62,
+    0.008,
+    0.02
    ],
    [
-    0.5,
-    0.01,
-    0.025
+    0.08,
+    0.028,
+    0.012
    ],
    [
-    0.92,
-    0.88,
-    0.78
-   ],
-   [
-    0.85,
-    0.55,
+    0.95,
+    0.62,
     0.12
    ]
   ],
   "powder_look": {
-   "sheen": 0.1,
+   "sheen": 0.25,
    "shares": [
-    0.36,
-    0.3,
-    0.16,
-    0.12,
-    0.06
+    0.4,
+    0.32,
+    0.2,
+    0.08
    ],
-   "glint_rough": 0.4,
+   "glint_rough": 0.3,
    "patch_mix": 5.0,
    "patch_scale": 60.0,
    "grain_mix": 0.15,
@@ -840,26 +660,27 @@
  "flecks": {
   "colors": [
    [
-    0.1,
-    0.035,
-    0.015
+    0.08,
+    0.028,
+    0.012
    ],
    [
-    0.5,
-    0.01,
-    0.025
+    0.62,
+    0.008,
+    0.02
    ],
    [
-    0.38,
-    0.17,
-    0.06
+    0.95,
+    0.48,
+    0.05
    ]
   ],
   "juice": null,
-  "_about": "chocolate shards"
+  "_about": "chocolate shards and caramel"
  },
  "frame0_rest": {
-  "z": 0.97
+  "z": 1.08,
+  "_about": "frame 0: the knife's edge just above the hanger, so the cap shows"
  },
  "board": {
   "grain_stretch": 2.5,
@@ -869,20 +690,19 @@
   "grey_fibres": true
  },
  "particles": "crumbs",
- "_about": "#051 chocolate bauble (4 Dec 2026): a glossy red chocolate Christmas bauble lying on its side, a gold cap and a gold band with white snow dots; inside a red shell, dark chocolate, then a milk truffle and a white chocolate heart.",
- "_about_v6": "15 to 26 Dec batch (3 Dec 2026): built by scripts/new_batch.py from 035_pomegranate_v6.json (rounds, tracker, finale, loop)",
+ "_about": "#051 chocolate bauble (12 Dec 2026 upgrade): a glossy red foil-wrapped chocolate bauble standing up, a gold cap and hanger knob on top and a gold band; the cut shows a thin chocolate shell round a bright golden salted caramel filling.",
+ "_about_v6": "15 to 26 Dec batch (3 Dec 2026): built by scripts/new_batch.py from 054_christmas_pudding_v6.json (rounds, tracker, finale, loop)",
  "score_open": {
   "width_x": 2.2,
   "color": "outer",
-  "_about": "the cut lines keep the red shell red"
+  "_about": "the cut lines keep the red foil red"
  },
- "end_card": true,
- "_about_end_card": "5 Dec 2026 (chat Claude growth plan, point 4): 1.0 s 'Follow for tomorrow's object' card before the loop point (finish.END_CARD).",
  "finale_camera": {
-  "width_cm": 19.8,
+  "width_cm": 21.2,
   "in_s": 3.0,
   "aim_z_cm": 0.8,
   "_about": "v6.2: pull back gently during the 10K round so the heap clears the CUBES counter and the end-card line; the loop takes it back to frame 0's framing"
  },
- "_about_v62": "v6.2 (6 Dec 2026, chat Claude, CHAT_NOTES.md): made from 051_chocolate_bauble_v6 by scripts/make_v62.py. Camera 12.6 cm wide (object about 8.5 cm across, 10.8 cm tall on screen)."
+ "end_card": true,
+ "_about_v62": "v6.2 (6 Dec 2026, chat Claude, CHAT_NOTES.md): made from 051_chocolate_bauble_v6 by scripts/make_v62.py. Camera 13.5 cm wide (object about 58% of the frame width at frame 0; about 8.3 cm across, 11.7 cm tall on screen)."
 }

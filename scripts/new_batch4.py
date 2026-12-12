@@ -367,20 +367,41 @@ def mooncake():
                    "_about": "a round mooncake 7 cm across, 4 cm tall, softly rounded edges"}
     # try 2 (11 Dec 01:00 review: the yolk hardly showed against a tan paste): a dark lotus paste, a deep
     # orange-red yolk, a little bigger
-    CRUST, PASTE, YOLK, TOP = [0.55, 0.25, 0.04], [0.2, 0.08, 0.02], [0.92, 0.25, 0.0], [0.4, 0.15, 0.02]
+    # try 3 (12 Dec, chat Claude 16:55 breakout rules): a golden glossy crust with a pressed pattern on top
+    # (a scalloped flower rim, petals and a round centre motif, the low parts darker), and a bright orange
+    # salted-egg-yolk centre with a gloss in the dark paste
+    CRUST, PASTE, YOLK, TOP = [0.78, 0.42, 0.07], [0.2, 0.08, 0.02], [1.0, 0.42, 0.0], [0.7, 0.36, 0.05]
+    DEEP, HI = [0.36, 0.14, 0.02], [0.95, 0.62, 0.15]
+    import math
+    pat = [{"at": [0.0, 0.0, H], "half": [0.0105, 0.0105, 0.004], "color": DEEP, "soft": 0.08, "roughness": 0.3,
+            "_name": "pressed centre ring"},
+           {"at": [0.0, 0.0, H], "half": [0.0078, 0.0078, 0.0045], "color": HI, "soft": 0.1, "roughness": 0.2,
+            "_name": "raised centre motif"}]
+    for k in range(8):                       # eight petals round the centre
+        a = 2 * math.pi * k / 8
+        pat.append({"at": [round(0.0175 * math.cos(a), 5), round(0.0175 * math.sin(a), 5), H],
+                    "half": [0.0048, 0.0048, 0.004], "color": HI, "soft": 0.12, "roughness": 0.2,
+                    "_name": "raised petal"})
+    for k in range(20):                      # the scalloped rim: dark pressed dents all round the top edge
+        a = 2 * math.pi * (k + 0.5) / 20
+        pat.append({"at": [round(0.0285 * math.cos(a), 5), round(0.0285 * math.sin(a), 5), H],
+                    "half": [0.0025, 0.0025, 0.0045], "color": DEEP, "soft": 0.2, "roughness": 0.35,
+                    "_name": "scallop dent"})
     r["material"] = {
-        "_about": "mooncake: glossy golden-brown crust, lotus seed paste, a salted egg yolk",
-        "outer": {"color": CRUST, "roughness": 0.3, "coat": 0.4, "coat_roughness": 0.25, "specular": 0.45,
-                  "z_bands": zband_list([(0.034, CRUST, 0.35, "crust side"), (None, TOP, 0.3, "glazed top")]),
+        "_about": "mooncake: glossy golden crust with a pressed flower pattern, lotus seed paste, a bright salted egg yolk",
+        "outer": {"color": CRUST, "roughness": 0.22, "coat": 0.6, "coat_roughness": 0.15, "specular": 0.5,
+                  "spot": pat,
+                  "z_bands": zband_list([(0.034, CRUST, 0.25, "crust side"), (None, TOP, 0.2, "glazed top")]),
                   "grain": {"scale_mm": 0.4, "coarse_mm": 3.0, "color_var": 0.05, "coarse_var": 0.08, "bump": 0.2,
                             "pits": 0.1, "pit_depth": 0.2, "sparkle": 0.0}},
         "inside": {"layers": [{"color": CRUST, "until": 0.94}, {"color": PASTE}], "roughness": 0.45,
                    "spot": [{"kind": "ellipsoid", "at": [0.0, 0.0, 0.019], "half": [0.0155, 0.0155, 0.012],
-                             "color": YOLK, "soft": 0.03, "roughness": 0.35, "_name": "salted egg yolk"}],
+                             "color": YOLK, "soft": 0.03, "roughness": 0.15, "_name": "salted egg yolk"}],
                    "grain": {"scale_mm": 0.3, "coarse_mm": 1.0, "color_var": 0.03, "coarse_var": 0.03, "bump": 0.1,
                              "pits": 0.03, "pit_depth": 0.2}},
         **_look([PASTE, YOLK, CRUST], [0.55, 0.25, 0.2])}
     r.pop("strands", None)
+    r["score_open"] = {"width_x": 2.2, "color": "outer", "_about": "the cut lines keep the golden crust"}
     r["particles"] = "crumbs"
     r["flecks"] = {"colors": [PASTE, CRUST, YOLK], "juice": None, "_about": "paste and crust crumbs"}
     r["sound_profile"] = "soft"
