@@ -825,6 +825,8 @@ def check(log, rounds, mp4=None, fps=30, window=None):
             st = strokes(rd)
             for i in range(len(st) - 1):
                 if st[i][2] != st[i + 1][2]:
+                    if rd.get("wave") and st[i + 1][0] >= rd["burst"]:
+                        continue                 # +hold: the collapse (and its sound) may begin in a turn pause
                     a = max(0, round((st[i][0] + 9 - first) / fps * SR))
                     b = min(len(y), round((st[i + 1][0] - first) / fps * SR)) - 1
                     if b > a and np.abs(y[a:b]).max() > 0:
