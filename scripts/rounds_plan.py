@@ -101,7 +101,14 @@ def taper_w(zn, t):
         arr = np.asarray(zn, float)
         z0 = t.get("from", -1.0)
         u = np.clip((arr - z0) / (1 - z0), 0.0, 1.0)
-        base = np.maximum(1 - t["t"] * u, 0.02)
+        if t.get("dome"):
+            # snow globe (12 Dec 2026): above the base a round glass dome, a sphere of width share "dome"
+            # whose bottom is cut off by the base ("dome_cut": how far below its equator)
+            a = t.get("dome_cut", 0.3)
+            q = u * (1 + a) - a
+            base = t["dome"] * np.sqrt(np.maximum(1 - q * q, 0.0004))
+        else:
+            base = np.maximum(1 - t["t"] * u, 0.02)
         k, d, pp = t.get("tiers", 0), t.get("depth", 0.0), t.get("p", 0.8)
         if k:
             f = np.mod(u * k, 1.0)
@@ -207,15 +214,16 @@ def _slab_counts_np(n, nx, nz, ys, zs, c, egg):
     return counts
 
 
-def cut_frames(n_cuts, mean, start, gaps_extra):
+def cut_frames(n_cuts, mean, start, gaps_extra, even=False):
     """Frames of n cuts. Intervals shrink steadily from 1.35x to 0.65x the mean (the
     round speeds up). gaps_extra[k] adds a pause before cut k (knife turns around).
-    Several cuts may share a frame in very fast rounds."""
+    Several cuts may share a frame in very fast rounds. "even" (+hold rounds, 12 Dec 2026):
+    one steady rhythm, so CUTS climbs evenly with time."""
     fr, t = [], float(start)
     for k in range(n_cuts):
         if k:
             u = k / max(1, n_cuts - 1)
-            t += mean * (1.35 - 0.7 * u) + gaps_extra.get(k, 0)
+            t += mean * (1.0 if even else 1.35 - 0.7 * u) + gaps_extra.get(k, 0)
         fr.append(int(round(t)))
     return fr
 
@@ -266,8 +274,9 @@ def plan(recipe, fps=30):
             window = total - collapse - hold
             mean = window / (N - 1 + 1.35 + 0.35)
             lead = 2 if rs.get("cut_in_frame0") else max(6, round(1.35 * mean))
-        frames = cut_frames(N, mean, frame + lead, {} if cross_led else {v: pause, v + h: pause})
-        lw = rs.get("lengthwise_s")
+        hs = rs.get("hold_share")
+        frames = cut_frames(N, mean, frame + lead, {} if cross_led else {v: pause, v + h: pause}, even=bool(hs))
+        lw = None if hs else rs.get("lengthwise_s")     # +hold: no squeezed burst of cuts at the start
         if lw and not cross_led and L > 0 and C > 0:
             # v6.2 (6 Dec 2026, chat Claude's review): the lengthwise and flat passes squeezed into
             # about the first "lengthwise_s" seconds as a fast blurred smear (rounds.knife_keys adds
@@ -378,22 +387,20 @@ def plan(recipe, fps=30):
         elif r == len(rounds_spec) and not v5:
             end = last + collapse + round(rs.get("end_hold_s", 1.0) * fps)
         v5_keys = {}
-        hs = rs.get("hold_share")
         if hs:
-            # "+hold" (11 Dec 2026, chat Claude 10:40, point 1, from Cut Count's hits): the knife keeps
-            # passing and leaving cut lines, but the object stays whole and CUBES stays 0 for the first
-            # share of the round's cuts; then it gives way in one wave, starting on the knife side, over
-            # "wave_s", and CUBES races up to the total. The rest of the cuts go on through the heap.
-            ic = max(1, min(N, math.ceil(hs * N)))
-            burst = frames[ic - 1] + 2
-            nw = max(1, round(rs.get("wave_s", 1.2) * fps))
-            kc = cuts[ic - 1]
+            # "+hold" try 2 (12 Dec 2026, chat Claude 11 Dec 20:15, from Cut Count's Turkey): in TIME, not
+            # cuts. The first "hold_share" (55%) of the round's time the object stands whole, CUBES 0, cut
+            # lines building, the knife at a steady rhythm. The rest is the collapse: it starts on the knife
+            # side and spreads across, the far side standing until about half a second before the end, and
+            # CUBES climbs the whole time, reaching the round's total on the last cut.
+            burst = frame + round(hs * (last - frame))
+            nw = max(2, last - burst)
+            kc = next((c for c in cuts if c["frame"] >= burst and c["kind"] == "X"), cuts[-1])
             xk = kc["pos"] if kc["kind"] == "X" else X / 2
-            v5_keys = {"burst": burst, "burst_frames": nw + 10, "wave_frames": nw, "wave": True,
+            v5_keys = {"burst": burst, "burst_frames": nw, "wave_frames": max(1, nw - 15), "wave": True,
                        "wave_x": xk, "release": "burst"}
             if rs.get("follow"):
                 v5_keys["follow"] = True
-            end = max(end, burst + nw + 10 + hold)
         # "fall as you cut" (4 Dec 2026, chat Claude, #039 test): "release": "rows" turns a v5/v6 cube
         # round back into v4's rows-fall-as-freed (no hold, no burst), so a pile grows beside the
         # shrinking object while it is cut
@@ -436,7 +443,8 @@ def plan(recipe, fps=30):
                                           "finale", "static_hiss", "crunch", "halves_lean_deg", "halves_push_mm",
                                           "order", "stroke_frames", "smear", "heap", "halves_flat", "lengthwise_s",
                                           "halves_restitution", "halves_angular_damping", "halves_linear_damping",
-                                          "halves_friction", "halves_settle_frames", "burst_push") if k in rs}})
+                                          "halves_friction", "halves_settle_frames", "burst_push",
+                                          "halves_travel", "halves_camera_max", "hold_time", "wave_s") if k in rs}})
         frame = end + 1
     return out
 
@@ -490,8 +498,12 @@ def counts_at(rd, f):
             return cuts, 0
         if u >= 1:
             return cuts, n
+        if rd.get("wave"):
+            # +hold try 2: shaped like Cut Count's Turkey 10K round (about 4% of the total 30% into the
+            # collapse, 37% at 60%, 79% at 85%), reaching the total on the last cut
+            return cuts, max(1, int(round(n * u ** 2.2)))
         if n < 1000:
-            return cuts, (int(round(n * u)) if rd.get("wave") else n)
+            return cuts, n
         return cuts, int(round(10 ** (u * math.log10(n))))
     crosses = cuts - rd["lengthwise"]
     cubes = rd["cubes_after_cross"][crosses - 1] if crosses > 0 else 0

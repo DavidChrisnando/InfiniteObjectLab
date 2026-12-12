@@ -544,6 +544,21 @@ def _tiered(bm, spec, X, W, H, n, nx, nz, t):
             r = r * (1 - jag * (1 - tips) * (0.6 + 0.4 * np.sin(41 * u + 3 * th) ** 2))
         P = np.stack([c * r * X / 2, si * r * W / 2, np.full(N, zn * H / 2)], 1)
         rings.append(P)
+    for b in spec.get("spheres", []):
+        # 12 Dec 2026 (tree baubles): true spheres standing out of the surface. Each ring point's radius
+        # becomes the far side of the sphere along its own ray from the axis, if the ray meets it
+        C, R = np.array(b["c"]) - np.array([0, 0, H / 2]), b["R"]
+        for P in rings:
+            r0 = np.linalg.norm(P[:, :2], axis=1)
+            ux, uy = P[:, 0] / np.maximum(r0, 1e-9), P[:, 1] / np.maximum(r0, 1e-9)
+            bb = C[0] * ux + C[1] * uy
+            cc = C[0] ** 2 + C[1] ** 2 + (P[:, 2] - C[2]) ** 2 - R * R
+            disc = bb * bb - cc
+            hit = disc > 0
+            if hit.any():
+                sfar = bb + np.sqrt(np.where(hit, disc, 0.0))
+                rn = np.where(hit & (sfar > r0), sfar, r0)
+                P[:, 0], P[:, 1] = ux * rn, uy * rn
     for b in spec.get("bumps", []):
         at, rad, out = np.array(b["at"]) - np.array([0, 0, H / 2]), b["r"], b.get("out", b["r"] * 0.7)
         for P in rings:

@@ -88,6 +88,12 @@ def convert(r, stem):
     r["end_card"] = True
     r["_about_v62"] = (f"v6.2 (6 Dec 2026, chat Claude, CHAT_NOTES.md): made from {stem}_v6 by scripts/make_v62.py. "
                        f"Camera {w} cm wide (object about {SHARE:.0%} of the frame width at frame 0; about {across:.1f} cm across, {tall:.1f} cm tall on screen).")
+    if r.get("camera_v62"):
+        # a recipe's own framing (12 Dec 2026, the tree: 60% of the frame height at frame 0, then the planned
+        # pull back during the halving so the long halves fit)
+        cv = r["camera_v62"]
+        r["camera"]["width_cm"] = cv.get("width_cm", r["camera"]["width_cm"])
+        r["camera"]["pull_back"].update(cv.get("pull_back", {}))
     return r
 
 

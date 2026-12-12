@@ -44,7 +44,7 @@
   },
   {
    "cuts": 50,
-   "seconds": 8.5,
+   "seconds": 6.8,
    "collapse_s": 0.8,
    "hold_s": 0.3,
    "look": "small_cubes",
@@ -54,13 +54,12 @@
    "substeps": 40,
    "release": "burst",
    "lengthwise_s": 1.0,
-   "hold_share": 0.58,
-   "wave_s": 1.2,
+   "hold_share": 0.55,
    "burst_push": 0.6
   },
   {
    "cuts": 250,
-   "seconds": 11.0,
+   "seconds": 8.6,
    "collapse_s": 0.8,
    "hold_s": 0.3,
    "look": "small_cubes",
@@ -73,13 +72,12 @@
    "_about": "250 round: real cube physics on an 80-cut visual grid (cubes ~1.7 mm, readable on a phone); the knife and CUBES use the real 250-cut plan",
    "release": "burst",
    "lengthwise_s": 1.0,
-   "hold_share": 0.58,
-   "wave_s": 1.2,
+   "hold_share": 0.55,
    "burst_push": 0.6
   },
   {
    "cuts": 10000,
-   "seconds": 6.0,
+   "seconds": 10.6,
    "collapse_s": 0.6,
    "hold_s": 3.0,
    "burst_s": 0.5,
@@ -92,8 +90,7 @@
    "stroke_frames": 1,
    "smear": 2,
    "heap": "footprint",
-   "hold_share": 0.58,
-   "wave_s": 1.2
+   "hold_share": 0.55
   }
  ],
  "sound_profile": "soft",
@@ -329,5 +326,5 @@
  },
  "_about_v62": "v6.2 (6 Dec 2026, chat Claude, CHAT_NOTES.md): made from 064_mango_v6 by scripts/make_v62.py. Camera 12.1 cm wide (object about 9.1 cm across, 8.7 cm tall on screen).",
  "freeze_s": 3.0,
- "_about_hold": "+hold (11 Dec 2026, chat Claude 10:40): made from 064_mango_v62 by scripts/make_hold.py; rounds from 50 cuts hold whole (CUBES 0) for 58% of their cuts, then collapse in one 1.2 s wave from the knife's side; a 3 s final freeze with the follow line at the bottom, no loop"
+ "_about_hold": "+hold (11 Dec 2026, chat Claude 10:40): made from 064_mango_v62 by scripts/make_hold.py; rounds from 50 cuts hold whole (CUBES 0) for the first 55% of their time at a steady rhythm, then collapse from the knife's side until the last cut, CUBES climbing all the way (try 2, 12 Dec); a 3 s final freeze with the follow line at the bottom, no loop"
 }

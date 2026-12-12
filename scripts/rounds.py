@@ -1127,7 +1127,9 @@ def knife_keys(knife, rounds, size, roundness=0.3):
             # into the object, fast (motion-blurred), and the first cut lands on frame 3
             cl, cq = contact(cuts[0])
             add(rd["start"], (cl[0], cl[1], V5_KNIFE_Z1 * H), cq, "QUAD", "EASE_OUT")
-        elif KNIFE_START.get("tilt_deg") and rd.get("order") != "cross_led":   # (v6.2 cross-led: straight in, no hover)
+        elif KNIFE_START.get("tilt_deg") and rd.get("order") != "cross_led" and rd is not rounds[0]:
+            # (v6.2 cross-led: straight in, no hover. 12 Dec 2026: never on the video's first round, where
+            # the tilted hovering blade filled frame 0 of the v7_26s test; it waits upright over cut 1)
             ks = KNIFE_START
             hq = (Quaternion((0, 0, 1), math.radians(ks.get("yaw_deg", 0)))
                   @ Quaternion((1, 0, 0), math.radians(ks["tilt_deg"])) @ q)
@@ -1484,7 +1486,7 @@ SIM_VERSION = 6        # bump when the simulation code changes, so old cached re
 #                    stays upright (chocolate squares, 22 Nov 2026)
 SIM_KEYS = ("friction", "tip", "sim_cube_m", "substeps", "angular_damping", "slide_cells",
             "halves_restitution", "halves_angular_damping", "halves_linear_damping",
-            "halves_friction", "halves_settle_frames")
+            "halves_friction", "halves_settle_frames", "halves_travel")
 
 
 def _release_plan(rd, pieces):
@@ -1502,7 +1504,7 @@ def _release_plan(rd, pieces):
         d = d / max(d.max(), 1e-9)
         top = zs / max(zs.max(), 1e-9)
         nw = rd.get("wave_frames", 36)
-        fr = rd["burst"] + np.round(0.8 * nw * d + 3 * (1 - top) + rng.uniform(0, 3, len(pieces))).astype(int)
+        fr = rd["burst"] + np.round(nw * d * 0.92 + 3 * (1 - top) * (1 - d) + rng.uniform(0, 3, len(pieces))).astype(int)
         return [(int(f), 1 if x >= 0 else -1) for f, x in zip(fr, xs)]
     if rd.get("release") in ("halves", "burst"):
         # v5 (28 Nov 2026): nothing falls during the cutting; everything goes at the burst,
@@ -1541,14 +1543,14 @@ def fall_cache_key(pieces, rd, size, seed=7, with_shape=True):
     if extra:
         rel_plan["extra"] = extra
     if rd.get("wave"):
-        rel_plan["wave"] = [rd.get("wave_frames"), round(rd.get("wave_x", 0), 6), "w1"]
+        rel_plan["wave"] = [rd.get("wave_frames"), round(rd.get("wave_x", 0), 6), "w2"]
     if rd.get("release") in ("halves", "burst"):
         rel_plan["release"] = [rd["release"], rd["burst"] - F0, V5_BURST_VERSION,
                                rd.get("restitution", 0.0), rd.get("top_first", 0), rd.get("burst_push", 1.0)]
         if rd.get("clear_core"):
             rel_plan["release"].append(rd["clear_core"])
         if rd["release"] == "halves" and RB_HALVES:
-            rel_plan["release"].append("rb3")
+            rel_plan["release"].append("rb5")
         for k in ("halves_lean_deg", "halves_push_mm"):      # television, 30 Nov 2026
             if k in rd:
                 rel_plan["release"].append([k, rd[k]])
@@ -1748,30 +1750,34 @@ def _frame_halves(scene, cam, aim, rd, b, margin=0.05):
     kmax = max(v[0] for v in need.values())
     if kmax <= 1.001:
         return
-    # one smooth move: out from the cut to the widest point needed, held, back in by the next round
+    # chat Claude 11 Dec 20:15: at most a slight 1.1x ease (x1.9 left the halves tiny at the cover moment)
+    kmax = min(kmax, rd.get("halves_camera_max", 1.1))
+    # one smooth ease: out from the cut to the widest point needed, held, back in by the next round. Every
+    # frame of the window is keyed as the camera's own path (pull back and all) scaled about the aim, so the
+    # planned moves are kept (12 Dec 2026: deleting the keys in between lost the v6.2 pull back's first key)
     fs = sorted(need)
     f_peak = next(f for f in fs if need[f][0] >= kmax * 0.85)
     f_out0 = max(F0, f_peak - 10)
-    f_hold = max(f for f in fs if need[f][0] >= kmax * 0.85)
+    f_hold = max(fs)
     f_in = E + 14
-    keys = [(f_out0, 1.0), (f_peak, kmax), (max(f_peak, f_hold), kmax), (E, kmax)]
-    for f, k in keys:
+    orig = {}
+    for f in range(f_out0, f_in + 1):
         scene.frame_set(f)
-        c, a = np.array(cam.location), np.array(aim.location)
+        orig[f] = (np.array(cam.location), np.array(aim.location))
+
+    def ease(u):
+        u = min(1.0, max(0.0, u))
+        return u * u * (3 - 2 * u)
+    for f in range(f_out0, f_in + 1):
+        if f <= f_peak:
+            k = 1 + (kmax - 1) * ease((f - f_out0) / max(1, f_peak - f_out0))
+        elif f <= f_hold:
+            k = kmax
+        else:
+            k = 1 + (kmax - 1) * (1 - ease((f - f_hold) / max(1, f_in - f_hold)))
+        c, a = orig[f]
         cam.location = Vector((a + (c - a) * k).tolist())
         cam.keyframe_insert("location", frame=f)
-    scene.frame_set(f_in)
-    cam.keyframe_insert("location", frame=f_in)
-    # keys between that this move replaces would fight it
-    for fcv in animate._fcurves(cam.animation_data.action):
-        if fcv.data_path != "location":
-            continue
-        for kp in list(fcv.keyframe_points):
-            if f_out0 < kp.co.x < f_in and round(kp.co.x) not in [f for f, _ in keys]:
-                fcv.keyframe_points.remove(kp)
-        for kp in fcv.keyframe_points:
-            kp.interpolation = "SINE"
-            kp.easing = "EASE_IN_OUT"
     scene.frame_set(1)
     print(f"[rounds] round 1: the camera eases back x{kmax:.2f} (frames {f_out0} to {f_in}) to keep both "
           f"falling halves in frame", flush=True)
@@ -1813,6 +1819,19 @@ def _settle_halves(pos, rot, pieces, centres, rd):
             zmin = (V @ R.T)[:, 2].min()
             rot[i, f] = R
             pos[i, f] = (xy[0], xy[1], -zmin)
+    # 11 Dec 20:15 (chat Claude): "the halves should tip over and settle close to where they stood, within
+    # about half the object's width ... they shouldn't slide apart; the camera stays put". A free half
+    # rolls out about one rolling radius (mango: 3.3 cm each way), so the physics' tipping and rocking
+    # are kept and only the sideways travel is scaled down, so each half ends at most "halves_travel"
+    # (a share of the object's width, default 0.1) from where it stood: a cut, wet half grips the board
+    allv = np.vstack([p["verts"] for p in pieces])
+    Xw = float(np.ptp(allv[:, 0]))
+    for i in range(len(pieces)):
+        start = pos[i, 0, :2].copy()
+        d = pos[i, -1, :2] - start
+        dmax = rd.get("halves_travel", 0.1) * Xw
+        k = min(1.0, dmax / max(float(np.linalg.norm(d)), 1e-9))
+        pos[i, :, :2] = start + (pos[i, :, :2] - start) * k
 
 
 def simulate_fall(pieces, centres, rd, size, cache_dir, seed=7):

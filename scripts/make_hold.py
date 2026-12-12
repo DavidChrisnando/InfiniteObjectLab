@@ -18,16 +18,25 @@ import os
 import sys
 
 Q = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "recipes", "queue")
-SHARE, WAVE_S, FREEZE_S = 0.58, 1.2, 3.0
+SHARE, FREEZE_S = 0.55, 3.0
+# try 2 (12 Dec 2026, chat Claude 11 Dec 20:15): seconds per round by cut count, the 10K round the longest
+# (about 7 s of cutting: 4 s hold, 3 s collapse) with the time taken from the dead stretches of the 50 and
+# 250 rounds. A round's "seconds" includes its collapse and hold, so the 10K's also holds the 3 s freeze.
+PACE = {"v6": {10: 5.5, 50: 6.8, 250: 8.6, 10000: 7.0 + 0.6 + FREEZE_S},
+        "v62_60s": {10: 7.5, 50: 9.5, 250: 11.0, 1000: 11.5, 10000: 10.0 + 0.6 + FREEZE_S},
+        "v7_26s": {10: 3.6, 100: 5.4, 1000: 6.0, 10000: 7.0 + 0.6 + FREEZE_S}}
 
 
 def convert(r, name):
     r = copy.deepcopy(r)
     rd = r["rounds"]
+    pace = PACE.get(r.get("variant", "v6"), PACE["v6"])
     for x in rd:
+        if x["cuts"] in pace:
+            x["seconds"] = pace[x["cuts"]]
         if x["cuts"] >= 50:
             x["hold_share"] = SHARE
-            x["wave_s"] = WAVE_S
+            x.pop("wave_s", None)
             if x.get("look", "cubes") in ("cubes", "small_cubes"):
                 x["release"] = "burst"
                 x["burst_push"] = 0.6          # a slump: the cubes slide off under their own weight
@@ -37,9 +46,9 @@ def convert(r, name):
     r["freeze_s"] = FREEZE_S
     r["variant"] = r.get("variant", "v6") + "+hold"
     r["_about_hold"] = (f"+hold (11 Dec 2026, chat Claude 10:40): made from {name} by scripts/make_hold.py; rounds "
-                        f"from 50 cuts hold whole (CUBES 0) for {SHARE:.0%} of their cuts, then collapse in one "
-                        f"{WAVE_S} s wave from the knife's side; a {FREEZE_S:.0f} s final freeze with the follow line "
-                        f"at the bottom, no loop")
+                        f"from 50 cuts hold whole (CUBES 0) for the first {SHARE:.0%} of their time at a steady "
+                        f"rhythm, then collapse from the knife's side until the last cut, CUBES climbing all the way "
+                        f"(try 2, 12 Dec); a {FREEZE_S:.0f} s final freeze with the follow line at the bottom, no loop")
     return r
 
 

@@ -558,6 +558,30 @@ def add_spot(mat, g):
     mr.inputs["From Max"].default_value = 1.0 - soft / 2
     nt.links.new(d, mr.inputs["Value"])
     k = mr.outputs[0]
+    if g.get("smooth") and b.inputs["Normal"].is_linked:
+        # 12 Dec 2026 (tree baubles): inside the patch the surface is smooth, without the bumps (needle
+        # texture) laid down before it: the normal goes back to the true geometry's
+        geo = nt.nodes.new("ShaderNodeNewGeometry")
+        nm = nt.nodes.new("ShaderNodeMix")
+        nm.data_type = "VECTOR"
+        nt.links.new(k, nm.inputs["Factor"])
+        nt.links.new(b.inputs["Normal"].links[0].from_socket, nm.inputs[4])
+        nt.links.new(geo.outputs["Normal"], nm.inputs[5])
+        nt.links.new(nm.outputs[1], b.inputs["Normal"])
+    if g.get("emit"):
+        # 12 Dec 2026 (tree lights): the patch glows in its own colour, "emit" = strength
+        ec = nt.nodes.new("ShaderNodeMix")
+        ec.data_type = "RGBA"
+        nt.links.new(k, ec.inputs["Factor"])
+        if b.inputs["Emission Color"].is_linked:
+            nt.links.new(b.inputs["Emission Color"].links[0].from_socket, ec.inputs[6])
+        else:
+            ec.inputs[6].default_value = b.inputs["Emission Color"].default_value
+        ec.inputs[7].default_value = (*g["color"], 1)
+        nt.links.new(ec.outputs[2], b.inputs["Emission Color"])
+        prev = (b.inputs["Emission Strength"].links[0].from_socket if b.inputs["Emission Strength"].is_linked
+                else b.inputs["Emission Strength"].default_value)
+        nt.links.new(M("ADD", prev, M("MULTIPLY", k, g["emit"])), b.inputs["Emission Strength"])
     mix = nt.nodes.new("ShaderNodeMix")
     mix.data_type = "RGBA"
     if b.inputs["Base Color"].is_linked:
@@ -850,6 +874,20 @@ def add_calyx_x(mat, g):
             if n.type == "BUMP" and not n.inputs["Strength"].is_linked:
                 st = n.inputs["Strength"].default_value
                 nt.links.new(M("MULTIPLY", st, M("SUBTRACT", 1.0, leaf)), n.inputs["Strength"])
+    if g.get("emit"):
+        # 12 Dec 2026 (tree lights): the patch glows in its own colour, "emit" = strength
+        ec = nt.nodes.new("ShaderNodeMix")
+        ec.data_type = "RGBA"
+        nt.links.new(k, ec.inputs["Factor"])
+        if b.inputs["Emission Color"].is_linked:
+            nt.links.new(b.inputs["Emission Color"].links[0].from_socket, ec.inputs[6])
+        else:
+            ec.inputs[6].default_value = b.inputs["Emission Color"].default_value
+        ec.inputs[7].default_value = (*g["color"], 1)
+        nt.links.new(ec.outputs[2], b.inputs["Emission Color"])
+        prev = (b.inputs["Emission Strength"].links[0].from_socket if b.inputs["Emission Strength"].is_linked
+                else b.inputs["Emission Strength"].default_value)
+        nt.links.new(M("ADD", prev, M("MULTIPLY", k, g["emit"])), b.inputs["Emission Strength"])
     mix = nt.nodes.new("ShaderNodeMix")
     mix.data_type = "RGBA"
     if b.inputs["Base Color"].is_linked:
@@ -1164,6 +1202,20 @@ def add_strands(mat, g):
         m = M("LESS_THAN", M("ABSOLUTE", M("SUBTRACT", sep.outputs[comp], c)), h)
         core = m if core is None else M("MULTIPLY", core, m)
     fac = M("MULTIPLY", lines, core)
+    if g.get("emit"):
+        # 12 Dec 2026 (tree lights): the patch glows in its own colour, "emit" = strength
+        ec = nt.nodes.new("ShaderNodeMix")
+        ec.data_type = "RGBA"
+        nt.links.new(k, ec.inputs["Factor"])
+        if b.inputs["Emission Color"].is_linked:
+            nt.links.new(b.inputs["Emission Color"].links[0].from_socket, ec.inputs[6])
+        else:
+            ec.inputs[6].default_value = b.inputs["Emission Color"].default_value
+        ec.inputs[7].default_value = (*g["color"], 1)
+        nt.links.new(ec.outputs[2], b.inputs["Emission Color"])
+        prev = (b.inputs["Emission Strength"].links[0].from_socket if b.inputs["Emission Strength"].is_linked
+                else b.inputs["Emission Strength"].default_value)
+        nt.links.new(M("ADD", prev, M("MULTIPLY", k, g["emit"])), b.inputs["Emission Strength"])
     mix = nt.nodes.new("ShaderNodeMix")
     mix.data_type = "RGBA"
     if b.inputs["Base Color"].is_linked:
@@ -1233,6 +1285,20 @@ def add_stem(mat, g):
         rr_.inputs["From Max"].default_value = g["axis_r"]
         nt.links.new(rad, rr_.inputs["Value"])
         k = M("MULTIPLY", k, rr_.outputs[0])
+    if g.get("emit"):
+        # 12 Dec 2026 (tree lights): the patch glows in its own colour, "emit" = strength
+        ec = nt.nodes.new("ShaderNodeMix")
+        ec.data_type = "RGBA"
+        nt.links.new(k, ec.inputs["Factor"])
+        if b.inputs["Emission Color"].is_linked:
+            nt.links.new(b.inputs["Emission Color"].links[0].from_socket, ec.inputs[6])
+        else:
+            ec.inputs[6].default_value = b.inputs["Emission Color"].default_value
+        ec.inputs[7].default_value = (*g["color"], 1)
+        nt.links.new(ec.outputs[2], b.inputs["Emission Color"])
+        prev = (b.inputs["Emission Strength"].links[0].from_socket if b.inputs["Emission Strength"].is_linked
+                else b.inputs["Emission Strength"].default_value)
+        nt.links.new(M("ADD", prev, M("MULTIPLY", k, g["emit"])), b.inputs["Emission Strength"])
     mix = nt.nodes.new("ShaderNodeMix")
     mix.data_type = "RGBA"
     if b.inputs["Base Color"].is_linked:
@@ -1647,7 +1713,12 @@ def inside_from_recipe(name, spec, half_size, centre):
             # tiered tree (rounds_plan.taper_w, same formula): pot, trunk, then k tiers
             z0 = t.get("from", -1.0)
             u = M("MINIMUM", M("MAXIMUM", M("DIVIDE", M("SUBTRACT", sp.outputs["Z"], z0), 1 - z0), 0.0), 1.0)
-            w = M("MAXIMUM", M("SUBTRACT", 1.0, M("MULTIPLY", u, t["t"])), 0.02)
+            if t.get("dome"):
+                a = t.get("dome_cut", 0.3)
+                q = M("SUBTRACT", M("MULTIPLY", u, 1 + a), a)
+                w = M("MULTIPLY", M("POWER", M("MAXIMUM", M("SUBTRACT", 1.0, M("MULTIPLY", q, q)), 0.0004), 0.5), t["dome"])
+            else:
+                w = M("MAXIMUM", M("SUBTRACT", 1.0, M("MULTIPLY", u, t["t"])), 0.02)
             k, d, pp = t.get("tiers", 0), t.get("depth", 0.0), t.get("p", 0.8)
             if k:
                 f = M("FRACT", M("MULTIPLY", u, k))
