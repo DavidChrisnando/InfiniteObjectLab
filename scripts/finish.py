@@ -360,7 +360,8 @@ def _end_card(strips, length, k, light_bg=False, requested_by=None, freeze_frame
                     pass
 
 
-def make_video_counter(frames_dir, first, last, fps, width, height, rows, mp4_path, audio=None, overlay=None):
+def make_video_counter(frames_dir, first, last, fps, width, height, rows, mp4_path, audio=None, overlay=None,
+                       alpha_dir=None):
     """Joins the PNG frames and lays the counter over them: CUTS at the top, CUBES at the
     bottom, two big white numbers with mint labels, no box. rows[i] is what frame i+1 shows
     (from the cut log, see rounds.py)."""
@@ -374,10 +375,15 @@ def make_video_counter(frames_dir, first, last, fps, width, height, rows, mp4_pa
     ed = sc.sequence_editor_create()
     strips = ed.strips if hasattr(ed, "strips") else ed.sequences
     names = [f"f_{i:04d}.png" for i in range(first, last + 1)]
-    anim = strips.new_image("frames", os.path.join(frames_dir, names[0]), channel=1,
-                            frame_start=1, fit_method="FIT")
-    for nm in names[1:]:
-        anim.elements.append(nm)
+    # seedance test (12 Dec 2026, chat Claude 22:50): alpha_dir set -> only the overlay (no frames, no sound)
+    # as a transparent RGBA PNG sequence o_0001.png ... in alpha_dir
+    if not alpha_dir:
+        anim = strips.new_image("frames", os.path.join(frames_dir, names[0]), channel=1,
+                                frame_start=1, fit_method="FIT")
+        for nm in names[1:]:
+            anim.elements.append(nm)
+    else:
+        audio = None
     k = width / 1080
     inter, mono = _fonts()
     L = COUNTER
@@ -426,6 +432,16 @@ def make_video_counter(frames_dir, first, last, fps, width, height, rows, mp4_pa
         audio_log = audio_mix.place(sc, strips, audio[0], fps, audio[1], first_frame=first,
                                     out_dir=os.path.dirname(mp4_path), n_frames=length,
                                     flat_family=audio[2] if len(audio) > 2 else None)
+    if alpha_dir:
+        os.makedirs(alpha_dir, exist_ok=True)
+        sc.render.image_settings.file_format = "PNG"
+        sc.render.image_settings.color_mode = "RGBA"
+        sc.render.film_transparent = True
+        sc.render.filepath = os.path.join(alpha_dir, "o_####")
+        sc.render.use_sequencer = True
+        bpy.ops.render.render(animation=True, scene=sc.name)
+        print(f"[finish] transparent overlay saved: {alpha_dir}", flush=True)
+        return None
     sc.render.image_settings.media_type = "VIDEO"
     sc.render.image_settings.file_format = "FFMPEG"
     sc.render.ffmpeg.format = "MPEG4"

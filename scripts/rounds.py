@@ -2732,6 +2732,11 @@ def main():
                                                                            if recipe.get("freeze_s") else None),
                                                     "end_card_requested_by": recipe.get("end_card_requested_by")}
                                                    if str(recipe.get("template", "v4")).startswith(("v5", "v6")) else None))
+    if recipe.get("overlay_layer"):           # seedance test (12 Dec 2026): the overlay alone, transparent
+        ov = {"tracker": recipe.get("tracker"), "light_bg": recipe.get("overlay_light_bg", False),
+              "counter_labels": recipe.get("counter_labels"), "clean": False}
+        finish.make_video_counter(frames_dir, a, b, FPS, w_px, h_px, rows, mp4, overlay=ov,
+                                  alpha_dir=os.path.join(out_dir, "overlay"))
     if audio_log and audio_log.get("soundtrack") and os.path.exists(audio_log["soundtrack"]):
         import audio_mix                       # 28 Nov 2026: the mp4 itself under -1 dBTP after AAC
         audio_log["delivery_trim_db"] = audio_mix.fit_delivered(mp4, audio_log["soundtrack"])

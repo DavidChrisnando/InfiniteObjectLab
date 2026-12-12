@@ -291,6 +291,7 @@ def plan(recipe, fps=30):
             pX = LW_TURN_X
             Lf = round(lw * fps)
             lead = 2 if rs.get("cut_in_frame0") else 6          # straight in: no slow lead-in
+            lead = rs.get("lead_frames", lead)                   # seedance test (12 Dec): 0.5 s before the first cut
             meanL = max(0.05, (Lf - lead - pV - pX) / L)
             fr, t = [], float(frame + lead)
             for k in range(L):
