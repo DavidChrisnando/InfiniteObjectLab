@@ -36,14 +36,16 @@ def convert(r):
     rounds[-1]["hold_s"] = FREEZE_S
     r["rounds"] = rounds
     r["blade"] = "circular"
-    r["blade_spec"] = {"radius": 0.065, "housing_side": -1,
+    # stills 2 (12 Dec): a smaller motor block on the far side, lifted, and the blade parked just above the
+    # fruit at frame 0, so the pomegranate shows whole (stills 1: the housing hid it)
+    r["frame0_rest"] = {"z": 1.25, "_about": "frame 0: the blade's lowest point just above the fruit"}
+    r["blade_spec"] = {"radius": 0.065, "housing_side": 1, "housing_scale": 0.55, "housing_lift": 0.35,
                        "_about": "a 13 cm circular blade with a cream motor housing beside it (rounds._circular_blade)"}
     r["counter_labels"] = ["RPM", "SLICES"]
     r["tracker"] = ["100", "1K", "10K", "100K"]
     r["variant"] = "rpm"
     r["freeze_s"] = FREEZE_S
     r["title"] = "Pomegranate vs 100,000 RPM Blade 💎"
-    r.pop("frame0_rest", None)
     r["_about_rpm"] = ("RPM mechanic (12 Dec 2026, chat Claude 10:40 point 4): a circular slicer blade; rounds by blade "
                        "speed 100 / 1,000 / 10,000 / 100,000 RPM with 6 / 13 / 31 / 91 slices; 3 s freeze")
     return r

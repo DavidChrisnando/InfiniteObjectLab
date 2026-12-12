@@ -449,7 +449,7 @@ def plan(recipe, fps=30):
                                           "order", "stroke_frames", "smear", "heap", "halves_flat", "lengthwise_s",
                                           "halves_restitution", "halves_angular_damping", "halves_linear_damping",
                                           "halves_friction", "halves_settle_frames", "burst_push",
-                                          "halves_travel", "halves_camera_max", "hold_time", "wave_s") if k in rs}})
+                                          "halves_travel", "halves_camera_max", "hold_time", "wave_s", "rpm") if k in rs}})
         frame = end + 1
     return out
 

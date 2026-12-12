@@ -2053,10 +2053,14 @@ def _circular_blade(knife, recipe):
     part("SlicerHub", lambda bm: bmesh.ops.create_cone(bm, cap_ends=True, segments=48, radius1=0.016, radius2=0.016,
                                                        depth=0.012), dark, (-0.006, 0.0, R), (0.0, math.radians(90), 0.0))
     side = bc.get("housing_side", -1)
+    # 12 Dec stills 1: a housing as big as the blade hid the fruit at frame 0; "housing_scale" shrinks it to a
+    # motor block round the hub and "housing_lift" raises it above the disc's centre (both 1 / 0 = as before)
+    hs, hl = bc.get("housing_scale", 1.0), bc.get("housing_lift", 0.0)
     part("SlicerHousing", lambda bm: bmesh.ops.create_cube(bm, size=1.0), housing,
-         (side * 0.035, 0.0, R * 1.05)).scale = (0.05, R * 1.7, R * 1.5)
+         (side * (0.01 + 0.025 * hs), 0.0, R * (1.05 + hl))).scale = (0.05 * hs, R * 1.7 * hs, R * 1.5 * hs)
     part("SlicerDial", lambda bm: bmesh.ops.create_cone(bm, cap_ends=True, segments=32, radius1=0.008, radius2=0.008,
-                                                        depth=0.004), red, (side * 0.061, 0.03, R * 1.45), (0.0, math.radians(90), 0.0))
+                                                        depth=0.004), red,
+         (side * (0.011 + 0.05 * hs), 0.03 * hs, R * (1.05 + hl + 0.4 * hs)), (0.0, math.radians(90), 0.0))
     # (no spin keys: the disc and its brushed rings are round, so turning it changes nothing on screen;
     # the speed reads from the slices and the counter)
     print(f"[rounds] circular blade: {2 * R * 100:.0f} cm disc with motor housing in place of the knife", flush=True)
@@ -2441,7 +2445,9 @@ def main():
                 bounce = round(1 + 0.18 * math.sin(math.pi * min(1.0, a / 4)) * math.exp(-a / 5)
                                - (0.04 * math.sin(math.pi * (a - 4) / 6) if a > 4 else 0), 3)
         rows.append({"frame": f, "round": rd["round"], "tracker": tr, "cuts": cuts, "cubes": cubes, "cubes_scale": bounce,
-                     "cuts_text": f"{cuts:,}", "cubes_text": rounds_plan.cubes_text(cubes)})
+                     # RPM mechanic (12 Dec 2026): the top number shows the round's blade speed, not its cuts
+                     "cuts_text": f"{rd['rpm']:,}" if rd.get("rpm") else f"{cuts:,}",
+                     "cubes_text": rounds_plan.cubes_text(cubes)})
     log = {"recipe": name, "fps": FPS, "rounds": rounds, "knife_hits": hits}
     json.dump(log, open(os.path.join(out_dir, "cutlog.json"), "w"))
     json.dump(rows, open(os.path.join(out_dir, "counter.json"), "w"))
@@ -2719,6 +2725,7 @@ def main():
                                           overlay=({"tracker": recipe.get("tracker"),
                                                     "requested_by": recipe.get("requested_by"),
                                                     "light_bg": recipe.get("overlay_light_bg", False),
+                                                    "counter_labels": recipe.get("counter_labels"),
                                                     "end_card": recipe.get("end_card", False),
                                                     "freeze_card_frames": (round(recipe["freeze_s"] * FPS)
                                                                            if recipe.get("freeze_s") else None),

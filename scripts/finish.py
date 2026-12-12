@@ -381,7 +381,9 @@ def make_video_counter(frames_dir, first, last, fps, width, height, rows, mp4_pa
     k = width / 1080
     inter, mono = _fonts()
     L = COUNTER
-    for nm, label, y in (("cuts_label", "CUTS", L["cuts_label_y"]), ("cubes_label", "CUBES", L["cubes_label_y"])):
+    # RPM mechanic (12 Dec 2026): a recipe's "counter_labels" renames the two labels (e.g. RPM / SLICES)
+    top_lb, bot_lb = (overlay or {}).get("counter_labels") or ("CUTS", "CUBES")
+    for nm, label, y in (("cuts_label", top_lb, L["cuts_label_y"]), ("cubes_label", bot_lb, L["cubes_label_y"])):
         light_bg = bool((overlay or {}).get("light_bg"))
         t = _text(strips, nm, label, 2 if nm == "cuts_label" else 3, 1, length + 1, 0.5, y,
                   L["label_size"] * k, TEAL_ON_LIGHT if light_bg else MINT, inter, bold=True)

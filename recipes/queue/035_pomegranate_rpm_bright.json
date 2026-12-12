@@ -311,6 +311,10 @@
   ],
   "_about": "aril flecks and red juice"
  },
+ "frame0_rest": {
+  "z": 1.25,
+  "_about": "frame 0: the blade's lowest point just above the fruit"
+ },
  "particles": "juice",
  "score_open": {
   "width_x": 2.2,
@@ -323,7 +327,9 @@
  "blade": "circular",
  "blade_spec": {
   "radius": 0.065,
-  "housing_side": -1,
+  "housing_side": 1,
+  "housing_scale": 0.55,
+  "housing_lift": 0.35,
   "_about": "a 13 cm circular blade with a cream motor housing beside it (rounds._circular_blade)"
  },
  "counter_labels": [
