@@ -2334,12 +2334,15 @@ def main():
     knife_keys(knife, rounds, size, roundness)
     V5_SPOT["on"] = (str(recipe.get("template", "v4")).startswith(("v5", "v6"))
                      and recipe.get("lighting", {}).get("style") == "spot")
+    import realism                         # photoreal pass (12 Dec 2026, chat Claude 23:20), recipes with "realism"
+    realism.tune_lighting(recipe)
     if recipe.get("lighting"):            # lighting test variants only (26 Nov 2026, lighting.py)
         import lighting
         lighting.apply(scene, recipe["lighting"], size, first_cut=rounds[0]["cut_list"][0]["frame"],
                        cam_width_cm=recipe.get("camera", {}).get("width_cm"))
     if recipe.get("board"):
         _board_look(recipe["board"])
+    realism.apply(scene, recipe)
     fc_cam = recipe.get("finale_camera")
     # the LAST powder round (9 Dec 2026: the 60 s test has a 1,000 powder round before the 10K finale)
     fin = next((r for r in reversed(rounds) if r.get("look") == "powder" and "burst" in r), None)

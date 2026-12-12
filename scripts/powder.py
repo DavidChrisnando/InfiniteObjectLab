@@ -219,6 +219,14 @@ def powder_material(name, recipe, grain, look, use_instancer=False, world=False)
     b.inputs["Subsurface Weight"].default_value = 0.03     # a touch only: more made thin edges see-through
     b.inputs["Subsurface Radius"].default_value = (0.004, 0.003, 0.002)
     b.inputs["Subsurface Scale"].default_value = 0.1
+    import realism                     # rule 7 (12 Dec 2026): grains keep their colours with a little sheen
+    rp = realism.realism_powder(recipe)
+    if rp:
+        b.inputs["Roughness"].default_value = rp["roughness"]
+        b.inputs["Sheen Weight"].default_value = look["sheen"] + rp["sheen"]
+        b.inputs["Coat Weight"].default_value = rp["coat"]
+        b.inputs["Coat Roughness"].default_value = 0.35
+        b.inputs["Subsurface Weight"].default_value = 0.08
     ramp = nt.nodes.new("ShaderNodeValToRGB")
     ramp.color_ramp.interpolation = "CONSTANT"
     e = ramp.color_ramp.elements
