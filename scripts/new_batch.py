@@ -296,11 +296,11 @@ def pudding():
                             "pits": 0.08, "pit_depth": 0.3, "sparkle": 0.0},
                   "mottle": {"scale_mm": 4.0, "amount": 0.25, "detail": 3},
                   "spot": spots},
-        "inside": {"layers": [{"color": BODY}], "roughness": 0.3,
-                   "z_bands": zband_list([(round(S[2] - CAP, 4), [0.11, 0.04, 0.018], 0.3, "glossy pudding"), (None, ICE, 0.25, "brandy butter")]),
+        "inside": {"layers": [{"color": BODY}], "roughness": 0.5,
+                   "z_bands": zband_list([(round(S[2] - CAP, 4), [0.045, 0.014, 0.006], 0.5, "dark pudding"), (None, ICE, 0.25, "brandy butter")]),
                    "spot": [{"at": [round(0.031 * math.cos(2.4 * k) * ((k % 9 + 1) / 9) ** 0.5, 5),
                              round(0.031 * math.sin(2.4 * k) * ((k % 9 + 1) / 9) ** 0.5, 5), round(0.006 + 0.0034 * (k % 10), 5)],
-                             "half": [0.0024, 0.0024, 0.0022] if k % 3 == 0 else [0.0026, 0.0014, 0.0014],
+                             "half": [0.0038, 0.0038, 0.0036] if k % 3 == 0 else [0.0042, 0.0024, 0.0024],
                              "color": (CHERRY, GPEEL, OPEEL)[k % 3], "soft": 0.15, "roughness": 0.15,
                              "_name": ("glace cherry", "green peel", "orange peel")[k % 3]} for k in range(48)],
                    "strands": {"color": [0.6, 0.3, 0.05], "core_half": [0.034, 0.034, 0.02], "core_centre": [0, 0, 0.02],
@@ -527,7 +527,7 @@ def bauble():
                    "taper_z": PROF,
                    "_about": "a 7 cm bauble standing up, a 1.7 cm gold cap and a round hanger knob on top, 8.3 cm tall"}
     RED, RED2, GOLD, DARK = [0.62, 0.008, 0.02], [0.4, 0.004, 0.012], [0.95, 0.62, 0.12], [0.08, 0.028, 0.012]
-    CARAMEL, CARAMEL2 = [0.95, 0.48, 0.05], [1.0, 0.66, 0.18]
+    CARAMEL, CARAMEL2 = [0.62, 0.2, 0.008], [0.85, 0.38, 0.02]   # try 2: deeper amber (try 1 read pale beige)
     bands = zband_list([(round(D / 2 - 0.0022, 4), RED, 0.18, "red foil"), (round(D / 2 + 0.0022, 4), GOLD, 0.15, "gold band"),
                         (round(D - 0.005, 4), RED, 0.18, "red foil"), (None, GOLD, 0.12, "gold cap and hanger")])
     for b in bands:
@@ -540,9 +540,9 @@ def bauble():
                   "grain": {"scale_mm": 0.9, "coarse_mm": 3.5, "color_var": 0.06, "coarse_var": 0.1, "bump": 0.35,
                             "pits": 0.0, "pit_depth": 0.0, "sparkle": 0.0},
                   "mottle": {"scale_mm": 2.5, "amount": 0.2, "detail": 4}},
-        "inside": {"layers": [{"color": RED, "until": 0.985, "_name": "foil"}, {"color": DARK, "until": 0.87, "_name": "thin chocolate shell"},
+        "inside": {"layers": [{"color": RED, "until": 0.985, "_name": "foil"}, {"color": DARK, "until": 0.83, "_name": "thin chocolate shell"},
                               {"color": CARAMEL, "until": 0.4, "_name": "salted caramel"}, {"color": CARAMEL2, "_name": "caramel heart"}],
-                   "roughness": 0.12, "specular": 0.55, "ring_power": 2, "along_x": 1.0, "taper_z": PROF,
+                   "roughness": 0.45, "specular": 0.4, "ring_power": 2, "along_x": 1.0, "taper_z": PROF,
                    "grain": {"scale_mm": 0.4, "coarse_mm": 2.0, "color_var": 0.04, "coarse_var": 0.05, "bump": 0.05,
                              "pits": 0.0, "pit_depth": 0.0}},
         "powder_colors": [CARAMEL, RED, DARK, GOLD],
@@ -569,7 +569,7 @@ def mince_pie():
                    "_about": "a round pie 7.2 cm across and 3 cm tall, softly rounded top edge"}
     # 12 Dec 2026 (chat Claude 16:55, breakout rules): a golden crust, a big star lid dusted bright white with
     # icing sugar; the cut shows a glossy deep red and amber fruit filling with raisins and orange peel
-    PASTRY, CRIMP, MINCE, STAR, SUGAR = [0.88, 0.58, 0.2], [0.62, 0.34, 0.09], [0.32, 0.02, 0.02], [0.92, 0.64, 0.24], [0.98, 0.98, 0.97]
+    PASTRY, CRIMP, MINCE, STAR, SUGAR = [0.6, 0.29, 0.05], [0.36, 0.14, 0.02], [0.3, 0.015, 0.015], [0.7, 0.36, 0.07], [0.98, 0.98, 0.97]   # try 2: golden, try 1 read beige
     FRUIT, RAISIN = [0.92, 0.45, 0.03], [0.07, 0.01, 0.008]
     sp = [{"at": [0.0, 0.0, H], "half": [0.0265, 0.0265, 0.004], "color": MINCE, "soft": 0.08, "wobble": 0.12,
            "roughness": 0.3, "_name": "mincemeat showing on top"}]
@@ -583,7 +583,7 @@ def mince_pie():
             sp.append({"at": [round(d * math.cos(a), 5), round(d * math.sin(a) - 0.001, 5), H], "half": [rad, rad, 0.0045],
                        "color": STAR, "soft": 0.1, "roughness": 0.55, "_name": "pastry star"})
     rng = random.Random(52)
-    sp.append({"at": [0.0, -0.001, H], "half": [0.0125, 0.0125, 0.0046], "color": SUGAR, "soft": 0.6, "roughness": 0.85,
+    sp.append({"at": [0.0, -0.001, H], "half": [0.006, 0.006, 0.0046], "color": SUGAR, "soft": 0.6, "roughness": 0.85,
                "_name": "icing sugar dusting the star's middle"})
     for _ in range(110):    # icing sugar dusted over the star and the rim
         a, rr = rng.uniform(0, 2 * math.pi), rng.choice([rng.uniform(0.0, 0.02), rng.uniform(0.0, 0.02), rng.uniform(0.028, 0.034)])
@@ -597,9 +597,9 @@ def mince_pie():
                             "pits": 0.15, "pit_depth": 0.3, "sparkle": 0.0},
                   "mottle": {"scale_mm": 4.0, "amount": 0.25, "detail": 3},
                   "spot": sp},
-        "inside": {"layers": [{"color": MINCE}], "roughness": 0.15, "z_bands": zband_list(bands),
+        "inside": {"layers": [{"color": MINCE}], "roughness": 0.45, "z_bands": zband_list(bands),
                    "strands": {"color": FRUIT, "core_half": [0.033, 0.033, 0.011], "core_centre": [0, 0, 0.017],
-                               "len_mm": 2.8, "w_mm": 1.5, "share": 0.26, "roughness": 0.15},
+                               "len_mm": 2.8, "w_mm": 1.5, "share": 0.26, "roughness": 0.45},
                    "spot": [{"at": [round(0.03 * math.cos(2.4 * k) * ((k % 7 + 1) / 7) ** 0.5, 5),
                              round(0.03 * math.sin(2.4 * k) * ((k % 7 + 1) / 7) ** 0.5, 5), round(0.009 + 0.0025 * (k % 6), 5)],
                              "half": [0.0019, 0.0019, 0.0017], "color": RAISIN, "soft": 0.2, "roughness": 0.2,

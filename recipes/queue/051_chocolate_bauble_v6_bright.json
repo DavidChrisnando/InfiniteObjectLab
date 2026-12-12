@@ -383,29 +383,29 @@
                         0.028,
                         0.012
                     ],
-                    "until": 0.87,
+                    "until": 0.83,
                     "_name": "thin chocolate shell"
                 },
                 {
                     "color": [
-                        0.95,
-                        0.48,
-                        0.05
+                        0.62,
+                        0.2,
+                        0.008
                     ],
                     "until": 0.4,
                     "_name": "salted caramel"
                 },
                 {
                     "color": [
-                        1.0,
-                        0.66,
-                        0.18
+                        0.85,
+                        0.38,
+                        0.02
                     ],
                     "_name": "caramel heart"
                 }
             ],
-            "roughness": 0.12,
-            "specular": 0.55,
+            "roughness": 0.45,
+            "specular": 0.4,
             "ring_power": 2,
             "along_x": 1.0,
             "taper_z": {
@@ -594,9 +594,9 @@
         },
         "powder_colors": [
             [
-                0.95,
-                0.48,
-                0.05
+                0.62,
+                0.2,
+                0.008
             ],
             [
                 0.62,
@@ -642,9 +642,9 @@
                 0.02
             ],
             [
-                0.95,
-                0.48,
-                0.05
+                0.62,
+                0.2,
+                0.008
             ]
         ],
         "juice": null,

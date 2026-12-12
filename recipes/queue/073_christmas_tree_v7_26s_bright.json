@@ -451,18 +451,40 @@
       0.0386
      ],
      "half": [
-      0.0022,
-      0.0022,
-      0.0022
+      0.0034,
+      0.0034,
+      0.0034
+     ],
+     "color": [
+      0.9,
+      0.35,
+      0.04
+     ],
+     "soft": 0.8,
+     "roughness": 0.4,
+     "emit": 0.8,
+     "_name": "warm glow round the light"
+    },
+    {
+     "kind": "ellipsoid",
+     "at": [
+      0.0295,
+      0.00874,
+      0.0386
+     ],
+     "half": [
+      0.0018,
+      0.0018,
+      0.0018
      ],
      "color": [
       1.0,
-      0.7,
-      0.25
+      0.5,
+      0.1
      ],
      "soft": 0.3,
      "roughness": 0.1,
-     "emit": 4.0,
+     "emit": 1.6,
      "smooth": true,
      "_name": "warm string light"
     },
@@ -474,18 +496,40 @@
       0.0398
      ],
      "half": [
-      0.0022,
-      0.0022,
-      0.0022
+      0.0034,
+      0.0034,
+      0.0034
+     ],
+     "color": [
+      0.9,
+      0.35,
+      0.04
+     ],
+     "soft": 0.8,
+     "roughness": 0.4,
+     "emit": 0.8,
+     "_name": "warm glow round the light"
+    },
+    {
+     "kind": "ellipsoid",
+     "at": [
+      0.0192,
+      0.02248,
+      0.0398
+     ],
+     "half": [
+      0.0018,
+      0.0018,
+      0.0018
      ],
      "color": [
       1.0,
-      0.7,
-      0.25
+      0.5,
+      0.1
      ],
      "soft": 0.3,
      "roughness": 0.1,
-     "emit": 4.0,
+     "emit": 1.6,
      "smooth": true,
      "_name": "warm string light"
     },
@@ -497,18 +541,40 @@
       0.041
      ],
      "half": [
-      0.0022,
-      0.0022,
-      0.0022
+      0.0034,
+      0.0034,
+      0.0034
+     ],
+     "color": [
+      0.9,
+      0.35,
+      0.04
+     ],
+     "soft": 0.8,
+     "roughness": 0.4,
+     "emit": 0.8,
+     "_name": "warm glow round the light"
+    },
+    {
+     "kind": "ellipsoid",
+     "at": [
+      0.0037,
+      0.02814,
+      0.041
+     ],
+     "half": [
+      0.0018,
+      0.0018,
+      0.0018
      ],
      "color": [
       1.0,
-      0.7,
-      0.25
+      0.5,
+      0.1
      ],
      "soft": 0.3,
      "roughness": 0.1,
-     "emit": 4.0,
+     "emit": 1.6,
      "smooth": true,
      "_name": "warm string light"
     },
@@ -520,18 +586,40 @@
       0.0422
      ],
      "half": [
-      0.0022,
-      0.0022,
-      0.0022
+      0.0034,
+      0.0034,
+      0.0034
+     ],
+     "color": [
+      0.9,
+      0.35,
+      0.04
+     ],
+     "soft": 0.8,
+     "roughness": 0.4,
+     "emit": 0.8,
+     "_name": "warm glow round the light"
+    },
+    {
+     "kind": "ellipsoid",
+     "at": [
+      -0.01172,
+      0.02457,
+      0.0422
+     ],
+     "half": [
+      0.0018,
+      0.0018,
+      0.0018
      ],
      "color": [
       1.0,
-      0.7,
-      0.25
+      0.5,
+      0.1
      ],
      "soft": 0.3,
      "roughness": 0.1,
-     "emit": 4.0,
+     "emit": 1.6,
      "smooth": true,
      "_name": "warm string light"
     },
@@ -543,18 +631,40 @@
       0.0434
      ],
      "half": [
-      0.0022,
-      0.0022,
-      0.0022
+      0.0034,
+      0.0034,
+      0.0034
+     ],
+     "color": [
+      0.9,
+      0.35,
+      0.04
+     ],
+     "soft": 0.8,
+     "roughness": 0.4,
+     "emit": 0.8,
+     "_name": "warm glow round the light"
+    },
+    {
+     "kind": "ellipsoid",
+     "at": [
+      -0.02224,
+      0.01363,
+      0.0434
+     ],
+     "half": [
+      0.0018,
+      0.0018,
+      0.0018
      ],
      "color": [
       1.0,
-      0.7,
-      0.25
+      0.5,
+      0.1
      ],
      "soft": 0.3,
      "roughness": 0.1,
-     "emit": 4.0,
+     "emit": 1.6,
      "smooth": true,
      "_name": "warm string light"
     },
@@ -566,18 +676,40 @@
       0.0446
      ],
      "half": [
-      0.0022,
-      0.0022,
-      0.0022
+      0.0034,
+      0.0034,
+      0.0034
+     ],
+     "color": [
+      0.9,
+      0.35,
+      0.04
+     ],
+     "soft": 0.8,
+     "roughness": 0.4,
+     "emit": 0.8,
+     "_name": "warm glow round the light"
+    },
+    {
+     "kind": "ellipsoid",
+     "at": [
+      -0.02496,
+      -0.00065,
+      0.0446
+     ],
+     "half": [
+      0.0018,
+      0.0018,
+      0.0018
      ],
      "color": [
       1.0,
-      0.7,
-      0.25
+      0.5,
+      0.1
      ],
      "soft": 0.3,
      "roughness": 0.1,
-     "emit": 4.0,
+     "emit": 1.6,
      "smooth": true,
      "_name": "warm string light"
     },
@@ -589,18 +721,40 @@
       0.0458
      ],
      "half": [
-      0.0022,
-      0.0022,
-      0.0022
+      0.0034,
+      0.0034,
+      0.0034
+     ],
+     "color": [
+      0.9,
+      0.35,
+      0.04
+     ],
+     "soft": 0.8,
+     "roughness": 0.4,
+     "emit": 0.8,
+     "_name": "warm glow round the light"
+    },
+    {
+     "kind": "ellipsoid",
+     "at": [
+      -0.01968,
+      -0.01352,
+      0.0458
+     ],
+     "half": [
+      0.0018,
+      0.0018,
+      0.0018
      ],
      "color": [
       1.0,
-      0.7,
-      0.25
+      0.5,
+      0.1
      ],
      "soft": 0.3,
      "roughness": 0.1,
-     "emit": 4.0,
+     "emit": 1.6,
      "smooth": true,
      "_name": "warm string light"
     },
@@ -612,18 +766,40 @@
       0.047
      ],
      "half": [
-      0.0022,
-      0.0022,
-      0.0022
+      0.0034,
+      0.0034,
+      0.0034
+     ],
+     "color": [
+      0.9,
+      0.35,
+      0.04
+     ],
+     "soft": 0.8,
+     "roughness": 0.4,
+     "emit": 0.8,
+     "_name": "warm glow round the light"
+    },
+    {
+     "kind": "ellipsoid",
+     "at": [
+      -0.00873,
+      -0.02107,
+      0.047
+     ],
+     "half": [
+      0.0018,
+      0.0018,
+      0.0018
      ],
      "color": [
       1.0,
-      0.7,
-      0.25
+      0.5,
+      0.1
      ],
      "soft": 0.3,
      "roughness": 0.1,
-     "emit": 4.0,
+     "emit": 1.6,
      "smooth": true,
      "_name": "warm string light"
     },
@@ -635,18 +811,40 @@
       0.0482
      ],
      "half": [
-      0.0022,
-      0.0022,
-      0.0022
+      0.0034,
+      0.0034,
+      0.0034
+     ],
+     "color": [
+      0.9,
+      0.35,
+      0.04
+     ],
+     "soft": 0.8,
+     "roughness": 0.4,
+     "emit": 0.8,
+     "_name": "warm glow round the light"
+    },
+    {
+     "kind": "ellipsoid",
+     "at": [
+      0.00396,
+      -0.02139,
+      0.0482
+     ],
+     "half": [
+      0.0018,
+      0.0018,
+      0.0018
      ],
      "color": [
       1.0,
-      0.7,
-      0.25
+      0.5,
+      0.1
      ],
      "soft": 0.3,
      "roughness": 0.1,
-     "emit": 4.0,
+     "emit": 1.6,
      "smooth": true,
      "_name": "warm string light"
     },
@@ -658,18 +856,40 @@
       0.0494
      ],
      "half": [
-      0.0022,
-      0.0022,
-      0.0022
+      0.0034,
+      0.0034,
+      0.0034
+     ],
+     "color": [
+      0.9,
+      0.35,
+      0.04
+     ],
+     "soft": 0.8,
+     "roughness": 0.4,
+     "emit": 0.8,
+     "_name": "warm glow round the light"
+    },
+    {
+     "kind": "ellipsoid",
+     "at": [
+      0.01427,
+      -0.01504,
+      0.0494
+     ],
+     "half": [
+      0.0018,
+      0.0018,
+      0.0018
      ],
      "color": [
       1.0,
-      0.7,
-      0.25
+      0.5,
+      0.1
      ],
      "soft": 0.3,
      "roughness": 0.1,
-     "emit": 4.0,
+     "emit": 1.6,
      "smooth": true,
      "_name": "warm string light"
     },
@@ -681,18 +901,40 @@
       0.0506
      ],
      "half": [
-      0.0022,
-      0.0022,
-      0.0022
+      0.0034,
+      0.0034,
+      0.0034
+     ],
+     "color": [
+      0.9,
+      0.35,
+      0.04
+     ],
+     "soft": 0.8,
+     "roughness": 0.4,
+     "emit": 0.8,
+     "_name": "warm glow round the light"
+    },
+    {
+     "kind": "ellipsoid",
+     "at": [
+      0.01918,
+      -0.0046,
+      0.0506
+     ],
+     "half": [
+      0.0018,
+      0.0018,
+      0.0018
      ],
      "color": [
       1.0,
-      0.7,
-      0.25
+      0.5,
+      0.1
      ],
      "soft": 0.3,
      "roughness": 0.1,
-     "emit": 4.0,
+     "emit": 1.6,
      "smooth": true,
      "_name": "warm string light"
     },
@@ -704,18 +946,40 @@
       0.0518
      ],
      "half": [
-      0.0022,
-      0.0022,
-      0.0022
+      0.0034,
+      0.0034,
+      0.0034
+     ],
+     "color": [
+      0.9,
+      0.35,
+      0.04
+     ],
+     "soft": 0.8,
+     "roughness": 0.4,
+     "emit": 0.8,
+     "_name": "warm glow round the light"
+    },
+    {
+     "kind": "ellipsoid",
+     "at": [
+      0.02013,
+      0.00713,
+      0.0518
+     ],
+     "half": [
+      0.0018,
+      0.0018,
+      0.0018
      ],
      "color": [
       1.0,
-      0.7,
-      0.25
+      0.5,
+      0.1
      ],
      "soft": 0.3,
      "roughness": 0.1,
-     "emit": 4.0,
+     "emit": 1.6,
      "smooth": true,
      "_name": "warm string light"
     },
@@ -727,18 +991,40 @@
       0.053
      ],
      "half": [
-      0.0022,
-      0.0022,
-      0.0022
+      0.0034,
+      0.0034,
+      0.0034
+     ],
+     "color": [
+      0.9,
+      0.35,
+      0.04
+     ],
+     "soft": 0.8,
+     "roughness": 0.4,
+     "emit": 0.8,
+     "_name": "warm glow round the light"
+    },
+    {
+     "kind": "ellipsoid",
+     "at": [
+      0.01422,
+      0.01854,
+      0.053
+     ],
+     "half": [
+      0.0018,
+      0.0018,
+      0.0018
      ],
      "color": [
       1.0,
-      0.7,
-      0.25
+      0.5,
+      0.1
      ],
      "soft": 0.3,
      "roughness": 0.1,
-     "emit": 4.0,
+     "emit": 1.6,
      "smooth": true,
      "_name": "warm string light"
     },
@@ -750,18 +1036,40 @@
       0.0542
      ],
      "half": [
-      0.0022,
-      0.0022,
-      0.0022
+      0.0034,
+      0.0034,
+      0.0034
+     ],
+     "color": [
+      0.9,
+      0.35,
+      0.04
+     ],
+     "soft": 0.8,
+     "roughness": 0.4,
+     "emit": 0.8,
+     "_name": "warm glow round the light"
+    },
+    {
+     "kind": "ellipsoid",
+     "at": [
+      0.00198,
+      0.02522,
+      0.0542
+     ],
+     "half": [
+      0.0018,
+      0.0018,
+      0.0018
      ],
      "color": [
       1.0,
-      0.7,
-      0.25
+      0.5,
+      0.1
      ],
      "soft": 0.3,
      "roughness": 0.1,
-     "emit": 4.0,
+     "emit": 1.6,
      "smooth": true,
      "_name": "warm string light"
     },
@@ -773,18 +1081,40 @@
       0.0554
      ],
      "half": [
-      0.0022,
-      0.0022,
-      0.0022
+      0.0034,
+      0.0034,
+      0.0034
+     ],
+     "color": [
+      0.9,
+      0.35,
+      0.04
+     ],
+     "soft": 0.8,
+     "roughness": 0.4,
+     "emit": 0.8,
+     "_name": "warm glow round the light"
+    },
+    {
+     "kind": "ellipsoid",
+     "at": [
+      -0.01295,
+      0.02386,
+      0.0554
+     ],
+     "half": [
+      0.0018,
+      0.0018,
+      0.0018
      ],
      "color": [
       1.0,
-      0.7,
-      0.25
+      0.5,
+      0.1
      ],
      "soft": 0.3,
      "roughness": 0.1,
-     "emit": 4.0,
+     "emit": 1.6,
      "smooth": true,
      "_name": "warm string light"
     },
@@ -796,18 +1126,40 @@
       0.0566
      ],
      "half": [
-      0.0022,
-      0.0022,
-      0.0022
+      0.0034,
+      0.0034,
+      0.0034
+     ],
+     "color": [
+      0.9,
+      0.35,
+      0.04
+     ],
+     "soft": 0.8,
+     "roughness": 0.4,
+     "emit": 0.8,
+     "_name": "warm glow round the light"
+    },
+    {
+     "kind": "ellipsoid",
+     "at": [
+      -0.02311,
+      0.01255,
+      0.0566
+     ],
+     "half": [
+      0.0018,
+      0.0018,
+      0.0018
      ],
      "color": [
       1.0,
-      0.7,
-      0.25
+      0.5,
+      0.1
      ],
      "soft": 0.3,
      "roughness": 0.1,
-     "emit": 4.0,
+     "emit": 1.6,
      "smooth": true,
      "_name": "warm string light"
     },
@@ -819,18 +1171,40 @@
       0.0578
      ],
      "half": [
-      0.0022,
-      0.0022,
-      0.0022
+      0.0034,
+      0.0034,
+      0.0034
+     ],
+     "color": [
+      0.9,
+      0.35,
+      0.04
+     ],
+     "soft": 0.8,
+     "roughness": 0.4,
+     "emit": 0.8,
+     "_name": "warm glow round the light"
+    },
+    {
+     "kind": "ellipsoid",
+     "at": [
+      -0.02515,
+      -0.00198,
+      0.0578
+     ],
+     "half": [
+      0.0018,
+      0.0018,
+      0.0018
      ],
      "color": [
       1.0,
-      0.7,
-      0.25
+      0.5,
+      0.1
      ],
      "soft": 0.3,
      "roughness": 0.1,
-     "emit": 4.0,
+     "emit": 1.6,
      "smooth": true,
      "_name": "warm string light"
     },
@@ -842,18 +1216,40 @@
       0.059
      ],
      "half": [
-      0.0022,
-      0.0022,
-      0.0022
+      0.0034,
+      0.0034,
+      0.0034
+     ],
+     "color": [
+      0.9,
+      0.35,
+      0.04
+     ],
+     "soft": 0.8,
+     "roughness": 0.4,
+     "emit": 0.8,
+     "_name": "warm glow round the light"
+    },
+    {
+     "kind": "ellipsoid",
+     "at": [
+      -0.01918,
+      -0.01472,
+      0.059
+     ],
+     "half": [
+      0.0018,
+      0.0018,
+      0.0018
      ],
      "color": [
       1.0,
-      0.7,
-      0.25
+      0.5,
+      0.1
      ],
      "soft": 0.3,
      "roughness": 0.1,
-     "emit": 4.0,
+     "emit": 1.6,
      "smooth": true,
      "_name": "warm string light"
     },
@@ -865,18 +1261,40 @@
       0.0602
      ],
      "half": [
-      0.0022,
-      0.0022,
-      0.0022
+      0.0034,
+      0.0034,
+      0.0034
+     ],
+     "color": [
+      0.9,
+      0.35,
+      0.04
+     ],
+     "soft": 0.8,
+     "roughness": 0.4,
+     "emit": 0.8,
+     "_name": "warm glow round the light"
+    },
+    {
+     "kind": "ellipsoid",
+     "at": [
+      -0.00773,
+      -0.02182,
+      0.0602
+     ],
+     "half": [
+      0.0018,
+      0.0018,
+      0.0018
      ],
      "color": [
       1.0,
-      0.7,
-      0.25
+      0.5,
+      0.1
      ],
      "soft": 0.3,
      "roughness": 0.1,
-     "emit": 4.0,
+     "emit": 1.6,
      "smooth": true,
      "_name": "warm string light"
     },
@@ -888,18 +1306,40 @@
       0.0614
      ],
      "half": [
-      0.0022,
-      0.0022,
-      0.0022
+      0.0034,
+      0.0034,
+      0.0034
+     ],
+     "color": [
+      0.9,
+      0.35,
+      0.04
+     ],
+     "soft": 0.8,
+     "roughness": 0.4,
+     "emit": 0.8,
+     "_name": "warm glow round the light"
+    },
+    {
+     "kind": "ellipsoid",
+     "at": [
+      0.00517,
+      -0.02153,
+      0.0614
+     ],
+     "half": [
+      0.0018,
+      0.0018,
+      0.0018
      ],
      "color": [
       1.0,
-      0.7,
-      0.25
+      0.5,
+      0.1
      ],
      "soft": 0.3,
      "roughness": 0.1,
-     "emit": 4.0,
+     "emit": 1.6,
      "smooth": true,
      "_name": "warm string light"
     },
@@ -911,18 +1351,40 @@
       0.0626
      ],
      "half": [
-      0.0022,
-      0.0022,
-      0.0022
+      0.0034,
+      0.0034,
+      0.0034
+     ],
+     "color": [
+      0.9,
+      0.35,
+      0.04
+     ],
+     "soft": 0.8,
+     "roughness": 0.4,
+     "emit": 0.8,
+     "_name": "warm glow round the light"
+    },
+    {
+     "kind": "ellipsoid",
+     "at": [
+      0.01535,
+      -0.01457,
+      0.0626
+     ],
+     "half": [
+      0.0018,
+      0.0018,
+      0.0018
      ],
      "color": [
       1.0,
-      0.7,
-      0.25
+      0.5,
+      0.1
      ],
      "soft": 0.3,
      "roughness": 0.1,
-     "emit": 4.0,
+     "emit": 1.6,
      "smooth": true,
      "_name": "warm string light"
     },
@@ -934,18 +1396,40 @@
       0.0638
      ],
      "half": [
-      0.0022,
-      0.0022,
-      0.0022
+      0.0034,
+      0.0034,
+      0.0034
+     ],
+     "color": [
+      0.9,
+      0.35,
+      0.04
+     ],
+     "soft": 0.8,
+     "roughness": 0.4,
+     "emit": 0.8,
+     "_name": "warm glow round the light"
+    },
+    {
+     "kind": "ellipsoid",
+     "at": [
+      0.01986,
+      -0.00368,
+      0.0638
+     ],
+     "half": [
+      0.0018,
+      0.0018,
+      0.0018
      ],
      "color": [
       1.0,
-      0.7,
-      0.25
+      0.5,
+      0.1
      ],
      "soft": 0.3,
      "roughness": 0.1,
-     "emit": 4.0,
+     "emit": 1.6,
      "smooth": true,
      "_name": "warm string light"
     },
@@ -957,18 +1441,40 @@
       0.065
      ],
      "half": [
-      0.0022,
-      0.0022,
-      0.0022
+      0.0034,
+      0.0034,
+      0.0034
+     ],
+     "color": [
+      0.9,
+      0.35,
+      0.04
+     ],
+     "soft": 0.8,
+     "roughness": 0.4,
+     "emit": 0.8,
+     "_name": "warm glow round the light"
+    },
+    {
+     "kind": "ellipsoid",
+     "at": [
+      0.01779,
+      0.00737,
+      0.065
+     ],
+     "half": [
+      0.0018,
+      0.0018,
+      0.0018
      ],
      "color": [
       1.0,
-      0.7,
-      0.25
+      0.5,
+      0.1
      ],
      "soft": 0.3,
      "roughness": 0.1,
-     "emit": 4.0,
+     "emit": 1.6,
      "smooth": true,
      "_name": "warm string light"
     },
@@ -980,18 +1486,40 @@
       0.0662
      ],
      "half": [
-      0.0022,
-      0.0022,
-      0.0022
+      0.0034,
+      0.0034,
+      0.0034
+     ],
+     "color": [
+      0.9,
+      0.35,
+      0.04
+     ],
+     "soft": 0.8,
+     "roughness": 0.4,
+     "emit": 0.8,
+     "_name": "warm glow round the light"
+    },
+    {
+     "kind": "ellipsoid",
+     "at": [
+      0.01039,
+      0.01511,
+      0.0662
+     ],
+     "half": [
+      0.0018,
+      0.0018,
+      0.0018
      ],
      "color": [
       1.0,
-      0.7,
-      0.25
+      0.5,
+      0.1
      ],
      "soft": 0.3,
      "roughness": 0.1,
-     "emit": 4.0,
+     "emit": 1.6,
      "smooth": true,
      "_name": "warm string light"
     },
@@ -1003,18 +1531,40 @@
       0.0674
      ],
      "half": [
-      0.0022,
-      0.0022,
-      0.0022
+      0.0034,
+      0.0034,
+      0.0034
+     ],
+     "color": [
+      0.9,
+      0.35,
+      0.04
+     ],
+     "soft": 0.8,
+     "roughness": 0.4,
+     "emit": 0.8,
+     "_name": "warm glow round the light"
+    },
+    {
+     "kind": "ellipsoid",
+     "at": [
+      0.00046,
+      0.01743,
+      0.0674
+     ],
+     "half": [
+      0.0018,
+      0.0018,
+      0.0018
      ],
      "color": [
       1.0,
-      0.7,
-      0.25
+      0.5,
+      0.1
      ],
      "soft": 0.3,
      "roughness": 0.1,
-     "emit": 4.0,
+     "emit": 1.6,
      "smooth": true,
      "_name": "warm string light"
     },
@@ -1026,18 +1576,40 @@
       0.0686
      ],
      "half": [
-      0.0022,
-      0.0022,
-      0.0022
+      0.0034,
+      0.0034,
+      0.0034
+     ],
+     "color": [
+      0.9,
+      0.35,
+      0.04
+     ],
+     "soft": 0.8,
+     "roughness": 0.4,
+     "emit": 0.8,
+     "_name": "warm glow round the light"
+    },
+    {
+     "kind": "ellipsoid",
+     "at": [
+      -0.00865,
+      0.01412,
+      0.0686
+     ],
+     "half": [
+      0.0018,
+      0.0018,
+      0.0018
      ],
      "color": [
       1.0,
-      0.7,
-      0.25
+      0.5,
+      0.1
      ],
      "soft": 0.3,
      "roughness": 0.1,
-     "emit": 4.0,
+     "emit": 1.6,
      "smooth": true,
      "_name": "warm string light"
     },
@@ -1049,18 +1621,40 @@
       0.0698
      ],
      "half": [
-      0.0022,
-      0.0022,
-      0.0022
+      0.0034,
+      0.0034,
+      0.0034
+     ],
+     "color": [
+      0.9,
+      0.35,
+      0.04
+     ],
+     "soft": 0.8,
+     "roughness": 0.4,
+     "emit": 0.8,
+     "_name": "warm glow round the light"
+    },
+    {
+     "kind": "ellipsoid",
+     "at": [
+      -0.01418,
+      0.00676,
+      0.0698
+     ],
+     "half": [
+      0.0018,
+      0.0018,
+      0.0018
      ],
      "color": [
       1.0,
-      0.7,
-      0.25
+      0.5,
+      0.1
      ],
      "soft": 0.3,
      "roughness": 0.1,
-     "emit": 4.0,
+     "emit": 1.6,
      "smooth": true,
      "_name": "warm string light"
     },
@@ -1072,18 +1666,40 @@
       0.071
      ],
      "half": [
-      0.0022,
-      0.0022,
-      0.0022
+      0.0034,
+      0.0034,
+      0.0034
+     ],
+     "color": [
+      0.9,
+      0.35,
+      0.04
+     ],
+     "soft": 0.8,
+     "roughness": 0.4,
+     "emit": 0.8,
+     "_name": "warm glow round the light"
+    },
+    {
+     "kind": "ellipsoid",
+     "at": [
+      -0.01475,
+      -0.00194,
+      0.071
+     ],
+     "half": [
+      0.0018,
+      0.0018,
+      0.0018
      ],
      "color": [
       1.0,
-      0.7,
-      0.25
+      0.5,
+      0.1
      ],
      "soft": 0.3,
      "roughness": 0.1,
-     "emit": 4.0,
+     "emit": 1.6,
      "smooth": true,
      "_name": "warm string light"
     },
@@ -1095,18 +1711,40 @@
       0.0722
      ],
      "half": [
-      0.0022,
-      0.0022,
-      0.0022
+      0.0034,
+      0.0034,
+      0.0034
+     ],
+     "color": [
+      0.9,
+      0.35,
+      0.04
+     ],
+     "soft": 0.8,
+     "roughness": 0.4,
+     "emit": 0.8,
+     "_name": "warm glow round the light"
+    },
+    {
+     "kind": "ellipsoid",
+     "at": [
+      -0.0107,
+      -0.00913,
+      0.0722
+     ],
+     "half": [
+      0.0018,
+      0.0018,
+      0.0018
      ],
      "color": [
       1.0,
-      0.7,
-      0.25
+      0.5,
+      0.1
      ],
      "soft": 0.3,
      "roughness": 0.1,
-     "emit": 4.0,
+     "emit": 1.6,
      "smooth": true,
      "_name": "warm string light"
     },
@@ -1118,18 +1756,40 @@
       0.0734
      ],
      "half": [
-      0.0022,
-      0.0022,
-      0.0022
+      0.0034,
+      0.0034,
+      0.0034
+     ],
+     "color": [
+      0.9,
+      0.35,
+      0.04
+     ],
+     "soft": 0.8,
+     "roughness": 0.4,
+     "emit": 0.8,
+     "_name": "warm glow round the light"
+    },
+    {
+     "kind": "ellipsoid",
+     "at": [
+      -0.00435,
+      -0.01469,
+      0.0734
+     ],
+     "half": [
+      0.0018,
+      0.0018,
+      0.0018
      ],
      "color": [
       1.0,
-      0.7,
-      0.25
+      0.5,
+      0.1
      ],
      "soft": 0.3,
      "roughness": 0.1,
-     "emit": 4.0,
+     "emit": 1.6,
      "smooth": true,
      "_name": "warm string light"
     },
@@ -1141,18 +1801,40 @@
       0.0746
      ],
      "half": [
-      0.0022,
-      0.0022,
-      0.0022
+      0.0034,
+      0.0034,
+      0.0034
+     ],
+     "color": [
+      0.9,
+      0.35,
+      0.04
+     ],
+     "soft": 0.8,
+     "roughness": 0.4,
+     "emit": 0.8,
+     "_name": "warm glow round the light"
+    },
+    {
+     "kind": "ellipsoid",
+     "at": [
+      0.00472,
+      -0.01595,
+      0.0746
+     ],
+     "half": [
+      0.0018,
+      0.0018,
+      0.0018
      ],
      "color": [
       1.0,
-      0.7,
-      0.25
+      0.5,
+      0.1
      ],
      "soft": 0.3,
      "roughness": 0.1,
-     "emit": 4.0,
+     "emit": 1.6,
      "smooth": true,
      "_name": "warm string light"
     },
@@ -1164,18 +1846,40 @@
       0.0758
      ],
      "half": [
-      0.0022,
-      0.0022,
-      0.0022
+      0.0034,
+      0.0034,
+      0.0034
+     ],
+     "color": [
+      0.9,
+      0.35,
+      0.04
+     ],
+     "soft": 0.8,
+     "roughness": 0.4,
+     "emit": 0.8,
+     "_name": "warm glow round the light"
+    },
+    {
+     "kind": "ellipsoid",
+     "at": [
+      0.01359,
+      -0.01161,
+      0.0758
+     ],
+     "half": [
+      0.0018,
+      0.0018,
+      0.0018
      ],
      "color": [
       1.0,
-      0.7,
-      0.25
+      0.5,
+      0.1
      ],
      "soft": 0.3,
      "roughness": 0.1,
-     "emit": 4.0,
+     "emit": 1.6,
      "smooth": true,
      "_name": "warm string light"
     },
@@ -1187,18 +1891,40 @@
       0.077
      ],
      "half": [
-      0.0022,
-      0.0022,
-      0.0022
+      0.0034,
+      0.0034,
+      0.0034
+     ],
+     "color": [
+      0.9,
+      0.35,
+      0.04
+     ],
+     "soft": 0.8,
+     "roughness": 0.4,
+     "emit": 0.8,
+     "_name": "warm glow round the light"
+    },
+    {
+     "kind": "ellipsoid",
+     "at": [
+      0.01887,
+      -0.00248,
+      0.077
+     ],
+     "half": [
+      0.0018,
+      0.0018,
+      0.0018
      ],
      "color": [
       1.0,
-      0.7,
-      0.25
+      0.5,
+      0.1
      ],
      "soft": 0.3,
      "roughness": 0.1,
-     "emit": 4.0,
+     "emit": 1.6,
      "smooth": true,
      "_name": "warm string light"
     },
@@ -1210,18 +1936,40 @@
       0.0782
      ],
      "half": [
-      0.0022,
-      0.0022,
-      0.0022
+      0.0034,
+      0.0034,
+      0.0034
+     ],
+     "color": [
+      0.9,
+      0.35,
+      0.04
+     ],
+     "soft": 0.8,
+     "roughness": 0.4,
+     "emit": 0.8,
+     "_name": "warm glow round the light"
+    },
+    {
+     "kind": "ellipsoid",
+     "at": [
+      0.01637,
+      0.00781,
+      0.0782
+     ],
+     "half": [
+      0.0018,
+      0.0018,
+      0.0018
      ],
      "color": [
       1.0,
-      0.7,
-      0.25
+      0.5,
+      0.1
      ],
      "soft": 0.3,
      "roughness": 0.1,
-     "emit": 4.0,
+     "emit": 1.6,
      "smooth": true,
      "_name": "warm string light"
     },
@@ -1233,18 +1981,40 @@
       0.0794
      ],
      "half": [
-      0.0022,
-      0.0022,
-      0.0022
+      0.0034,
+      0.0034,
+      0.0034
+     ],
+     "color": [
+      0.9,
+      0.35,
+      0.04
+     ],
+     "soft": 0.8,
+     "roughness": 0.4,
+     "emit": 0.8,
+     "_name": "warm glow round the light"
+    },
+    {
+     "kind": "ellipsoid",
+     "at": [
+      0.00902,
+      0.01471,
+      0.0794
+     ],
+     "half": [
+      0.0018,
+      0.0018,
+      0.0018
      ],
      "color": [
       1.0,
-      0.7,
-      0.25
+      0.5,
+      0.1
      ],
      "soft": 0.3,
      "roughness": 0.1,
-     "emit": 4.0,
+     "emit": 1.6,
      "smooth": true,
      "_name": "warm string light"
     },
@@ -1256,18 +2026,40 @@
       0.0806
      ],
      "half": [
-      0.0022,
-      0.0022,
-      0.0022
+      0.0034,
+      0.0034,
+      0.0034
+     ],
+     "color": [
+      0.9,
+      0.35,
+      0.04
+     ],
+     "soft": 0.8,
+     "roughness": 0.4,
+     "emit": 0.8,
+     "_name": "warm glow round the light"
+    },
+    {
+     "kind": "ellipsoid",
+     "at": [
+      -0.00043,
+      0.0164,
+      0.0806
+     ],
+     "half": [
+      0.0018,
+      0.0018,
+      0.0018
      ],
      "color": [
       1.0,
-      0.7,
-      0.25
+      0.5,
+      0.1
      ],
      "soft": 0.3,
      "roughness": 0.1,
-     "emit": 4.0,
+     "emit": 1.6,
      "smooth": true,
      "_name": "warm string light"
     },
@@ -1279,18 +2071,40 @@
       0.0818
      ],
      "half": [
-      0.0022,
-      0.0022,
-      0.0022
+      0.0034,
+      0.0034,
+      0.0034
+     ],
+     "color": [
+      0.9,
+      0.35,
+      0.04
+     ],
+     "soft": 0.8,
+     "roughness": 0.4,
+     "emit": 0.8,
+     "_name": "warm glow round the light"
+    },
+    {
+     "kind": "ellipsoid",
+     "at": [
+      -0.00882,
+      0.01283,
+      0.0818
+     ],
+     "half": [
+      0.0018,
+      0.0018,
+      0.0018
      ],
      "color": [
       1.0,
-      0.7,
-      0.25
+      0.5,
+      0.1
      ],
      "soft": 0.3,
      "roughness": 0.1,
-     "emit": 4.0,
+     "emit": 1.6,
      "smooth": true,
      "_name": "warm string light"
     },
@@ -1302,18 +2116,40 @@
       0.083
      ],
      "half": [
-      0.0022,
-      0.0022,
-      0.0022
+      0.0034,
+      0.0034,
+      0.0034
+     ],
+     "color": [
+      0.9,
+      0.35,
+      0.04
+     ],
+     "soft": 0.8,
+     "roughness": 0.4,
+     "emit": 0.8,
+     "_name": "warm glow round the light"
+    },
+    {
+     "kind": "ellipsoid",
+     "at": [
+      -0.01364,
+      0.00565,
+      0.083
+     ],
+     "half": [
+      0.0018,
+      0.0018,
+      0.0018
      ],
      "color": [
       1.0,
-      0.7,
-      0.25
+      0.5,
+      0.1
      ],
      "soft": 0.3,
      "roughness": 0.1,
-     "emit": 4.0,
+     "emit": 1.6,
      "smooth": true,
      "_name": "warm string light"
     },
@@ -1325,18 +2161,40 @@
       0.0842
      ],
      "half": [
-      0.0022,
-      0.0022,
-      0.0022
+      0.0034,
+      0.0034,
+      0.0034
+     ],
+     "color": [
+      0.9,
+      0.35,
+      0.04
+     ],
+     "soft": 0.8,
+     "roughness": 0.4,
+     "emit": 0.8,
+     "_name": "warm glow round the light"
+    },
+    {
+     "kind": "ellipsoid",
+     "at": [
+      -0.01374,
+      -0.00255,
+      0.0842
+     ],
+     "half": [
+      0.0018,
+      0.0018,
+      0.0018
      ],
      "color": [
       1.0,
-      0.7,
-      0.25
+      0.5,
+      0.1
      ],
      "soft": 0.3,
      "roughness": 0.1,
-     "emit": 4.0,
+     "emit": 1.6,
      "smooth": true,
      "_name": "warm string light"
     },
@@ -1348,18 +2206,40 @@
       0.0854
      ],
      "half": [
-      0.0022,
-      0.0022,
-      0.0022
+      0.0034,
+      0.0034,
+      0.0034
+     ],
+     "color": [
+      0.9,
+      0.35,
+      0.04
+     ],
+     "soft": 0.8,
+     "roughness": 0.4,
+     "emit": 0.8,
+     "_name": "warm glow round the light"
+    },
+    {
+     "kind": "ellipsoid",
+     "at": [
+      -0.00958,
+      -0.00909,
+      0.0854
+     ],
+     "half": [
+      0.0018,
+      0.0018,
+      0.0018
      ],
      "color": [
       1.0,
-      0.7,
-      0.25
+      0.5,
+      0.1
      ],
      "soft": 0.3,
      "roughness": 0.1,
-     "emit": 4.0,
+     "emit": 1.6,
      "smooth": true,
      "_name": "warm string light"
     },
@@ -1371,18 +2251,40 @@
       0.0866
      ],
      "half": [
-      0.0022,
-      0.0022,
-      0.0022
+      0.0034,
+      0.0034,
+      0.0034
+     ],
+     "color": [
+      0.9,
+      0.35,
+      0.04
+     ],
+     "soft": 0.8,
+     "roughness": 0.4,
+     "emit": 0.8,
+     "_name": "warm glow round the light"
+    },
+    {
+     "kind": "ellipsoid",
+     "at": [
+      -0.00291,
+      -0.01212,
+      0.0866
+     ],
+     "half": [
+      0.0018,
+      0.0018,
+      0.0018
      ],
      "color": [
       1.0,
-      0.7,
-      0.25
+      0.5,
+      0.1
      ],
      "soft": 0.3,
      "roughness": 0.1,
-     "emit": 4.0,
+     "emit": 1.6,
      "smooth": true,
      "_name": "warm string light"
     },
@@ -1394,18 +2296,40 @@
       0.0878
      ],
      "half": [
-      0.0022,
-      0.0022,
-      0.0022
+      0.0034,
+      0.0034,
+      0.0034
+     ],
+     "color": [
+      0.9,
+      0.35,
+      0.04
+     ],
+     "soft": 0.8,
+     "roughness": 0.4,
+     "emit": 0.8,
+     "_name": "warm glow round the light"
+    },
+    {
+     "kind": "ellipsoid",
+     "at": [
+      0.00392,
+      -0.01106,
+      0.0878
+     ],
+     "half": [
+      0.0018,
+      0.0018,
+      0.0018
      ],
      "color": [
       1.0,
-      0.7,
-      0.25
+      0.5,
+      0.1
      ],
      "soft": 0.3,
      "roughness": 0.1,
-     "emit": 4.0,
+     "emit": 1.6,
      "smooth": true,
      "_name": "warm string light"
     },
@@ -1417,18 +2341,40 @@
       0.089
      ],
      "half": [
-      0.0022,
-      0.0022,
-      0.0022
+      0.0034,
+      0.0034,
+      0.0034
+     ],
+     "color": [
+      0.9,
+      0.35,
+      0.04
+     ],
+     "soft": 0.8,
+     "roughness": 0.4,
+     "emit": 0.8,
+     "_name": "warm glow round the light"
+    },
+    {
+     "kind": "ellipsoid",
+     "at": [
+      0.00875,
+      -0.00672,
+      0.089
+     ],
+     "half": [
+      0.0018,
+      0.0018,
+      0.0018
      ],
      "color": [
       1.0,
-      0.7,
-      0.25
+      0.5,
+      0.1
      ],
      "soft": 0.3,
      "roughness": 0.1,
-     "emit": 4.0,
+     "emit": 1.6,
      "smooth": true,
      "_name": "warm string light"
     },
@@ -1440,18 +2386,40 @@
       0.0902
      ],
      "half": [
-      0.0022,
-      0.0022,
-      0.0022
+      0.0034,
+      0.0034,
+      0.0034
+     ],
+     "color": [
+      0.9,
+      0.35,
+      0.04
+     ],
+     "soft": 0.8,
+     "roughness": 0.4,
+     "emit": 0.8,
+     "_name": "warm glow round the light"
+    },
+    {
+     "kind": "ellipsoid",
+     "at": [
+      0.01032,
+      -0.00081,
+      0.0902
+     ],
+     "half": [
+      0.0018,
+      0.0018,
+      0.0018
      ],
      "color": [
       1.0,
-      0.7,
-      0.25
+      0.5,
+      0.1
      ],
      "soft": 0.3,
      "roughness": 0.1,
-     "emit": 4.0,
+     "emit": 1.6,
      "smooth": true,
      "_name": "warm string light"
     },
@@ -1463,18 +2431,40 @@
       0.0914
      ],
      "half": [
-      0.0022,
-      0.0022,
-      0.0022
+      0.0034,
+      0.0034,
+      0.0034
+     ],
+     "color": [
+      0.9,
+      0.35,
+      0.04
+     ],
+     "soft": 0.8,
+     "roughness": 0.4,
+     "emit": 0.8,
+     "_name": "warm glow round the light"
+    },
+    {
+     "kind": "ellipsoid",
+     "at": [
+      0.00852,
+      0.00463,
+      0.0914
+     ],
+     "half": [
+      0.0018,
+      0.0018,
+      0.0018
      ],
      "color": [
       1.0,
-      0.7,
-      0.25
+      0.5,
+      0.1
      ],
      "soft": 0.3,
      "roughness": 0.1,
-     "emit": 4.0,
+     "emit": 1.6,
      "smooth": true,
      "_name": "warm string light"
     },
@@ -1486,18 +2476,40 @@
       0.0926
      ],
      "half": [
-      0.0022,
-      0.0022,
-      0.0022
+      0.0034,
+      0.0034,
+      0.0034
+     ],
+     "color": [
+      0.9,
+      0.35,
+      0.04
+     ],
+     "soft": 0.8,
+     "roughness": 0.4,
+     "emit": 0.8,
+     "_name": "warm glow round the light"
+    },
+    {
+     "kind": "ellipsoid",
+     "at": [
+      0.00432,
+      0.00796,
+      0.0926
+     ],
+     "half": [
+      0.0018,
+      0.0018,
+      0.0018
      ],
      "color": [
       1.0,
-      0.7,
-      0.25
+      0.5,
+      0.1
      ],
      "soft": 0.3,
      "roughness": 0.1,
-     "emit": 4.0,
+     "emit": 1.6,
      "smooth": true,
      "_name": "warm string light"
     },
@@ -1509,18 +2521,40 @@
       0.0938
      ],
      "half": [
-      0.0022,
-      0.0022,
-      0.0022
+      0.0034,
+      0.0034,
+      0.0034
+     ],
+     "color": [
+      0.9,
+      0.35,
+      0.04
+     ],
+     "soft": 0.8,
+     "roughness": 0.4,
+     "emit": 0.8,
+     "_name": "warm glow round the light"
+    },
+    {
+     "kind": "ellipsoid",
+     "at": [
+      -0.00067,
+      0.00845,
+      0.0938
+     ],
+     "half": [
+      0.0018,
+      0.0018,
+      0.0018
      ],
      "color": [
       1.0,
-      0.7,
-      0.25
+      0.5,
+      0.1
      ],
      "soft": 0.3,
      "roughness": 0.1,
-     "emit": 4.0,
+     "emit": 1.6,
      "smooth": true,
      "_name": "warm string light"
     },
@@ -1532,18 +2566,40 @@
       0.095
      ],
      "half": [
-      0.0022,
-      0.0022,
-      0.0022
+      0.0034,
+      0.0034,
+      0.0034
+     ],
+     "color": [
+      0.9,
+      0.35,
+      0.04
+     ],
+     "soft": 0.8,
+     "roughness": 0.4,
+     "emit": 0.8,
+     "_name": "warm glow round the light"
+    },
+    {
+     "kind": "ellipsoid",
+     "at": [
+      -0.00558,
+      0.00728,
+      0.095
+     ],
+     "half": [
+      0.0018,
+      0.0018,
+      0.0018
      ],
      "color": [
       1.0,
-      0.7,
-      0.25
+      0.5,
+      0.1
      ],
      "soft": 0.3,
      "roughness": 0.1,
-     "emit": 4.0,
+     "emit": 1.6,
      "smooth": true,
      "_name": "warm string light"
     },
@@ -1555,18 +2611,40 @@
       0.0962
      ],
      "half": [
-      0.0022,
-      0.0022,
-      0.0022
+      0.0034,
+      0.0034,
+      0.0034
+     ],
+     "color": [
+      0.9,
+      0.35,
+      0.04
+     ],
+     "soft": 0.8,
+     "roughness": 0.4,
+     "emit": 0.8,
+     "_name": "warm glow round the light"
+    },
+    {
+     "kind": "ellipsoid",
+     "at": [
+      -0.00923,
+      0.00327,
+      0.0962
+     ],
+     "half": [
+      0.0018,
+      0.0018,
+      0.0018
      ],
      "color": [
       1.0,
-      0.7,
-      0.25
+      0.5,
+      0.1
      ],
      "soft": 0.3,
      "roughness": 0.1,
-     "emit": 4.0,
+     "emit": 1.6,
      "smooth": true,
      "_name": "warm string light"
     },
@@ -1578,18 +2656,40 @@
       0.0974
      ],
      "half": [
-      0.0022,
-      0.0022,
-      0.0022
+      0.0034,
+      0.0034,
+      0.0034
+     ],
+     "color": [
+      0.9,
+      0.35,
+      0.04
+     ],
+     "soft": 0.8,
+     "roughness": 0.4,
+     "emit": 0.8,
+     "_name": "warm glow round the light"
+    },
+    {
+     "kind": "ellipsoid",
+     "at": [
+      -0.01004,
+      -0.00241,
+      0.0974
+     ],
+     "half": [
+      0.0018,
+      0.0018,
+      0.0018
      ],
      "color": [
       1.0,
-      0.7,
-      0.25
+      0.5,
+      0.1
      ],
      "soft": 0.3,
      "roughness": 0.1,
-     "emit": 4.0,
+     "emit": 1.6,
      "smooth": true,
      "_name": "warm string light"
     },
@@ -1601,18 +2701,40 @@
       0.0986
      ],
      "half": [
-      0.0022,
-      0.0022,
-      0.0022
+      0.0034,
+      0.0034,
+      0.0034
+     ],
+     "color": [
+      0.9,
+      0.35,
+      0.04
+     ],
+     "soft": 0.8,
+     "roughness": 0.4,
+     "emit": 0.8,
+     "_name": "warm glow round the light"
+    },
+    {
+     "kind": "ellipsoid",
+     "at": [
+      -0.00737,
+      -0.00776,
+      0.0986
+     ],
+     "half": [
+      0.0018,
+      0.0018,
+      0.0018
      ],
      "color": [
       1.0,
-      0.7,
-      0.25
+      0.5,
+      0.1
      ],
      "soft": 0.3,
      "roughness": 0.1,
-     "emit": 4.0,
+     "emit": 1.6,
      "smooth": true,
      "_name": "warm string light"
     },
@@ -1624,18 +2746,40 @@
       0.0998
      ],
      "half": [
-      0.0022,
-      0.0022,
-      0.0022
+      0.0034,
+      0.0034,
+      0.0034
+     ],
+     "color": [
+      0.9,
+      0.35,
+      0.04
+     ],
+     "soft": 0.8,
+     "roughness": 0.4,
+     "emit": 0.8,
+     "_name": "warm glow round the light"
+    },
+    {
+     "kind": "ellipsoid",
+     "at": [
+      -0.00182,
+      -0.00983,
+      0.0998
+     ],
+     "half": [
+      0.0018,
+      0.0018,
+      0.0018
      ],
      "color": [
       1.0,
-      0.7,
-      0.25
+      0.5,
+      0.1
      ],
      "soft": 0.3,
      "roughness": 0.1,
-     "emit": 4.0,
+     "emit": 1.6,
      "smooth": true,
      "_name": "warm string light"
     },
@@ -1647,18 +2791,40 @@
       0.101
      ],
      "half": [
-      0.0022,
-      0.0022,
-      0.0022
+      0.0034,
+      0.0034,
+      0.0034
+     ],
+     "color": [
+      0.9,
+      0.35,
+      0.04
+     ],
+     "soft": 0.8,
+     "roughness": 0.4,
+     "emit": 0.8,
+     "_name": "warm glow round the light"
+    },
+    {
+     "kind": "ellipsoid",
+     "at": [
+      0.00357,
+      -0.00861,
+      0.101
+     ],
+     "half": [
+      0.0018,
+      0.0018,
+      0.0018
      ],
      "color": [
       1.0,
-      0.7,
-      0.25
+      0.5,
+      0.1
      ],
      "soft": 0.3,
      "roughness": 0.1,
-     "emit": 4.0,
+     "emit": 1.6,
      "smooth": true,
      "_name": "warm string light"
     },
@@ -1670,18 +2836,40 @@
       0.1022
      ],
      "half": [
-      0.0022,
-      0.0022,
-      0.0022
+      0.0034,
+      0.0034,
+      0.0034
+     ],
+     "color": [
+      0.9,
+      0.35,
+      0.04
+     ],
+     "soft": 0.8,
+     "roughness": 0.4,
+     "emit": 0.8,
+     "_name": "warm glow round the light"
+    },
+    {
+     "kind": "ellipsoid",
+     "at": [
+      0.00714,
+      -0.00491,
+      0.1022
+     ],
+     "half": [
+      0.0018,
+      0.0018,
+      0.0018
      ],
      "color": [
       1.0,
-      0.7,
-      0.25
+      0.5,
+      0.1
      ],
      "soft": 0.3,
      "roughness": 0.1,
-     "emit": 4.0,
+     "emit": 1.6,
      "smooth": true,
      "_name": "warm string light"
     },
@@ -1693,18 +2881,40 @@
       0.1034
      ],
      "half": [
-      0.0022,
-      0.0022,
-      0.0022
+      0.0034,
+      0.0034,
+      0.0034
+     ],
+     "color": [
+      0.9,
+      0.35,
+      0.04
+     ],
+     "soft": 0.8,
+     "roughness": 0.4,
+     "emit": 0.8,
+     "_name": "warm glow round the light"
+    },
+    {
+     "kind": "ellipsoid",
+     "at": [
+      0.00802,
+      -0.00021,
+      0.1034
+     ],
+     "half": [
+      0.0018,
+      0.0018,
+      0.0018
      ],
      "color": [
       1.0,
-      0.7,
-      0.25
+      0.5,
+      0.1
      ],
      "soft": 0.3,
      "roughness": 0.1,
-     "emit": 4.0,
+     "emit": 1.6,
      "smooth": true,
      "_name": "warm string light"
     },
@@ -1716,18 +2926,40 @@
       0.1046
      ],
      "half": [
-      0.0022,
-      0.0022,
-      0.0022
+      0.0034,
+      0.0034,
+      0.0034
+     ],
+     "color": [
+      0.9,
+      0.35,
+      0.04
+     ],
+     "soft": 0.8,
+     "roughness": 0.4,
+     "emit": 0.8,
+     "_name": "warm glow round the light"
+    },
+    {
+     "kind": "ellipsoid",
+     "at": [
+      0.00632,
+      0.00387,
+      0.1046
+     ],
+     "half": [
+      0.0018,
+      0.0018,
+      0.0018
      ],
      "color": [
       1.0,
-      0.7,
-      0.25
+      0.5,
+      0.1
      ],
      "soft": 0.3,
      "roughness": 0.1,
-     "emit": 4.0,
+     "emit": 1.6,
      "smooth": true,
      "_name": "warm string light"
     },
@@ -1739,18 +2971,40 @@
       0.1058
      ],
      "half": [
-      0.0022,
-      0.0022,
-      0.0022
+      0.0034,
+      0.0034,
+      0.0034
+     ],
+     "color": [
+      0.9,
+      0.35,
+      0.04
+     ],
+     "soft": 0.8,
+     "roughness": 0.4,
+     "emit": 0.8,
+     "_name": "warm glow round the light"
+    },
+    {
+     "kind": "ellipsoid",
+     "at": [
+      0.00294,
+      0.00615,
+      0.1058
+     ],
+     "half": [
+      0.0018,
+      0.0018,
+      0.0018
      ],
      "color": [
       1.0,
-      0.7,
-      0.25
+      0.5,
+      0.1
      ],
      "soft": 0.3,
      "roughness": 0.1,
-     "emit": 4.0,
+     "emit": 1.6,
      "smooth": true,
      "_name": "warm string light"
     },
@@ -1762,18 +3016,40 @@
       0.107
      ],
      "half": [
-      0.0022,
-      0.0022,
-      0.0022
+      0.0034,
+      0.0034,
+      0.0034
+     ],
+     "color": [
+      0.9,
+      0.35,
+      0.04
+     ],
+     "soft": 0.8,
+     "roughness": 0.4,
+     "emit": 0.8,
+     "_name": "warm glow round the light"
+    },
+    {
+     "kind": "ellipsoid",
+     "at": [
+      -0.00082,
+      0.00619,
+      0.107
+     ],
+     "half": [
+      0.0018,
+      0.0018,
+      0.0018
      ],
      "color": [
       1.0,
-      0.7,
-      0.25
+      0.5,
+      0.1
      ],
      "soft": 0.3,
      "roughness": 0.1,
-     "emit": 4.0,
+     "emit": 1.6,
      "smooth": true,
      "_name": "warm string light"
     },
@@ -1785,18 +3061,40 @@
       0.1082
      ],
      "half": [
-      0.0022,
-      0.0022,
-      0.0022
+      0.0034,
+      0.0034,
+      0.0034
+     ],
+     "color": [
+      0.9,
+      0.35,
+      0.04
+     ],
+     "soft": 0.8,
+     "roughness": 0.4,
+     "emit": 0.8,
+     "_name": "warm glow round the light"
+    },
+    {
+     "kind": "ellipsoid",
+     "at": [
+      -0.0037,
+      0.00433,
+      0.1082
+     ],
+     "half": [
+      0.0018,
+      0.0018,
+      0.0018
      ],
      "color": [
       1.0,
-      0.7,
-      0.25
+      0.5,
+      0.1
      ],
      "soft": 0.3,
      "roughness": 0.1,
-     "emit": 4.0,
+     "emit": 1.6,
      "smooth": true,
      "_name": "warm string light"
     },
@@ -1808,18 +3106,40 @@
       0.1094
      ],
      "half": [
-      0.0022,
-      0.0022,
-      0.0022
+      0.0034,
+      0.0034,
+      0.0034
+     ],
+     "color": [
+      0.9,
+      0.35,
+      0.04
+     ],
+     "soft": 0.8,
+     "roughness": 0.4,
+     "emit": 0.8,
+     "_name": "warm glow round the light"
+    },
+    {
+     "kind": "ellipsoid",
+     "at": [
+      -0.00496,
+      0.00147,
+      0.1094
+     ],
+     "half": [
+      0.0018,
+      0.0018,
+      0.0018
      ],
      "color": [
       1.0,
-      0.7,
-      0.25
+      0.5,
+      0.1
      ],
      "soft": 0.3,
      "roughness": 0.1,
-     "emit": 4.0,
+     "emit": 1.6,
      "smooth": true,
      "_name": "warm string light"
     },
@@ -3001,8 +4321,8 @@
    ],
    [
     1.0,
-    0.7,
-    0.25
+    0.5,
+    0.1
    ]
   ],
   "powder_look": {

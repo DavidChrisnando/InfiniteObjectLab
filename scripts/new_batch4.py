@@ -373,8 +373,8 @@ def mooncake():
     # try 3 (12 Dec, chat Claude 16:55 breakout rules): a golden glossy crust with a pressed pattern on top
     # (a scalloped flower rim, petals and a round centre motif, the low parts darker), and a bright orange
     # salted-egg-yolk centre with a gloss in the dark paste
-    CRUST, PASTE, YOLK, TOP = [0.78, 0.42, 0.07], [0.2, 0.08, 0.02], [1.0, 0.42, 0.0], [0.7, 0.36, 0.05]
-    DEEP, HI = [0.36, 0.14, 0.02], [0.95, 0.62, 0.15]
+    CRUST, PASTE, YOLK, TOP = [0.6, 0.27, 0.035], [0.16, 0.06, 0.015], [0.95, 0.28, 0.0], [0.5, 0.21, 0.025]   # try 2: golden, a deeper yolk
+    DEEP, HI = [0.22, 0.07, 0.01], [0.78, 0.42, 0.06]
     import math
     pat = [{"at": [0.0, 0.0, H], "half": [0.0105, 0.0105, 0.004], "color": DEEP, "soft": 0.08, "roughness": 0.3,
             "_name": "pressed centre ring"},
@@ -399,7 +399,7 @@ def mooncake():
                             "pits": 0.1, "pit_depth": 0.2, "sparkle": 0.0}},
         "inside": {"layers": [{"color": CRUST, "until": 0.94}, {"color": PASTE}], "roughness": 0.45,
                    "spot": [{"kind": "ellipsoid", "at": [0.0, 0.0, 0.019], "half": [0.0155, 0.0155, 0.012],
-                             "color": YOLK, "soft": 0.03, "roughness": 0.15, "_name": "salted egg yolk"}],
+                             "color": YOLK, "soft": 0.03, "roughness": 0.45, "_name": "salted egg yolk"}],
                    "grain": {"scale_mm": 0.3, "coarse_mm": 1.0, "color_var": 0.03, "coarse_var": 0.03, "bump": 0.1,
                              "pits": 0.03, "pit_depth": 0.2}},
         **_look([PASTE, YOLK, CRUST], [0.55, 0.25, 0.2])}
@@ -921,7 +921,7 @@ def christmas_tree():
                              "standing out as true spheres, a gold star topper"}
     GREEN, DARK, MID = [0.02, 0.2, 0.05], [0.005, 0.06, 0.015], [0.05, 0.32, 0.08]
     NEED1, NEED2 = [0.008, 0.07, 0.02], [0.02, 0.15, 0.04]
-    RED, GOLD, LIGHT, BARK, RING, POT = ([0.78, 0.02, 0.03], [0.95, 0.62, 0.05], [1.0, 0.7, 0.25],
+    RED, GOLD, LIGHT, BARK, RING, POT = ([0.78, 0.02, 0.03], [0.95, 0.62, 0.05], [1.0, 0.5, 0.1],
                                           [0.16, 0.075, 0.03], [0.07, 0.03, 0.012], [0.7, 0.03, 0.03])
     SILVER = [0.8, 0.82, 0.86]
     import rounds_plan
@@ -953,8 +953,12 @@ def christmas_tree():
         a = u * 2 * math.pi * 5.5                                  # a wire spiralling 5.5 times round the tree
         rr = rad(z) * (1 - 0.16 * 0.55)
         lights.append({"kind": "ellipsoid", "at": [round(rr * math.cos(a), 5), round(rr * math.sin(a), 5), round(z, 5)],
-                       "half": [0.0022] * 3, "color": LIGHT, "soft": 0.3, "roughness": 0.1, "emit": 4.0,
-                       "smooth": True, "_name": "warm string light"})
+                       "half": [0.0034] * 3, "color": [0.9, 0.35, 0.04], "soft": 0.8, "roughness": 0.4, "emit": 0.8,
+                       "_name": "warm glow round the light"})
+        # 12 Dec polish 2: at emit 4 the bulbs blew out to plain white dots; a warm core at a lower strength
+        # plus a soft orange glow round it
+        lights.append({"kind": "ellipsoid", "at": lights[-1]["at"], "half": [0.0018] * 3, "color": LIGHT, "soft": 0.3,
+                       "roughness": 0.1, "emit": 1.6, "smooth": True, "_name": "warm string light"})
     star = [{"kind": "ellipsoid", "at": [0.0, 0.0, H - 0.004], "half": [0.016, 0.016, 0.02], "color": GOLD,
              "soft": 0.03, "roughness": 0.05, "metallic": 1.0, "smooth": True, "_name": "gold star topper"}]
     r["object"]["spheres"].append({"c": [0.0, 0.0, round(H - 0.009, 5)], "R": 0.0075})
