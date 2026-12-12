@@ -2726,6 +2726,7 @@ def main():
                                                     "requested_by": recipe.get("requested_by"),
                                                     "light_bg": recipe.get("overlay_light_bg", False),
                                                     "counter_labels": recipe.get("counter_labels"),
+                                                    "clean": recipe.get("clean", False),
                                                     "end_card": recipe.get("end_card", False),
                                                     "freeze_card_frames": (round(recipe["freeze_s"] * FPS)
                                                                            if recipe.get("freeze_s") else None),

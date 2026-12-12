@@ -35,6 +35,9 @@ def main():
     variant = r.get("variant", "")
     # 11 Dec 2026 (chat Claude 10:40): "+hold" (hold, then collapse; 3 s final freeze) on any variant, and the
     # 26 s test "v7_26s" (rounds 10 / 100 / 1,000 / 10,000, 3 s freeze, no halving round)
+    # 12 Dec 2026: "+clean" (no counters) and "+cold" (payoff-first opening) are overlay / opening tests on top
+    clean = "+clean" in variant
+    variant = variant.replace("+clean", "").replace("+cold", "")
     hold = variant.endswith("+hold")
     variant = variant.replace("+hold", "")
     v26 = variant == "v7_26s"

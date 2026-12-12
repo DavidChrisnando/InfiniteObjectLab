@@ -383,7 +383,9 @@ def make_video_counter(frames_dir, first, last, fps, width, height, rows, mp4_pa
     L = COUNTER
     # RPM mechanic (12 Dec 2026): a recipe's "counter_labels" renames the two labels (e.g. RPM / SLICES)
     top_lb, bot_lb = (overlay or {}).get("counter_labels") or ("CUTS", "CUBES")
-    for nm, label, y in (("cuts_label", top_lb, L["cuts_label_y"]), ("cubes_label", bot_lb, L["cubes_label_y"])):
+    # "+clean" test (12 Dec 2026, chat Claude 19:25): no CUTS / CUBES and no round tracker, only the small tag
+    clean = bool((overlay or {}).get("clean"))
+    for nm, label, y in (() if clean else (("cuts_label", top_lb, L["cuts_label_y"]), ("cubes_label", bot_lb, L["cubes_label_y"]))):
         light_bg = bool((overlay or {}).get("light_bg"))
         t = _text(strips, nm, label, 2 if nm == "cuts_label" else 3, 1, length + 1, 0.5, y,
                   L["label_size"] * k, TEAL_ON_LIGHT if light_bg else MINT, inter, bold=True)
@@ -399,14 +401,14 @@ def make_video_counter(frames_dir, first, last, fps, width, height, rows, mp4_pa
                 out.append((start + 1, j + 1, val(shown[start])))
                 start = j
         return out
-    for key, y, ch in (("cuts_text", L["cuts_y"], 4), ("cubes_text", L["cubes_y"], 6)):
+    for key, y, ch in (() if clean else (("cuts_text", L["cuts_y"], 4), ("cubes_text", L["cubes_y"], 6))):
         for n, (a, b, (text, bounce)) in enumerate(runs(key)):
             size = L["number_size"] * (0.8 if len(text) > 10 else 1.0) * bounce   # "≈17.1 BILLION" clear of the edges
             t = _text(strips, f"{key}_{n}", text, ch + (n % 2), a, b, 0.5, y,
                       size * k, WHITE, inter, bold=True)   # Inter: DejaVu's dotted 0 read as "θ"
             _shadow(t, k)
     if overlay:                                       # v5: tracker, requested-by, tag moved down
-        _v5_overlay(strips, shown, length, k, overlay)
+        _v5_overlay(strips, shown, length, k, {**overlay, "tracker": None} if clean else overlay)
         TAG_TOP = TAG["top_px"]
         TAG["top_px"] = V5["tag_top_px"]
         _tag(strips, length, k, light_bg=bool(overlay.get("light_bg")))
