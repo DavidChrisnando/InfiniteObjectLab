@@ -1992,6 +1992,80 @@ def simulate_fall(pieces, centres, rd, size, cache_dir, seed=7):
     return pos, rot
 
 
+def _circular_blade(knife, recipe):
+    """RPM mechanic (12 Dec 2026, chat Claude's 10:40 note, point 4): a deli-slicer style machine instead of
+    the hand knife. A big circular blade in the knife's own plane (local Y-Z), centred one radius above the
+    knife's edge line, so the disc's lowest point is exactly where the knife's edge would be: every cut,
+    the counter and the checks keep working. A motor housing sits beside the blade on its axle, a hub in
+    the middle; the disc spins (its brushed rings make the speed read as a blur). The hand knife is hidden."""
+    import bmesh
+    bc = recipe.get("blade_spec", {})
+    R = bc.get("radius", 0.06)
+    for o in [knife] + list(knife.children):
+        o.hide_render = True
+        o.hide_viewport = True
+
+    def mat(name, color, metal, rough):
+        m = bpy.data.materials.new(name)
+        m.use_nodes = True
+        b = m.node_tree.nodes.get("Principled BSDF")
+        b.inputs["Base Color"].default_value = (*color, 1)
+        b.inputs["Metallic"].default_value = metal
+        b.inputs["Roughness"].default_value = rough
+        return m
+
+    def part(name, build, material, loc, rot=(0, 0, 0)):
+        me = bpy.data.meshes.new(name)
+        bm = bmesh.new()
+        build(bm)
+        bm.to_mesh(me)
+        bm.free()
+        ob = bpy.data.objects.new(name, me)
+        bpy.context.scene.collection.objects.link(ob)
+        ob.data.materials.append(material)
+        ob.parent = knife
+        ob.location = loc
+        ob.rotation_euler = rot
+        for f in ob.data.polygons:
+            f.use_smooth = True
+        return ob
+    steel = mat("BladeSteel", bc.get("steel", [0.8, 0.81, 0.83]), 1.0, 0.18)
+    # brushed rings: the roughness varies with the radius, so the spinning disc shows circular streaks
+    nt = steel.node_tree
+    b = nt.nodes.get("Principled BSDF")
+    tc = nt.nodes.new("ShaderNodeTexCoord")
+    sep = nt.nodes.new("ShaderNodeSeparateXYZ")
+    nt.links.new(tc.outputs["Object"], sep.inputs[0])
+    M = lambda *a: _materials_M(nt, *a)
+    rr = M("POWER", M("ADD", M("MULTIPLY", sep.outputs["Y"], sep.outputs["Y"]), M("MULTIPLY", sep.outputs["Z"], sep.outputs["Z"])), 0.5)
+    wav = nt.nodes.new("ShaderNodeTexWave")
+    wav.wave_type = "RINGS"
+    wav.inputs["Scale"].default_value = 1.0
+    wav.inputs["Distortion"].default_value = 0.0
+    nt.links.new(M("MULTIPLY", rr, 900.0), wav.inputs["Vector"])
+    nt.links.new(M("ADD", 0.12, M("MULTIPLY", wav.outputs["Fac"], 0.18)), b.inputs["Roughness"])
+    housing = mat("SlicerHousing", bc.get("housing", [0.86, 0.85, 0.8]), 0.0, 0.25)
+    dark = mat("SlicerHub", [0.08, 0.08, 0.09], 0.6, 0.35)
+    red = mat("SlicerDial", [0.75, 0.04, 0.03], 0.0, 0.3)
+    disc = part("SlicerBlade", lambda bm: bmesh.ops.create_cone(bm, cap_ends=True, segments=128, radius1=R, radius2=R,
+                                                                 depth=bc.get("thickness", 0.0016)),
+                steel, (0.0, 0.0, R), (0.0, math.radians(90), 0.0))
+    part("SlicerHub", lambda bm: bmesh.ops.create_cone(bm, cap_ends=True, segments=48, radius1=0.016, radius2=0.016,
+                                                       depth=0.012), dark, (-0.006, 0.0, R), (0.0, math.radians(90), 0.0))
+    side = bc.get("housing_side", -1)
+    part("SlicerHousing", lambda bm: bmesh.ops.create_cube(bm, size=1.0), housing,
+         (side * 0.035, 0.0, R * 1.05)).scale = (0.05, R * 1.7, R * 1.5)
+    part("SlicerDial", lambda bm: bmesh.ops.create_cone(bm, cap_ends=True, segments=32, radius1=0.008, radius2=0.008,
+                                                        depth=0.004), red, (side * 0.061, 0.03, R * 1.45), (0.0, math.radians(90), 0.0))
+    # (no spin keys: the disc and its brushed rings are round, so turning it changes nothing on screen;
+    # the speed reads from the slices and the counter)
+    print(f"[rounds] circular blade: {2 * R * 100:.0f} cm disc with motor housing in place of the knife", flush=True)
+
+
+def _materials_M(nt, *a):
+    return materials._M(nt, *a)
+
+
 def _png_complete(path):
     """True if a saved frame is whole: a PNG ends with an IEND block, so a file cut off by a
     crash or restart doesn't have one. Half-written frames are deleted so they get rendered again."""
@@ -2244,6 +2318,8 @@ def main():
     bpy.data.objects.remove(bar)
 
     knife = bpy.data.objects["Knife"]
+    if recipe.get("blade") == "circular":
+        _circular_blade(knife, recipe)
     SCRAPE["tilt_deg"], SCRAPE["lift"] = scrape_tilt(knife)
     KNIFE_START.clear()
     KNIFE_START.update(recipe.get("camera", {}).get("knife_start", {}))
