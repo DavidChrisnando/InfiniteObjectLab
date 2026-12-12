@@ -220,7 +220,11 @@ def main():
                 loud = [f"r{e['round']} {e['family']} {e['vs_chops_db']:+.1f} dB" for e in snd
                         if e["family"] not in ("explosion_whoomp", "reverse_whoosh", "reverse_crunch")
                         and e.get("vs_chops_db", 0) > -3.0]
-                add("9d. round 1: only the cut and a soft thud", r1 == ["thud"], ", ".join(r1) or "none")
+                if rds[0]["cuts"] == 1:
+                    add("9d. round 1: only the cut and a soft thud", r1 == ["thud"], ", ".join(r1) or "none")
+                else:      # v7 (13 Dec 2026): round 1 is the 10-cut round, no halving: chops only, no thud needed
+                    add("9d. round 1: no drop sounds (v7: 10-cut round)", all(f == "thud" for f in r1),
+                        ", ".join(r1) or "chops only")
                 if v6:
                     bad = [e["family"] for e in snd if e["family"] in ("explosion_whoomp", "reverse_whoosh", "reverse_crunch", "whoosh")]
                     add("9e. v6: no booms, whooshes or risers; the powder is a soft sandy pour",

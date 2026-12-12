@@ -1,0 +1,333 @@
+{
+ "template": "v6",
+ "variant": "v7_26s+hold",
+ "tracker": [
+  "10",
+  "100",
+  "1K",
+  "10K"
+ ],
+ "rounds": [
+  {
+   "cuts": 10,
+   "seconds": 3.6,
+   "collapse_s": 0.8,
+   "hold_s": 0.2,
+   "look": "cubes",
+   "friction": 4.0,
+   "sim_cube_m": 0.25,
+   "angular_damping": 0.95,
+   "substeps": 20,
+   "release": "rows",
+   "lengthwise_s": 0.6,
+   "cut_in_frame0": true
+  },
+  {
+   "cuts": 100,
+   "seconds": 5.4,
+   "collapse_s": 0.8,
+   "hold_s": 0.2,
+   "look": "small_cubes",
+   "visual_cuts": 60,
+   "restitution": 0.12,
+   "friction": 5.0,
+   "sim_cube_m": 0.25,
+   "angular_damping": 0.96,
+   "substeps": 20,
+   "_about": "250 round: real cube physics on an 80-cut visual grid (cubes ~1.7 mm, readable on a phone); the knife and CUBES use the real 250-cut plan",
+   "release": "burst",
+   "lengthwise_s": 0.8,
+   "hold_share": 0.55,
+   "burst_push": 0.6
+  },
+  {
+   "cuts": 1000,
+   "seconds": 6.0,
+   "collapse_s": 0.6,
+   "hold_s": 0.2,
+   "look": "powder",
+   "follow": true,
+   "order": "cross_led",
+   "stroke_frames": 2,
+   "smear": 1,
+   "finale": "drop",
+   "heap": "footprint",
+   "burst_s": 0.5,
+   "burst_delay": 9,
+   "_about": "60 s test: the 1,000 round, the 10K's powder drop (each slab falls as grains the moment the knife frees it, into a low footprint heap) with slower strokes (one every 2 frames, a light smear), so it reads as a step between the 250 cubes and the 10K dust. 9 Dec review: without the drop the footprint heap was a thin sprinkle, and the plain ridge popped into a tall cone at the end",
+   "hold_share": 0.55
+  },
+  {
+   "cuts": 10000,
+   "seconds": 10.6,
+   "collapse_s": 0.6,
+   "hold_s": 3.0,
+   "burst_s": 0.5,
+   "burst_delay": 9,
+   "look": "powder",
+   "finale": "drop",
+   "_about": "10K finale (v6.2): cross-led knife smear, dust falls behind the knife from the first stroke into a low, wide, grainy heap in the object's footprint; 0.7 s hold; the loop plays the drop backwards",
+   "follow": true,
+   "order": "cross_led",
+   "stroke_frames": 1,
+   "smear": 2,
+   "heap": "footprint",
+   "hold_share": 0.55
+  }
+ ],
+ "sound_profile": "soft",
+ "test_number": 55,
+ "title": "1 Cut vs 10,000 Cuts: Pineapple",
+ "object": {
+  "shape": "pomegranate",
+  "size": [
+   0.068,
+   0.05,
+   0.05
+  ],
+  "roundness": 1.0,
+  "v_segments": 192,
+  "facets": 8,
+  "facet_mm": 0.4,
+  "dent_mm": 0.2,
+  "crown_r": 0.42,
+  "crown_mm": 6.0,
+  "crown_tips": 9,
+  "tip_mm": 8.0,
+  "_about": "the pomegranate's body, longer (6.8 x 5 cm, 9.6 cm with the crown), with a wide crown of 9 spiky leaf tips at +X"
+ },
+ "camera": {
+  "yaw_deg": 12,
+  "elevation_deg": 45,
+  "width_cm": 10.3,
+  "aim_z_cm": 2.2,
+  "aim_x_cm": 0.0,
+  "pull_back": {
+   "to_width_cm": 13.4,
+   "frames": [
+    28,
+    100
+   ],
+   "to_aim_x_cm": 0.3
+  },
+  "knife_start": {
+   "tilt_deg": -45,
+   "yaw_deg": 40,
+   "lift_cm": 0.8
+  }
+ },
+ "material": {
+  "_about": "pineapple: golden skin with a diamond grid and dark eyes, green crown; yellow flesh, paler core",
+  "outer": {
+   "color": [
+    0.78,
+    0.4,
+    0.04
+   ],
+   "roughness": 0.55,
+   "metallic": 0.0,
+   "coat": 0.1,
+   "specular": 0.4,
+   "diamonds": {
+    "pitch_mm": 8.0,
+    "line": 0.12,
+    "eye": 0.24,
+    "groove": [
+     0.2,
+     0.08,
+     0.01
+    ],
+    "eye_color": [
+     0.28,
+     0.13,
+     0.02
+    ],
+    "centre": [
+     0.0,
+     0.025
+    ],
+    "radius": 0.025,
+    "until_x": 0.030000000000000002
+   },
+   "grain": {
+    "scale_mm": 0.8,
+    "coarse_mm": 4.0,
+    "color_var": 0.08,
+    "coarse_var": 0.12,
+    "bump": 0.4,
+    "pits": 0.12,
+    "pit_depth": 0.35,
+    "sparkle": 0.0
+   },
+   "spot": [
+    {
+     "kind": "box",
+     "at": [
+      0.038,
+      0.0,
+      0.025
+     ],
+     "half": [
+      0.0085,
+      0.05,
+      0.05
+     ],
+     "color": [
+      0.1,
+      0.45,
+      0.06
+     ],
+     "soft": 0.03,
+     "roughness": 0.45,
+     "_name": "green crown leaves"
+    },
+    {
+     "kind": "box",
+     "at": [
+      -0.034,
+      0.0,
+      0.025
+     ],
+     "half": [
+      0.003,
+      0.05,
+      0.05
+     ],
+     "color": [
+      0.4,
+      0.24,
+      0.06
+     ],
+     "soft": 0.2,
+     "roughness": 0.7,
+     "_name": "the cut-off base"
+    }
+   ]
+  },
+  "inside": {
+   "layers": [
+    {
+     "color": [
+      0.62,
+      0.38,
+      0.05
+     ],
+     "until": 0.96,
+     "_name": "rind"
+    },
+    {
+     "color": [
+      0.95,
+      0.6,
+      0.03
+     ],
+     "until": 0.3,
+     "_name": "flesh"
+    },
+    {
+     "color": [
+      0.95,
+      0.78,
+      0.3
+     ],
+     "_name": "core"
+    }
+   ],
+   "roughness": 0.35,
+   "specular": 0.45,
+   "subsurface": 0.05,
+   "along_x": 1.0,
+   "ring_power": 2,
+   "grain": {
+    "scale_mm": 0.3,
+    "coarse_mm": 1.5,
+    "color_var": 0.06,
+    "coarse_var": 0.05,
+    "bump": 0.3,
+    "pits": 0.05,
+    "pit_depth": 0.3
+   }
+  },
+  "powder_colors": [
+   [
+    0.95,
+    0.6,
+    0.03
+   ],
+   [
+    0.95,
+    0.78,
+    0.3
+   ],
+   [
+    0.78,
+    0.4,
+    0.04
+   ],
+   [
+    0.1,
+    0.45,
+    0.06
+   ]
+  ],
+  "powder_look": {
+   "sheen": 0.2,
+   "shares": [
+    0.55,
+    0.2,
+    0.17,
+    0.08
+   ],
+   "glint_rough": 0.35,
+   "patch_mix": 5.0,
+   "patch_scale": 60.0,
+   "grain_mix": 0.15,
+   "color_cell_mm": 1.0
+  }
+ },
+ "flecks": {
+  "colors": [
+   [
+    0.95,
+    0.6,
+    0.03
+   ],
+   [
+    0.95,
+    0.78,
+    0.3
+   ]
+  ],
+  "juice": [
+   0.85,
+   0.62,
+   0.08
+  ],
+  "_about": "flesh flecks and pale yellow juice"
+ },
+ "frame0_rest": {
+  "z": 0.97
+ },
+ "particles": "juice",
+ "_about": "#055 pineapple (4 Dec 2026): a golden pineapple lying on its side, a diamond-grid skin with dark eyes and a spiky green crown at +X; juicy yellow flesh with a paler core inside.",
+ "_about_v6": "15 to 26 Dec batch (3 Dec 2026): built by scripts/new_batch.py from 035_pomegranate_v6.json (rounds, tracker, finale, loop)",
+ "score_open": {
+  "width_x": 2.2,
+  "color": "outer",
+  "_about": "the cut lines keep the golden skin"
+ },
+ "overlay_light_bg": true,
+ "_about_bright": "TikTok bright version: made from 055_pineapple_v6.json by scripts/new_batch.py, removed: lighting, board. Same animation, timing and audio.",
+ "end_card": true,
+ "_about_end_card": "5 Dec 2026 (chat Claude growth plan, point 4): 1.0 s 'Follow for tomorrow's object' card before the loop point (finish.END_CARD).",
+ "finale_camera": {
+  "width_cm": 16.2,
+  "in_s": 3.0,
+  "aim_z_cm": 0.8,
+  "_about": "v6.2: pull back gently during the 10K round so the heap clears the CUBES counter and the end-card line; the loop takes it back to frame 0's framing"
+ },
+ "_about_v62": "v6.2 (6 Dec 2026, chat Claude, CHAT_NOTES.md): made from 055_pineapple_v6 by scripts/make_v62.py. Camera 10.3 cm wide (object about 7.7 cm across, 8.0 cm tall on screen).",
+ "freeze_s": 3.0,
+ "_about_v7_26s": "26 s test (11 Dec 2026, chat Claude 10:40, point 3): made from 055_pineapple_v62 by scripts/make_v7_26s.py; four rounds 10 · 100 · 1,000 · 10,000, about 29 s with the 3 s final freeze, no loop",
+ "_about_hold": "+hold (11 Dec 2026, chat Claude 10:40): made from 055_pineapple_v7_26s by scripts/make_hold.py; rounds from 50 cuts hold whole (CUBES 0) for the first 55% of their time at a steady rhythm, then collapse from the knife's side until the last cut, CUBES climbing all the way (try 2, 12 Dec); a 3 s final freeze with the follow line at the bottom, no loop"
+}

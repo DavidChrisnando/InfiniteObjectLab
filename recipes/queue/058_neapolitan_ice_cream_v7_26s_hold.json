@@ -1,0 +1,331 @@
+{
+ "template": "v6",
+ "variant": "v7_26s+hold",
+ "tracker": [
+  "10",
+  "100",
+  "1K",
+  "10K"
+ ],
+ "rounds": [
+  {
+   "cuts": 10,
+   "seconds": 3.6,
+   "collapse_s": 0.8,
+   "hold_s": 0.2,
+   "look": "cubes",
+   "friction": 4.0,
+   "sim_cube_m": 0.25,
+   "angular_damping": 0.95,
+   "substeps": 20,
+   "release": "rows",
+   "lengthwise_s": 0.6,
+   "cut_in_frame0": true
+  },
+  {
+   "cuts": 100,
+   "seconds": 5.4,
+   "collapse_s": 0.8,
+   "hold_s": 0.2,
+   "look": "small_cubes",
+   "visual_cuts": 60,
+   "restitution": 0.12,
+   "friction": 5.0,
+   "sim_cube_m": 0.25,
+   "angular_damping": 0.96,
+   "substeps": 20,
+   "_about": "250 round: real cube physics on an 80-cut visual grid (cubes ~1.7 mm, readable on a phone); the knife and CUBES use the real 250-cut plan",
+   "release": "burst",
+   "lengthwise_s": 0.8,
+   "hold_share": 0.55,
+   "burst_push": 0.6
+  },
+  {
+   "cuts": 1000,
+   "seconds": 6.0,
+   "collapse_s": 0.6,
+   "hold_s": 0.2,
+   "look": "powder",
+   "follow": true,
+   "order": "cross_led",
+   "stroke_frames": 2,
+   "smear": 1,
+   "finale": "drop",
+   "heap": "footprint",
+   "burst_s": 0.5,
+   "burst_delay": 9,
+   "_about": "60 s test: the 1,000 round, the 10K's powder drop (each slab falls as grains the moment the knife frees it, into a low footprint heap) with slower strokes (one every 2 frames, a light smear), so it reads as a step between the 250 cubes and the 10K dust. 9 Dec review: without the drop the footprint heap was a thin sprinkle, and the plain ridge popped into a tall cone at the end",
+   "hold_share": 0.55
+  },
+  {
+   "cuts": 10000,
+   "seconds": 10.6,
+   "collapse_s": 0.6,
+   "hold_s": 3.0,
+   "burst_s": 0.5,
+   "burst_delay": 9,
+   "look": "powder",
+   "finale": "drop",
+   "_about": "10K finale (v6.2): cross-led knife smear, dust falls behind the knife from the first stroke into a low, wide, grainy heap in the object's footprint; 0.7 s hold; the loop plays the drop backwards",
+   "follow": true,
+   "order": "cross_led",
+   "stroke_frames": 1,
+   "smear": 2,
+   "heap": "footprint",
+   "hold_share": 0.55
+  }
+ ],
+ "lighting": {
+  "style": "spot",
+  "tilt_deg": 0,
+  "energy": 30.0,
+  "pool": 2.03,
+  "blend": 0.4,
+  "kelvin": 6000,
+  "world": 0.012,
+  "darken": 0.45,
+  "rim": 0.12,
+  "exposure": 0.3,
+  "knife_dim": 0.65,
+  "_about": "standard lighting from 26 Nov 2026 (your pick: A + B's rim, 35% wider softer pool, +0.3 EV, knife 35% dimmer, no haze); pool sized to the screen (radius = 0.731 x the frame-0 camera width), matched to the approved 012 watermelon frame 0",
+  "darken_backdrop": [
+   0.03,
+   0.09,
+   0.13
+  ],
+  "no_knife_shadow_before_first_cut": true,
+  "pool_screen": 0.7312,
+  "_own": "own element: frosty blue background tone"
+ },
+ "sound_profile": "soft",
+ "board": {
+  "grain_stretch": 2.5,
+  "fibre_mix": 0.3,
+  "bump": 0.14,
+  "fibre_stretch": 0.8,
+  "grey_fibres": true
+ },
+ "_about_particles": "Set \"particles\" in every new recipe (29 Nov 2026): \"juice\" (juicy, needs flecks.juice), \"crumbs\" (soft or crumbly food) or \"none\" (hard or solid). The v5 checklist fails without it.",
+ "test_number": 58,
+ "title": "1 Cut vs 10,000 Cuts: Neapolitan Ice Cream",
+ "object": {
+  "shape": "rounded_box",
+  "size": [
+   0.09,
+   0.05,
+   0.045
+  ],
+  "roundness": 0.08,
+  "_about": "a 9 x 5 x 4.5 cm ice cream block with softly rounded edges"
+ },
+ "camera": {
+  "yaw_deg": 12,
+  "elevation_deg": 40,
+  "width_cm": 13.2,
+  "aim_z_cm": 2.2,
+  "aim_x_cm": 0.0,
+  "pull_back": {
+   "to_width_cm": 17.2,
+   "frames": [
+    28,
+    100
+   ],
+   "to_aim_x_cm": 0.3
+  },
+  "knife_start": {
+   "tilt_deg": -45,
+   "yaw_deg": 40,
+   "lift_cm": 0.8
+  }
+ },
+ "frame0_rest": {
+  "z": 0.97
+ },
+ "particles": "crumbs",
+ "flecks": {
+  "colors": [
+   [
+    0.85,
+    0.32,
+    0.4
+   ],
+   [
+    0.93,
+    0.86,
+    0.66
+   ],
+   [
+    0.2,
+    0.08,
+    0.035
+   ]
+  ],
+  "juice": null,
+  "_about": "little curls of ice cream"
+ },
+ "material": {
+  "_about": "Neapolitan: strawberry, vanilla and chocolate side by side, a soft frosty matte surface",
+  "outer": {
+   "color": [
+    0.93,
+    0.86,
+    0.66
+   ],
+   "roughness": 0.55,
+   "coat": 0.15,
+   "coat_roughness": 0.4,
+   "specular": 0.45,
+   "axis_bands": {
+    "axis": "X",
+    "from": -0.045,
+    "soft": 0.0008,
+    "bands": [
+     {
+      "until": -0.015,
+      "color": [
+       0.85,
+       0.32,
+       0.4
+      ],
+      "_name": "strawberry"
+     },
+     {
+      "until": 0.015,
+      "color": [
+       0.93,
+       0.86,
+       0.66
+      ],
+      "_name": "vanilla"
+     },
+     {
+      "color": [
+       0.2,
+       0.08,
+       0.035
+      ],
+      "_name": "chocolate"
+     }
+    ]
+   },
+   "grain": {
+    "scale_mm": 0.5,
+    "coarse_mm": 3.0,
+    "color_var": 0.04,
+    "coarse_var": 0.06,
+    "bump": 0.3,
+    "pits": 0.1,
+    "pit_depth": 0.3,
+    "sparkle": 0.15
+   },
+   "mottle": {
+    "scale_mm": 4.0,
+    "amount": 0.1,
+    "detail": 3
+   }
+  },
+  "inside": {
+   "layers": [
+    {
+     "color": [
+      0.93,
+      0.86,
+      0.66
+     ]
+    }
+   ],
+   "roughness": 0.5,
+   "axis_bands": {
+    "axis": "X",
+    "from": -0.045,
+    "soft": 0.0008,
+    "bands": [
+     {
+      "until": -0.015,
+      "color": [
+       0.85,
+       0.32,
+       0.4
+      ],
+      "_name": "strawberry"
+     },
+     {
+      "until": 0.015,
+      "color": [
+       0.93,
+       0.86,
+       0.66
+      ],
+      "_name": "vanilla"
+     },
+     {
+      "color": [
+       0.2,
+       0.08,
+       0.035
+      ],
+      "_name": "chocolate"
+     }
+    ]
+   },
+   "grain": {
+    "scale_mm": 0.3,
+    "coarse_mm": 1.0,
+    "color_var": 0.05,
+    "coarse_var": 0.05,
+    "bump": 0.3,
+    "pits": 0.1,
+    "pit_depth": 0.3
+   }
+  },
+  "powder_colors": [
+   [
+    0.85,
+    0.32,
+    0.4
+   ],
+   [
+    0.93,
+    0.86,
+    0.66
+   ],
+   [
+    0.2,
+    0.08,
+    0.035
+   ]
+  ],
+  "powder_look": {
+   "sheen": 0.0,
+   "shares": [
+    0.34,
+    0.33,
+    0.33
+   ],
+   "glint_rough": 0.5,
+   "patch_mix": 5.0,
+   "patch_scale": 60.0,
+   "grain_mix": 0.15,
+   "color_cell_mm": 1.0
+  }
+ },
+ "_about": "#058 Neapolitan ice cream block (5 Dec 2026): a frosty block in three side-by-side bands, strawberry pink, vanilla cream and chocolate brown, visible on the top and the front; the three bands all through, so the heaps come out in three colours. Cuts like firm cake: no melting.",
+ "_about_v6": "27 Dec to 2 Jan batch (5 Dec 2026): built by scripts/new_batch2.py from 040_dubai_chocolate_v6.json (rounds, tracker, finale, loop)",
+ "end_card": true,
+ "_about_end_card": "5 Dec 2026 (chat Claude growth plan, point 4): 1.0 s 'Follow for tomorrow's object' card before the loop point (finish.END_CARD).",
+ "score_open": {
+  "width_x": 2.2,
+  "color": "outer",
+  "_about": "the cut lines keep each flavour's colour"
+ },
+ "finale_camera": {
+  "width_cm": 20.7,
+  "in_s": 3.0,
+  "aim_z_cm": 0.8,
+  "_about": "v6.2: pull back gently during the 10K round so the heap clears the CUBES counter and the end-card line; the loop takes it back to frame 0's framing"
+ },
+ "_about_v62": "v6.2 (6 Dec 2026, chat Claude, CHAT_NOTES.md): made from 058_neapolitan_ice_cream_v6 by scripts/make_v62.py. Camera 13.2 cm wide (object about 9.8 cm across, 7.8 cm tall on screen).",
+ "freeze_s": 3.0,
+ "_about_v7_26s": "26 s test (11 Dec 2026, chat Claude 10:40, point 3): made from 058_neapolitan_ice_cream_v62 by scripts/make_v7_26s.py; four rounds 10 · 100 · 1,000 · 10,000, about 29 s with the 3 s final freeze, no loop",
+ "_about_hold": "+hold (11 Dec 2026, chat Claude 10:40): made from 058_neapolitan_ice_cream_v7_26s by scripts/make_hold.py; rounds from 50 cuts hold whole (CUBES 0) for the first 55% of their time at a steady rhythm, then collapse from the knife's side until the last cut, CUBES climbing all the way (try 2, 12 Dec); a 3 s final freeze with the follow line at the bottom, no loop"
+}
