@@ -23,18 +23,18 @@ import os
 import bpy
 
 KINDS = {
-    "fruit": {"color_var": 0.10, "sat_var": 0.12, "pore_mm": 0.35, "pore_bump": 0.12, "relief_mm": 3.0,
-              "relief_bump": 0.06, "skin_sss": 0.12, "flesh_sss": 0.35, "wet": 0.45, "wet_rough": 0.16,
-              "flesh_bump": 0.08, "browning": 0.0},
+    "fruit": {"color_var": 0.07, "sat_var": 0.08, "pore_mm": 0.35, "pore_bump": 0.12, "relief_mm": 3.0,
+              "relief_bump": 0.06, "skin_sss": 0.12, "flesh_sss": 0.35, "wet": 0.35, "wet_rough": 0.32,
+              "flesh_bump": 0.18, "browning": 0.0, "flesh_sat": 1.3, "flesh_val": 0.9},
     "baked": {"color_var": 0.14, "sat_var": 0.10, "pore_mm": 0.3, "pore_bump": 0.18, "relief_mm": 2.5,
-              "relief_bump": 0.10, "skin_sss": 0.06, "flesh_sss": 0.15, "wet": 0.18, "wet_rough": 0.3,
-              "flesh_bump": 0.14, "browning": 0.35},
+              "relief_bump": 0.10, "skin_sss": 0.06, "flesh_sss": 0.15, "wet": 0.3, "wet_rough": 0.3,
+              "flesh_bump": 0.2, "browning": 0.7, "flesh_sat": 1.15, "flesh_val": 0.95},
     "solid": {"color_var": 0.06, "sat_var": 0.06, "pore_mm": 0.25, "pore_bump": 0.06, "relief_mm": 4.0,
               "relief_bump": 0.03, "skin_sss": 0.0, "flesh_sss": 0.0, "wet": 0.0, "wet_rough": 0.3,
-              "flesh_bump": 0.05, "browning": 0.0},
+              "flesh_bump": 0.05, "browning": 0.0, "flesh_sat": 1.0, "flesh_val": 1.0},
 }
-LIGHT = {"kelvin": 4700, "tilt_deg": 12.0, "shadow_r": 0.012, "rim": 0.3, "hdri": "studio.exr",
-         "hdri_strength": 0.35, "knife_rough": 0.14, "knife_marks": 0.6}
+LIGHT = {"kelvin": 5000, "tilt_deg": 0.0, "shadow_r": 0.008, "rim": 0.12, "hdri": "studio.exr",
+         "hdri_strength": 0.04, "knife_rough": 0.14, "knife_marks": 0.6}
 
 
 def config(recipe):
@@ -148,16 +148,16 @@ def _bump(nt, b, height, strength, dist, target="Normal"):
     return bp.outputs["Normal"]
 
 
-def _colour_drift(nt, b, vec, amount, sat_amount, size_mm):
+def _colour_drift(nt, b, vec, amount, sat_amount, size_mm, sat=1.0, val=1.0):
     """Rule 1: light/dark and saturation drifting across the surface (no single flat RGB)."""
     src = _base_src(nt, b)
     lum = _range(nt, _noise(nt, vec, size_mm, 3.0), 0.3, 0.7, 1 - amount, 1 + amount)
     fine = _range(nt, _noise(nt, vec, size_mm / 6, 2.0), 0.3, 0.7, 1 - amount * 0.5, 1 + amount * 0.5)
     hs = nt.nodes.new("ShaderNodeHueSaturation")
     nt.links.new(src, hs.inputs["Color"])
-    nt.links.new(_range(nt, _noise(nt, vec, size_mm * 1.7, 2.0), 0.3, 0.7, 1 - sat_amount, 1 + sat_amount),
+    nt.links.new(_range(nt, _noise(nt, vec, size_mm * 1.7, 2.0), 0.3, 0.7, sat * (1 - sat_amount), sat * (1 + sat_amount)),
                  hs.inputs["Saturation"])
-    nt.links.new(_M(nt, "MULTIPLY", lum, fine), hs.inputs["Value"])
+    nt.links.new(_M(nt, "MULTIPLY", _M(nt, "MULTIPLY", lum, fine), val), hs.inputs["Value"])
     nt.links.new(hs.outputs["Color"], b.inputs["Base Color"])
 
 
@@ -170,13 +170,13 @@ def _rough_drift(nt, b, vec, amount=0.15, size_mm=2.0):
 def _browning(nt, b, vec, amount):
     """Baked things: browned patches and the odd charred spot."""
     src = b.inputs["Base Color"].links[0].from_socket
-    patch = _range(nt, _noise(nt, vec, 5.0, 4.0, 0.6), 0.5, 0.68, 0.0, amount)
+    patch = _range(nt, _noise(nt, vec, 4.0, 4.0, 0.6), 0.42, 0.62, 0.0, amount)
     mix = nt.nodes.new("ShaderNodeMix")
     mix.data_type, mix.blend_type = "RGBA", "MULTIPLY"
     nt.links.new(patch, mix.inputs["Factor"])
     nt.links.new(src, mix.inputs[6])
     mix.inputs[7].default_value = (0.45, 0.22, 0.08, 1)
-    char = _range(nt, _noise(nt, vec, 2.2, 5.0, 0.7), 0.66, 0.74, 0.0, min(1.0, amount * 2.2))
+    char = _range(nt, _noise(nt, vec, 2.2, 5.0, 0.7), 0.64, 0.72, 0.0, min(1.0, amount * 1.3))
     mix2 = nt.nodes.new("ShaderNodeMix")
     mix2.data_type = "RGBA"
     nt.links.new(char, mix2.inputs["Factor"])
@@ -220,14 +220,14 @@ def flesh(mat, c):
         return
     vec = _coord(nt)
     _sss(b, c["flesh_sss"], 0.3)
-    _colour_drift(nt, b, vec, c["color_var"] * 0.7, c["sat_var"] * 0.7, 3.0)
+    _colour_drift(nt, b, vec, c["color_var"] * 0.9, c["sat_var"] * 0.7, 3.0, c["flesh_sat"], c["flesh_val"])
     _bump(nt, b, _noise(nt, vec, 0.25, 3.0, 0.6), c["flesh_bump"], 0.0002)
     if c["wet"] > 0:
         b.inputs["Coat Weight"].default_value = max(b.inputs["Coat Weight"].default_value, c["wet"])
         b.inputs["Coat Roughness"].default_value = c["wet_rough"]
         b.inputs["Coat IOR"].default_value = 1.33
         # the wet film has its own slight unevenness (juice beads), so the sheen breaks up
-        _bump(nt, b, _noise(nt, vec, 1.2, 2.0, 0.5), 0.12, 0.0004, target="Coat Normal")
+        _bump(nt, b, _noise(nt, vec, 1.2, 2.0, 0.5), 0.25, 0.0004, target="Coat Normal")
 
 
 def knife(c):

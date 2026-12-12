@@ -183,13 +183,13 @@
   "_about": "pizza: cheese top with pepperoni, crust band at the back, layers on the sides and every cut face",
   "outer": {
    "color": [
-    0.92,
-    0.6,
-    0.16
+    0.86,
+    0.48,
+    0.08
    ],
    "roughness": 0.45,
-   "coat": 0.15,
-   "coat_roughness": 0.3,
+   "coat": 0.3,
+   "coat_roughness": 0.25,
    "specular": 0.45,
    "z_bands": [
     {
@@ -214,9 +214,9 @@
     },
     {
      "color": [
-      0.92,
-      0.6,
-      0.16
+      0.86,
+      0.48,
+      0.08
      ],
      "roughness": 0.45,
      "_name": "cheese"
@@ -252,9 +252,9 @@
       0.03
      ],
      "color": [
-      0.55,
-      0.25,
-      0.06
+      0.42,
+      0.15,
+      0.03
      ],
      "soft": 0.12,
      "wobble": 0.1,
@@ -272,13 +272,13 @@
       0.0013
      ],
      "color": [
-      0.36,
-      0.025,
-      0.012
+      0.24,
+      0.012,
+      0.006
      ],
      "soft": 0.05,
      "wobble": 0.08,
-     "roughness": 0.3
+     "roughness": 0.22
     },
     {
      "at": [
@@ -292,13 +292,13 @@
       0.0013
      ],
      "color": [
-      0.36,
-      0.025,
-      0.012
+      0.24,
+      0.012,
+      0.006
      ],
      "soft": 0.05,
      "wobble": 0.08,
-     "roughness": 0.3
+     "roughness": 0.22
     },
     {
      "at": [
@@ -312,13 +312,13 @@
       0.0013
      ],
      "color": [
-      0.36,
-      0.025,
-      0.012
+      0.24,
+      0.012,
+      0.006
      ],
      "soft": 0.05,
      "wobble": 0.08,
-     "roughness": 0.3
+     "roughness": 0.22
     },
     {
      "at": [
@@ -332,13 +332,13 @@
       0.0013
      ],
      "color": [
-      0.36,
-      0.025,
-      0.012
+      0.24,
+      0.012,
+      0.006
      ],
      "soft": 0.05,
      "wobble": 0.08,
-     "roughness": 0.3
+     "roughness": 0.22
     },
     {
      "at": [
@@ -352,13 +352,13 @@
       0.0013
      ],
      "color": [
-      0.36,
-      0.025,
-      0.012
+      0.24,
+      0.012,
+      0.006
      ],
      "soft": 0.05,
      "wobble": 0.08,
-     "roughness": 0.3
+     "roughness": 0.22
     },
     {
      "at": [
@@ -372,13 +372,13 @@
       0.0013
      ],
      "color": [
-      0.36,
-      0.025,
-      0.012
+      0.24,
+      0.012,
+      0.006
      ],
      "soft": 0.05,
      "wobble": 0.08,
-     "roughness": 0.3
+     "roughness": 0.22
     }
    ]
   },
@@ -417,9 +417,9 @@
     },
     {
      "color": [
-      0.95,
-      0.72,
-      0.3
+      0.9,
+      0.62,
+      0.18
      ],
      "roughness": 0.45,
      "_name": "cheese"
@@ -501,6 +501,7 @@
  "_about_v62": "v6.2 (6 Dec 2026, chat Claude, CHAT_NOTES.md): made from 041_pizza_slice_v6 by scripts/make_v62.py. Camera 11.2 cm wide (object about 8.4 cm across, 9.0 cm tall on screen).",
  "realism": {
   "kind": "baked",
-  "_about": "photoreal pass (chat Claude 12 Dec 23:20), scripts/realism.py"
+  "_about": "photoreal pass (chat Claude 12 Dec 23:20), scripts/realism.py",
+  "_pizza": "pizza try 2: golden cheese, darker oily pepperoni, browned crust"
  }
 }
