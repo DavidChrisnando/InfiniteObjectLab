@@ -234,7 +234,7 @@
     "core": 0.08,
     "until": 0.932,
     "vesicle_mm": 1.2,
-    "vesicle_light": 0.3,
+    "vesicle_light": 0.15,
     "jelly": {
      "subsurface": 0.9,
      "gloss": 0.02
@@ -243,7 +243,7 @@
      "len_mm": 4.0,
      "w_mm": 1.3,
      "radius_mm": 35,
-     "light": 0.45,
+     "light": 0.32,
      "dark": 0.3,
      "vary": 0.1
     }

@@ -38,7 +38,7 @@ LIGHT = {"kelvin": 5000, "tilt_deg": 0.0, "shadow_r": 0.008, "rim": 0.12, "hdri"
 # try 3 (13 Dec 2026, chat Claude 08:35 point 2: "push much harder"): reflections-only HDRI at full strength,
 # separate rim lights that never light the board or the wall (light linking), stronger wet gloss and SSS,
 # and per-object detail ("detail": "pizza" | "mango" | "citrus") at a scale that reads at phone size
-T3 = {"hdri_strength": 0.9, "rim2": 1.0, "wet": 0.55, "wet_rough": 0.12, "flesh_sss": 0.6, "skin_sss": 0.2}
+T3 = {"hdri_strength": 0.3, "rim2": 1.0, "wet": 0.4, "wet_rough": 0.12, "board_spec": 0.15, "flesh_sss": 0.6, "skin_sss": 0.2}
 
 
 def config(recipe):
@@ -271,6 +271,18 @@ def board_marks(c):
     nt.links.new(_base_src(nt, b), mix.inputs[6])
     mix.inputs[7].default_value = (0.55, 0.5, 0.45, 1)
     nt.links.new(mix.outputs[2], b.inputs["Base Color"])
+
+
+def matte_set(c):
+    """try 3b (13 Dec): the board and the wall reflected the HDRI as a grey-blue sheen and lifted the dark
+    background; the wall goes fully matte and the board keeps only a faint specular."""
+    if "board_spec" not in c:
+        return
+    for name, spec in (("Backdrop", 0.0), ("BoardWood", c["board_spec"])):
+        m = bpy.data.materials.get(name)
+        b = m and _bsdf(m)
+        if b and not b.inputs["Specular IOR Level"].is_linked:
+            b.inputs["Specular IOR Level"].default_value = min(b.inputs["Specular IOR Level"].default_value, spec)
 
 
 def world_hdri(scene, c):
@@ -528,6 +540,7 @@ def apply(scene, recipe):
     knife(c)
     board_marks(c)
     world_hdri(scene, c)
+    matte_set(c)
     rim_lights(scene, recipe, c)
     print(f"[realism] {recipe['realism'].get('kind', 'fruit')}: {n_skin} skins, {n_flesh} cut faces, knife, "
           f"board marks, HDRI {c.get('hdri')}", flush=True)
