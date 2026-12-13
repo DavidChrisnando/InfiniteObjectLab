@@ -523,6 +523,11 @@ def join_pieces(name, pieces, size, roundness, outer_mat, inside_mat, collection
     rest = mesh.attributes.new("rest", "FLOAT_VECTOR", "POINT")
     rest.data.foreach_set("vector", V.ravel())
     skin_normals(mesh, V, mats, size, roundness)
+    # rest normal (14 Dec 2026, scans.py): real image textures project from three sides by the normal at rest,
+    # so they stay pinned to each piece as it tumbles (the shading normal turns with the piece)
+    rn = np.zeros(len(V) * 3, dtype=np.float32)
+    mesh.vertex_normals.foreach_get("vector", rn)
+    mesh.attributes.new("rest_n", "FLOAT_VECTOR", "POINT").data.foreach_set("vector", rn)
     obj = bpy.data.objects.new(name, mesh)
     collection.objects.link(obj)
     return obj, V, np.concatenate(pid)
@@ -2343,6 +2348,8 @@ def main():
     if recipe.get("board"):
         _board_look(recipe["board"])
     realism.apply(scene, recipe)
+    import scans                           # real photo-scanned textures (14 Dec 2026, chat Claude 23:30)
+    scans.apply(scene, recipe)
     fc_cam = recipe.get("finale_camera")
     # the LAST powder round (9 Dec 2026: the 60 s test has a 1,000 powder round before the 10K finale)
     fin = next((r for r in reversed(rounds) if r.get("look") == "powder" and "burst" in r), None)

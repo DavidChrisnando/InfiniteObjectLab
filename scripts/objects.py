@@ -714,6 +714,28 @@ MESH_SHAPES = {"chocolate_slab", "lime", "onion", "tomato", "cucumber", "egg", "
 SMOOTH_MESH_SHAPES = {"lime", "onion", "tomato", "cucumber", "egg", "kiwi", "apple", "carrot", "avocado", "strawberry", "peach", "banana", "sushi", "dragonfruit", "coconut", "mango", "cake", "pomegranate", "television"}   # organic: smooth skin, normals from the whole object
 
 
+def _lumpy(bm, g):
+    """Real fruit is never a perfect primitive (14 Dec 2026, chat Claude 23:30, point 3): soft low-frequency
+    lumps and a slight lopsidedness, pushed along the direction from the centre.
+    g = {"mm": lump height, "scale_mm": lump size, "seed": n, "lean": fraction}"""
+    from mathutils import Vector, noise
+    c = sum((v.co for v in bm.verts), Vector()) / max(1, len(bm.verts))
+    amp, sc = g.get("mm", 1.0) / 1000.0, 1000.0 / g.get("scale_mm", 25.0)
+    off = Vector((g.get("seed", 3) * 17.3, g.get("seed", 3) * 5.1, g.get("seed", 3) * 11.7))
+    lean = g.get("lean", 0.03)
+    zmin = min(v.co.z for v in bm.verts)
+    zmax = max(v.co.z for v in bm.verts)
+    for v in bm.verts:
+        d = v.co - c
+        if d.length < 1e-9:
+            continue
+        n = noise.noise(v.co * sc + off) + 0.35 * noise.noise(v.co * sc * 2.3 + off * 2.0)
+        v.co += d.normalized() * amp * n
+        # lopsided: one side a little fuller toward the top
+        t = (v.co.z - zmin) / max(1e-9, zmax - zmin)
+        v.co.x *= 1.0 + lean * (t - 0.5) * (1 if v.co.x > c.x else -0.4)
+
+
 def build(spec, name="Subject"):
     shape = spec.get("shape")
     if shape not in SHAPES:
@@ -726,6 +748,8 @@ def build(spec, name="Subject"):
         SHAPES[shape](bm, spec)
     else:
         _sphere(bm, spec["size"])
+    if spec.get("lumpy"):
+        _lumpy(bm, spec["lumpy"])
     # sit the object on the board: lowest point at z = 0
     min_z = min(v.co.z for v in bm.verts)
     bmesh.ops.translate(bm, vec=(0, 0, -min_z), verts=bm.verts)
