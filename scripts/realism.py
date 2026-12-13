@@ -35,12 +35,18 @@ KINDS = {
 }
 LIGHT = {"kelvin": 5000, "tilt_deg": 0.0, "shadow_r": 0.008, "rim": 0.12, "hdri": "studio.exr",
          "hdri_strength": 0.04, "knife_rough": 0.14, "knife_marks": 0.6}
+# try 3 (13 Dec 2026, chat Claude 08:35 point 2: "push much harder"): reflections-only HDRI at full strength,
+# separate rim lights that never light the board or the wall (light linking), stronger wet gloss and SSS,
+# and per-object detail ("detail": "pizza" | "mango" | "citrus") at a scale that reads at phone size
+T3 = {"hdri_strength": 0.9, "rim2": 1.0, "wet": 0.55, "wet_rough": 0.12, "flesh_sss": 0.6, "skin_sss": 0.2}
 
 
 def config(recipe):
     r = recipe.get("realism") or {}
     cfg = dict(KINDS[r.get("kind", "fruit")])
     cfg.update(LIGHT)
+    if r.get("try", 2) >= 3:
+        cfg.update({k: (max(cfg.get(k, 0), v) if k in ("flesh_sss", "skin_sss", "wet") else v) for k, v in T3.items()})
     cfg.update({k: v for k, v in r.items() if k != "kind"})
     return cfg
 
@@ -286,10 +292,209 @@ def world_hdri(scene, c):
     nt.links.new(env.outputs["Color"], bg.inputs["Color"])
     lp = nt.nodes.new("ShaderNodeLightPath")
     mix = nt.nodes.new("ShaderNodeMixShader")
-    nt.links.new(lp.outputs["Is Camera Ray"], mix.inputs["Fac"])
-    nt.links.new(bg.outputs[0], mix.inputs[1])
-    nt.links.new(old, mix.inputs[2])
+    # try 3 (13 Dec): only glossy rays see the HDRI (steel and wet cut faces reflect a studio), camera and
+    # diffuse rays keep the dark world, so a strong HDRI no longer lifts the background or the board
+    nt.links.new(lp.outputs["Is Glossy Ray"], mix.inputs["Fac"])
+    nt.links.new(old, mix.inputs[1])
+    nt.links.new(bg.outputs[0], mix.inputs[2])
     nt.links.new(mix.outputs[0], out.inputs["Surface"])
+
+
+# ---------------------------------------------------------------- try 3: per-object detail
+def _rest(nt):
+    a = nt.nodes.new("ShaderNodeAttribute")
+    a.attribute_name = "rest"
+    return a.outputs["Vector"]
+
+
+def _xyz(nt, vec):
+    sp = nt.nodes.new("ShaderNodeSeparateXYZ")
+    nt.links.new(vec, sp.inputs[0])
+    return sp.outputs["X"], sp.outputs["Y"], sp.outputs["Z"]
+
+
+def _vor(nt, vec, size_mm, feature="F1", stretch=None, rand=1.0):
+    v = nt.nodes.new("ShaderNodeTexVoronoi")
+    v.feature = feature
+    v.inputs["Scale"].default_value = 1000.0 / size_mm
+    v.inputs["Randomness"].default_value = rand
+    if stretch:
+        mp = nt.nodes.new("ShaderNodeMapping")
+        mp.inputs["Scale"].default_value = stretch
+        nt.links.new(vec, mp.inputs["Vector"])
+        vec = mp.outputs["Vector"]
+    nt.links.new(vec, v.inputs["Vector"])
+    return v
+
+
+def _smooth(nt, v, a, b):
+    n = nt.nodes.new("ShaderNodeMapRange")
+    n.interpolation_type = "SMOOTHSTEP"
+    n.inputs["From Min"].default_value, n.inputs["From Max"].default_value = a, b
+    nt.links.new(v, n.inputs["Value"])
+    return n.outputs["Result"]
+
+
+def _tint(nt, b, fac, color, blend="MIX"):
+    mix = nt.nodes.new("ShaderNodeMix")
+    mix.data_type, mix.blend_type = "RGBA", blend
+    nt.links.new(fac, mix.inputs["Factor"])
+    nt.links.new(_base_src(nt, b), mix.inputs[6])
+    mix.inputs[7].default_value = (*color, 1)
+    nt.links.new(mix.outputs[2], b.inputs["Base Color"])
+
+
+def _set_value(nt, b, name, fac, value):
+    """Blend an input toward a value by fac (keeps whatever drives it now)."""
+    src = _value_src(nt, b, name)
+    mix = nt.nodes.new("ShaderNodeMix")
+    mix.data_type = "FLOAT"
+    nt.links.new(fac, mix.inputs["Factor"])
+    nt.links.new(src, mix.inputs[2])
+    mix.inputs[3].default_value = value
+    nt.links.new(mix.outputs[0], b.inputs[name])
+
+
+def pizza_skin(mat, recipe):
+    """Cupped pepperoni with dark crisp rims and oil in the cups, bubbled cheese with browned tops,
+    a crust rim with blisters and char. Shading relief (bump), strong enough to read at phone size."""
+    nt, b = mat.node_tree, _bsdf(mat)
+    if b is None:
+        return
+    X, W, H = recipe["object"]["size"]
+    vec = _rest(nt)
+    x, y, z = _xyz(nt, vec)
+    top = _smooth(nt, z, H - 0.0016, H - 0.0006)                 # the cheese top only
+    spots = recipe["material"]["outer"].get("spot", [])
+    spots = spots if isinstance(spots, list) else [spots]
+    cup_h = rim_m = cup_m = None
+    crust = None
+    for g in spots:
+        if g.get("kind") == "zring":
+            rho = _M(nt, "SQRT", _M(nt, "ADD", _M(nt, "POWER", _M(nt, "SUBTRACT", x, g["at"][0]), 2),
+                                    _M(nt, "POWER", _M(nt, "SUBTRACT", y, g["at"][1]), 2)))
+            crust = _smooth(nt, rho, g["R"] - 1.6 * g["half"][0], g["R"] - 0.9 * g["half"][0])
+            continue
+        R = g["half"][0]
+        d = _M(nt, "DIVIDE", _M(nt, "SQRT", _M(nt, "ADD", _M(nt, "POWER", _M(nt, "SUBTRACT", x, g["at"][0]), 2),
+                                                  _M(nt, "POWER", _M(nt, "SUBTRACT", y, g["at"][1]), 2))), R)
+        d = _M(nt, "ADD", d, _M(nt, "MULTIPLY", _M(nt, "SUBTRACT", _noise(nt, vec, 3.0, 2.0), 0.5), 0.18))
+        inside = _smooth(nt, d, 1.02, 0.9)                          # 1 on the disc
+        rim = _M(nt, "MULTIPLY", _smooth(nt, d, 0.62, 0.92), inside)   # the curled-up edge
+        cup = _M(nt, "MULTIPLY", _smooth(nt, d, 0.7, 0.2), inside)     # the oily dip in the middle
+        h = _M(nt, "SUBTRACT", _M(nt, "ADD", inside, _M(nt, "MULTIPLY", rim, 0.9)), _M(nt, "MULTIPLY", cup, 0.6))
+        cup_h = h if cup_h is None else _M(nt, "MAXIMUM", cup_h, h)
+        rim_m = rim if rim_m is None else _M(nt, "MAXIMUM", rim_m, rim)
+        cup_m = cup if cup_m is None else _M(nt, "MAXIMUM", cup_m, cup)
+    # cheese bubbles: domes ~3 mm across, browned on their tops
+    vb = _vor(nt, vec, 3.2)
+    dome = _smooth(nt, vb.outputs["Distance"], 0.5, 0.05)
+    some = _smooth(nt, _noise(nt, vec, 9.0, 2.0), 0.45, 0.6)
+    bubble = _M(nt, "MULTIPLY", _M(nt, "MULTIPLY", dome, some), top)
+    if cup_h is not None:
+        bubble = _M(nt, "MULTIPLY", bubble, _M(nt, "SUBTRACT", 1.0, _M(nt, "MINIMUM", 1.0, cup_h)))
+    brown = _M(nt, "MULTIPLY", _smooth(nt, bubble, 0.45, 0.85), 0.75)
+    _tint(nt, b, brown, (0.55, 0.24, 0.05), "MULTIPLY")
+    height = _M(nt, "MULTIPLY", bubble, 0.8)
+    if cup_h is not None:
+        pep = _M(nt, "MULTIPLY", cup_h, top)
+        height = _M(nt, "ADD", height, _M(nt, "MULTIPLY", pep, 1.2))
+        _tint(nt, b, _M(nt, "MULTIPLY", _M(nt, "MULTIPLY", rim_m, top), 0.85), (0.09, 0.012, 0.006))
+        # oil pooled in the cups (and a faint orange oil sheen on the cheese around them)
+        _set_value(nt, b, "Roughness", _M(nt, "MULTIPLY", cup_m, top), 0.06)
+        _set_value(nt, b, "Coat Weight", _M(nt, "MULTIPLY", cup_m, top), 0.9)
+    if crust is not None:
+        vc = _vor(nt, vec, 2.4)
+        blister = _M(nt, "MULTIPLY", _smooth(nt, vc.outputs["Distance"], 0.55, 0.08), crust)
+        char = _M(nt, "MULTIPLY", _smooth(nt, _noise(nt, vec, 1.6, 5.0, 0.7), 0.6, 0.7), blister)
+        _tint(nt, b, _M(nt, "MULTIPLY", crust, _smooth(nt, _noise(nt, vec, 5.0, 3.0), 0.35, 0.65)), (0.35, 0.13, 0.03), "MULTIPLY")
+        _tint(nt, b, _M(nt, "MULTIPLY", char, 0.9), (0.035, 0.015, 0.008))
+        height = _M(nt, "ADD", height, _M(nt, "MULTIPLY", blister, 1.3))
+        _set_value(nt, b, "Roughness", crust, 0.75)
+    _bump(nt, b, height, 1.0, 0.0012)
+
+
+def mango_skin(mat, recipe):
+    """Waxy skin: a red blush over the top and the stem end, fine pale lenticel dots."""
+    nt, b = mat.node_tree, _bsdf(mat)
+    if b is None:
+        return
+    X, W, H = recipe["object"]["size"]
+    vec = _rest(nt)
+    x, y, z = _xyz(nt, vec)
+    blush = _M(nt, "MULTIPLY", _smooth(nt, _M(nt, "ADD", _M(nt, "DIVIDE", z, H), _M(nt, "DIVIDE", x, X * 1.4)), 0.55, 1.05),
+               _range(nt, _noise(nt, vec, 14.0, 3.0), 0.3, 0.7, 0.55, 1.0))
+    _tint(nt, b, blush, (0.6, 0.06, 0.04))
+    v = _vor(nt, vec, 1.6)
+    dot = _M(nt, "MULTIPLY", _smooth(nt, v.outputs["Distance"], 0.16, 0.06), 0.85)
+    _tint(nt, b, dot, (0.95, 0.85, 0.45))
+    _bump(nt, b, dot, 0.35, 0.00015)
+    b.inputs["Coat Weight"].default_value = max(b.inputs["Coat Weight"].default_value, 0.45)
+    b.inputs["Coat Roughness"].default_value = 0.18
+
+
+def fibre_flesh(mat, recipe, along="X"):
+    """Mango flesh: fine fibres running along the fruit; wet sheen breaks along them."""
+    nt, b = mat.node_tree, _bsdf(mat)
+    if b is None:
+        return
+    vec = _rest(nt)
+    st = {"X": (25.0, 1.0, 1.0), "Y": (1.0, 25.0, 1.0)}[along]
+    n = nt.nodes.new("ShaderNodeTexNoise")
+    n.inputs["Scale"].default_value = 1000.0 / 0.6
+    n.inputs["Detail"].default_value = 3.0
+    mp = nt.nodes.new("ShaderNodeMapping")
+    mp.inputs["Scale"].default_value = tuple(1.0 / s for s in st)
+    nt.links.new(vec, mp.inputs["Vector"])
+    nt.links.new(mp.outputs["Vector"], n.inputs["Vector"])
+    f = n.outputs["Fac"]
+    _tint(nt, b, _range(nt, f, 0.35, 0.65, 0.0, 0.35), (0.75, 0.3, 0.02), "MULTIPLY")
+    _bump(nt, b, f, 0.35, 0.0002)
+
+
+def citrus_skin(mat, recipe):
+    """Dimpled peel: a pore in every ~0.9 mm cell, each with its own oil-gland glint."""
+    nt, b = mat.node_tree, _bsdf(mat)
+    if b is None:
+        return
+    vec = _rest(nt)
+    v = _vor(nt, vec, 0.9)
+    pit = _smooth(nt, v.outputs["Distance"], 0.32, 0.0)
+    _bump(nt, b, _M(nt, "MULTIPLY", pit, -1.0), 0.6, 0.00025)
+    _set_value(nt, b, "Roughness", _M(nt, "SUBTRACT", 1.0, pit), 0.22)
+    b.inputs["Coat Weight"].default_value = max(b.inputs["Coat Weight"].default_value, 0.4)
+    b.inputs["Coat Roughness"].default_value = 0.15
+
+
+def rim_lights(scene, recipe, c):
+    """Two rim lights behind the object, low, that light only the object: the board and the wall are
+    excluded by light linking, so the object separates from the dark background without lifting it."""
+    if c.get("rim2", 0) <= 0:
+        return
+    from mathutils import Vector
+    X, W, H = recipe["object"]["size"]
+    centre = Vector((0.0, 0.0, H / 2))
+    excl = bpy.data.collections.new("RealismRimExclude")
+    for name in ("Board", "Backdrop"):
+        for o in bpy.data.objects:
+            if o.name.startswith(name):
+                excl.objects.link(o)
+    for i, side in enumerate((-1, 1)):
+        ld = bpy.data.lights.new(f"RealismRim{i}", "AREA")
+        ld.energy = 6.0 * c["rim2"] * max(X, W) / 0.07
+        ld.size = 0.08
+        ld.color = (1.0, 0.9, 0.78)
+        o = bpy.data.objects.new(f"RealismRim{i}", ld)
+        scene.collection.objects.link(o)
+        o.location = centre + Vector((0.18 * side, 0.32, 0.10))
+        o.rotation_euler = (centre - o.location).to_track_quat("-Z", "Y").to_euler()
+        try:
+            o.light_linking.receiver_collection = excl
+            for co in excl.collection_objects:
+                co.light_linking.link_state = "EXCLUDE"
+        except Exception as e:                                 # older Blender: no linking, keep it faint
+            ld.energy *= 0.3
+            print(f"[realism] no light linking ({e}); rim kept faint", flush=True)
 
 
 def apply(scene, recipe):
@@ -306,8 +511,23 @@ def apply(scene, recipe):
         elif m.name.startswith("R") and m.name.split("_", 1)[-1].startswith("Inside"):
             flesh(m, c)
             n_flesh += 1
+    det = recipe["realism"].get("detail")
+    for m in list(bpy.data.materials):
+        if not det or not m.use_nodes or not m.users or not m.name.startswith("R"):
+            continue
+        part = m.name.split("_", 1)[-1]
+        if det == "pizza" and part.startswith("Skin"):
+            pizza_skin(m, recipe)
+        elif det == "mango":
+            if part.startswith("Skin"):
+                mango_skin(m, recipe)
+            elif part.startswith("Inside"):
+                fibre_flesh(m, recipe)
+        elif det == "citrus" and part.startswith("Skin"):
+            citrus_skin(m, recipe)
     knife(c)
     board_marks(c)
     world_hdri(scene, c)
+    rim_lights(scene, recipe, c)
     print(f"[realism] {recipe['realism'].get('kind', 'fruit')}: {n_skin} skins, {n_flesh} cut faces, knife, "
           f"board marks, HDRI {c.get('hdri')}", flush=True)

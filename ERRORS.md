@@ -227,3 +227,11 @@ Problems we hit and how we fixed them. Newest at the bottom.
 - Try 1: the mirror tiles (metallic, roughness 0.04) reflected the dark room, so the ball read as black chrome with no tiles. The inside (foam) was a plain pale disc.
 - Try 2: rougher, tinted tiles with wider seams. It reads as a lit chrome ball, but the tile grid still doesn't show at this size, and the plain foam inside is a weak reveal even when right.
 - Action: swapped for #093 party popper (cone family, confetti inside) for Fri 1 Jan 12pm, as chat Claude's 21:00 note says. The disco ball recipes are kept, unrendered.
+
+## 13 Dec 2026: the disk stop emptied the whole render queue
+- **What:** at 05:14 free space fell to 7 GB. `fix_chain.sh` stops under 8 GB, but `order_chain.sh` had already marked each recipe "tried", so it ran through all 51 remaining lines in one minute and nothing rendered for 8 hours.
+- **Fix:** `order_chain.sh` now checks free space itself before taking a line: under 10 GB it logs "CHAIN WAIT" once and checks again every 5 minutes, marking nothing. The 51 lines were un-marked (old list: `output/render_tried_before_diskfix.txt`).
+
+## 13 Dec 2026: knife lay flat across the object in the v7 +hold 100 round
+- **What:** chat Claude saw a flat horizontal blade over the croissant for cuts ~27 to 47. +hold turned off the 0.8 s squeeze of the lengthwise and flat passes, so the flat (horizontal) pass played at normal speed.
+- **Fix:** the +hold cube rounds are now "cross_led" (upright cross strokes only, flat and lengthwise cuts counted along with them, as the 1K/10K rounds already do), same CUBES total. Preview checked on the croissant (`output/previews/063_croissant_knife_xl`). Applied to 50 queued recipes; `make_hold.py` adds it to new ones.

@@ -9,7 +9,7 @@
   2. A 3 s final freeze: the video ends on the collapsed object with the final CUTS and CUBES held still,
      the follow line small at the bottom during the freeze (finish.FREEZE_CARD). No loop afterwards.
 
-    python3 scripts/make_hold.py 064_mango_v62 080_passion_fruit_v7_26s ...
+    <Blender python> scripts/make_hold.py 064_mango_v62 080_passion_fruit_v7_26s ...
     -> recipes/queue/<name>_hold.json and <name>_hold_bright.json (from <name>.json and <name>_bright.json)
 """
 import copy
@@ -52,12 +52,37 @@ def convert(r, name):
     return r
 
 
+
+def no_flat_knife(r):
+    """13 Dec 2026 (chat Claude 08:35 point 1): +hold rounds play the flat (horizontal) pass at normal speed, so
+    the knife lay flat across the object for ~20 cuts. Cube rounds with +hold are "cross_led" instead: the knife
+    only makes upright cross strokes (the lengthwise and flat cuts are counted along with them, as in the 1K and
+    10K rounds). Same CUBES total. Needs Blender's python (rounds_plan) to pick the stroke spacing."""
+    import rounds_plan
+    for i, x in enumerate(r["rounds"]):
+        if not x.get("hold_share") or x.get("look", "cubes") not in ("cubes", "small_cubes") or x.get("order"):
+            continue
+        before = rounds_plan.plan(copy.deepcopy(r))[i]["cubes_final"]
+        for sf in (3, 4, 5, 6, 8):
+            x.update({"order": "cross_led", "stroke_frames": sf,
+                      "_about_cross_led": "13 Dec 2026 (chat Claude 08:35 point 1): cross strokes only, the knife never lies flat"})
+            try:
+                after = rounds_plan.plan(copy.deepcopy(r))[i]["cubes_final"]
+            except SystemExit:
+                continue
+            assert after == before
+            break
+        else:
+            raise SystemExit(f"round {i + 1}: no stroke spacing gives one cross cut per stroke; fix by hand")
+    return r
+
+
 if __name__ == "__main__":
     for name in sys.argv[1:]:
         for suf in ("", "_bright"):
             src = os.path.join(Q, f"{name}{suf}.json")
             if not os.path.exists(src):
                 continue
-            out = convert(json.load(open(src)), name)
+            out = no_flat_knife(convert(json.load(open(src)), name))
             json.dump(out, open(os.path.join(Q, f"{name}_hold{suf}.json"), "w"), indent=1, ensure_ascii=False)
             print(name + suf, "->", f"{name}_hold{suf}.json")

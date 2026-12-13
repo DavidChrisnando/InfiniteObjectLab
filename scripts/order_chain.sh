@@ -20,6 +20,14 @@ while true; do
     next=$rec; break
   done
   if [[ -z $next ]]; then sleep 300; continue; fi
+  # 13 Dec 2026: low disk used to mark the whole queue "tried" in one minute (05:14). Now it waits instead:
+  # under 10 GB free, log once, then check again every 5 minutes without touching render_tried.txt.
+  free=$(df -k . | tail -1 | awk '{print int($4/1048576)}')
+  if (( free < 10 )); then
+    [[ $waiting == 1 ]] || echo "$(date '+%Y-%m-%d %H:%M') CHAIN WAIT: only $free GB free (needs 10), checking every 5 min" >> output/queue.log
+    waiting=1; sleep 300; continue
+  fi
+  waiting=0
   echo $next >> $TRIED
   scripts/fix_chain.sh $next
 done

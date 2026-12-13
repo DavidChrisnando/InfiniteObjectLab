@@ -38,7 +38,10 @@
    "release": "burst",
    "lengthwise_s": 0.8,
    "hold_share": 0.55,
-   "burst_push": 0.6
+   "burst_push": 0.6,
+   "order": "cross_led",
+   "stroke_frames": 3,
+   "_about_cross_led": "13 Dec 2026 (chat Claude 08:35 point 1): cross strokes only in the 100 round, so the knife never lies flat"
   },
   {
    "cuts": 1000,
