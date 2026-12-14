@@ -715,5 +715,9 @@
   "hdri_light": 0.1,
   "hdri_reflect": 0.5,
   "_about": "14 Dec 2026 (chat Claude 11:20): new look on all new renders: scanned wood board, brushed steel knife, studio HDRI (scans.py)"
+ },
+ "frame0_rest": {
+  "z": 1.39,
+  "_about": "14 Dec 2026: frame 0 shows the whole object, the knife's edge 2.5 cm above its top"
  }
 }

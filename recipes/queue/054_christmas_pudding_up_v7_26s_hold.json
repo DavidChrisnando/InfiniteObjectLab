@@ -19,8 +19,9 @@
    "angular_damping": 0.95,
    "substeps": 20,
    "release": "rows",
-   "lengthwise_s": 0.6,
-   "cut_in_frame0": true
+   "lengthwise_s": 0.9,
+   "cut_in_frame0": true,
+   "lead_frames": 6
   },
   {
    "cuts": 100,
@@ -2547,7 +2548,8 @@
   "_about": "pudding crumbs and fruit"
  },
  "frame0_rest": {
-  "z": 0.97
+  "z": 1.45,
+  "_about": "14 Dec 2026: frame 0 shows the whole object, the knife's edge 2.5 cm above its top (a lower, tilted blade hid the top half)"
  },
  "board": {
   "grain_stretch": 2.5,

@@ -19,8 +19,9 @@
    "angular_damping": 0.95,
    "substeps": 20,
    "release": "rows",
-   "lengthwise_s": 0.6,
-   "cut_in_frame0": true
+   "lengthwise_s": 0.9,
+   "cut_in_frame0": true,
+   "lead_frames": 6
   },
   {
    "cuts": 100,
@@ -120,9 +121,9 @@
   "_about": "Peach v1 (26 Nov 2026): soft fuzzy skin (sheen), yellow-orange with a deep red blush, a seam groove; inside juicy translucent yellow-orange flesh, reddish round the stone, a large rough wrinkled brown stone.",
   "outer": {
    "color": [
-    0.32,
+    0.2,
     0.0,
-    0.025
+    0.018
    ],
    "roughness": 0.12,
    "coat": 0.9,
@@ -308,5 +309,9 @@
  "scans": {
   "hdri_light": 0.1,
   "hdri_reflect": 0.5
+ },
+ "frame0_rest": {
+  "z": 1.39,
+  "_about": "14 Dec 2026: frame 0 shows the whole object, the knife's edge 2.5 cm above its top (a lower, tilted blade hid the top half)"
  }
 }
