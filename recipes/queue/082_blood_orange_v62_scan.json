@@ -341,7 +341,14 @@
    "pore_tile_m": 0.022,
    "pore_bump": 0.6,
    "hdri_light": 0.1,
-   "hdri_reflect": 0.8
+   "hdri_reflect": 0.8,
+   "photo": {
+    "file": "blood_orange_cut.jpg",
+    "axis": "X",
+    "r_frac": 0.485,
+    "gain": 0.9,
+    "bump": 0.25
+   }
   },
   "_about": "14 Dec 2026 realism test 2 try 2: calendar flesh (radial sacs) + wet coat and SSS, real pore scan, lumpy shape"
  }

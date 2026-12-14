@@ -403,5 +403,10 @@
  "_about_v62": "v6.2 (6 Dec 2026, chat Claude, CHAT_NOTES.md): made from 084_pinata_v6 by scripts/make_v62.py. Camera 13.7 cm wide (object about 58% of the frame width at frame 0; about 10.2 cm across, 11.0 cm tall on screen).",
  "freeze_s": 3.0,
  "_about_v7_26s": "26 s test (11 Dec 2026, chat Claude 10:40, point 3): made from 084_pinata_v62 by scripts/make_v7_26s.py; four rounds 10 · 100 · 1,000 · 10,000, about 29 s with the 3 s final freeze, no loop",
- "_about_hold": "+hold (11 Dec 2026, chat Claude 10:40): made from 084_pinata_v7_26s by scripts/make_hold.py; rounds from 50 cuts hold whole (CUBES 0) for the first 55% of their time at a steady rhythm, then collapse from the knife's side until the last cut, CUBES climbing all the way (try 2, 12 Dec); a 3 s final freeze with the follow line at the bottom, no loop"
+ "_about_hold": "+hold (11 Dec 2026, chat Claude 10:40): made from 084_pinata_v7_26s by scripts/make_hold.py; rounds from 50 cuts hold whole (CUBES 0) for the first 55% of their time at a steady rhythm, then collapse from the knife's side until the last cut, CUBES climbing all the way (try 2, 12 Dec); a 3 s final freeze with the follow line at the bottom, no loop",
+ "scans": {
+  "hdri_light": 0.1,
+  "hdri_reflect": 0.5,
+  "_about": "14 Dec 2026 (chat Claude 11:20): new look on all new renders: scanned wood board, brushed steel knife, studio HDRI (scans.py)"
+ }
 }

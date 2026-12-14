@@ -235,3 +235,11 @@ Problems we hit and how we fixed them. Newest at the bottom.
 ## 13 Dec 2026: knife lay flat across the object in the v7 +hold 100 round
 - **What:** chat Claude saw a flat horizontal blade over the croissant for cuts ~27 to 47. +hold turned off the 0.8 s squeeze of the lengthwise and flat passes, so the flat (horizontal) pass played at normal speed.
 - **Fix:** the +hold cube rounds are now "cross_led" (upright cross strokes only, flat and lengthwise cuts counted along with them, as the 1K/10K rounds already do), same CUBES total. Preview checked on the croissant (`output/previews/063_croissant_knife_xl`). Applied to 50 queued recipes; `make_hold.py` adds it to new ones.
+
+## 14 Dec 2026: #080 passion fruit v7 +hold failed qc (counter off by 2 in round 1)
+- **What happened:** "knife completes 11108 cuts, cut log has 11110" and "COUNTER every frame: 100 frames wrong, first: frame 9". Two cuts in the 10-cut round were not completed by the knife's movement, so the counter (which reads the knife) fell 2 behind for 100 frames. All other checks passed.
+- Likely the same family as the 23 Nov lime fix (a stroke on a narrow slice of a round object running backwards). It's the first failure for this recipe, so it gets one fix try before it counts as failing twice.
+- The mp4 stays in its _files folder; it is not posted. Investigating after the realism test 2 stills (top priority).
+- **Fix (14 Dec, 1 try):** the 10-cut round's lengthwise pass got 0.9 s instead of 0.6 s, so each flat cut has its own stroke. Pre-render check: knife and plan agree on all 10 cuts. The re-render passed qc (12:28).
+- **Same bug caught before rendering:** red cabbage, bowling ball, watermelon, candy beetroot and baseball (all round, all 0.6 s) failed the same pre-render check (8 of 10). Fixed the same way, and all now agree on 10 of 10. Fig was already fine.
+- **Rule for new round objects:** run `rounds.py <recipe> --rounds 1 --no-render` and look for "knife and plan agree" before queueing; use lengthwise_s 0.9 if it doesn't.

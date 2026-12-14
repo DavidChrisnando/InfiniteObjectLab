@@ -333,6 +333,56 @@ def citrus_skin(m, recipe, cfg):
     _roughness(nt, b, tri, "pores", 0.36, 0.5)
 
 
+def photo_face(m, recipe, cfg):
+    """A real photo on the cut faces (14 Dec 2026, chat Claude 11:20 point 2): projected flat along the cut axis
+    from each piece's rest position, centred on the object's centre, so the halving shows the real slice. On
+    faces cut along the other axes the same projection draws the photo out into streaks, which reads like a
+    real fruit cut lengthwise (juice sacs running along the segments). The material's wet coat and SSS stay.
+    cfg["photo"] = {"file": in library/textures/photos, "axis": "X", "r_frac": slice radius as a fraction of
+    the image, "gain": brightness, "bump": juice-sac relief}"""
+    ph = cfg["photo"]
+    nt, b = m.node_tree, _bsdf(m)
+    X, W, H = recipe["object"]["size"]
+    half = {"X": X / 2, "Y": W / 2, "Z": H / 2}
+    centre = {"X": 0.0, "Y": 0.0, "Z": H / 2}
+    axis = ph.get("axis", "X")
+    u_ax, v_ax = {"X": ("Y", "Z"), "Y": ("X", "Z"), "Z": ("X", "Y")}[axis]
+    sp = _n(nt, "ShaderNodeSeparateXYZ")
+    nt.links.new(_rest_pos(nt), sp.inputs[0])
+    rf = ph.get("r_frac", 0.485)
+    uv = []
+    for ax in (u_ax, v_ax):
+        d = _math(nt, "DIVIDE", _math(nt, "SUBTRACT", sp.outputs[ax], centre[ax]), half[ax])   # -1..1 on the slice
+        uv.append((d, _math(nt, "ADD", _math(nt, "MULTIPLY", d, rf), 0.5)))
+    c = _n(nt, "ShaderNodeCombineXYZ")
+    nt.links.new(uv[0][1], c.inputs["X"]); nt.links.new(uv[1][1], c.inputs["Y"])
+    img = bpy.data.images.load(os.path.join(TEX, "photos", ph["file"]), check_existing=True)
+    t = _n(nt, "ShaderNodeTexImage", _interpolation="Cubic", _extension="EXTEND")
+    t.image = img
+    nt.links.new(c.outputs["Vector"], t.inputs["Vector"])
+    # only inside the slice's outline (the photo's own background never shows)
+    r = _vmath(nt, "LENGTH", _vec2(nt, uv[0][0], uv[1][0]))
+    inside = _math(nt, "SUBTRACT", 1.0, _smooth(nt, r, 1.02, 1.06))
+    gain = _n(nt, "ShaderNodeMix", _data_type="RGBA", _blend_type="MULTIPLY")
+    gain.inputs["Factor"].default_value = 1.0
+    nt.links.new(t.outputs["Color"], gain.inputs[6])
+    g = ph.get("gain", 0.9)
+    gain.inputs[7].default_value = (g, g, g, 1)
+    mix = _n(nt, "ShaderNodeMix", _data_type="RGBA")
+    nt.links.new(inside, mix.inputs["Factor"])
+    src = _source(nt, b, "Base Color")
+    if src:
+        nt.links.new(src, mix.inputs[6])
+    else:
+        mix.inputs[6].default_value = b.inputs["Base Color"].default_value
+    nt.links.new(gain.outputs[2], mix.inputs[7])
+    nt.links.new(mix.outputs[2], b.inputs["Base Color"])
+    # the photo's own light and dark as a little relief: sacs stand up, membranes sink
+    bw = _n(nt, "ShaderNodeRGBToBW")
+    nt.links.new(t.outputs["Color"], bw.inputs[0])
+    _bump(nt, b, _math(nt, "MULTIPLY", bw.outputs[0], inside), ph.get("bump", 0.25), 0.0003)
+
+
 def knife_steel(cfg):
     for name in ("BladeSteel", "BladeEdge"):
         m = bpy.data.materials.get(name)
@@ -429,7 +479,9 @@ def world(scene, cfg):
 
 def apply(scene, recipe):
     r = recipe.get("realism") or {}
-    cfg = r.get("scans")
+    # 14 Dec 2026 (chat Claude 11:20): the new look (scanned board, steel, plastic, studio HDRI) goes on every
+    # new render without the rest of the unpassed realism pass: a top-level "scans" block does just that
+    cfg = r.get("scans") or recipe.get("scans")
     if not cfg:
         return
     cfg = dict(cfg) if isinstance(cfg, dict) else {}
@@ -444,6 +496,8 @@ def apply(scene, recipe):
                 plastic_skin(m, recipe, cfg); n += 1
             elif kind == "citrus":
                 citrus_skin(m, recipe, cfg); n += 1
+        elif part.startswith("Inside") and _bsdf(m) and cfg.get("photo"):
+            photo_face(m, recipe, cfg)
     knife_steel(cfg)
     board_wood(cfg)
     world(scene, cfg)

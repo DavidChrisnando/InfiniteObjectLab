@@ -84,5 +84,6 @@ if __name__ == "__main__":
             if not os.path.exists(src):
                 continue
             out = no_flat_knife(convert(json.load(open(src)), name))
+            out.setdefault("scans", {"hdri_light": 0.1, "hdri_reflect": 0.5})   # new look (14 Dec 2026)
             json.dump(out, open(os.path.join(Q, f"{name}_hold{suf}.json"), "w"), indent=1, ensure_ascii=False)
             print(name + suf, "->", f"{name}_hold{suf}.json")
