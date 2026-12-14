@@ -85,5 +85,6 @@ if __name__ == "__main__":
                 continue
             out = no_flat_knife(convert(json.load(open(src)), name))
             out.setdefault("scans", {"hdri_light": 0.1, "hdri_reflect": 0.5})   # new look (14 Dec 2026)
+            import make_open; make_open.fix(out)                           # opening fix (14 Dec 2026, 21:00 note)
             json.dump(out, open(os.path.join(Q, f"{name}_hold{suf}.json"), "w"), indent=1, ensure_ascii=False)
             print(name + suf, "->", f"{name}_hold{suf}.json")

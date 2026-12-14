@@ -654,6 +654,16 @@ class PowderRound:
         if mat["inside"].get("spot"):
             mix = rng.random(len(P)) < 0.35
             g[mix & ~is_skin] = self._colour(P[mix & ~is_skin], rng)
+        hm = mat.get("heap_mix")
+        if hm:
+            # 14 Dec 2026 (chat Claude 21:00, point 3): the heap keeps the frame-0 colour. Most grains come
+            # from the inside, so the pinata ended as beige sand and the passion fruit and bauble beige-yellow;
+            # "share" of all grains take the skin or shell colours instead ("colors": powder_colors indices,
+            # "weights" optional)
+            ci = np.array(hm["colors"])
+            w = np.array(hm.get("weights", [1.0] * len(ci)), float)
+            pick = rng.random(len(P)) < hm.get("share", 0.6)
+            g[pick] = vals[rng.choice(ci, pick.sum(), p=w / w.sum())]
         return g
 
     def pour_sweep(self):

@@ -19,9 +19,12 @@
    "angular_damping": 0.95,
    "substeps": 20,
    "release": "rows",
-   "lengthwise_s": 0.9,
    "cut_in_frame0": true,
-   "_about_lengthwise": "14 Dec 2026: 0.6 s packed two flat cuts into one stroke on a round object and the knife missed both (pre-render check: 8 of 10); 0.9 s gives each its own stroke"
+   "_about_lengthwise": "14 Dec 2026: 0.6 s packed two flat cuts into one stroke on a round object and the knife missed both (pre-render check: 8 of 10); 0.9 s gives each its own stroke",
+   "order": "cross_led",
+   "x_strokes": true,
+   "lead_frames": 10,
+   "park_frames": 5
   },
   {
    "cuts": 100,
@@ -437,7 +440,8 @@
   "_about": "resin chips"
  },
  "frame0_rest": {
-  "z": 0.97
+  "z": 1.83,
+  "_about": "frame 0: the knife parked upright about 6 cm above the object (14 Dec 2026, chat Claude 21:00 point 1, scripts/make_open.py)"
  },
  "particles": "crumbs",
  "_about": "#085 bowling ball (10 Dec 2026, chat Claude: Sun 27 Dec 6pm): a glossy marbled ball; the halving shows the odd-shaped yellow weight block inside the grey filler.",
@@ -458,5 +462,6 @@
   "hdri_light": 0.1,
   "hdri_reflect": 0.5,
   "_about": "14 Dec 2026 (chat Claude 11:20): new look on all new renders: scanned wood board, brushed steel knife, studio HDRI (scans.py)"
- }
+ },
+ "_about_open": "opening fix (14 Dec 2026, chat Claude 21:00 point 1): knife parked upright and sharp on frame 0, the 10 round in cross strokes only, no flat-knife smear"
 }

@@ -19,8 +19,11 @@
    "angular_damping": 0.95,
    "substeps": 20,
    "release": "rows",
-   "lengthwise_s": 0.6,
-   "cut_in_frame0": true
+   "cut_in_frame0": true,
+   "order": "cross_led",
+   "x_strokes": true,
+   "lead_frames": 10,
+   "park_frames": 5
   },
   {
    "cuts": 100,
@@ -315,5 +318,10 @@
  "_about_v62": "v6.2 (6 Dec 2026, chat Claude, CHAT_NOTES.md): made from 074_watermelon_v6 by scripts/make_v62.py. Camera 13.6 cm wide (object about 58% of the frame width at frame 0; about 10.2 cm across, 10.3 cm tall on screen).",
  "freeze_s": 3.0,
  "_about_v7_26s": "26 s test (11 Dec 2026, chat Claude 10:40, point 3): made from 074_watermelon_v62 by scripts/make_v7_26s.py; four rounds 10 · 100 · 1,000 · 10,000, about 29 s with the 3 s final freeze, no loop",
- "_about_hold": "+hold (11 Dec 2026, chat Claude 10:40): made from 074_watermelon_v7_26s by scripts/make_hold.py; rounds from 50 cuts hold whole (CUBES 0) for the first 55% of their time at a steady rhythm, then collapse from the knife's side until the last cut, CUBES climbing all the way (try 2, 12 Dec); a 3 s final freeze with the follow line at the bottom, no loop"
+ "_about_hold": "+hold (11 Dec 2026, chat Claude 10:40): made from 074_watermelon_v7_26s by scripts/make_hold.py; rounds from 50 cuts hold whole (CUBES 0) for the first 55% of their time at a steady rhythm, then collapse from the knife's side until the last cut, CUBES climbing all the way (try 2, 12 Dec); a 3 s final freeze with the follow line at the bottom, no loop",
+ "frame0_rest": {
+  "z": 1.92,
+  "_about": "frame 0: the knife parked upright about 6 cm above the object (14 Dec 2026, chat Claude 21:00 point 1, scripts/make_open.py)"
+ },
+ "_about_open": "opening fix (14 Dec 2026, chat Claude 21:00 point 1): knife parked upright and sharp on frame 0, the 10 round in cross strokes only, no flat-knife smear"
 }

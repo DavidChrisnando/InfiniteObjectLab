@@ -1131,7 +1131,13 @@ def knife_keys(knife, rounds, size, roundness=0.3):
             # v5 (28 Nov 2026): no static opening. On frame 1 the blade is already coming down
             # into the object, fast (motion-blurred), and the first cut lands on frame 3
             cl, cq = contact(cuts[0])
-            add(rd["start"], (cl[0], cl[1], V5_KNIFE_Z1 * H), cq, "QUAD", "EASE_OUT")
+            if rd.get("park_frames"):
+                # 14 Dec 2026 (chat Claude 21:00, point 1): frame 0 shows the knife parked upright above
+                # the object, sharp and still, then it comes down into the first cut
+                add(rd["start"], (cl[0], cl[1], V5_KNIFE_Z1 * H), cq, "CONSTANT")
+                add(rd["start"] + rd["park_frames"], (cl[0], cl[1], V5_KNIFE_Z1 * H), cq, "QUAD", "EASE_IN")
+            else:
+                add(rd["start"], (cl[0], cl[1], V5_KNIFE_Z1 * H), cq, "QUAD", "EASE_OUT")
         elif KNIFE_START.get("tilt_deg") and rd.get("order") != "cross_led" and rd is not rounds[0]:
             # (v6.2 cross-led: straight in, no hover. 12 Dec 2026: never on the video's first round, where
             # the tilted hovering blade filled frame 0 of the v7_26s test; it waits upright over cut 1)

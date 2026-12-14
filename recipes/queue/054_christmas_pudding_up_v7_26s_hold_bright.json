@@ -19,9 +19,11 @@
    "angular_damping": 0.95,
    "substeps": 20,
    "release": "rows",
-   "lengthwise_s": 0.9,
    "cut_in_frame0": true,
-   "lead_frames": 6
+   "lead_frames": 10,
+   "order": "cross_led",
+   "x_strokes": true,
+   "park_frames": 5
   },
   {
    "cuts": 100,
@@ -2526,8 +2528,8 @@
   "_about": "pudding crumbs and fruit"
  },
  "frame0_rest": {
-  "z": 1.45,
-  "_about": "14 Dec 2026: frame 0 shows the whole object, the knife's edge 2.5 cm above its top (a lower, tilted blade hid the top half)"
+  "z": 2.04,
+  "_about": "frame 0: the knife parked upright about 6 cm above the object (14 Dec 2026, chat Claude 21:00 point 1, scripts/make_open.py)"
  },
  "_about": "#054 Christmas pudding (3 Dec 2026): a dark fruit dome with white icing poured over the top in drips, and a holly sprig (green leaves, red berries); dark fruit pudding with fruit flecks inside.",
  "_about_v6": "chat Claude 14 Dec 2026 16:00 (David approved): built by scripts/new_batch5.py (brown upgrade of 054_christmas_pudding_v6)",
@@ -2559,5 +2561,6 @@
  "scans": {
   "hdri_light": 0.1,
   "hdri_reflect": 0.5
- }
+ },
+ "_about_open": "opening fix (14 Dec 2026, chat Claude 21:00 point 1): knife parked upright and sharp on frame 0, the 10 round in cross strokes only, no flat-knife smear"
 }

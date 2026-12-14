@@ -279,8 +279,15 @@ def plan(recipe, fps=30):
             window = total - collapse - hold
             mean = window / (N - 1 + 1.35 + 0.35)
             lead = 2 if rs.get("cut_in_frame0") else max(6, round(1.35 * mean))
+            lead = rs.get("lead_frames", lead)          # 14 Dec 21:00 note: the knife parked upright on frame 0
         hs = rs.get("hold_share")
         frames = cut_frames(N, mean, frame + lead, {} if cross_led else {v: pause, v + h: pause}, even=bool(hs))
+        if cross_led and rs.get("x_strokes"):
+            # 14 Dec 2026 (chat Claude 21:00, point 1): the 10 round's opening with no flat knife: one
+            # cross stroke per cross cut, each also making its share of the lengthwise and flat cuts
+            mx = window / max(1, C - 1 + 1.35 + 0.35)
+            fx = cut_frames(C, mx, frame + lead, {})
+            frames = fx + [fx[-1]] * (N - C)
         lw = None if hs else rs.get("lengthwise_s")     # +hold: no squeezed burst of cuts at the start
         if lw and not cross_led and L > 0 and C > 0:
             # v6.2 (6 Dec 2026, chat Claude's review): the lengthwise and flat passes squeezed into
@@ -450,7 +457,7 @@ def plan(recipe, fps=30):
                                           "order", "stroke_frames", "smear", "heap", "halves_flat", "lengthwise_s",
                                           "halves_restitution", "halves_angular_damping", "halves_linear_damping",
                                           "halves_friction", "halves_settle_frames", "burst_push",
-                                          "halves_travel", "halves_camera_max", "hold_time", "wave_s", "rpm") if k in rs}})
+                                          "halves_travel", "halves_camera_max", "hold_time", "wave_s", "rpm", "park_frames") if k in rs}})
         frame = end + 1
     return out
 

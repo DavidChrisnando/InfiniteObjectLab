@@ -333,6 +333,22 @@ def citrus_skin(m, recipe, cfg):
     _roughness(nt, b, tri, "pores", 0.36, 0.5)
 
 
+def wrinkled_skin(m, recipe, cfg):
+    """A ripe passion fruit's skin (14 Dec 2026, chat Claude 21:00 point 4: frame 0 read as a pink speckled
+    ball): the pebbled-leather scan NOT inverted, so it reads as raised wrinkles, at a larger tile, plus soft
+    broad dents from a noise field, and a dull waxy roughness."""
+    nt, b = m.node_tree, _bsdf(m)
+    tri = Tri(nt, cfg.get("wrinkle_tile_m", 0.05))
+    h = tri.scalar("pores", "Displacement")
+    _bump(nt, b, h, cfg.get("wrinkle_bump", 0.85), 0.0012)
+    nz = _n(nt, "ShaderNodeTexNoise")
+    nz.inputs["Scale"].default_value = cfg.get("dent_scale", 45.0)
+    nz.inputs["Detail"].default_value = 3.0
+    nt.links.new(_rest_pos(nt), nz.inputs["Vector"])
+    _bump(nt, b, nz.outputs["Fac"], cfg.get("dent_bump", 0.5), 0.002)
+    _roughness(nt, b, tri, "pores", 0.42, 0.62)
+
+
 def photo_face(m, recipe, cfg):
     """A real photo on the cut faces (14 Dec 2026, chat Claude 11:20 point 2): projected flat along the cut axis
     from each piece's rest position, centred on the object's centre, so the halving shows the real slice. On
@@ -520,6 +536,8 @@ def apply(scene, recipe):
                 plastic_skin(m, recipe, cfg); n += 1
             elif kind == "citrus":
                 citrus_skin(m, recipe, cfg); n += 1
+            elif kind == "wrinkled":
+                wrinkled_skin(m, recipe, cfg); n += 1
         elif part.startswith("Inside") and _bsdf(m) and cfg.get("photo"):
             photo_face(m, recipe, cfg)
     knife_steel(cfg)
