@@ -377,6 +377,30 @@ def photo_face(m, recipe, cfg):
         mix.inputs[6].default_value = b.inputs["Base Color"].default_value
     nt.links.new(gain.outputs[2], mix.inputs[7])
     nt.links.new(mix.outputs[2], b.inputs["Base Color"])
+    # the procedural segment walls drew thin white lines over the photo through the normal (first photo
+    # test, 14 Dec): inside the slice the photo's own relief replaces them
+    for tgt in ("Normal", "Coat Normal"):
+        sock = b.inputs[tgt]
+        if sock.is_linked:
+            old = sock.links[0].from_socket
+            nm = _n(nt, "ShaderNodeMix", _data_type="VECTOR")
+            nt.links.new(inside, nm.inputs["Factor"])
+            nt.links.new(old, nm.inputs[4])
+            geo = _n(nt, "ShaderNodeNewGeometry")
+            nt.links.new(geo.outputs["Normal"], nm.inputs[5])
+            nt.links.new(nm.outputs[1], sock)
+    # the procedural membranes also drive roughness and SSS (matte, opaque lines): inside the slice both take
+    # the juicy flesh's values, so only the photo draws the membranes
+    for name, val in (("Roughness", ph.get("rough", 0.3)), ("Subsurface Weight", ph.get("sss", 0.85))):
+        sock = b.inputs[name]
+        fm = _n(nt, "ShaderNodeMix", _data_type="FLOAT")
+        nt.links.new(inside, fm.inputs["Factor"])
+        if sock.is_linked:
+            nt.links.new(sock.links[0].from_socket, fm.inputs[2])
+        else:
+            fm.inputs[2].default_value = sock.default_value
+        fm.inputs[3].default_value = val
+        nt.links.new(fm.outputs[0], sock)
     # the photo's own light and dark as a little relief: sacs stand up, membranes sink
     bw = _n(nt, "ShaderNodeRGBToBW")
     nt.links.new(t.outputs["Color"], bw.inputs[0])

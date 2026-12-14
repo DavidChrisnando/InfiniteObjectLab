@@ -346,8 +346,10 @@
     "file": "blood_orange_cut.jpg",
     "axis": "X",
     "r_frac": 0.485,
-    "gain": 0.9,
-    "bump": 0.25
+    "gain": 0.85,
+    "bump": 0.25,
+    "sss": 0.4,
+    "rough": 0.28
    }
   },
   "_about": "14 Dec 2026 realism test 2 try 2: calendar flesh (radial sacs) + wet coat and SSS, real pore scan, lumpy shape"
