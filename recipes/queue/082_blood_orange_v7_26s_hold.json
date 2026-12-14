@@ -19,8 +19,9 @@
    "angular_damping": 0.95,
    "substeps": 20,
    "release": "rows",
-   "lengthwise_s": 0.6,
-   "cut_in_frame0": true
+   "lengthwise_s": 0.9,
+   "cut_in_frame0": true,
+   "_about_lengthwise": "14 Dec 2026: same fix as passion fruit (qc 04:14: knife 11108 of 11110)"
   },
   {
    "cuts": 100,

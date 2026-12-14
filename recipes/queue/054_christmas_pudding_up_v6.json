@@ -1,0 +1,2578 @@
+{
+    "template": "v6",
+    "variant": "v6",
+    "tracker": [
+        "1",
+        "10",
+        "50",
+        "250",
+        "10K"
+    ],
+    "rounds": [
+        {
+            "cuts": 1,
+            "seconds": 1.5,
+            "split": [
+                0,
+                0,
+                1
+            ],
+            "cut_in_frame0": true,
+            "release": "halves",
+            "burst_delay": 0,
+            "burst_s": 0.1,
+            "collapse_s": 1.2,
+            "hold_s": 0.2,
+            "look": "cubes",
+            "friction": 4.0,
+            "angular_damping": 0.9,
+            "substeps": 20,
+            "sim_cube_m": 0.25
+        },
+        {
+            "cuts": 10,
+            "seconds": 6.5,
+            "collapse_s": 1.2,
+            "hold_s": 0.3,
+            "burst_s": 0.2,
+            "look": "cubes",
+            "friction": 4.0,
+            "sim_cube_m": 0.25,
+            "angular_damping": 0.95,
+            "substeps": 20
+        },
+        {
+            "cuts": 50,
+            "seconds": 8.5,
+            "collapse_s": 1.4,
+            "hold_s": 0.3,
+            "burst_s": 0.3,
+            "look": "small_cubes",
+            "friction": 3.0,
+            "sim_cube_m": 0.25,
+            "angular_damping": 0.95,
+            "substeps": 40
+        },
+        {
+            "cuts": 250,
+            "seconds": 11,
+            "collapse_s": 2.0,
+            "hold_s": 0.3,
+            "burst_s": 0.5,
+            "look": "small_cubes",
+            "visual_cuts": 80,
+            "restitution": 0.12,
+            "top_first": 10,
+            "burst_push": 0.2,
+            "friction": 5.0,
+            "sim_cube_m": 0.25,
+            "angular_damping": 0.96,
+            "substeps": 20,
+            "_about": "250 round: real cube physics on an 80-cut visual grid (cubes ~1.7 mm, readable on a phone); the knife and CUBES use the real 250-cut plan"
+        },
+        {
+            "cuts": 10000,
+            "seconds": 8.5,
+            "collapse_s": 0.8,
+            "hold_s": 0.7,
+            "burst_s": 0.5,
+            "burst_delay": 9,
+            "look": "powder",
+            "finale": "drop",
+            "loop_s": 0.9,
+            "_about": "10K finale (v6, corrected 1 Dec 2026): fast cuts with vertical marks only; the shape holds 0.3 s after the last cut (burst_delay 9 frames), then the whole object collapses at once, straight down, and settles into a heap in 0.5 s (grains keep their layer's colour, the heap in colour patches); 0.7 s hold with ≈X BILLION; the loop plays the drop backwards (~0.6 s), then the knife drops back in (0.33 s) into frame 0"
+        }
+    ],
+    "lighting": {
+        "style": "spot",
+        "tilt_deg": 0,
+        "energy": 30.0,
+        "pool": 2.03,
+        "blend": 0.4,
+        "kelvin": 6000,
+        "world": 0.012,
+        "darken": 0.45,
+        "rim": 0.12,
+        "exposure": 0.3,
+        "knife_dim": 0.65,
+        "_about": "standard lighting from 26 Nov 2026 (your pick: A + B's rim, 35% wider softer pool, +0.3 EV, knife 35% dimmer, no haze); pool sized to the screen (radius = 0.731 x the frame-0 camera width), matched to the approved 012 watermelon frame 0",
+        "darken_backdrop": [
+            0.02,
+            0.06,
+            0.04
+        ],
+        "no_knife_shadow_before_first_cut": true,
+        "pool_screen": 0.7312,
+        "_own": "own element: deep green background tone (holly), not brown"
+    },
+    "sound_profile": "soft",
+    "test_number": 54,
+    "title": "1 Cut vs 10,000 Cuts: Christmas Pudding",
+    "object": {
+        "shape": "cake",
+        "size": [
+            0.072,
+            0.072,
+            0.056
+        ],
+        "roundness": 1.0,
+        "roundness_x": 1.0,
+        "roundness_z": 0.9,
+        "_about": "a round pudding dome (the cake shape with a round top), 7.2 cm across, 5.6 cm tall"
+    },
+    "camera": {
+        "yaw_deg": 12,
+        "elevation_deg": 45,
+        "width_cm": 12.0,
+        "aim_z_cm": 2.7,
+        "aim_x_cm": 0.0,
+        "pull_back": {
+            "to_width_cm": 18.5,
+            "frames": [
+                28,
+                100
+            ],
+            "to_aim_x_cm": 0.3
+        },
+        "knife_start": {
+            "tilt_deg": -45,
+            "yaw_deg": 40,
+            "lift_cm": 0.8
+        }
+    },
+    "material": {
+        "_about": "Christmas pudding: dark fruity dome, white icing poured over the top with drips, holly on top",
+        "outer": {
+            "color": [
+                0.12,
+                0.02,
+                0.012
+            ],
+            "roughness": 0.18,
+            "coat": 0.85,
+            "coat_roughness": 0.06,
+            "specular": 0.5,
+            "z_bands": [
+                {
+                    "until_z": 0.042,
+                    "color": [
+                        0.12,
+                        0.02,
+                        0.012
+                    ],
+                    "roughness": 0.18,
+                    "_name": "glossy pudding"
+                },
+                {
+                    "color": [
+                        0.98,
+                        0.97,
+                        0.95
+                    ],
+                    "roughness": 0.15,
+                    "_name": "brandy butter cap"
+                }
+            ],
+            "grain": {
+                "scale_mm": 0.8,
+                "coarse_mm": 3.0,
+                "color_var": 0.08,
+                "coarse_var": 0.1,
+                "bump": 0.3,
+                "pits": 0.08,
+                "pit_depth": 0.3,
+                "sparkle": 0.0
+            },
+            "mottle": {
+                "scale_mm": 4.0,
+                "amount": 0.25,
+                "detail": 3
+            },
+            "spot": [
+                {
+                    "kind": "ellipsoid",
+                    "at": [
+                        0.03085,
+                        0.00307,
+                        0.03823
+                    ],
+                    "half": [
+                        0.0045,
+                        0.0045,
+                        0.008756129107729771
+                    ],
+                    "color": [
+                        0.98,
+                        0.97,
+                        0.95
+                    ],
+                    "soft": 0.12,
+                    "roughness": 0.15,
+                    "_name": "brandy butter drip"
+                },
+                {
+                    "kind": "ellipsoid",
+                    "at": [
+                        0.02848,
+                        0.01225,
+                        0.03823
+                    ],
+                    "half": [
+                        0.0045,
+                        0.0045,
+                        0.010656623683080853
+                    ],
+                    "color": [
+                        0.98,
+                        0.97,
+                        0.95
+                    ],
+                    "soft": 0.12,
+                    "roughness": 0.15,
+                    "_name": "brandy butter drip"
+                },
+                {
+                    "kind": "ellipsoid",
+                    "at": [
+                        0.01938,
+                        0.0242,
+                        0.03823
+                    ],
+                    "half": [
+                        0.0045,
+                        0.0045,
+                        0.010092143633995269
+                    ],
+                    "color": [
+                        0.98,
+                        0.97,
+                        0.95
+                    ],
+                    "soft": 0.12,
+                    "roughness": 0.15,
+                    "_name": "brandy butter drip"
+                },
+                {
+                    "kind": "ellipsoid",
+                    "at": [
+                        0.01223,
+                        0.02849,
+                        0.03823
+                    ],
+                    "half": [
+                        0.0045,
+                        0.0045,
+                        0.011175629705355435
+                    ],
+                    "color": [
+                        0.98,
+                        0.97,
+                        0.95
+                    ],
+                    "soft": 0.12,
+                    "roughness": 0.15,
+                    "_name": "brandy butter drip"
+                },
+                {
+                    "kind": "ellipsoid",
+                    "at": [
+                        0.00088,
+                        0.03099,
+                        0.03823
+                    ],
+                    "half": [
+                        0.0045,
+                        0.0045,
+                        0.013015476177487955
+                    ],
+                    "color": [
+                        0.98,
+                        0.97,
+                        0.95
+                    ],
+                    "soft": 0.12,
+                    "roughness": 0.15,
+                    "_name": "brandy butter drip"
+                },
+                {
+                    "kind": "ellipsoid",
+                    "at": [
+                        -0.01441,
+                        0.02745,
+                        0.03823
+                    ],
+                    "half": [
+                        0.0045,
+                        0.0045,
+                        0.011980564580114296
+                    ],
+                    "color": [
+                        0.98,
+                        0.97,
+                        0.95
+                    ],
+                    "soft": 0.12,
+                    "roughness": 0.15,
+                    "_name": "brandy butter drip"
+                },
+                {
+                    "kind": "ellipsoid",
+                    "at": [
+                        -0.01946,
+                        0.02413,
+                        0.03823
+                    ],
+                    "half": [
+                        0.0045,
+                        0.0045,
+                        0.013443649730817122
+                    ],
+                    "color": [
+                        0.98,
+                        0.97,
+                        0.95
+                    ],
+                    "soft": 0.12,
+                    "roughness": 0.15,
+                    "_name": "brandy butter drip"
+                },
+                {
+                    "kind": "ellipsoid",
+                    "at": [
+                        -0.02878,
+                        0.01153,
+                        0.03823
+                    ],
+                    "half": [
+                        0.0045,
+                        0.0045,
+                        0.011287287060174084
+                    ],
+                    "color": [
+                        0.98,
+                        0.97,
+                        0.95
+                    ],
+                    "soft": 0.12,
+                    "roughness": 0.15,
+                    "_name": "brandy butter drip"
+                },
+                {
+                    "kind": "ellipsoid",
+                    "at": [
+                        -0.031,
+                        -0.00031,
+                        0.03823
+                    ],
+                    "half": [
+                        0.0045,
+                        0.0045,
+                        0.010836647746063688
+                    ],
+                    "color": [
+                        0.98,
+                        0.97,
+                        0.95
+                    ],
+                    "soft": 0.12,
+                    "roughness": 0.15,
+                    "_name": "brandy butter drip"
+                },
+                {
+                    "kind": "ellipsoid",
+                    "at": [
+                        -0.02726,
+                        -0.01476,
+                        0.03823
+                    ],
+                    "half": [
+                        0.0045,
+                        0.0045,
+                        0.009502325128702447
+                    ],
+                    "color": [
+                        0.98,
+                        0.97,
+                        0.95
+                    ],
+                    "soft": 0.12,
+                    "roughness": 0.15,
+                    "_name": "brandy butter drip"
+                },
+                {
+                    "kind": "ellipsoid",
+                    "at": [
+                        -0.02372,
+                        -0.01996,
+                        0.03823
+                    ],
+                    "half": [
+                        0.0045,
+                        0.0045,
+                        0.013498173095662456
+                    ],
+                    "color": [
+                        0.98,
+                        0.97,
+                        0.95
+                    ],
+                    "soft": 0.12,
+                    "roughness": 0.15,
+                    "_name": "brandy butter drip"
+                },
+                {
+                    "kind": "ellipsoid",
+                    "at": [
+                        -0.01348,
+                        -0.02791,
+                        0.03823
+                    ],
+                    "half": [
+                        0.0045,
+                        0.0045,
+                        0.009529251097986257
+                    ],
+                    "color": [
+                        0.98,
+                        0.97,
+                        0.95
+                    ],
+                    "soft": 0.12,
+                    "roughness": 0.15,
+                    "_name": "brandy butter drip"
+                },
+                {
+                    "kind": "ellipsoid",
+                    "at": [
+                        -0.00046,
+                        -0.031,
+                        0.03823
+                    ],
+                    "half": [
+                        0.0045,
+                        0.0045,
+                        0.012936923237173815
+                    ],
+                    "color": [
+                        0.98,
+                        0.97,
+                        0.95
+                    ],
+                    "soft": 0.12,
+                    "roughness": 0.15,
+                    "_name": "brandy butter drip"
+                },
+                {
+                    "kind": "ellipsoid",
+                    "at": [
+                        0.01101,
+                        -0.02898,
+                        0.03823
+                    ],
+                    "half": [
+                        0.0045,
+                        0.0045,
+                        0.008069497555434173
+                    ],
+                    "color": [
+                        0.98,
+                        0.97,
+                        0.95
+                    ],
+                    "soft": 0.12,
+                    "roughness": 0.15,
+                    "_name": "brandy butter drip"
+                },
+                {
+                    "kind": "ellipsoid",
+                    "at": [
+                        0.02065,
+                        -0.02312,
+                        0.03823
+                    ],
+                    "half": [
+                        0.0045,
+                        0.0045,
+                        0.00926101648065256
+                    ],
+                    "color": [
+                        0.98,
+                        0.97,
+                        0.95
+                    ],
+                    "soft": 0.12,
+                    "roughness": 0.15,
+                    "_name": "brandy butter drip"
+                },
+                {
+                    "kind": "ellipsoid",
+                    "at": [
+                        0.02709,
+                        -0.01507,
+                        0.03823
+                    ],
+                    "half": [
+                        0.0045,
+                        0.0045,
+                        0.012908365651872124
+                    ],
+                    "color": [
+                        0.98,
+                        0.97,
+                        0.95
+                    ],
+                    "soft": 0.12,
+                    "roughness": 0.15,
+                    "_name": "brandy butter drip"
+                },
+                {
+                    "kind": "ellipsoid",
+                    "at": [
+                        -0.00228,
+                        -0.02207,
+                        0.01391
+                    ],
+                    "half": [
+                        0.0016,
+                        0.0016,
+                        0.0016
+                    ],
+                    "color": [
+                        0.35,
+                        0.12,
+                        0.03
+                    ],
+                    "soft": 0.3,
+                    "roughness": 0.5,
+                    "_name": "raisin / peel"
+                },
+                {
+                    "kind": "ellipsoid",
+                    "at": [
+                        -0.00832,
+                        -0.02584,
+                        0.0229
+                    ],
+                    "half": [
+                        0.0016,
+                        0.0016,
+                        0.0016
+                    ],
+                    "color": [
+                        0.45,
+                        0.03,
+                        0.03
+                    ],
+                    "soft": 0.3,
+                    "roughness": 0.5,
+                    "_name": "raisin / peel"
+                },
+                {
+                    "kind": "ellipsoid",
+                    "at": [
+                        0.00206,
+                        0.03004,
+                        0.00642
+                    ],
+                    "half": [
+                        0.0016,
+                        0.0016,
+                        0.0016
+                    ],
+                    "color": [
+                        0.45,
+                        0.03,
+                        0.03
+                    ],
+                    "soft": 0.3,
+                    "roughness": 0.5,
+                    "_name": "raisin / peel"
+                },
+                {
+                    "kind": "ellipsoid",
+                    "at": [
+                        -0.03092,
+                        -0.01157,
+                        0.0275
+                    ],
+                    "half": [
+                        0.0016,
+                        0.0016,
+                        0.0016
+                    ],
+                    "color": [
+                        0.45,
+                        0.03,
+                        0.03
+                    ],
+                    "soft": 0.3,
+                    "roughness": 0.5,
+                    "_name": "raisin / peel"
+                },
+                {
+                    "kind": "ellipsoid",
+                    "at": [
+                        -0.03077,
+                        0.01518,
+                        0.01313
+                    ],
+                    "half": [
+                        0.0016,
+                        0.0016,
+                        0.0016
+                    ],
+                    "color": [
+                        0.35,
+                        0.12,
+                        0.03
+                    ],
+                    "soft": 0.3,
+                    "roughness": 0.5,
+                    "_name": "raisin / peel"
+                },
+                {
+                    "kind": "ellipsoid",
+                    "at": [
+                        0.01609,
+                        -0.0224,
+                        0.03412
+                    ],
+                    "half": [
+                        0.0016,
+                        0.0016,
+                        0.0016
+                    ],
+                    "color": [
+                        0.45,
+                        0.03,
+                        0.03
+                    ],
+                    "soft": 0.3,
+                    "roughness": 0.5,
+                    "_name": "raisin / peel"
+                },
+                {
+                    "kind": "ellipsoid",
+                    "at": [
+                        -0.00716,
+                        0.02466,
+                        0.02924
+                    ],
+                    "half": [
+                        0.0016,
+                        0.0016,
+                        0.0016
+                    ],
+                    "color": [
+                        0.35,
+                        0.12,
+                        0.03
+                    ],
+                    "soft": 0.3,
+                    "roughness": 0.5,
+                    "_name": "raisin / peel"
+                },
+                {
+                    "kind": "ellipsoid",
+                    "at": [
+                        0.02356,
+                        -0.01936,
+                        0.01757
+                    ],
+                    "half": [
+                        0.0016,
+                        0.0016,
+                        0.0016
+                    ],
+                    "color": [
+                        0.45,
+                        0.03,
+                        0.03
+                    ],
+                    "soft": 0.3,
+                    "roughness": 0.5,
+                    "_name": "raisin / peel"
+                },
+                {
+                    "kind": "ellipsoid",
+                    "at": [
+                        0.02913,
+                        -0.01918,
+                        0.01998
+                    ],
+                    "half": [
+                        0.0016,
+                        0.0016,
+                        0.0016
+                    ],
+                    "color": [
+                        0.6,
+                        0.3,
+                        0.05
+                    ],
+                    "soft": 0.3,
+                    "roughness": 0.5,
+                    "_name": "raisin / peel"
+                },
+                {
+                    "kind": "ellipsoid",
+                    "at": [
+                        -0.0251,
+                        -0.00034,
+                        0.02967
+                    ],
+                    "half": [
+                        0.0016,
+                        0.0016,
+                        0.0016
+                    ],
+                    "color": [
+                        0.35,
+                        0.12,
+                        0.03
+                    ],
+                    "soft": 0.3,
+                    "roughness": 0.5,
+                    "_name": "raisin / peel"
+                },
+                {
+                    "kind": "ellipsoid",
+                    "at": [
+                        0.02694,
+                        -0.01244,
+                        0.01629
+                    ],
+                    "half": [
+                        0.0016,
+                        0.0016,
+                        0.0016
+                    ],
+                    "color": [
+                        0.45,
+                        0.03,
+                        0.03
+                    ],
+                    "soft": 0.3,
+                    "roughness": 0.5,
+                    "_name": "raisin / peel"
+                },
+                {
+                    "kind": "ellipsoid",
+                    "at": [
+                        -0.02174,
+                        0.01581,
+                        0.01532
+                    ],
+                    "half": [
+                        0.0016,
+                        0.0016,
+                        0.0016
+                    ],
+                    "color": [
+                        0.45,
+                        0.03,
+                        0.03
+                    ],
+                    "soft": 0.3,
+                    "roughness": 0.5,
+                    "_name": "raisin / peel"
+                },
+                {
+                    "kind": "ellipsoid",
+                    "at": [
+                        0.01945,
+                        -0.02184,
+                        0.00866
+                    ],
+                    "half": [
+                        0.0016,
+                        0.0016,
+                        0.0016
+                    ],
+                    "color": [
+                        0.6,
+                        0.3,
+                        0.05
+                    ],
+                    "soft": 0.3,
+                    "roughness": 0.5,
+                    "_name": "raisin / peel"
+                },
+                {
+                    "kind": "ellipsoid",
+                    "at": [
+                        -0.03398,
+                        0.00836,
+                        0.01042
+                    ],
+                    "half": [
+                        0.0016,
+                        0.0016,
+                        0.0016
+                    ],
+                    "color": [
+                        0.02,
+                        0.008,
+                        0.005
+                    ],
+                    "soft": 0.3,
+                    "roughness": 0.5,
+                    "_name": "raisin / peel"
+                },
+                {
+                    "kind": "ellipsoid",
+                    "at": [
+                        -0.02143,
+                        0.0118,
+                        0.03102
+                    ],
+                    "half": [
+                        0.0016,
+                        0.0016,
+                        0.0016
+                    ],
+                    "color": [
+                        0.6,
+                        0.3,
+                        0.05
+                    ],
+                    "soft": 0.3,
+                    "roughness": 0.5,
+                    "_name": "raisin / peel"
+                },
+                {
+                    "kind": "ellipsoid",
+                    "at": [
+                        -0.00682,
+                        -0.02059,
+                        0.03756
+                    ],
+                    "half": [
+                        0.0016,
+                        0.0016,
+                        0.0016
+                    ],
+                    "color": [
+                        0.35,
+                        0.12,
+                        0.03
+                    ],
+                    "soft": 0.3,
+                    "roughness": 0.5,
+                    "_name": "raisin / peel"
+                },
+                {
+                    "kind": "ellipsoid",
+                    "at": [
+                        0.02944,
+                        -0.00151,
+                        0.01011
+                    ],
+                    "half": [
+                        0.0016,
+                        0.0016,
+                        0.0016
+                    ],
+                    "color": [
+                        0.02,
+                        0.008,
+                        0.005
+                    ],
+                    "soft": 0.3,
+                    "roughness": 0.5,
+                    "_name": "raisin / peel"
+                },
+                {
+                    "kind": "ellipsoid",
+                    "at": [
+                        -0.02059,
+                        -0.00791,
+                        0.01258
+                    ],
+                    "half": [
+                        0.0016,
+                        0.0016,
+                        0.0016
+                    ],
+                    "color": [
+                        0.6,
+                        0.3,
+                        0.05
+                    ],
+                    "soft": 0.3,
+                    "roughness": 0.5,
+                    "_name": "raisin / peel"
+                },
+                {
+                    "kind": "ellipsoid",
+                    "at": [
+                        -0.00964,
+                        0.02139,
+                        0.0316
+                    ],
+                    "half": [
+                        0.0016,
+                        0.0016,
+                        0.0016
+                    ],
+                    "color": [
+                        0.6,
+                        0.3,
+                        0.05
+                    ],
+                    "soft": 0.3,
+                    "roughness": 0.5,
+                    "_name": "raisin / peel"
+                },
+                {
+                    "kind": "ellipsoid",
+                    "at": [
+                        -0.03048,
+                        -0.01789,
+                        0.01949
+                    ],
+                    "half": [
+                        0.0016,
+                        0.0016,
+                        0.0016
+                    ],
+                    "color": [
+                        0.35,
+                        0.12,
+                        0.03
+                    ],
+                    "soft": 0.3,
+                    "roughness": 0.5,
+                    "_name": "raisin / peel"
+                },
+                {
+                    "kind": "ellipsoid",
+                    "at": [
+                        0.03004,
+                        0.0008,
+                        0.01087
+                    ],
+                    "half": [
+                        0.0016,
+                        0.0016,
+                        0.0016
+                    ],
+                    "color": [
+                        0.45,
+                        0.03,
+                        0.03
+                    ],
+                    "soft": 0.3,
+                    "roughness": 0.5,
+                    "_name": "raisin / peel"
+                },
+                {
+                    "kind": "ellipsoid",
+                    "at": [
+                        -0.02498,
+                        0.00486,
+                        0.01624
+                    ],
+                    "half": [
+                        0.0016,
+                        0.0016,
+                        0.0016
+                    ],
+                    "color": [
+                        0.35,
+                        0.12,
+                        0.03
+                    ],
+                    "soft": 0.3,
+                    "roughness": 0.5,
+                    "_name": "raisin / peel"
+                },
+                {
+                    "kind": "ellipsoid",
+                    "at": [
+                        0.00483,
+                        0.03392,
+                        0.01356
+                    ],
+                    "half": [
+                        0.0016,
+                        0.0016,
+                        0.0016
+                    ],
+                    "color": [
+                        0.02,
+                        0.008,
+                        0.005
+                    ],
+                    "soft": 0.3,
+                    "roughness": 0.5,
+                    "_name": "raisin / peel"
+                },
+                {
+                    "kind": "ellipsoid",
+                    "at": [
+                        0.00594,
+                        0.02588,
+                        0.02864
+                    ],
+                    "half": [
+                        0.0016,
+                        0.0016,
+                        0.0016
+                    ],
+                    "color": [
+                        0.35,
+                        0.12,
+                        0.03
+                    ],
+                    "soft": 0.3,
+                    "roughness": 0.5,
+                    "_name": "raisin / peel"
+                },
+                {
+                    "kind": "ellipsoid",
+                    "at": [
+                        -0.02253,
+                        0.0187,
+                        0.01245
+                    ],
+                    "half": [
+                        0.0016,
+                        0.0016,
+                        0.0016
+                    ],
+                    "color": [
+                        0.6,
+                        0.3,
+                        0.05
+                    ],
+                    "soft": 0.3,
+                    "roughness": 0.5,
+                    "_name": "raisin / peel"
+                },
+                {
+                    "kind": "ellipsoid",
+                    "at": [
+                        0.02936,
+                        0.00771,
+                        0.01609
+                    ],
+                    "half": [
+                        0.0016,
+                        0.0016,
+                        0.0016
+                    ],
+                    "color": [
+                        0.45,
+                        0.03,
+                        0.03
+                    ],
+                    "soft": 0.3,
+                    "roughness": 0.5,
+                    "_name": "raisin / peel"
+                },
+                {
+                    "kind": "ellipsoid",
+                    "at": [
+                        0.02036,
+                        0.02757,
+                        0.0144
+                    ],
+                    "half": [
+                        0.0016,
+                        0.0016,
+                        0.0016
+                    ],
+                    "color": [
+                        0.35,
+                        0.12,
+                        0.03
+                    ],
+                    "soft": 0.3,
+                    "roughness": 0.5,
+                    "_name": "raisin / peel"
+                },
+                {
+                    "kind": "ellipsoid",
+                    "at": [
+                        0.01527,
+                        0.02815,
+                        0.0114
+                    ],
+                    "half": [
+                        0.0016,
+                        0.0016,
+                        0.0016
+                    ],
+                    "color": [
+                        0.6,
+                        0.3,
+                        0.05
+                    ],
+                    "soft": 0.3,
+                    "roughness": 0.5,
+                    "_name": "raisin / peel"
+                },
+                {
+                    "kind": "ellipsoid",
+                    "at": [
+                        -0.00997,
+                        -0.01757,
+                        0.00986
+                    ],
+                    "half": [
+                        0.0016,
+                        0.0016,
+                        0.0016
+                    ],
+                    "color": [
+                        0.02,
+                        0.008,
+                        0.005
+                    ],
+                    "soft": 0.3,
+                    "roughness": 0.5,
+                    "_name": "raisin / peel"
+                },
+                {
+                    "kind": "ellipsoid",
+                    "at": [
+                        0.00743,
+                        -0.02051,
+                        0.0269
+                    ],
+                    "half": [
+                        0.0016,
+                        0.0016,
+                        0.0016
+                    ],
+                    "color": [
+                        0.6,
+                        0.3,
+                        0.05
+                    ],
+                    "soft": 0.3,
+                    "roughness": 0.5,
+                    "_name": "raisin / peel"
+                },
+                {
+                    "kind": "ellipsoid",
+                    "at": [
+                        0.01101,
+                        -0.0174,
+                        0.01362
+                    ],
+                    "half": [
+                        0.0016,
+                        0.0016,
+                        0.0016
+                    ],
+                    "color": [
+                        0.35,
+                        0.12,
+                        0.03
+                    ],
+                    "soft": 0.3,
+                    "roughness": 0.5,
+                    "_name": "raisin / peel"
+                },
+                {
+                    "kind": "ellipsoid",
+                    "at": [
+                        0.00214,
+                        -0.03089,
+                        0.01127
+                    ],
+                    "half": [
+                        0.0016,
+                        0.0016,
+                        0.0016
+                    ],
+                    "color": [
+                        0.35,
+                        0.12,
+                        0.03
+                    ],
+                    "soft": 0.3,
+                    "roughness": 0.5,
+                    "_name": "raisin / peel"
+                },
+                {
+                    "kind": "ellipsoid",
+                    "at": [
+                        -0.02009,
+                        -0.01547,
+                        0.03499
+                    ],
+                    "half": [
+                        0.0016,
+                        0.0016,
+                        0.0016
+                    ],
+                    "color": [
+                        0.45,
+                        0.03,
+                        0.03
+                    ],
+                    "soft": 0.3,
+                    "roughness": 0.5,
+                    "_name": "raisin / peel"
+                },
+                {
+                    "kind": "ellipsoid",
+                    "at": [
+                        0.00295,
+                        -0.03102,
+                        0.0188
+                    ],
+                    "half": [
+                        0.0016,
+                        0.0016,
+                        0.0016
+                    ],
+                    "color": [
+                        0.6,
+                        0.3,
+                        0.05
+                    ],
+                    "soft": 0.3,
+                    "roughness": 0.5,
+                    "_name": "raisin / peel"
+                },
+                {
+                    "kind": "ellipsoid",
+                    "at": [
+                        -0.02479,
+                        0.00764,
+                        0.03132
+                    ],
+                    "half": [
+                        0.0016,
+                        0.0016,
+                        0.0016
+                    ],
+                    "color": [
+                        0.45,
+                        0.03,
+                        0.03
+                    ],
+                    "soft": 0.3,
+                    "roughness": 0.5,
+                    "_name": "raisin / peel"
+                },
+                {
+                    "kind": "ellipsoid",
+                    "at": [
+                        -0.02136,
+                        0.00926,
+                        0.0146
+                    ],
+                    "half": [
+                        0.0016,
+                        0.0016,
+                        0.0016
+                    ],
+                    "color": [
+                        0.45,
+                        0.03,
+                        0.03
+                    ],
+                    "soft": 0.3,
+                    "roughness": 0.5,
+                    "_name": "raisin / peel"
+                },
+                {
+                    "kind": "ellipsoid",
+                    "at": [
+                        0.02709,
+                        0.00568,
+                        0.03205
+                    ],
+                    "half": [
+                        0.0016,
+                        0.0016,
+                        0.0016
+                    ],
+                    "color": [
+                        0.02,
+                        0.008,
+                        0.005
+                    ],
+                    "soft": 0.3,
+                    "roughness": 0.5,
+                    "_name": "raisin / peel"
+                },
+                {
+                    "kind": "ellipsoid",
+                    "at": [
+                        0.01664,
+                        -0.01588,
+                        0.02248
+                    ],
+                    "half": [
+                        0.0016,
+                        0.0016,
+                        0.0016
+                    ],
+                    "color": [
+                        0.35,
+                        0.12,
+                        0.03
+                    ],
+                    "soft": 0.3,
+                    "roughness": 0.5,
+                    "_name": "raisin / peel"
+                },
+                {
+                    "kind": "ellipsoid",
+                    "at": [
+                        -0.02237,
+                        0.01044,
+                        0.00935
+                    ],
+                    "half": [
+                        0.0016,
+                        0.0016,
+                        0.0016
+                    ],
+                    "color": [
+                        0.6,
+                        0.3,
+                        0.05
+                    ],
+                    "soft": 0.3,
+                    "roughness": 0.5,
+                    "_name": "raisin / peel"
+                },
+                {
+                    "kind": "ellipsoid",
+                    "at": [
+                        -0.02776,
+                        -0.02022,
+                        0.02517
+                    ],
+                    "half": [
+                        0.0016,
+                        0.0016,
+                        0.0016
+                    ],
+                    "color": [
+                        0.45,
+                        0.03,
+                        0.03
+                    ],
+                    "soft": 0.3,
+                    "roughness": 0.5,
+                    "_name": "raisin / peel"
+                },
+                {
+                    "kind": "ellipsoid",
+                    "at": [
+                        -0.0095,
+                        0.0,
+                        0.056
+                    ],
+                    "half": [
+                        0.016875,
+                        0.0075,
+                        0.005
+                    ],
+                    "color": [
+                        0.02,
+                        0.32,
+                        0.04
+                    ],
+                    "soft": 0.1,
+                    "roughness": 0.2,
+                    "_name": "holly leaf"
+                },
+                {
+                    "kind": "ellipsoid",
+                    "at": [
+                        0.0095,
+                        0.0022,
+                        0.056
+                    ],
+                    "half": [
+                        0.016875,
+                        0.0075,
+                        0.005
+                    ],
+                    "color": [
+                        0.02,
+                        0.32,
+                        0.04
+                    ],
+                    "soft": 0.1,
+                    "roughness": 0.2,
+                    "_name": "holly leaf"
+                },
+                {
+                    "kind": "ellipsoid",
+                    "at": [
+                        0.0,
+                        -0.0055,
+                        0.056
+                    ],
+                    "half": [
+                        0.00468,
+                        0.00468,
+                        0.005200000000000001
+                    ],
+                    "color": [
+                        0.85,
+                        0.0,
+                        0.03
+                    ],
+                    "soft": 0.1,
+                    "roughness": 0.08,
+                    "_name": "holly berry"
+                },
+                {
+                    "kind": "ellipsoid",
+                    "at": [
+                        -0.005,
+                        -0.0088,
+                        0.056
+                    ],
+                    "half": [
+                        0.00468,
+                        0.00468,
+                        0.005200000000000001
+                    ],
+                    "color": [
+                        0.85,
+                        0.0,
+                        0.03
+                    ],
+                    "soft": 0.1,
+                    "roughness": 0.08,
+                    "_name": "holly berry"
+                },
+                {
+                    "kind": "ellipsoid",
+                    "at": [
+                        0.0054,
+                        -0.0092,
+                        0.056
+                    ],
+                    "half": [
+                        0.00468,
+                        0.00468,
+                        0.005200000000000001
+                    ],
+                    "color": [
+                        0.85,
+                        0.0,
+                        0.03
+                    ],
+                    "soft": 0.1,
+                    "roughness": 0.08,
+                    "_name": "holly berry"
+                }
+            ]
+        },
+        "inside": {
+            "layers": [
+                {
+                    "color": [
+                        0.1,
+                        0.02,
+                        0.01
+                    ]
+                }
+            ],
+            "roughness": 0.5,
+            "z_bands": [
+                {
+                    "until_z": 0.042,
+                    "color": [
+                        0.09,
+                        0.02,
+                        0.01
+                    ],
+                    "roughness": 0.5,
+                    "_name": "dark pudding"
+                },
+                {
+                    "color": [
+                        0.98,
+                        0.97,
+                        0.95
+                    ],
+                    "roughness": 0.25,
+                    "_name": "brandy butter"
+                }
+            ],
+            "spot": [
+                {
+                    "at": [
+                        0.01033,
+                        0.0,
+                        0.006
+                    ],
+                    "half": [
+                        0.00513,
+                        0.00513,
+                        0.004860000000000001
+                    ],
+                    "color": [
+                        0.85,
+                        0.0,
+                        0.03
+                    ],
+                    "soft": 0.15,
+                    "roughness": 0.15,
+                    "_name": "glace cherry"
+                },
+                {
+                    "at": [
+                        -0.01078,
+                        0.00987,
+                        0.0094
+                    ],
+                    "half": [
+                        0.0042,
+                        0.0024,
+                        0.0024
+                    ],
+                    "color": [
+                        0.15,
+                        0.6,
+                        0.05
+                    ],
+                    "soft": 0.15,
+                    "roughness": 0.15,
+                    "_name": "green peel"
+                },
+                {
+                    "at": [
+                        0.00157,
+                        -0.01783,
+                        0.0128
+                    ],
+                    "half": [
+                        0.00567,
+                        0.00324,
+                        0.00324
+                    ],
+                    "color": [
+                        1.0,
+                        0.5,
+                        0.0
+                    ],
+                    "soft": 0.15,
+                    "roughness": 0.15,
+                    "_name": "orange peel"
+                },
+                {
+                    "at": [
+                        0.01257,
+                        0.0164,
+                        0.0162
+                    ],
+                    "half": [
+                        0.00513,
+                        0.00513,
+                        0.004860000000000001
+                    ],
+                    "color": [
+                        0.85,
+                        0.0,
+                        0.03
+                    ],
+                    "soft": 0.15,
+                    "roughness": 0.15,
+                    "_name": "glace cherry"
+                },
+                {
+                    "at": [
+                        -0.02275,
+                        -0.00403,
+                        0.0196
+                    ],
+                    "half": [
+                        0.0042,
+                        0.0024,
+                        0.0024
+                    ],
+                    "color": [
+                        0.15,
+                        0.6,
+                        0.05
+                    ],
+                    "soft": 0.15,
+                    "roughness": 0.15,
+                    "_name": "green peel"
+                },
+                {
+                    "at": [
+                        0.02136,
+                        -0.01358,
+                        0.023
+                    ],
+                    "half": [
+                        0.00567,
+                        0.00324,
+                        0.00324
+                    ],
+                    "color": [
+                        1.0,
+                        0.5,
+                        0.0
+                    ],
+                    "soft": 0.15,
+                    "roughness": 0.15,
+                    "_name": "orange peel"
+                },
+                {
+                    "at": [
+                        -0.0071,
+                        0.0264,
+                        0.0264
+                    ],
+                    "half": [
+                        0.00513,
+                        0.00513,
+                        0.004860000000000001
+                    ],
+                    "color": [
+                        0.85,
+                        0.0,
+                        0.03
+                    ],
+                    "soft": 0.15,
+                    "roughness": 0.15,
+                    "_name": "glace cherry"
+                },
+                {
+                    "at": [
+                        -0.01346,
+                        -0.02594,
+                        0.0298
+                    ],
+                    "half": [
+                        0.0042,
+                        0.0024,
+                        0.0024
+                    ],
+                    "color": [
+                        0.15,
+                        0.6,
+                        0.05
+                    ],
+                    "soft": 0.15,
+                    "roughness": 0.15,
+                    "_name": "green peel"
+                },
+                {
+                    "at": [
+                        0.02912,
+                        0.01064,
+                        0.0332
+                    ],
+                    "half": [
+                        0.00567,
+                        0.00324,
+                        0.00324
+                    ],
+                    "color": [
+                        1.0,
+                        0.5,
+                        0.0
+                    ],
+                    "soft": 0.15,
+                    "roughness": 0.15,
+                    "_name": "orange peel"
+                },
+                {
+                    "at": [
+                        -0.00955,
+                        0.00394,
+                        0.0366
+                    ],
+                    "half": [
+                        0.00513,
+                        0.00513,
+                        0.004860000000000001
+                    ],
+                    "color": [
+                        0.85,
+                        0.0,
+                        0.03
+                    ],
+                    "soft": 0.15,
+                    "roughness": 0.15,
+                    "_name": "glace cherry"
+                },
+                {
+                    "at": [
+                        0.0062,
+                        -0.01323,
+                        0.006
+                    ],
+                    "half": [
+                        0.0042,
+                        0.0024,
+                        0.0024
+                    ],
+                    "color": [
+                        0.15,
+                        0.6,
+                        0.05
+                    ],
+                    "soft": 0.15,
+                    "roughness": 0.15,
+                    "_name": "green peel"
+                },
+                {
+                    "at": [
+                        0.00535,
+                        0.01708,
+                        0.0094
+                    ],
+                    "half": [
+                        0.00567,
+                        0.00324,
+                        0.00324
+                    ],
+                    "color": [
+                        1.0,
+                        0.5,
+                        0.0
+                    ],
+                    "soft": 0.15,
+                    "roughness": 0.15,
+                    "_name": "orange peel"
+                },
+                {
+                    "at": [
+                        -0.01788,
+                        -0.01037,
+                        0.0128
+                    ],
+                    "half": [
+                        0.00513,
+                        0.00513,
+                        0.004860000000000001
+                    ],
+                    "color": [
+                        0.85,
+                        0.0,
+                        0.03
+                    ],
+                    "soft": 0.15,
+                    "roughness": 0.15,
+                    "_name": "glace cherry"
+                },
+                {
+                    "at": [
+                        0.02257,
+                        -0.00495,
+                        0.0162
+                    ],
+                    "half": [
+                        0.0042,
+                        0.0024,
+                        0.0024
+                    ],
+                    "color": [
+                        0.15,
+                        0.6,
+                        0.05
+                    ],
+                    "soft": 0.15,
+                    "roughness": 0.15,
+                    "_name": "green peel"
+                },
+                {
+                    "at": [
+                        -0.01457,
+                        0.0207,
+                        0.0196
+                    ],
+                    "half": [
+                        0.00567,
+                        0.00324,
+                        0.00324
+                    ],
+                    "color": [
+                        1.0,
+                        0.5,
+                        0.0
+                    ],
+                    "soft": 0.15,
+                    "roughness": 0.15,
+                    "_name": "orange peel"
+                },
+                {
+                    "at": [
+                        -0.0035,
+                        -0.02711,
+                        0.023
+                    ],
+                    "half": [
+                        0.00513,
+                        0.00513,
+                        0.004860000000000001
+                    ],
+                    "color": [
+                        0.85,
+                        0.0,
+                        0.03
+                    ],
+                    "soft": 0.15,
+                    "roughness": 0.15,
+                    "_name": "glace cherry"
+                },
+                {
+                    "at": [
+                        0.02234,
+                        0.01885,
+                        0.0264
+                    ],
+                    "half": [
+                        0.0042,
+                        0.0024,
+                        0.0024
+                    ],
+                    "color": [
+                        0.15,
+                        0.6,
+                        0.05
+                    ],
+                    "soft": 0.15,
+                    "roughness": 0.15,
+                    "_name": "green peel"
+                },
+                {
+                    "at": [
+                        -0.03097,
+                        0.00126,
+                        0.0298
+                    ],
+                    "half": [
+                        0.00567,
+                        0.00324,
+                        0.00324
+                    ],
+                    "color": [
+                        1.0,
+                        0.5,
+                        0.0
+                    ],
+                    "soft": 0.15,
+                    "roughness": 0.15,
+                    "_name": "orange peel"
+                },
+                {
+                    "at": [
+                        0.00733,
+                        -0.00728,
+                        0.0332
+                    ],
+                    "half": [
+                        0.00513,
+                        0.00513,
+                        0.004860000000000001
+                    ],
+                    "color": [
+                        0.85,
+                        0.0,
+                        0.03
+                    ],
+                    "soft": 0.15,
+                    "roughness": 0.15,
+                    "_name": "glace cherry"
+                },
+                {
+                    "at": [
+                        -0.00069,
+                        0.0146,
+                        0.0366
+                    ],
+                    "half": [
+                        0.0042,
+                        0.0024,
+                        0.0024
+                    ],
+                    "color": [
+                        0.15,
+                        0.6,
+                        0.05
+                    ],
+                    "soft": 0.15,
+                    "roughness": 0.15,
+                    "_name": "green peel"
+                },
+                {
+                    "at": [
+                        -0.01146,
+                        -0.01375,
+                        0.006
+                    ],
+                    "half": [
+                        0.00567,
+                        0.00324,
+                        0.00324
+                    ],
+                    "color": [
+                        1.0,
+                        0.5,
+                        0.0
+                    ],
+                    "soft": 0.15,
+                    "roughness": 0.15,
+                    "_name": "orange peel"
+                },
+                {
+                    "at": [
+                        0.02048,
+                        0.00277,
+                        0.0094
+                    ],
+                    "half": [
+                        0.00513,
+                        0.00513,
+                        0.004860000000000001
+                    ],
+                    "color": [
+                        0.85,
+                        0.0,
+                        0.03
+                    ],
+                    "soft": 0.15,
+                    "roughness": 0.15,
+                    "_name": "glace cherry"
+                },
+                {
+                    "at": [
+                        -0.01898,
+                        0.01318,
+                        0.0128
+                    ],
+                    "half": [
+                        0.0042,
+                        0.0024,
+                        0.0024
+                    ],
+                    "color": [
+                        0.15,
+                        0.6,
+                        0.05
+                    ],
+                    "soft": 0.15,
+                    "roughness": 0.15,
+                    "_name": "green peel"
+                },
+                {
+                    "at": [
+                        0.00558,
+                        -0.02469,
+                        0.0162
+                    ],
+                    "half": [
+                        0.00567,
+                        0.00324,
+                        0.00324
+                    ],
+                    "color": [
+                        1.0,
+                        0.5,
+                        0.0
+                    ],
+                    "soft": 0.15,
+                    "roughness": 0.15,
+                    "_name": "orange peel"
+                },
+                {
+                    "at": [
+                        0.01357,
+                        0.02373,
+                        0.0196
+                    ],
+                    "half": [
+                        0.00513,
+                        0.00513,
+                        0.004860000000000001
+                    ],
+                    "color": [
+                        0.85,
+                        0.0,
+                        0.03
+                    ],
+                    "soft": 0.15,
+                    "roughness": 0.15,
+                    "_name": "glace cherry"
+                },
+                {
+                    "at": [
+                        -0.02784,
+                        -0.00891,
+                        0.023
+                    ],
+                    "half": [
+                        0.0042,
+                        0.0024,
+                        0.0024
+                    ],
+                    "color": [
+                        0.15,
+                        0.6,
+                        0.05
+                    ],
+                    "soft": 0.15,
+                    "roughness": 0.15,
+                    "_name": "green peel"
+                },
+                {
+                    "at": [
+                        0.02815,
+                        -0.01298,
+                        0.0264
+                    ],
+                    "half": [
+                        0.00567,
+                        0.00324,
+                        0.00324
+                    ],
+                    "color": [
+                        1.0,
+                        0.5,
+                        0.0
+                    ],
+                    "soft": 0.15,
+                    "roughness": 0.15,
+                    "_name": "orange peel"
+                },
+                {
+                    "at": [
+                        -0.004,
+                        0.00953,
+                        0.0298
+                    ],
+                    "half": [
+                        0.00513,
+                        0.00513,
+                        0.004860000000000001
+                    ],
+                    "color": [
+                        0.85,
+                        0.0,
+                        0.03
+                    ],
+                    "soft": 0.15,
+                    "roughness": 0.15,
+                    "_name": "glace cherry"
+                },
+                {
+                    "at": [
+                        -0.00493,
+                        -0.01376,
+                        0.0332
+                    ],
+                    "half": [
+                        0.0042,
+                        0.0024,
+                        0.0024
+                    ],
+                    "color": [
+                        0.15,
+                        0.6,
+                        0.05
+                    ],
+                    "soft": 0.15,
+                    "roughness": 0.15,
+                    "_name": "green peel"
+                },
+                {
+                    "at": [
+                        0.01583,
+                        0.00834,
+                        0.0366
+                    ],
+                    "half": [
+                        0.00567,
+                        0.00324,
+                        0.00324
+                    ],
+                    "color": [
+                        1.0,
+                        0.5,
+                        0.0
+                    ],
+                    "soft": 0.15,
+                    "roughness": 0.15,
+                    "_name": "orange peel"
+                },
+                {
+                    "at": [
+                        -0.01999,
+                        0.00525,
+                        0.006
+                    ],
+                    "half": [
+                        0.00513,
+                        0.00513,
+                        0.004860000000000001
+                    ],
+                    "color": [
+                        0.85,
+                        0.0,
+                        0.03
+                    ],
+                    "soft": 0.15,
+                    "roughness": 0.15,
+                    "_name": "glace cherry"
+                },
+                {
+                    "at": [
+                        0.01252,
+                        -0.01942,
+                        0.0094
+                    ],
+                    "half": [
+                        0.0042,
+                        0.0024,
+                        0.0024
+                    ],
+                    "color": [
+                        0.15,
+                        0.6,
+                        0.05
+                    ],
+                    "soft": 0.15,
+                    "roughness": 0.15,
+                    "_name": "green peel"
+                },
+                {
+                    "at": [
+                        0.00426,
+                        0.02495,
+                        0.0128
+                    ],
+                    "half": [
+                        0.00567,
+                        0.00324,
+                        0.00324
+                    ],
+                    "color": [
+                        1.0,
+                        0.5,
+                        0.0
+                    ],
+                    "soft": 0.15,
+                    "roughness": 0.15,
+                    "_name": "orange peel"
+                },
+                {
+                    "at": [
+                        -0.02159,
+                        -0.01677,
+                        0.0162
+                    ],
+                    "half": [
+                        0.00513,
+                        0.00513,
+                        0.004860000000000001
+                    ],
+                    "color": [
+                        0.85,
+                        0.0,
+                        0.03
+                    ],
+                    "soft": 0.15,
+                    "roughness": 0.15,
+                    "_name": "glace cherry"
+                },
+                {
+                    "at": [
+                        0.02913,
+                        -0.00238,
+                        0.0196
+                    ],
+                    "half": [
+                        0.0042,
+                        0.0024,
+                        0.0024
+                    ],
+                    "color": [
+                        0.15,
+                        0.6,
+                        0.05
+                    ],
+                    "soft": 0.15,
+                    "roughness": 0.15,
+                    "_name": "green peel"
+                },
+                {
+                    "at": [
+                        -0.02108,
+                        0.02273,
+                        0.023
+                    ],
+                    "half": [
+                        0.00567,
+                        0.00324,
+                        0.00324
+                    ],
+                    "color": [
+                        1.0,
+                        0.5,
+                        0.0
+                    ],
+                    "soft": 0.15,
+                    "roughness": 0.15,
+                    "_name": "orange peel"
+                },
+                {
+                    "at": [
+                        6e-05,
+                        -0.01033,
+                        0.0264
+                    ],
+                    "half": [
+                        0.00513,
+                        0.00513,
+                        0.004860000000000001
+                    ],
+                    "color": [
+                        0.85,
+                        0.0,
+                        0.03
+                    ],
+                    "soft": 0.15,
+                    "roughness": 0.15,
+                    "_name": "glace cherry"
+                },
+                {
+                    "at": [
+                        0.0098,
+                        0.01084,
+                        0.0298
+                    ],
+                    "half": [
+                        0.0042,
+                        0.0024,
+                        0.0024
+                    ],
+                    "color": [
+                        0.15,
+                        0.6,
+                        0.05
+                    ],
+                    "soft": 0.15,
+                    "roughness": 0.15,
+                    "_name": "green peel"
+                },
+                {
+                    "at": [
+                        -0.01782,
+                        -0.00168,
+                        0.0332
+                    ],
+                    "half": [
+                        0.00567,
+                        0.00324,
+                        0.00324
+                    ],
+                    "color": [
+                        1.0,
+                        0.5,
+                        0.0
+                    ],
+                    "soft": 0.15,
+                    "roughness": 0.15,
+                    "_name": "orange peel"
+                },
+                {
+                    "at": [
+                        0.01648,
+                        -0.01247,
+                        0.0366
+                    ],
+                    "half": [
+                        0.00513,
+                        0.00513,
+                        0.004860000000000001
+                    ],
+                    "color": [
+                        0.85,
+                        0.0,
+                        0.03
+                    ],
+                    "soft": 0.15,
+                    "roughness": 0.15,
+                    "_name": "glace cherry"
+                },
+                {
+                    "at": [
+                        -0.00417,
+                        0.02273,
+                        0.006
+                    ],
+                    "half": [
+                        0.0042,
+                        0.0024,
+                        0.0024
+                    ],
+                    "color": [
+                        0.15,
+                        0.6,
+                        0.05
+                    ],
+                    "soft": 0.15,
+                    "roughness": 0.15,
+                    "_name": "green peel"
+                },
+                {
+                    "at": [
+                        -0.01345,
+                        -0.02144,
+                        0.0094
+                    ],
+                    "half": [
+                        0.00567,
+                        0.00324,
+                        0.00324
+                    ],
+                    "color": [
+                        1.0,
+                        0.5,
+                        0.0
+                    ],
+                    "soft": 0.15,
+                    "roughness": 0.15,
+                    "_name": "orange peel"
+                },
+                {
+                    "at": [
+                        0.02636,
+                        0.00727,
+                        0.0128
+                    ],
+                    "half": [
+                        0.00513,
+                        0.00513,
+                        0.004860000000000001
+                    ],
+                    "color": [
+                        0.85,
+                        0.0,
+                        0.03
+                    ],
+                    "soft": 0.15,
+                    "roughness": 0.15,
+                    "_name": "glace cherry"
+                },
+                {
+                    "at": [
+                        -0.02602,
+                        0.0133,
+                        0.0162
+                    ],
+                    "half": [
+                        0.0042,
+                        0.0024,
+                        0.0024
+                    ],
+                    "color": [
+                        0.15,
+                        0.6,
+                        0.05
+                    ],
+                    "soft": 0.15,
+                    "roughness": 0.15,
+                    "_name": "green peel"
+                },
+                {
+                    "at": [
+                        0.01082,
+                        -0.02905,
+                        0.0196
+                    ],
+                    "half": [
+                        0.00567,
+                        0.00324,
+                        0.00324
+                    ],
+                    "color": [
+                        1.0,
+                        0.5,
+                        0.0
+                    ],
+                    "soft": 0.15,
+                    "roughness": 0.15,
+                    "_name": "orange peel"
+                },
+                {
+                    "at": [
+                        0.00388,
+                        0.00958,
+                        0.023
+                    ],
+                    "half": [
+                        0.00513,
+                        0.00513,
+                        0.004860000000000001
+                    ],
+                    "color": [
+                        0.85,
+                        0.0,
+                        0.03
+                    ],
+                    "soft": 0.15,
+                    "roughness": 0.15,
+                    "_name": "glace cherry"
+                },
+                {
+                    "at": [
+                        -0.0132,
+                        -0.00628,
+                        0.0264
+                    ],
+                    "half": [
+                        0.0042,
+                        0.0024,
+                        0.0024
+                    ],
+                    "color": [
+                        0.15,
+                        0.6,
+                        0.05
+                    ],
+                    "soft": 0.15,
+                    "roughness": 0.15,
+                    "_name": "green peel"
+                },
+                {
+                    "at": [
+                        0.01711,
+                        -0.00524,
+                        0.0298
+                    ],
+                    "half": [
+                        0.00567,
+                        0.00324,
+                        0.00324
+                    ],
+                    "color": [
+                        1.0,
+                        0.5,
+                        0.0
+                    ],
+                    "soft": 0.15,
+                    "roughness": 0.15,
+                    "_name": "orange peel"
+                }
+            ],
+            "strands": {
+                "color": [
+                    0.16,
+                    0.025,
+                    0.01
+                ],
+                "core_half": [
+                    0.034,
+                    0.034,
+                    0.02
+                ],
+                "core_centre": [
+                    0,
+                    0,
+                    0.02
+                ],
+                "len_mm": 2.6,
+                "w_mm": 1.8,
+                "share": 0.2,
+                "roughness": 0.4
+            },
+            "grain": {
+                "scale_mm": 0.4,
+                "coarse_mm": 1.5,
+                "color_var": 0.08,
+                "coarse_var": 0.06,
+                "bump": 0.4,
+                "pits": 0.1,
+                "pit_depth": 0.4
+            }
+        },
+        "powder_colors": [
+            [
+                0.12,
+                0.02,
+                0.012
+            ],
+            [
+                0.98,
+                0.97,
+                0.95
+            ],
+            [
+                0.85,
+                0.0,
+                0.03
+            ]
+        ],
+        "powder_look": {
+            "sheen": 0.15,
+            "shares": [
+                0.5,
+                0.24,
+                0.1,
+                0.08,
+                0.08
+            ],
+            "glint_rough": 0.5,
+            "patch_mix": 5.0,
+            "patch_scale": 60.0,
+            "grain_mix": 0.15,
+            "color_cell_mm": 1.0
+        }
+    },
+    "flecks": {
+        "colors": [
+            [
+                0.11,
+                0.04,
+                0.018
+            ],
+            [
+                0.96,
+                0.93,
+                0.84
+            ],
+            [
+                0.6,
+                0.3,
+                0.05
+            ]
+        ],
+        "juice": null,
+        "_about": "pudding crumbs and fruit"
+    },
+    "frame0_rest": {
+        "z": 0.97
+    },
+    "board": {
+        "grain_stretch": 2.5,
+        "fibre_mix": 0.3,
+        "bump": 0.14,
+        "fibre_stretch": 0.8,
+        "grey_fibres": true
+    },
+    "_about": "#054 Christmas pudding (3 Dec 2026): a dark fruit dome with white icing poured over the top in drips, and a holly sprig (green leaves, red berries); dark fruit pudding with fruit flecks inside.",
+    "_about_v6": "chat Claude 14 Dec 2026 16:00 (David approved): built by scripts/new_batch5.py (brown upgrade of 054_christmas_pudding_v6)",
+    "score_open": {
+        "width_x": 2.2,
+        "color": "outer",
+        "_about": "the cut lines keep the icing white and the pudding dark"
+    },
+    "particles": "crumbs",
+    "_about_brown_upgrade": "14 Dec 2026 (chat Claude 16:00): glossy dark fruit, bright white icing drip, bigger red berries and green holly; inside bigger red cherries and orange peel; green background.",
+    "realism": {
+        "kind": "baked",
+        "try": 3,
+        "_about": "SSS and wet cut faces (realism.py); board, steel and HDRI from 'scans'"
+    }
+}

@@ -1,0 +1,314 @@
+{
+    "template": "v6",
+    "variant": "v6",
+    "tracker": [
+        "1",
+        "10",
+        "50",
+        "250",
+        "10K"
+    ],
+    "rounds": [
+        {
+            "cuts": 1,
+            "seconds": 1.5,
+            "split": [
+                0,
+                0,
+                1
+            ],
+            "cut_in_frame0": true,
+            "release": "halves",
+            "burst_delay": 0,
+            "burst_s": 0.1,
+            "collapse_s": 1.2,
+            "hold_s": 0.2,
+            "look": "cubes",
+            "friction": 4.0,
+            "angular_damping": 0.9,
+            "substeps": 20,
+            "sim_cube_m": 0.25
+        },
+        {
+            "cuts": 10,
+            "seconds": 6.5,
+            "collapse_s": 1.2,
+            "hold_s": 0.3,
+            "burst_s": 0.2,
+            "look": "cubes",
+            "friction": 4.0,
+            "sim_cube_m": 0.25,
+            "angular_damping": 0.95,
+            "substeps": 20
+        },
+        {
+            "cuts": 50,
+            "seconds": 8.5,
+            "collapse_s": 1.4,
+            "hold_s": 0.3,
+            "burst_s": 0.3,
+            "look": "small_cubes",
+            "friction": 3.0,
+            "sim_cube_m": 0.25,
+            "angular_damping": 0.95,
+            "substeps": 40
+        },
+        {
+            "cuts": 250,
+            "seconds": 11,
+            "collapse_s": 2.0,
+            "hold_s": 0.3,
+            "burst_s": 0.5,
+            "look": "small_cubes",
+            "visual_cuts": 80,
+            "restitution": 0.12,
+            "top_first": 10,
+            "burst_push": 0.2,
+            "friction": 5.0,
+            "sim_cube_m": 0.25,
+            "angular_damping": 0.96,
+            "substeps": 20,
+            "_about": "250 round: real cube physics on an 80-cut visual grid (cubes ~1.7 mm, readable on a phone); the knife and CUBES use the real 250-cut plan"
+        },
+        {
+            "cuts": 10000,
+            "seconds": 8.5,
+            "collapse_s": 0.8,
+            "hold_s": 0.7,
+            "burst_s": 0.5,
+            "burst_delay": 9,
+            "look": "powder",
+            "finale": "drop",
+            "loop_s": 0.9,
+            "_about": "10K finale (v6, corrected 1 Dec 2026): fast cuts with vertical marks only; the shape holds 0.3 s after the last cut (burst_delay 9 frames), then the whole object collapses at once, straight down, and settles into a heap in 0.5 s (grains keep their layer's colour, the heap in colour patches); 0.7 s hold with ≈X BILLION; the loop plays the drop backwards (~0.6 s), then the knife drops back in (0.33 s) into frame 0"
+        }
+    ],
+    "sound_profile": "soft",
+    "test_number": 97,
+    "title": "1 Cut vs 10,000 Cuts: Peach",
+    "object": {
+        "shape": "peach",
+        "size": [
+            0.068,
+            0.07,
+            0.068
+        ],
+        "roundness": 1.0,
+        "dent_mm": 0.5,
+        "seam_mm": 1.4,
+        "seam_phi": 2.6,
+        "seam_w": 0.13,
+        "cavity_mm": 2.0,
+        "_about": "peach lying on its side, stem at +X: round with gentle dents, a seam groove end to end on the front (inward only), stem dimple, tiny point at -X"
+    },
+    "camera": {
+        "yaw_deg": 12,
+        "elevation_deg": 45,
+        "width_cm": 15.0,
+        "aim_z_cm": 3.7,
+        "aim_x_cm": 0.0,
+        "pull_back": {
+            "to_width_cm": 22.0,
+            "frames": [
+                28,
+                100
+            ],
+            "to_aim_x_cm": 0.3
+        },
+        "knife_start": {
+            "tilt_deg": -45,
+            "yaw_deg": 40,
+            "lift_cm": 0.8
+        }
+    },
+    "material": {
+        "_about": "Peach v1 (26 Nov 2026): soft fuzzy skin (sheen), yellow-orange with a deep red blush, a seam groove; inside juicy translucent yellow-orange flesh, reddish round the stone, a large rough wrinkled brown stone.",
+        "outer": {
+            "color": [
+                0.95,
+                0.55,
+                0.05
+            ],
+            "roughness": 0.7,
+            "coat": 0.0,
+            "specular": 0.25,
+            "sheen": 0.7,
+            "sheen_tint": [
+                1.0,
+                0.85,
+                0.75
+            ],
+            "sheen_roughness": 0.4,
+            "grain": {
+                "scale_mm": 0.4,
+                "coarse_mm": 1.5,
+                "color_var": 0.04,
+                "coarse_var": 0.06,
+                "bump": 0.15,
+                "pits": 0.02,
+                "pit_depth": -0.4,
+                "sparkle": 0.0
+            },
+            "mottle": {
+                "scale_mm": 7.0,
+                "amount": 0.1,
+                "detail": 3
+            },
+            "fibres": {
+                "len_mm": 0.6,
+                "w_mm": 0.15,
+                "bump": 0.25,
+                "var": 0.05
+            },
+            "spot": [
+                {
+                    "at": [
+                        0.004,
+                        -0.02,
+                        0.056
+                    ],
+                    "half": [
+                        0.045,
+                        0.045,
+                        0.04
+                    ],
+                    "color": [
+                        0.7,
+                        0.04,
+                        0.04
+                    ],
+                    "soft": 0.6,
+                    "wobble": 0.3,
+                    "_name": "red blush over the top and the camera side"
+                }
+            ]
+        },
+        "inside": {
+            "layers": [
+                {
+                    "color": [
+                        0.85,
+                        0.3,
+                        0.05
+                    ],
+                    "until": 0.985
+                },
+                {
+                    "color": [
+                        0.98,
+                        0.6,
+                        0.06
+                    ],
+                    "until": 0.45
+                },
+                {
+                    "color": [
+                        0.75,
+                        0.12,
+                        0.05
+                    ]
+                }
+            ],
+            "blend": "linear",
+            "roughness": 0.3,
+            "subsurface": 0.6,
+            "along_x": 1.0,
+            "ring_power": 2,
+            "spot": [
+                {
+                    "at": [
+                        0.0,
+                        0.0,
+                        0.034
+                    ],
+                    "half": [
+                        0.017,
+                        0.0135,
+                        0.0135
+                    ],
+                    "color": [
+                        0.42,
+                        0.12,
+                        0.06
+                    ],
+                    "soft": 0.06,
+                    "wobble": 0.04,
+                    "roughness": 0.85,
+                    "subsurface": 0.0,
+                    "crumb": {
+                        "mm": 1.4,
+                        "bump": 1.2,
+                        "var": 0.22
+                    }
+                }
+            ]
+        },
+        "powder_colors": [
+            [
+                0.98,
+                0.6,
+                0.06
+            ],
+            [
+                0.75,
+                0.12,
+                0.05
+            ],
+            [
+                0.7,
+                0.04,
+                0.04
+            ]
+        ],
+        "powder_look": {
+            "sheen": 0.0,
+            "shares": [
+                0.72,
+                0.16,
+                0.12
+            ],
+            "glint_rough": 0.5,
+            "patch_mix": 5.0,
+            "patch_scale": 60.0,
+            "grain_mix": 0.15,
+            "color_cell_mm": 1.0
+        }
+    },
+    "flecks": {
+        "colors": [
+            [
+                0.98,
+                0.6,
+                0.06
+            ],
+            [
+                0.98,
+                0.6,
+                0.06
+            ]
+        ],
+        "juice": [
+            0.95,
+            0.6,
+            0.1
+        ],
+        "_about": "golden flesh flecks and juice"
+    },
+    "particles": "juice",
+    "_about": "#097 peach v7 (14 Dec 2026, chat Claude: Fri 25 Dec 9am): blush red and yellow skin; inside golden flesh turning red round a red-brown pit.",
+    "_about_v6": "chat Claude 14 Dec 2026 16:00 (David approved): built by scripts/new_batch5.py",
+    "end_card": true,
+    "_about_end_card": "5 Dec 2026 (chat Claude growth plan, point 4): 1.0 s 'Follow for tomorrow's object' card before the loop point (finish.END_CARD).",
+    "score_open": {
+        "width_x": 2.2,
+        "color": "outer",
+        "_about": "the cut lines keep the skin's colour"
+    },
+    "realism": {
+        "kind": "fruit",
+        "try": 3,
+        "_about": "SSS and wet cut faces (realism.py); board, steel and HDRI from 'scans'"
+    },
+    "overlay_light_bg": true,
+    "_about_bright": "TikTok bright version: made from 097_peach_v6.json by scripts/new_batch.py, removed: lighting, board. Same animation, timing and audio."
+}

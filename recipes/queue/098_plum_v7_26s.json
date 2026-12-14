@@ -1,0 +1,333 @@
+{
+ "template": "v6",
+ "variant": "v7_26s",
+ "tracker": [
+  "10",
+  "100",
+  "1K",
+  "10K"
+ ],
+ "rounds": [
+  {
+   "cuts": 10,
+   "seconds": 3.5,
+   "collapse_s": 0.8,
+   "hold_s": 0.2,
+   "look": "cubes",
+   "friction": 4.0,
+   "sim_cube_m": 0.25,
+   "angular_damping": 0.95,
+   "substeps": 20,
+   "release": "rows",
+   "lengthwise_s": 0.6,
+   "cut_in_frame0": true
+  },
+  {
+   "cuts": 100,
+   "seconds": 6.5,
+   "collapse_s": 0.8,
+   "hold_s": 0.2,
+   "look": "small_cubes",
+   "visual_cuts": 60,
+   "restitution": 0.12,
+   "friction": 5.0,
+   "sim_cube_m": 0.25,
+   "angular_damping": 0.96,
+   "substeps": 20,
+   "_about": "250 round: real cube physics on an 80-cut visual grid (cubes ~1.7 mm, readable on a phone); the knife and CUBES use the real 250-cut plan",
+   "release": "rows",
+   "lengthwise_s": 0.8
+  },
+  {
+   "cuts": 1000,
+   "seconds": 7.0,
+   "collapse_s": 0.6,
+   "hold_s": 0.2,
+   "look": "powder",
+   "follow": true,
+   "order": "cross_led",
+   "stroke_frames": 2,
+   "smear": 1,
+   "finale": "drop",
+   "heap": "footprint",
+   "burst_s": 0.5,
+   "burst_delay": 9,
+   "_about": "60 s test: the 1,000 round, the 10K's powder drop (each slab falls as grains the moment the knife frees it, into a low footprint heap) with slower strokes (one every 2 frames, a light smear), so it reads as a step between the 250 cubes and the 10K dust. 9 Dec review: without the drop the footprint heap was a thin sprinkle, and the plain ridge popped into a tall cone at the end"
+  },
+  {
+   "cuts": 10000,
+   "seconds": 8.5,
+   "collapse_s": 0.6,
+   "hold_s": 3.0,
+   "burst_s": 0.5,
+   "burst_delay": 9,
+   "look": "powder",
+   "finale": "drop",
+   "_about": "10K finale (v6.2): cross-led knife smear, dust falls behind the knife from the first stroke into a low, wide, grainy heap in the object's footprint; 0.7 s hold; the loop plays the drop backwards",
+   "follow": true,
+   "order": "cross_led",
+   "stroke_frames": 1,
+   "smear": 2,
+   "heap": "footprint"
+  }
+ ],
+ "lighting": {
+  "style": "spot",
+  "tilt_deg": 0,
+  "energy": 30.0,
+  "pool": 2.03,
+  "blend": 0.4,
+  "kelvin": 6000,
+  "world": 0.012,
+  "darken": 0.45,
+  "rim": 0.12,
+  "exposure": 0.3,
+  "knife_dim": 0.65,
+  "_about": "standard lighting from 26 Nov 2026 (your pick: A + B's rim, 35% wider softer pool, +0.3 EV, knife 35% dimmer, no haze); pool sized to the screen (radius = 0.731 x the frame-0 camera width), matched to the approved 012 watermelon frame 0",
+  "darken_backdrop": [
+   0.02,
+   0.06,
+   0.04
+  ],
+  "no_knife_shadow_before_first_cut": true,
+  "pool_screen": 0.7312,
+  "_own": "own element: deep green background tone"
+ },
+ "sound_profile": "soft",
+ "test_number": 98,
+ "title": "1 Cut vs 10,000 Cuts: Plum",
+ "object": {
+  "shape": "peach",
+  "size": [
+   0.064,
+   0.06,
+   0.062
+  ],
+  "roundness": 1.0,
+  "dent_mm": 0.5,
+  "seam_mm": 1.0,
+  "seam_phi": 2.6,
+  "seam_w": 0.13,
+  "cavity_mm": 2.0,
+  "_about": "a plum, 6.4 cm, a soft seam"
+ },
+ "camera": {
+  "yaw_deg": 12,
+  "elevation_deg": 45,
+  "width_cm": 11.0,
+  "aim_z_cm": 3.7,
+  "aim_x_cm": 0.0,
+  "pull_back": {
+   "to_width_cm": 14.3,
+   "frames": [
+    28,
+    100
+   ],
+   "to_aim_x_cm": 0.3
+  },
+  "knife_start": {
+   "tilt_deg": -45,
+   "yaw_deg": 40,
+   "lift_cm": 0.8
+  }
+ },
+ "material": {
+  "_about": "Peach v1 (26 Nov 2026): soft fuzzy skin (sheen), yellow-orange with a deep red blush, a seam groove; inside juicy translucent yellow-orange flesh, reddish round the stone, a large rough wrinkled brown stone.",
+  "outer": {
+   "color": [
+    0.14,
+    0.015,
+    0.12
+   ],
+   "roughness": 0.45,
+   "coat": 0.25,
+   "specular": 0.25,
+   "sheen": 0.6,
+   "sheen_tint": [
+    0.55,
+    0.6,
+    0.85
+   ],
+   "sheen_roughness": 0.5,
+   "grain": {
+    "scale_mm": 0.4,
+    "coarse_mm": 1.5,
+    "color_var": 0.04,
+    "coarse_var": 0.06,
+    "bump": 0.15,
+    "pits": 0.02,
+    "pit_depth": -0.4,
+    "sparkle": 0.0
+   },
+   "mottle": {
+    "scale_mm": 7.0,
+    "amount": 0.1,
+    "detail": 3
+   },
+   "spot": [
+    {
+     "at": [
+      0.004,
+      -0.02,
+      0.056
+     ],
+     "half": [
+      0.04,
+      0.04,
+      0.035
+     ],
+     "color": [
+      0.28,
+      0.02,
+      0.14
+     ],
+     "soft": 0.7,
+     "wobble": 0.25,
+     "_name": "redder purple on top"
+    }
+   ],
+   "coat_roughness": 0.3
+  },
+  "inside": {
+   "layers": [
+    {
+     "color": [
+      0.72,
+      0.1,
+      0.06
+     ],
+     "until": 0.985
+    },
+    {
+     "color": [
+      0.95,
+      0.58,
+      0.05
+     ],
+     "until": 0.45
+    },
+    {
+     "color": [
+      0.85,
+      0.35,
+      0.05
+     ]
+    }
+   ],
+   "blend": "linear",
+   "roughness": 0.3,
+   "subsurface": 0.6,
+   "along_x": 1.0,
+   "ring_power": 2,
+   "spot": [
+    {
+     "at": [
+      0.0,
+      0.0,
+      0.034
+     ],
+     "half": [
+      0.017,
+      0.0135,
+      0.0135
+     ],
+     "color": [
+      0.45,
+      0.2,
+      0.08
+     ],
+     "soft": 0.06,
+     "wobble": 0.04,
+     "roughness": 0.85,
+     "subsurface": 0.0,
+     "crumb": {
+      "mm": 1.4,
+      "bump": 1.2,
+      "var": 0.22
+     }
+    }
+   ]
+  },
+  "powder_colors": [
+   [
+    0.95,
+    0.58,
+    0.05
+   ],
+   [
+    0.14,
+    0.015,
+    0.12
+   ],
+   [
+    0.72,
+    0.1,
+    0.06
+   ]
+  ],
+  "powder_look": {
+   "sheen": 0.0,
+   "shares": [
+    0.7,
+    0.2,
+    0.1
+   ],
+   "glint_rough": 0.5,
+   "patch_mix": 5.0,
+   "patch_scale": 60.0,
+   "grain_mix": 0.15,
+   "color_cell_mm": 1.0
+  }
+ },
+ "flecks": {
+  "colors": [
+   [
+    0.95,
+    0.58,
+    0.05
+   ],
+   [
+    0.95,
+    0.58,
+    0.05
+   ]
+  ],
+  "juice": [
+   0.9,
+   0.5,
+   0.05
+  ],
+  "_about": "amber flesh flecks and juice"
+ },
+ "board": {
+  "grain_stretch": 2.5,
+  "fibre_mix": 0.3,
+  "bump": 0.14,
+  "fibre_stretch": 0.8,
+  "grey_fibres": true
+ },
+ "particles": "juice",
+ "_about": "#098 plum (14 Dec 2026, chat Claude: Sat 26 Dec 9am): deep purple skin with a blue bloom; inside amber flesh, red under the skin, round a brown pit.",
+ "_about_v6": "chat Claude 14 Dec 2026 16:00 (David approved): built by scripts/new_batch5.py",
+ "end_card": true,
+ "_about_end_card": "5 Dec 2026 (chat Claude growth plan, point 4): 1.0 s 'Follow for tomorrow's object' card before the loop point (finish.END_CARD).",
+ "score_open": {
+  "width_x": 2.2,
+  "color": "outer",
+  "_about": "the cut lines keep the skin's colour"
+ },
+ "realism": {
+  "kind": "fruit",
+  "try": 3,
+  "_about": "SSS and wet cut faces (realism.py); board, steel and HDRI from 'scans'"
+ },
+ "finale_camera": {
+  "width_cm": 17.3,
+  "in_s": 3.0,
+  "aim_z_cm": 0.8,
+  "_about": "v6.2: pull back gently during the 10K round so the heap clears the CUBES counter and the end-card line; the loop takes it back to frame 0's framing"
+ },
+ "_about_v62": "v6.2 (6 Dec 2026, chat Claude, CHAT_NOTES.md): made from 098_plum_v6 by scripts/make_v62.py. Camera 11.0 cm wide (object about 58% of the frame width at frame 0; about 7.5 cm across, 9.5 cm tall on screen).",
+ "freeze_s": 3.0,
+ "_about_v7_26s": "26 s test (11 Dec 2026, chat Claude 10:40, point 3): made from 098_plum_v62 by scripts/make_v7_26s.py; four rounds 10 · 100 · 1,000 · 10,000, about 29 s with the 3 s final freeze, no loop"
+}
