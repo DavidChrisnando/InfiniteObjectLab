@@ -1,6 +1,6 @@
 # 10-day autonomous run: 29 Nov to 8 Dec 2026
 
-**New instructions from chat Claude are in CHAT_NOTES.md: read it before the next job.**
+**New instructions from chat Claude in CHAT_NOTES.md (6 Dec 13:30, v6.2 fix): read it before the next job.**
 
 David's brief of 28 Nov 2026, 21:00. Claude follows it.
 
@@ -36,18 +36,19 @@ The jawbreaker got 54% stayed-to-watch, our worst: viewers swipe when frame 0 is
 5. **Candy cane:** red and white spiral stripes through the whole cross-section.
 6. **Golf ball:** white and dimpled outside, coloured rubber core layers inside.
 
-The geode (#030, already made) posts after 8 Dec (10 Dec). The golf ball moves to the end.
+The geode (#030, already made) posts after 8 Dec (11 Dec, moved from 10 Dec on 8 Dec). The golf ball moves to the end.
 
 **Added 1 Dec 2026 (chat Claude's notes, audience: YouTube 25–44 is 65%, 13–24 only 19%): all v6, after #038:**
 
 | # | Object | Posts | Notes |
 | --- | --- | --- | --- |
-| 039 | Giant gummy bear | Wed 9 Dec | glossy, slightly see-through, red/yellow/green stripes visible from outside; chewy: no particles |
-| 030 | Amethyst geode (v6 re-render) | Thu 10 Dec | added to the v6 re-render list |
-| 040 | Dubai chocolate bar | Fri 11 Dec | thick milk chocolate; bright green pistachio cream with crunchy golden kataifi strands inside; small crumbs only |
-| 041 | Pepperoni pizza slice | Sat 12 Dec | crust, red sauce, cheese, pepperoni; no cheese-stretch physics; light crumbs only |
-| 042 | Pink macaron | Sun 13 Dec | two shells and cream filling; small crumbs only |
-| 043 | Game controller | Mon 14 Dec | generic shape, no logos or brand look; inside circuit board, buttons, wires, vibration motors (same quality as the TV); hard: no particles |
+| 064 | Mango (v6.2, viewer request from @itz.zuni_9) | Wed 9 Dec | added 8 Dec (chat Claude): every post from Wed 9 Dec moved back one day; the 9am re-cut rows keep their dates |
+| 039 | Giant gummy bear | Thu 10 Dec | glossy, slightly see-through, red/yellow/green stripes visible from outside; chewy: no particles |
+| 030 | Amethyst geode (v6 re-render) | Fri 11 Dec | added to the v6 re-render list |
+| 040 | Dubai chocolate bar | Sat 12 Dec | thick milk chocolate; bright green pistachio cream with crunchy golden kataifi strands inside; small crumbs only |
+| 041 | Pepperoni pizza slice | Sun 13 Dec | crust, red sauce, cheese, pepperoni; no cheese-stretch physics; light crumbs only |
+| 042 | Pink macaron | Mon 14 Dec | two shells and cream filling; small crumbs only |
+| 043 | Game controller | Tue 15 Dec | generic shape, no logos or brand look; inside circuit board, buttons, wires, vibration motors (same quality as the TV); hard: no particles |
 
 For all of them: frame 0 instantly recognisable, checklist PASS, previews self-checked, no new ElevenLabs credits.
 
@@ -55,18 +56,18 @@ For all of them: frame 0 instantly recognisable, checklist PASS, previews self-c
 
 | # | Object | Posts | Signature at frame 0 | Inside |
 | --- | --- | --- | --- | --- |
-| 044 | Cheeseburger | Tue 15 Dec | sesame bun on top; lettuce, melted cheese, patty and tomato layers facing the camera | the same layers in every cut |
-| 045 | Lasagna slice | Wed 16 Dec | stripes of pasta, red ragù and white béchamel on the front face; browned cheese top | the layers all through |
-| 046 | Christmas tree cookie | Thu 17 Dec | flat tree outline, green icing, coloured sweet dots, a yellow star (the gingerbread man's family, our best stayed-to-watch) | shortbread under the icing |
-| 047 | Strawberry cheesecake slice | Fri 18 Dec | wedge with glossy red strawberry top, cream body, biscuit base | the three layers |
-| 048 | Present cake | Sat 19 Dec | red box with a gold ribbon cross over the top and sides | rainbow sponge layers |
-| 049 | Peppermint swirl sweet | Sun 20 Dec | flat disc with red and white swirl stripes | the swirl goes all the way through |
-| ~~050~~ 056 | ~~Swiss roll~~ **Star cookie** (swapped 4 Dec: the Swiss roll failed the frame-0 rule twice, see ERRORS.md) | Mon 21 Dec | five-point star, golden-yellow icing, white dotted outline, silver sugar balls | shortbread under the icing |
-| 051 | Chocolate bauble | Tue 22 Dec | glossy red ball with a gold cap | a chocolate shell around a gold-and-cream centre |
-| 052 | Mince pie | Wed 23 Dec | golden tart with a pastry star on top and an icing-sugar dusting; dark fruit showing round the star | dark fruit filling in pastry |
-| 053 | Christmas stocking cookie | Thu 24 Dec | flat stocking outline: red icing, white cuff, green heel | shortbread |
-| 054 | Christmas pudding | Fri 25 Dec | dark dome with white icing poured over the top and a holly sprig (green leaves, red berries) | dark fruit pudding, fruit flecks |
-| 055 | Pineapple | Sat 26 Dec | diamond skin and a spiky green crown (summer Boxing Day in Melbourne) | yellow flesh, pale core |
+| 044 | Cheeseburger | Wed 16 Dec | sesame bun on top; lettuce, melted cheese, patty and tomato layers facing the camera | the same layers in every cut |
+| 045 | Lasagna slice | Thu 17 Dec | stripes of pasta, red ragù and white béchamel on the front face; browned cheese top | the layers all through |
+| 046 | Christmas tree cookie | Fri 18 Dec | flat tree outline, green icing, coloured sweet dots, a yellow star (the gingerbread man's family, our best stayed-to-watch) | shortbread under the icing |
+| 047 | Strawberry cheesecake slice | Sat 19 Dec | wedge with glossy red strawberry top, cream body, biscuit base | the three layers |
+| 048 | Present cake | Sun 20 Dec | red box with a gold ribbon cross over the top and sides | rainbow sponge layers |
+| 049 | Peppermint swirl sweet | Mon 21 Dec | flat disc with red and white swirl stripes | the swirl goes all the way through |
+| ~~050~~ 056 | ~~Swiss roll~~ **Star cookie** (swapped 4 Dec: the Swiss roll failed the frame-0 rule twice, see ERRORS.md) | Tue 22 Dec | five-point star, golden-yellow icing, white dotted outline, silver sugar balls | shortbread under the icing |
+| 051 | Chocolate bauble | Wed 23 Dec | glossy red ball with a gold cap | a chocolate shell around a gold-and-cream centre |
+| 052 | Mince pie | Thu 24 Dec | golden tart with a pastry star on top and an icing-sugar dusting; dark fruit showing round the star | dark fruit filling in pastry |
+| 053 | Christmas stocking cookie | Fri 25 Dec | flat stocking outline: red icing, white cuff, green heel | shortbread |
+| 054 | Christmas pudding | Sat 26 Dec | dark dome with white icing poured over the top and a holly sprig (green leaves, red berries) | dark fruit pudding, fruit flecks |
+| 055 | Pineapple | Sun 27 Dec | diamond skin and a spiky green crown (summer Boxing Day in Melbourne) | yellow flesh, pale core |
 
 Snow globe: left out for now. Glass with a little scene inside doesn't cut or render reliably in Eevee at our settings; it's the first swap if one of these fails its 2 preview rounds.
 
@@ -95,13 +96,13 @@ Snow globe: left out for now. Glass with a little scene inside doesn't cut or re
 
 | # | Object | Posts |
 | --- | --- | --- |
-| 057 | Red velvet cake slice | Sun 27 Dec |
-| 058 | Neapolitan ice cream block | Mon 28 Dec |
-| 059 | Club sandwich (triangle) | Tue 29 Dec |
-| 060 | Papaya half | Wed 30 Dec |
-| 061 | Rainbow jelly | Thu 31 Dec |
-| 062 | Chocolate caramel bar (generic, no brand look) | Fri 1 Jan |
-| 063 | ~~Honeycomb chunk~~ **Croissant** (backup 1, 6 Dec: the honeycomb failed two previews, ERRORS.md) | Sat 2 Jan |
+| 057 | Red velvet cake slice | Mon 28 Dec |
+| 058 | Neapolitan ice cream block | Tue 29 Dec |
+| 059 | Club sandwich (triangle) | Wed 30 Dec |
+| 060 | Papaya half | Thu 31 Dec |
+| 061 | Rainbow jelly | Fri 1 Jan |
+| 062 | Chocolate caramel bar (generic, no brand look) | Sat 2 Jan |
+| 063 | ~~Honeycomb chunk~~ **Croissant** (backup 1, 6 Dec: the honeycomb failed two previews, ERRORS.md) | Sun 3 Jan |
 
 Backups if a preview fails twice: the croissant, then the burrito.
 
@@ -152,7 +153,9 @@ Keep the calendar updated with exact file paths, titles, captions and cover choi
 | 6 Dec | candy cane | 026 bread re-cut |
 | 7 Dec | golf ball | 011 egg re-cut |
 | 8 Dec | #038 television (viewer request, 30 Nov) | 017 swiss cheese re-cut |
-| 10 Dec | geode | |
+| 9 Dec | #064 mango v6.2 (viewer request, @itz.zuni_9; 8 Dec) | |
+| 10 Dec | gummy bear (moved from 9 Dec) | |
+| 11 Dec | geode (moved from 10 Dec) | |
 
 9 Dec orange stays.
 
@@ -182,3 +185,11 @@ If a new video isn't ready for its slot, put the next unused re-cut there and sa
 - Generate more than about 10 new ElevenLabs sounds a day. Reuse the library first.
 
 Standing rules from before still apply: one render at a time, free disk checked before full renders, previews and a self-check before full renders, and anything that fails twice goes in ERRORS.md and is skipped.
+
+## 8 Dec 2026 update: 3 YouTube posts a day from Tue 15 Dec (chat Claude 20:15, David approved)
+
+- YouTube 9am, 12pm (calendar main) and 6pm; TikTok 10am, 4pm and 8pm (bright); Instagram 9am. Full layout in POSTING.md.
+- 6pm Tue 15 to Sun 20: #065 orange, #066 Rubik's cube, #067 lemon, #068 ice cream sandwich, #061 rainbow jelly (moved from 1 Jan), #069 chocolate cheesecake.
+- 9am: carrot re-cut Tue 15, butter re-cut Wed 16, then the 60 s test (`v62_60s`) Thu 17 to Mon 21: croissant, caramel bar, papaya, club sandwich, Neapolitan (moved off 29 Dec to 2 Jan).
+- Main calendar now ends Mon 28 Dec (#057); 29 Dec to 3 Jan main slots are open for chat Claude to fill.
+- Render order: macaron, controller, the 6pm objects, the 60 s videos, then #044 onwards.

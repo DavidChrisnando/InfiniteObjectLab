@@ -31,3 +31,9 @@ __pycache__/
 
 # the sound library is kept, WAV files included (22 Nov 2026)
 !library/sounds/*.wav
+
+# the scanned CC0 textures and the studio HDRI behind the realism look (19 Dec 2026, for GitHub collaborators):
+# kept so anyone with the repo renders the same look. Licences: library/textures/LICENSE.txt, photos/CREDITS.md
+!library/textures/**/*.jpg
+!library/textures/**/*.png
+!library/hdri/*.hdr

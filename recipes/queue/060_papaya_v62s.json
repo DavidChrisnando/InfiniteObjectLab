@@ -1,0 +1,2088 @@
+{
+ "template": "v6",
+ "variant": "v6",
+ "tracker": [
+  "1",
+  "10",
+  "50",
+  "250",
+  "10K"
+ ],
+ "rounds": [
+  {
+   "cuts": 1,
+   "seconds": 1.5,
+   "split": [
+    0,
+    0,
+    1
+   ],
+   "cut_in_frame0": true,
+   "release": "halves",
+   "burst_delay": 0,
+   "burst_s": 0.1,
+   "collapse_s": 1.2,
+   "hold_s": 0.2,
+   "look": "cubes",
+   "friction": 4.0,
+   "angular_damping": 0.9,
+   "substeps": 20,
+   "sim_cube_m": 0.25
+  },
+  {
+   "cuts": 10,
+   "seconds": 5.5,
+   "collapse_s": 0.8,
+   "hold_s": 0.3,
+   "look": "cubes",
+   "friction": 4.0,
+   "sim_cube_m": 0.25,
+   "angular_damping": 0.95,
+   "substeps": 20,
+   "release": "rows",
+   "lengthwise_s": 1.0
+  },
+  {
+   "cuts": 50,
+   "seconds": 8.5,
+   "collapse_s": 0.8,
+   "hold_s": 0.3,
+   "look": "small_cubes",
+   "friction": 3.0,
+   "sim_cube_m": 0.25,
+   "angular_damping": 0.95,
+   "substeps": 40,
+   "release": "rows",
+   "lengthwise_s": 1.0
+  },
+  {
+   "cuts": 250,
+   "seconds": 11.0,
+   "collapse_s": 0.8,
+   "hold_s": 0.3,
+   "look": "small_cubes",
+   "visual_cuts": 80,
+   "restitution": 0.12,
+   "friction": 5.0,
+   "sim_cube_m": 0.25,
+   "angular_damping": 0.96,
+   "substeps": 20,
+   "_about": "250 round: real cube physics on an 80-cut visual grid (cubes ~1.7 mm, readable on a phone); the knife and CUBES use the real 250-cut plan",
+   "release": "rows",
+   "lengthwise_s": 1.0
+  },
+  {
+   "cuts": 10000,
+   "seconds": 6.0,
+   "collapse_s": 0.6,
+   "hold_s": 0.7,
+   "burst_s": 0.5,
+   "burst_delay": 9,
+   "look": "powder",
+   "finale": "drop",
+   "loop_s": 0.9,
+   "_about": "10K finale (v6.2): cross-led knife smear, dust falls behind the knife from the first stroke into a low, wide, grainy heap in the object's footprint; 0.7 s hold; the loop plays the drop backwards",
+   "follow": true,
+   "order": "cross_led",
+   "stroke_frames": 1,
+   "smear": 2,
+   "heap": "footprint"
+  }
+ ],
+ "lighting": {
+  "style": "spot",
+  "tilt_deg": 0,
+  "energy": 30.0,
+  "pool": 2.03,
+  "blend": 0.4,
+  "kelvin": 6000,
+  "world": 0.012,
+  "darken": 0.45,
+  "rim": 0.12,
+  "exposure": 0.3,
+  "knife_dim": 0.65,
+  "_about": "standard lighting from 26 Nov 2026 (your pick: A + B's rim, 35% wider softer pool, +0.3 EV, knife 35% dimmer, no haze); pool sized to the screen (radius = 0.731 x the frame-0 camera width), matched to the approved 012 watermelon frame 0",
+  "darken_backdrop": [
+   0.03,
+   0.1,
+   0.08
+  ],
+  "no_knife_shadow_before_first_cut": true,
+  "pool_screen": 0.7312,
+  "_own": "own element: tropical green background tone"
+ },
+ "sound_profile": "soft",
+ "test_number": 60,
+ "title": "1 Cut vs 10,000 Cuts: Papaya",
+ "object": {
+  "shape": "cake",
+  "size": [
+   0.094,
+   0.047,
+   0.03
+  ],
+  "roundness": 1.0,
+  "roundness_x": 1.0,
+  "roundness_z": 0.35,
+  "_about": "papaya half, try 2 (16 Dec 2026, chat Claude 15:10): long oval 9.4 x 4.7 cm (2:1), 3 cm tall, cut face up with a long seed hollow"
+ },
+ "camera": {
+  "yaw_deg": 12,
+  "elevation_deg": 45,
+  "width_cm": 13.912,
+  "aim_z_cm": 1.42,
+  "aim_x_cm": 0.0,
+  "pull_back": {
+   "to_width_cm": 18.048,
+   "frames": [
+    28,
+    100
+   ],
+   "to_aim_x_cm": 0.3
+  },
+  "knife_start": {
+   "tilt_deg": -45,
+   "yaw_deg": 40,
+   "lift_cm": 0.8
+  }
+ },
+ "material": {
+  "_about": "papaya: green-to-yellow skin, a glossy bright orange cut face, black seeds in the hollow",
+  "outer": {
+   "color": [
+    0.98,
+    0.36,
+    0.04
+   ],
+   "roughness": 0.35,
+   "coat": 0.25,
+   "coat_roughness": 0.2,
+   "specular": 0.45,
+   "subsurface": 0.05,
+   "z_bands": [
+    {
+     "until_z": 0.008,
+     "color": [
+      0.14,
+      0.36,
+      0.03
+     ],
+     "roughness": 0.45,
+     "_name": "green skin"
+    },
+    {
+     "until_z": 0.0145,
+     "color": [
+      0.55,
+      0.55,
+      0.05
+     ],
+     "roughness": 0.4,
+     "_name": "green-yellow skin"
+    },
+    {
+     "until_z": 0.018,
+     "color": [
+      0.92,
+      0.55,
+      0.05
+     ],
+     "roughness": 0.35,
+     "_name": "yellow-orange skin"
+    },
+    {
+     "until_z": 0.0195,
+     "color": [
+      0.95,
+      0.42,
+      0.04
+     ],
+     "roughness": 0.3,
+     "_name": "orange rim"
+    },
+    {
+     "color": [
+      0.98,
+      0.36,
+      0.04
+     ],
+     "roughness": 0.25,
+     "_name": "cut flesh"
+    }
+   ],
+   "grain": {
+    "scale_mm": 0.5,
+    "coarse_mm": 3.0,
+    "color_var": 0.05,
+    "coarse_var": 0.08,
+    "bump": 0.15,
+    "pits": 0.04,
+    "pit_depth": 0.2,
+    "sparkle": 0.0
+   },
+   "mottle": {
+    "scale_mm": 6.0,
+    "amount": 0.12,
+    "detail": 3
+   },
+   "spot": [
+    {
+     "kind": "ellipsoid",
+     "at": [
+      0,
+      0,
+      0.03
+     ],
+     "half": [
+      0.029,
+      0.0085,
+      0.006
+     ],
+     "color": [
+      0.3,
+      0.06,
+      0.01
+     ],
+     "soft": 0.12,
+     "roughness": 0.15,
+     "_name": "seed hollow"
+    },
+    {
+     "kind": "ellipsoid",
+     "at": [
+      -0.01059,
+      0.00126,
+      0.03
+     ],
+     "half": [
+      0.0022328090177090878,
+      0.0022328090177090878,
+      0.0023444494685945423
+     ],
+     "color": [
+      0.012,
+      0.008,
+      0.006
+     ],
+     "soft": 0.08,
+     "roughness": 0.06,
+     "_name": "black seed"
+    },
+    {
+     "kind": "ellipsoid",
+     "at": [
+      0.01697,
+      -0.00053,
+      0.03
+     ],
+     "half": [
+      0.0022662599033687054,
+      0.0022662599033687054,
+      0.002379572898537141
+     ],
+     "color": [
+      0.012,
+      0.008,
+      0.006
+     ],
+     "soft": 0.08,
+     "roughness": 0.06,
+     "_name": "black seed"
+    },
+    {
+     "kind": "ellipsoid",
+     "at": [
+      0.01981,
+      0.00268,
+      0.03
+     ],
+     "half": [
+      0.0021927299080567193,
+      0.0021927299080567193,
+      0.0023023664034595554
+     ],
+     "color": [
+      0.012,
+      0.008,
+      0.006
+     ],
+     "soft": 0.08,
+     "roughness": 0.06,
+     "_name": "black seed"
+    },
+    {
+     "kind": "ellipsoid",
+     "at": [
+      -0.00606,
+      -0.00421,
+      0.03
+     ],
+     "half": [
+      0.0024965643938611947,
+      0.0024965643938611947,
+      0.0026213926135542544
+     ],
+     "color": [
+      0.012,
+      0.008,
+      0.006
+     ],
+     "soft": 0.08,
+     "roughness": 0.06,
+     "_name": "black seed"
+    },
+    {
+     "kind": "ellipsoid",
+     "at": [
+      -0.01836,
+      -0.00313,
+      0.03
+     ],
+     "half": [
+      0.0024143392458377062,
+      0.0024143392458377062,
+      0.0025350562081295916
+     ],
+     "color": [
+      0.012,
+      0.008,
+      0.006
+     ],
+     "soft": 0.08,
+     "roughness": 0.06,
+     "_name": "black seed"
+    },
+    {
+     "kind": "ellipsoid",
+     "at": [
+      0.00964,
+      0.0002,
+      0.03
+     ],
+     "half": [
+      0.002378107597724187,
+      0.002378107597724187,
+      0.0024970129776103966
+     ],
+     "color": [
+      0.012,
+      0.008,
+      0.006
+     ],
+     "soft": 0.08,
+     "roughness": 0.06,
+     "_name": "black seed"
+    },
+    {
+     "kind": "ellipsoid",
+     "at": [
+      0.0049,
+      0.00162,
+      0.03
+     ],
+     "half": [
+      0.002154150476994358,
+      0.002154150476994358,
+      0.002261858000844076
+     ],
+     "color": [
+      0.012,
+      0.008,
+      0.006
+     ],
+     "soft": 0.08,
+     "roughness": 0.06,
+     "_name": "black seed"
+    },
+    {
+     "kind": "ellipsoid",
+     "at": [
+      0.00368,
+      -0.00332,
+      0.03
+     ],
+     "half": [
+      0.0022210781579720643,
+      0.0022210781579720643,
+      0.0023321320658706676
+     ],
+     "color": [
+      0.012,
+      0.008,
+      0.006
+     ],
+     "soft": 0.08,
+     "roughness": 0.06,
+     "_name": "black seed"
+    },
+    {
+     "kind": "ellipsoid",
+     "at": [
+      0.01817,
+      -0.00491,
+      0.03
+     ],
+     "half": [
+      0.0024229362516427484,
+      0.0024229362516427484,
+      0.0025440830642248858
+     ],
+     "color": [
+      0.012,
+      0.008,
+      0.006
+     ],
+     "soft": 0.08,
+     "roughness": 0.06,
+     "_name": "black seed"
+    },
+    {
+     "kind": "ellipsoid",
+     "at": [
+      -0.02083,
+      -0.00293,
+      0.03
+     ],
+     "half": [
+      0.002346901845063848,
+      0.002346901845063848,
+      0.0024642469373170406
+     ],
+     "color": [
+      0.012,
+      0.008,
+      0.006
+     ],
+     "soft": 0.08,
+     "roughness": 0.06,
+     "_name": "black seed"
+    },
+    {
+     "kind": "ellipsoid",
+     "at": [
+      -0.00681,
+      0.00526,
+      0.03
+     ],
+     "half": [
+      0.0024232716623551233,
+      0.0024232716623551233,
+      0.0025444352454728797
+     ],
+     "color": [
+      0.012,
+      0.008,
+      0.006
+     ],
+     "soft": 0.08,
+     "roughness": 0.06,
+     "_name": "black seed"
+    },
+    {
+     "kind": "ellipsoid",
+     "at": [
+      -0.00608,
+      -0.00298,
+      0.03
+     ],
+     "half": [
+      0.0023780689835146513,
+      0.0023780689835146513,
+      0.002496972432690384
+     ],
+     "color": [
+      0.012,
+      0.008,
+      0.006
+     ],
+     "soft": 0.08,
+     "roughness": 0.06,
+     "_name": "black seed"
+    },
+    {
+     "kind": "ellipsoid",
+     "at": [
+      0.0025,
+      0.00548,
+      0.03
+     ],
+     "half": [
+      0.0021843556535892945,
+      0.0021843556535892945,
+      0.002293573436268759
+     ],
+     "color": [
+      0.012,
+      0.008,
+      0.006
+     ],
+     "soft": 0.08,
+     "roughness": 0.06,
+     "_name": "black seed"
+    },
+    {
+     "kind": "ellipsoid",
+     "at": [
+      0.02435,
+      0.00017,
+      0.03
+     ],
+     "half": [
+      0.00239638442353743,
+      0.00239638442353743,
+      0.0025162036447143018
+     ],
+     "color": [
+      0.012,
+      0.008,
+      0.006
+     ],
+     "soft": 0.08,
+     "roughness": 0.06,
+     "_name": "black seed"
+    },
+    {
+     "kind": "ellipsoid",
+     "at": [
+      -0.00641,
+      -0.00098,
+      0.03
+     ],
+     "half": [
+      0.0025946473484066085,
+      0.0025946473484066085,
+      0.0027243797158269393
+     ],
+     "color": [
+      0.012,
+      0.008,
+      0.006
+     ],
+     "soft": 0.08,
+     "roughness": 0.06,
+     "_name": "black seed"
+    },
+    {
+     "kind": "ellipsoid",
+     "at": [
+      -0.01517,
+      0.0009,
+      0.03
+     ],
+     "half": [
+      0.0023742625751751335,
+      0.0023742625751751335,
+      0.00249297570393389
+     ],
+     "color": [
+      0.012,
+      0.008,
+      0.006
+     ],
+     "soft": 0.08,
+     "roughness": 0.06,
+     "_name": "black seed"
+    },
+    {
+     "kind": "ellipsoid",
+     "at": [
+      -0.02501,
+      -0.0003,
+      0.03
+     ],
+     "half": [
+      0.002108016505936298,
+      0.002108016505936298,
+      0.002213417331233113
+     ],
+     "color": [
+      0.012,
+      0.008,
+      0.006
+     ],
+     "soft": 0.08,
+     "roughness": 0.06,
+     "_name": "black seed"
+    },
+    {
+     "kind": "ellipsoid",
+     "at": [
+      0.00437,
+      0.00435,
+      0.03
+     ],
+     "half": [
+      0.0024650576162408384,
+      0.0024650576162408384,
+      0.0025883104970528805
+     ],
+     "color": [
+      0.012,
+      0.008,
+      0.006
+     ],
+     "soft": 0.08,
+     "roughness": 0.06,
+     "_name": "black seed"
+    },
+    {
+     "kind": "ellipsoid",
+     "at": [
+      -0.0069,
+      -0.00128,
+      0.03
+     ],
+     "half": [
+      0.0023463859846447424,
+      0.0023463859846447424,
+      0.0024637052838769797
+     ],
+     "color": [
+      0.012,
+      0.008,
+      0.006
+     ],
+     "soft": 0.08,
+     "roughness": 0.06,
+     "_name": "black seed"
+    },
+    {
+     "kind": "ellipsoid",
+     "at": [
+      0.00953,
+      0.00422,
+      0.03
+     ],
+     "half": [
+      0.0023816629816916313,
+      0.0023816629816916313,
+      0.002500746130776213
+     ],
+     "color": [
+      0.012,
+      0.008,
+      0.006
+     ],
+     "soft": 0.08,
+     "roughness": 0.06,
+     "_name": "black seed"
+    },
+    {
+     "kind": "ellipsoid",
+     "at": [
+      0.00705,
+      0.00629,
+      0.03
+     ],
+     "half": [
+      0.002107630796469876,
+      0.002107630796469876,
+      0.0022130123362933698
+     ],
+     "color": [
+      0.012,
+      0.008,
+      0.006
+     ],
+     "soft": 0.08,
+     "roughness": 0.06,
+     "_name": "black seed"
+    },
+    {
+     "kind": "ellipsoid",
+     "at": [
+      0.01231,
+      -0.00039,
+      0.03
+     ],
+     "half": [
+      0.0022695976335001655,
+      0.0022695976335001655,
+      0.0023830775151751737
+     ],
+     "color": [
+      0.012,
+      0.008,
+      0.006
+     ],
+     "soft": 0.08,
+     "roughness": 0.06,
+     "_name": "black seed"
+    },
+    {
+     "kind": "ellipsoid",
+     "at": [
+      0.02031,
+      -0.0034,
+      0.03
+     ],
+     "half": [
+      0.0022157707338918246,
+      0.0022157707338918246,
+      0.002326559270586416
+     ],
+     "color": [
+      0.012,
+      0.008,
+      0.006
+     ],
+     "soft": 0.08,
+     "roughness": 0.06,
+     "_name": "black seed"
+    },
+    {
+     "kind": "ellipsoid",
+     "at": [
+      0.00286,
+      0.00238,
+      0.03
+     ],
+     "half": [
+      0.0021837165598786916,
+      0.0021837165598786916,
+      0.0022929023878726263
+     ],
+     "color": [
+      0.012,
+      0.008,
+      0.006
+     ],
+     "soft": 0.08,
+     "roughness": 0.06,
+     "_name": "black seed"
+    },
+    {
+     "kind": "ellipsoid",
+     "at": [
+      0.00107,
+      -0.00375,
+      0.03
+     ],
+     "half": [
+      0.002484950660168731,
+      0.002484950660168731,
+      0.0026091981931771675
+     ],
+     "color": [
+      0.012,
+      0.008,
+      0.006
+     ],
+     "soft": 0.08,
+     "roughness": 0.06,
+     "_name": "black seed"
+    },
+    {
+     "kind": "ellipsoid",
+     "at": [
+      -0.00072,
+      -0.00477,
+      0.03
+     ],
+     "half": [
+      0.0022590162173648275,
+      0.0022590162173648275,
+      0.002371967028233069
+     ],
+     "color": [
+      0.012,
+      0.008,
+      0.006
+     ],
+     "soft": 0.08,
+     "roughness": 0.06,
+     "_name": "black seed"
+    },
+    {
+     "kind": "ellipsoid",
+     "at": [
+      0.01233,
+      0.00038,
+      0.03
+     ],
+     "half": [
+      0.002158068676601119,
+      0.002158068676601119,
+      0.002265972110431175
+     ],
+     "color": [
+      0.012,
+      0.008,
+      0.006
+     ],
+     "soft": 0.08,
+     "roughness": 0.06,
+     "_name": "black seed"
+    },
+    {
+     "kind": "ellipsoid",
+     "at": [
+      0.00185,
+      0.00308,
+      0.03
+     ],
+     "half": [
+      0.002151482430252472,
+      0.002151482430252472,
+      0.0022590565517650956
+     ],
+     "color": [
+      0.012,
+      0.008,
+      0.006
+     ],
+     "soft": 0.08,
+     "roughness": 0.06,
+     "_name": "black seed"
+    },
+    {
+     "kind": "ellipsoid",
+     "at": [
+      0.01867,
+      0.00091,
+      0.03
+     ],
+     "half": [
+      0.0025181878400596003,
+      0.0025181878400596003,
+      0.0026440972320625803
+     ],
+     "color": [
+      0.012,
+      0.008,
+      0.006
+     ],
+     "soft": 0.08,
+     "roughness": 0.06,
+     "_name": "black seed"
+    },
+    {
+     "kind": "ellipsoid",
+     "at": [
+      -0.01423,
+      -0.005,
+      0.03
+     ],
+     "half": [
+      0.002384690941995897,
+      0.002384690941995897,
+      0.002503925489095692
+     ],
+     "color": [
+      0.012,
+      0.008,
+      0.006
+     ],
+     "soft": 0.08,
+     "roughness": 0.06,
+     "_name": "black seed"
+    },
+    {
+     "kind": "ellipsoid",
+     "at": [
+      0.02227,
+      -0.00103,
+      0.03
+     ],
+     "half": [
+      0.0023002119442896126,
+      0.0023002119442896126,
+      0.002415222541504093
+     ],
+     "color": [
+      0.012,
+      0.008,
+      0.006
+     ],
+     "soft": 0.08,
+     "roughness": 0.06,
+     "_name": "black seed"
+    },
+    {
+     "kind": "ellipsoid",
+     "at": [
+      -0.01763,
+      -0.0022,
+      0.03
+     ],
+     "half": [
+      0.002485829239827442,
+      0.002485829239827442,
+      0.002610120701818814
+     ],
+     "color": [
+      0.012,
+      0.008,
+      0.006
+     ],
+     "soft": 0.08,
+     "roughness": 0.06,
+     "_name": "black seed"
+    },
+    {
+     "kind": "ellipsoid",
+     "at": [
+      -0.00286,
+      0.00268,
+      0.03
+     ],
+     "half": [
+      0.0023012974998625133,
+      0.0023012974998625133,
+      0.002416362374855639
+     ],
+     "color": [
+      0.012,
+      0.008,
+      0.006
+     ],
+     "soft": 0.08,
+     "roughness": 0.06,
+     "_name": "black seed"
+    },
+    {
+     "kind": "ellipsoid",
+     "at": [
+      0.0048,
+      0.00105,
+      0.03
+     ],
+     "half": [
+      0.002125193893901644,
+      0.002125193893901644,
+      0.0022314535885967265
+     ],
+     "color": [
+      0.012,
+      0.008,
+      0.006
+     ],
+     "soft": 0.08,
+     "roughness": 0.06,
+     "_name": "black seed"
+    },
+    {
+     "kind": "ellipsoid",
+     "at": [
+      0.00561,
+      -0.00104,
+      0.03
+     ],
+     "half": [
+      0.002449160799019154,
+      0.002449160799019154,
+      0.0025716188389701116
+     ],
+     "color": [
+      0.012,
+      0.008,
+      0.006
+     ],
+     "soft": 0.08,
+     "roughness": 0.06,
+     "_name": "black seed"
+    },
+    {
+     "kind": "ellipsoid",
+     "at": [
+      -0.00336,
+      -0.00623,
+      0.03
+     ],
+     "half": [
+      0.002130982880286006,
+      0.002130982880286006,
+      0.0022375320243003065
+     ],
+     "color": [
+      0.012,
+      0.008,
+      0.006
+     ],
+     "soft": 0.08,
+     "roughness": 0.06,
+     "_name": "black seed"
+    },
+    {
+     "kind": "ellipsoid",
+     "at": [
+      0.00405,
+      0.0029,
+      0.03
+     ],
+     "half": [
+      0.002489704233839634,
+      0.002489704233839634,
+      0.0026141894455316158
+     ],
+     "color": [
+      0.012,
+      0.008,
+      0.006
+     ],
+     "soft": 0.08,
+     "roughness": 0.06,
+     "_name": "black seed"
+    },
+    {
+     "kind": "ellipsoid",
+     "at": [
+      0.00497,
+      -0.00656,
+      0.03
+     ],
+     "half": [
+      0.0024822549811072702,
+      0.0024822549811072702,
+      0.002606367730162634
+     ],
+     "color": [
+      0.012,
+      0.008,
+      0.006
+     ],
+     "soft": 0.08,
+     "roughness": 0.06,
+     "_name": "black seed"
+    },
+    {
+     "kind": "ellipsoid",
+     "at": [
+      0.00702,
+      0.00514,
+      0.03
+     ],
+     "half": [
+      0.0022078248626868032,
+      0.0022078248626868032,
+      0.0023182161058211436
+     ],
+     "color": [
+      0.012,
+      0.008,
+      0.006
+     ],
+     "soft": 0.08,
+     "roughness": 0.06,
+     "_name": "black seed"
+    },
+    {
+     "kind": "ellipsoid",
+     "at": [
+      0.02347,
+      -0.00084,
+      0.03
+     ],
+     "half": [
+      0.0024564921827445645,
+      0.0024564921827445645,
+      0.0025793167918817927
+     ],
+     "color": [
+      0.012,
+      0.008,
+      0.006
+     ],
+     "soft": 0.08,
+     "roughness": 0.06,
+     "_name": "black seed"
+    },
+    {
+     "kind": "ellipsoid",
+     "at": [
+      0.0055,
+      -0.00696,
+      0.03
+     ],
+     "half": [
+      0.0024339897616055166,
+      0.0024339897616055166,
+      0.0025556892496857928
+     ],
+     "color": [
+      0.012,
+      0.008,
+      0.006
+     ],
+     "soft": 0.08,
+     "roughness": 0.06,
+     "_name": "black seed"
+    },
+    {
+     "kind": "ellipsoid",
+     "at": [
+      0.01024,
+      0.00529,
+      0.03
+     ],
+     "half": [
+      0.0024952268427298773,
+      0.0024952268427298773,
+      0.0026199881848663715
+     ],
+     "color": [
+      0.012,
+      0.008,
+      0.006
+     ],
+     "soft": 0.08,
+     "roughness": 0.06,
+     "_name": "black seed"
+    },
+    {
+     "kind": "ellipsoid",
+     "at": [
+      -0.01398,
+      0.00451,
+      0.03
+     ],
+     "half": [
+      0.002401562550807297,
+      0.002401562550807297,
+      0.002521640678347662
+     ],
+     "color": [
+      0.012,
+      0.008,
+      0.006
+     ],
+     "soft": 0.08,
+     "roughness": 0.06,
+     "_name": "black seed"
+    },
+    {
+     "kind": "ellipsoid",
+     "at": [
+      0.00267,
+      0.00033,
+      0.03
+     ],
+     "half": [
+      0.00245407487520139,
+      0.00245407487520139,
+      0.00257677861896146
+     ],
+     "color": [
+      0.012,
+      0.008,
+      0.006
+     ],
+     "soft": 0.08,
+     "roughness": 0.06,
+     "_name": "black seed"
+    },
+    {
+     "kind": "ellipsoid",
+     "at": [
+      0.00079,
+      0.00065,
+      0.03
+     ],
+     "half": [
+      0.002379034924110828,
+      0.002379034924110828,
+      0.0024979866703163695
+     ],
+     "color": [
+      0.012,
+      0.008,
+      0.006
+     ],
+     "soft": 0.08,
+     "roughness": 0.06,
+     "_name": "black seed"
+    },
+    {
+     "kind": "ellipsoid",
+     "at": [
+      -0.02368,
+      -0.00014,
+      0.03
+     ],
+     "half": [
+      0.002367742368047443,
+      0.002367742368047443,
+      0.0024861294864498154
+     ],
+     "color": [
+      0.012,
+      0.008,
+      0.006
+     ],
+     "soft": 0.08,
+     "roughness": 0.06,
+     "_name": "black seed"
+    },
+    {
+     "kind": "ellipsoid",
+     "at": [
+      -0.01617,
+      -0.00465,
+      0.03
+     ],
+     "half": [
+      0.0025757907544523024,
+      0.0025757907544523024,
+      0.0027045802921749178
+     ],
+     "color": [
+      0.012,
+      0.008,
+      0.006
+     ],
+     "soft": 0.08,
+     "roughness": 0.06,
+     "_name": "black seed"
+    },
+    {
+     "kind": "ellipsoid",
+     "at": [
+      -0.00437,
+      -0.00704,
+      0.03
+     ],
+     "half": [
+      0.002160494224650118,
+      0.002160494224650118,
+      0.002268518935882624
+     ],
+     "color": [
+      0.012,
+      0.008,
+      0.006
+     ],
+     "soft": 0.08,
+     "roughness": 0.06,
+     "_name": "black seed"
+    },
+    {
+     "kind": "ellipsoid",
+     "at": [
+      0.00443,
+      0.00681,
+      0.03
+     ],
+     "half": [
+      0.002188533439901465,
+      0.002188533439901465,
+      0.0022979601118965384
+     ],
+     "color": [
+      0.012,
+      0.008,
+      0.006
+     ],
+     "soft": 0.08,
+     "roughness": 0.06,
+     "_name": "black seed"
+    },
+    {
+     "kind": "ellipsoid",
+     "at": [
+      0.00887,
+      0.00102,
+      0.03
+     ],
+     "half": [
+      0.0023361507238507206,
+      0.0023361507238507206,
+      0.0024529582600432568
+     ],
+     "color": [
+      0.012,
+      0.008,
+      0.006
+     ],
+     "soft": 0.08,
+     "roughness": 0.06,
+     "_name": "black seed"
+    },
+    {
+     "kind": "ellipsoid",
+     "at": [
+      -0.00642,
+      -0.00479,
+      0.03
+     ],
+     "half": [
+      0.002231509061587064,
+      0.002231509061587064,
+      0.002343084514666417
+     ],
+     "color": [
+      0.012,
+      0.008,
+      0.006
+     ],
+     "soft": 0.08,
+     "roughness": 0.06,
+     "_name": "black seed"
+    },
+    {
+     "kind": "ellipsoid",
+     "at": [
+      -0.01762,
+      0.00473,
+      0.03
+     ],
+     "half": [
+      0.0023684315199177814,
+      0.0023684315199177814,
+      0.0024868530959136705
+     ],
+     "color": [
+      0.012,
+      0.008,
+      0.006
+     ],
+     "soft": 0.08,
+     "roughness": 0.06,
+     "_name": "black seed"
+    },
+    {
+     "kind": "ellipsoid",
+     "at": [
+      0.01635,
+      0.00445,
+      0.03
+     ],
+     "half": [
+      0.002445306954102186,
+      0.002445306954102186,
+      0.0025675723018072955
+     ],
+     "color": [
+      0.012,
+      0.008,
+      0.006
+     ],
+     "soft": 0.08,
+     "roughness": 0.06,
+     "_name": "black seed"
+    },
+    {
+     "kind": "ellipsoid",
+     "at": [
+      0.00187,
+      -0.00513,
+      0.03
+     ],
+     "half": [
+      0.002314352270170996,
+      0.002314352270170996,
+      0.0024300698836795457
+     ],
+     "color": [
+      0.012,
+      0.008,
+      0.006
+     ],
+     "soft": 0.08,
+     "roughness": 0.06,
+     "_name": "black seed"
+    },
+    {
+     "kind": "ellipsoid",
+     "at": [
+      -0.00059,
+      -0.00302,
+      0.03
+     ],
+     "half": [
+      0.0024062531521016925,
+      0.0024062531521016925,
+      0.002526565809706777
+     ],
+     "color": [
+      0.012,
+      0.008,
+      0.006
+     ],
+     "soft": 0.08,
+     "roughness": 0.06,
+     "_name": "black seed"
+    },
+    {
+     "kind": "ellipsoid",
+     "at": [
+      0.01214,
+      0.00593,
+      0.03
+     ],
+     "half": [
+      0.002431490101060943,
+      0.002431490101060943,
+      0.0025530646061139904
+     ],
+     "color": [
+      0.012,
+      0.008,
+      0.006
+     ],
+     "soft": 0.08,
+     "roughness": 0.06,
+     "_name": "black seed"
+    },
+    {
+     "kind": "ellipsoid",
+     "at": [
+      0.0241,
+      0.00098,
+      0.03
+     ],
+     "half": [
+      0.0022939165060653632,
+      0.0022939165060653632,
+      0.0024086123313686314
+     ],
+     "color": [
+      0.012,
+      0.008,
+      0.006
+     ],
+     "soft": 0.08,
+     "roughness": 0.06,
+     "_name": "black seed"
+    },
+    {
+     "kind": "ellipsoid",
+     "at": [
+      0.01232,
+      0.0026,
+      0.03
+     ],
+     "half": [
+      0.002273818215880626,
+      0.002273818215880626,
+      0.002387509126674657
+     ],
+     "color": [
+      0.012,
+      0.008,
+      0.006
+     ],
+     "soft": 0.08,
+     "roughness": 0.06,
+     "_name": "black seed"
+    },
+    {
+     "kind": "ellipsoid",
+     "at": [
+      -0.00955,
+      0.00274,
+      0.03
+     ],
+     "half": [
+      0.0023949131694641,
+      0.0023949131694641,
+      0.0025146588279373054
+     ],
+     "color": [
+      0.012,
+      0.008,
+      0.006
+     ],
+     "soft": 0.08,
+     "roughness": 0.06,
+     "_name": "black seed"
+    },
+    {
+     "kind": "ellipsoid",
+     "at": [
+      0.02041,
+      0.00348,
+      0.03
+     ],
+     "half": [
+      0.002394428037305141,
+      0.002394428037305141,
+      0.0025141494391703978
+     ],
+     "color": [
+      0.012,
+      0.008,
+      0.006
+     ],
+     "soft": 0.08,
+     "roughness": 0.06,
+     "_name": "black seed"
+    },
+    {
+     "kind": "ellipsoid",
+     "at": [
+      0.01703,
+      0.00358,
+      0.03
+     ],
+     "half": [
+      0.0021956606232654496,
+      0.0021956606232654496,
+      0.002305443654428722
+     ],
+     "color": [
+      0.012,
+      0.008,
+      0.006
+     ],
+     "soft": 0.08,
+     "roughness": 0.06,
+     "_name": "black seed"
+    },
+    {
+     "kind": "ellipsoid",
+     "at": [
+      0.01558,
+      -0.00022,
+      0.03
+     ],
+     "half": [
+      0.002181165269740915,
+      0.002181165269740915,
+      0.002290223533227961
+     ],
+     "color": [
+      0.012,
+      0.008,
+      0.006
+     ],
+     "soft": 0.08,
+     "roughness": 0.06,
+     "_name": "black seed"
+    },
+    {
+     "kind": "ellipsoid",
+     "at": [
+      -0.01159,
+      -0.00367,
+      0.03
+     ],
+     "half": [
+      0.002381536128093143,
+      0.002381536128093143,
+      0.0025006129344978
+     ],
+     "color": [
+      0.012,
+      0.008,
+      0.006
+     ],
+     "soft": 0.08,
+     "roughness": 0.06,
+     "_name": "black seed"
+    },
+    {
+     "kind": "ellipsoid",
+     "at": [
+      -0.01295,
+      0.00435,
+      0.03
+     ],
+     "half": [
+      0.0023866894370657412,
+      0.0023866894370657412,
+      0.0025060239089190286
+     ],
+     "color": [
+      0.012,
+      0.008,
+      0.006
+     ],
+     "soft": 0.08,
+     "roughness": 0.06,
+     "_name": "black seed"
+    },
+    {
+     "kind": "ellipsoid",
+     "at": [
+      0.00124,
+      -0.00679,
+      0.03
+     ],
+     "half": [
+      0.0024208698085169673,
+      0.0024208698085169673,
+      0.0025419132989428156
+     ],
+     "color": [
+      0.012,
+      0.008,
+      0.006
+     ],
+     "soft": 0.08,
+     "roughness": 0.06,
+     "_name": "black seed"
+    },
+    {
+     "kind": "ellipsoid",
+     "at": [
+      0.01633,
+      0.00177,
+      0.03
+     ],
+     "half": [
+      0.002360422026157349,
+      0.002360422026157349,
+      0.0024784431274652166
+     ],
+     "color": [
+      0.012,
+      0.008,
+      0.006
+     ],
+     "soft": 0.08,
+     "roughness": 0.06,
+     "_name": "black seed"
+    },
+    {
+     "kind": "ellipsoid",
+     "at": [
+      -0.00092,
+      0.00687,
+      0.03
+     ],
+     "half": [
+      0.0023224910365832433,
+      0.0023224910365832433,
+      0.0024386155884124055
+     ],
+     "color": [
+      0.012,
+      0.008,
+      0.006
+     ],
+     "soft": 0.08,
+     "roughness": 0.06,
+     "_name": "black seed"
+    },
+    {
+     "kind": "ellipsoid",
+     "at": [
+      0.00776,
+      0.00372,
+      0.03
+     ],
+     "half": [
+      0.002103244818252842,
+      0.002103244818252842,
+      0.002208407059165484
+     ],
+     "color": [
+      0.012,
+      0.008,
+      0.006
+     ],
+     "soft": 0.08,
+     "roughness": 0.06,
+     "_name": "black seed"
+    },
+    {
+     "kind": "ellipsoid",
+     "at": [
+      0.0001,
+      -0.00283,
+      0.03
+     ],
+     "half": [
+      0.0022611034013931305,
+      0.0022611034013931305,
+      0.002374158571462787
+     ],
+     "color": [
+      0.012,
+      0.008,
+      0.006
+     ],
+     "soft": 0.08,
+     "roughness": 0.06,
+     "_name": "black seed"
+    },
+    {
+     "kind": "ellipsoid",
+     "at": [
+      0.02042,
+      -0.00057,
+      0.03
+     ],
+     "half": [
+      0.0024153952650791156,
+      0.0024153952650791156,
+      0.0025361650283330715
+     ],
+     "color": [
+      0.012,
+      0.008,
+      0.006
+     ],
+     "soft": 0.08,
+     "roughness": 0.06,
+     "_name": "black seed"
+    },
+    {
+     "kind": "ellipsoid",
+     "at": [
+      0.0037,
+      -0.00661,
+      0.03
+     ],
+     "half": [
+      0.0024604946420562815,
+      0.0024604946420562815,
+      0.002583519374159096
+     ],
+     "color": [
+      0.012,
+      0.008,
+      0.006
+     ],
+     "soft": 0.08,
+     "roughness": 0.06,
+     "_name": "black seed"
+    },
+    {
+     "kind": "ellipsoid",
+     "at": [
+      0.01655,
+      -0.00286,
+      0.03
+     ],
+     "half": [
+      0.0023807407472201947,
+      0.0023807407472201947,
+      0.0024997777845812046
+     ],
+     "color": [
+      0.012,
+      0.008,
+      0.006
+     ],
+     "soft": 0.08,
+     "roughness": 0.06,
+     "_name": "black seed"
+    },
+    {
+     "kind": "ellipsoid",
+     "at": [
+      0.00862,
+      0.00248,
+      0.03
+     ],
+     "half": [
+      0.002170447697374202,
+      0.002170447697374202,
+      0.002278970082242912
+     ],
+     "color": [
+      0.012,
+      0.008,
+      0.006
+     ],
+     "soft": 0.08,
+     "roughness": 0.06,
+     "_name": "black seed"
+    },
+    {
+     "kind": "ellipsoid",
+     "at": [
+      -0.0083,
+      0.00657,
+      0.03
+     ],
+     "half": [
+      0.0024819196765260994,
+      0.0024819196765260994,
+      0.0026060156603524044
+     ],
+     "color": [
+      0.012,
+      0.008,
+      0.006
+     ],
+     "soft": 0.08,
+     "roughness": 0.06,
+     "_name": "black seed"
+    },
+    {
+     "kind": "ellipsoid",
+     "at": [
+      -0.01742,
+      0.00074,
+      0.03
+     ],
+     "half": [
+      0.002311174542358579,
+      0.002311174542358579,
+      0.0024267332694765083
+     ],
+     "color": [
+      0.012,
+      0.008,
+      0.006
+     ],
+     "soft": 0.08,
+     "roughness": 0.06,
+     "_name": "black seed"
+    },
+    {
+     "kind": "ellipsoid",
+     "at": [
+      -0.02026,
+      0.00223,
+      0.03
+     ],
+     "half": [
+      0.0024033897577646623,
+      0.0024033897577646623,
+      0.0025235592456528955
+     ],
+     "color": [
+      0.012,
+      0.008,
+      0.006
+     ],
+     "soft": 0.08,
+     "roughness": 0.06,
+     "_name": "black seed"
+    },
+    {
+     "kind": "ellipsoid",
+     "at": [
+      0.00654,
+      -0.00365,
+      0.03
+     ],
+     "half": [
+      0.002286375957918915,
+      0.002286375957918915,
+      0.002400694755814861
+     ],
+     "color": [
+      0.012,
+      0.008,
+      0.006
+     ],
+     "soft": 0.08,
+     "roughness": 0.06,
+     "_name": "black seed"
+    },
+    {
+     "kind": "ellipsoid",
+     "at": [
+      -0.0007,
+      0.00463,
+      0.03
+     ],
+     "half": [
+      0.0021764193813606524,
+      0.0021764193813606524,
+      0.002285240350428685
+     ],
+     "color": [
+      0.012,
+      0.008,
+      0.006
+     ],
+     "soft": 0.08,
+     "roughness": 0.06,
+     "_name": "black seed"
+    },
+    {
+     "kind": "ellipsoid",
+     "at": [
+      -0.00281,
+      0.00302,
+      0.03
+     ],
+     "half": [
+      0.0022142181451721213,
+      0.0022142181451721213,
+      0.0023249290524307276
+     ],
+     "color": [
+      0.012,
+      0.008,
+      0.006
+     ],
+     "soft": 0.08,
+     "roughness": 0.06,
+     "_name": "black seed"
+    },
+    {
+     "kind": "ellipsoid",
+     "at": [
+      -0.00817,
+      -0.00295,
+      0.03
+     ],
+     "half": [
+      0.0022906491923558713,
+      0.0022906491923558713,
+      0.002405181651973665
+     ],
+     "color": [
+      0.012,
+      0.008,
+      0.006
+     ],
+     "soft": 0.08,
+     "roughness": 0.06,
+     "_name": "black seed"
+    }
+   ]
+  },
+  "inside": {
+   "layers": [
+    {
+     "color": [
+      0.98,
+      0.36,
+      0.04
+     ]
+    }
+   ],
+   "roughness": 0.35,
+   "specular": 0.45,
+   "subsurface": 0.05,
+   "z_bands": [
+    {
+     "until_z": 0.0018,
+     "color": [
+      0.14,
+      0.36,
+      0.03
+     ],
+     "roughness": 0.45,
+     "_name": "skin"
+    },
+    {
+     "color": [
+      0.98,
+      0.36,
+      0.04
+     ],
+     "roughness": 0.3,
+     "_name": "flesh"
+    }
+   ],
+   "strands": {
+    "color": [
+     0.015,
+     0.01,
+     0.008
+    ],
+    "core_half": [
+     0.027,
+     0.0078,
+     0.006
+    ],
+    "core_centre": [
+     0,
+     0,
+     0.024
+    ],
+    "len_mm": 2.4,
+    "w_mm": 2.2,
+    "share": 0.45,
+    "roughness": 0.06
+   },
+   "grain": {
+    "scale_mm": 0.3,
+    "coarse_mm": 1.5,
+    "color_var": 0.05,
+    "coarse_var": 0.05,
+    "bump": 0.25,
+    "pits": 0.04,
+    "pit_depth": 0.3
+   }
+  },
+  "powder_colors": [
+   [
+    0.98,
+    0.36,
+    0.04
+   ],
+   [
+    0.015,
+    0.01,
+    0.008
+   ],
+   [
+    0.8,
+    0.62,
+    0.04
+   ],
+   [
+    0.18,
+    0.42,
+    0.04
+   ]
+  ],
+  "powder_look": {
+   "sheen": 0.0,
+   "shares": [
+    0.66,
+    0.16,
+    0.1,
+    0.08
+   ],
+   "glint_rough": 0.5,
+   "patch_mix": 5.0,
+   "patch_scale": 60.0,
+   "grain_mix": 0.15,
+   "color_cell_mm": 1.0
+  }
+ },
+ "flecks": {
+  "colors": [
+   [
+    0.95,
+    0.22,
+    0.02
+   ],
+   [
+    0.015,
+    0.01,
+    0.008
+   ]
+  ],
+  "juice": [
+   0.95,
+   0.45,
+   0.1
+  ],
+  "_about": "flesh flecks and orange juice"
+ },
+ "frame0_rest": {
+  "z": 0.97
+ },
+ "board": {
+  "grain_stretch": 2.5,
+  "fibre_mix": 0.3,
+  "bump": 0.14,
+  "fibre_stretch": 0.8,
+  "grey_fibres": true
+ },
+ "_about": "#060 papaya half (5 Dec 2026): a long papaya half lying cut side up, bright orange flesh with a hollow full of glossy black seeds, green-yellow skin underneath; orange flesh and black seeds in every cut.",
+ "_about_v6": "27 Dec to 2 Jan batch (5 Dec 2026): built by scripts/new_batch2.py from 031_rainbow_cake_v6.json (rounds, tracker, finale, loop)",
+ "end_card": true,
+ "_about_end_card": "5 Dec 2026 (chat Claude growth plan, point 4): 1.0 s 'Follow for tomorrow's object' card before the loop point (finish.END_CARD).",
+ "score_open": {
+  "width_x": 2.2,
+  "color": "outer",
+  "_about": "the cut lines keep the orange flesh"
+ },
+ "particles": "juice",
+ "finale_camera": {
+  "width_cm": 21.808,
+  "in_s": 3.0,
+  "aim_z_cm": 0.8,
+  "_about": "v6.2: pull back gently during the 10K round so the heap clears the CUBES counter and the end-card line; the loop takes it back to frame 0's framing"
+ },
+ "_about_v62": "v6.2 (6 Dec 2026, chat Claude, CHAT_NOTES.md): made from 060_papaya_v6 by scripts/make_v62.py. Camera 14.8 cm wide (object about 11.1 cm across, 8.4 cm tall on screen).",
+ "scans": {
+  "hdri_light": 0.1,
+  "hdri_reflect": 0.5,
+  "_about": "14 Dec 2026 (chat Claude 11:20): new look: scanned wood board, brushed steel knife, studio HDRI (scans.py)"
+ },
+ "_about_v62s": "v6.2 34 s + new look (15 Dec 2026, chat Claude 21:12): scripts/make_v62s.py; look from 060_papaya_v7_26s_hold, rounds/camera from 060_papaya_v62",
+ "_about_v62s_size": "16 Dec 2026 try 2: 9.4 x 4.7 x 3 cm, long glossy seed hollow (80 seeds), brighter orange flesh; try2b: flatter top (roundness_z 0.35) and skin bands lowered so the whole top reads orange"
+}

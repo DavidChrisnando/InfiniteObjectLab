@@ -1,0 +1,910 @@
+{
+ "template": "v6",
+ "variant": "v6",
+ "tracker": [
+  "1",
+  "10",
+  "50",
+  "250",
+  "10K"
+ ],
+ "rounds": [
+  {
+   "cuts": 1,
+   "seconds": 1.5,
+   "split": [
+    0,
+    0,
+    1
+   ],
+   "cut_in_frame0": true,
+   "release": "halves",
+   "burst_delay": 0,
+   "burst_s": 0.1,
+   "collapse_s": 1.2,
+   "hold_s": 0.2,
+   "look": "cubes",
+   "friction": 4.0,
+   "angular_damping": 0.9,
+   "substeps": 20,
+   "sim_cube_m": 0.25,
+   "halves_flat": true
+  },
+  {
+   "cuts": 10,
+   "seconds": 5.5,
+   "collapse_s": 0.8,
+   "hold_s": 0.3,
+   "look": "cubes",
+   "friction": 4.0,
+   "sim_cube_m": 0.25,
+   "angular_damping": 0.95,
+   "substeps": 20,
+   "release": "rows",
+   "lengthwise_s": 1.0
+  },
+  {
+   "cuts": 50,
+   "seconds": 8.5,
+   "collapse_s": 0.8,
+   "hold_s": 0.3,
+   "look": "small_cubes",
+   "friction": 3.0,
+   "sim_cube_m": 0.25,
+   "angular_damping": 0.95,
+   "substeps": 40,
+   "release": "rows",
+   "lengthwise_s": 1.0
+  },
+  {
+   "cuts": 250,
+   "seconds": 11.0,
+   "collapse_s": 0.8,
+   "hold_s": 0.3,
+   "look": "small_cubes",
+   "visual_cuts": 80,
+   "restitution": 0.12,
+   "friction": 5.0,
+   "sim_cube_m": 0.25,
+   "angular_damping": 0.96,
+   "substeps": 20,
+   "_about": "250 round: real cube physics on an 80-cut visual grid (cubes ~1.7 mm, readable on a phone); the knife and CUBES use the real 250-cut plan",
+   "release": "rows",
+   "lengthwise_s": 1.0
+  },
+  {
+   "cuts": 10000,
+   "seconds": 6.0,
+   "collapse_s": 0.6,
+   "hold_s": 0.7,
+   "burst_s": 0.5,
+   "burst_delay": 9,
+   "look": "powder",
+   "finale": "drop",
+   "loop_s": 0.9,
+   "_about": "10K finale (v6.2): cross-led knife smear, dust falls behind the knife from the first stroke into a low, wide, grainy heap in the object's footprint; 0.7 s hold; the loop plays the drop backwards",
+   "follow": true,
+   "order": "cross_led",
+   "stroke_frames": 1,
+   "smear": 2,
+   "heap": "footprint"
+  }
+ ],
+ "lighting": {
+  "style": "spot",
+  "tilt_deg": 0,
+  "energy": 30.0,
+  "pool": 2.03,
+  "blend": 0.4,
+  "kelvin": 6000,
+  "world": 0.012,
+  "darken": 0.45,
+  "rim": 0.12,
+  "exposure": 0.3,
+  "knife_dim": 0.65,
+  "_about": "standard lighting from 26 Nov 2026 (your pick: A + B's rim, 35% wider softer pool, +0.3 EV, knife 35% dimmer, no haze); pool sized to the screen (radius = 0.731 x the frame-0 camera width), matched to the approved 012 watermelon frame 0",
+  "darken_backdrop": [
+   0.04,
+   0.1,
+   0.06
+  ],
+  "no_knife_shadow_before_first_cut": true,
+  "pool_screen": 0.7312,
+  "_own": "own element: deli green background tone"
+ },
+ "sound_profile": "soft",
+ "board": {
+  "grain_stretch": 2.5,
+  "fibre_mix": 0.3,
+  "bump": 0.14,
+  "fibre_stretch": 0.8,
+  "grey_fibres": true
+ },
+ "_about_particles": "Set \"particles\" in every new recipe (29 Nov 2026): \"juice\" (juicy, needs flecks.juice), \"crumbs\" (soft or crumbly food) or \"none\" (hard or solid). The v5 checklist fails without it.",
+ "test_number": 59,
+ "title": "1 Cut vs 10,000 Cuts: Club Sandwich",
+ "object": {
+  "shape": "pizza_slice",
+  "size": [
+   0.0664,
+   0.0898,
+   0.054
+  ],
+  "roundness": 0.1,
+  "_about": "the pizza slice's sector outline as a sandwich triangle, 5.4 cm tall"
+ },
+ "camera": {
+  "yaw_deg": 12,
+  "elevation_deg": 28,
+  "width_cm": 11.2,
+  "aim_z_cm": 2.6,
+  "aim_x_cm": 0.0,
+  "pull_back": {
+   "to_width_cm": 14.6,
+   "frames": [
+    28,
+    100
+   ],
+   "to_aim_x_cm": 0.3
+  },
+  "knife_start": {
+   "tilt_deg": -45,
+   "yaw_deg": 40,
+   "lift_cm": 0.8
+  }
+ },
+ "frame0_rest": {
+  "z": 0.97
+ },
+ "particles": "crumbs",
+ "flecks": {
+  "colors": [
+   [
+    0.85,
+    0.62,
+    0.3
+   ],
+   [
+    0.2,
+    0.68,
+    0.04
+   ],
+   [
+    0.85,
+    0.05,
+    0.02
+   ]
+  ],
+  "juice": null,
+  "_about": "toast crumbs and bits of lettuce"
+ },
+ "material": {
+  "_about": "club sandwich: golden toast with grill stripes, ham, lettuce, tomato, cheese and egg layers, an olive on a stick",
+  "outer": {
+   "color": [
+    0.6,
+    0.32,
+    0.08
+   ],
+   "roughness": 0.65,
+   "coat": 0.05,
+   "specular": 0.35,
+   "z_bands": [
+    {
+     "until_z": 0.009,
+     "color": [
+      0.6,
+      0.32,
+      0.08
+     ],
+     "roughness": 0.7,
+     "_name": "bottom toast"
+    },
+    {
+     "until_z": 0.0155,
+     "color": [
+      0.95,
+      0.45,
+      0.5
+     ],
+     "roughness": 0.5,
+     "_name": "ham"
+    },
+    {
+     "until_z": 0.0205,
+     "color": [
+      0.2,
+      0.68,
+      0.04
+     ],
+     "roughness": 0.4,
+     "_name": "lettuce"
+    },
+    {
+     "until_z": 0.0255,
+     "color": [
+      0.85,
+      0.05,
+      0.02
+     ],
+     "roughness": 0.35,
+     "_name": "tomato"
+    },
+    {
+     "until_z": 0.0325,
+     "color": [
+      0.6,
+      0.32,
+      0.08
+     ],
+     "roughness": 0.7,
+     "_name": "middle toast"
+    },
+    {
+     "until_z": 0.0375,
+     "color": [
+      1.0,
+      0.62,
+      0.02
+     ],
+     "roughness": 0.35,
+     "_name": "cheese"
+    },
+    {
+     "until_z": 0.0425,
+     "color": [
+      0.97,
+      0.93,
+      0.75
+     ],
+     "roughness": 0.45,
+     "_name": "egg"
+    },
+    {
+     "until_z": 0.0475,
+     "color": [
+      0.2,
+      0.68,
+      0.04
+     ],
+     "roughness": 0.4,
+     "_name": "lettuce"
+    },
+    {
+     "color": [
+      0.6,
+      0.32,
+      0.08
+     ],
+     "roughness": 0.65,
+     "_name": "top toast"
+    }
+   ],
+   "grain": {
+    "scale_mm": 0.6,
+    "coarse_mm": 4.0,
+    "color_var": 0.07,
+    "coarse_var": 0.1,
+    "bump": 0.35,
+    "pits": 0.15,
+    "pit_depth": 0.3,
+    "sparkle": 0.0
+   },
+   "mottle": {
+    "scale_mm": 5.0,
+    "amount": 0.2,
+    "detail": 3
+   },
+   "spot": [
+    {
+     "kind": "box",
+     "at": [
+      -0.025,
+      0.0,
+      0.054
+     ],
+     "half": [
+      0.0028,
+      0.05,
+      0.0012
+     ],
+     "color": [
+      0.2,
+      0.08,
+      0.02
+     ],
+     "soft": 0.3,
+     "roughness": 0.7,
+     "_name": "grill stripe"
+    },
+    {
+     "kind": "box",
+     "at": [
+      -0.015,
+      0.0,
+      0.054
+     ],
+     "half": [
+      0.0028,
+      0.05,
+      0.0012
+     ],
+     "color": [
+      0.2,
+      0.08,
+      0.02
+     ],
+     "soft": 0.3,
+     "roughness": 0.7,
+     "_name": "grill stripe"
+    },
+    {
+     "kind": "box",
+     "at": [
+      -0.005,
+      0.0,
+      0.054
+     ],
+     "half": [
+      0.0028,
+      0.05,
+      0.0012
+     ],
+     "color": [
+      0.2,
+      0.08,
+      0.02
+     ],
+     "soft": 0.3,
+     "roughness": 0.7,
+     "_name": "grill stripe"
+    },
+    {
+     "kind": "box",
+     "at": [
+      0.005,
+      0.0,
+      0.054
+     ],
+     "half": [
+      0.0028,
+      0.05,
+      0.0012
+     ],
+     "color": [
+      0.2,
+      0.08,
+      0.02
+     ],
+     "soft": 0.3,
+     "roughness": 0.7,
+     "_name": "grill stripe"
+    },
+    {
+     "kind": "box",
+     "at": [
+      0.015,
+      0.0,
+      0.054
+     ],
+     "half": [
+      0.0028,
+      0.05,
+      0.0012
+     ],
+     "color": [
+      0.2,
+      0.08,
+      0.02
+     ],
+     "soft": 0.3,
+     "roughness": 0.7,
+     "_name": "grill stripe"
+    },
+    {
+     "kind": "box",
+     "at": [
+      0.025,
+      0.0,
+      0.054
+     ],
+     "half": [
+      0.0028,
+      0.05,
+      0.0012
+     ],
+     "color": [
+      0.2,
+      0.08,
+      0.02
+     ],
+     "soft": 0.3,
+     "roughness": 0.7,
+     "_name": "grill stripe"
+    },
+    {
+     "at": [
+      -0.01103,
+      0.03062,
+      0.054
+     ],
+     "half": [
+      0.0015,
+      0.0015,
+      0.001
+     ],
+     "color": [
+      0.42,
+      0.2,
+      0.05
+     ],
+     "soft": 0.5,
+     "roughness": 0.7,
+     "_name": "toast speckle"
+    },
+    {
+     "at": [
+      0.01783,
+      -0.02852,
+      0.054
+     ],
+     "half": [
+      0.0015,
+      0.0015,
+      0.001
+     ],
+     "color": [
+      0.42,
+      0.2,
+      0.05
+     ],
+     "soft": 0.5,
+     "roughness": 0.7,
+     "_name": "toast speckle"
+    },
+    {
+     "at": [
+      0.01388,
+      0.01643,
+      0.054
+     ],
+     "half": [
+      0.0015,
+      0.0015,
+      0.001
+     ],
+     "color": [
+      0.42,
+      0.2,
+      0.05
+     ],
+     "soft": 0.5,
+     "roughness": 0.7,
+     "_name": "toast speckle"
+    },
+    {
+     "at": [
+      0.0072,
+      -0.02931,
+      0.054
+     ],
+     "half": [
+      0.0015,
+      0.0015,
+      0.001
+     ],
+     "color": [
+      0.42,
+      0.2,
+      0.05
+     ],
+     "soft": 0.5,
+     "roughness": 0.7,
+     "_name": "toast speckle"
+    },
+    {
+     "at": [
+      0.01313,
+      -0.00541,
+      0.054
+     ],
+     "half": [
+      0.0015,
+      0.0015,
+      0.001
+     ],
+     "color": [
+      0.42,
+      0.2,
+      0.05
+     ],
+     "soft": 0.5,
+     "roughness": 0.7,
+     "_name": "toast speckle"
+    },
+    {
+     "at": [
+      0.01226,
+      0.00484,
+      0.054
+     ],
+     "half": [
+      0.0015,
+      0.0015,
+      0.001
+     ],
+     "color": [
+      0.42,
+      0.2,
+      0.05
+     ],
+     "soft": 0.5,
+     "roughness": 0.7,
+     "_name": "toast speckle"
+    },
+    {
+     "at": [
+      0.01045,
+      0.01736,
+      0.054
+     ],
+     "half": [
+      0.0015,
+      0.0015,
+      0.001
+     ],
+     "color": [
+      0.42,
+      0.2,
+      0.05
+     ],
+     "soft": 0.5,
+     "roughness": 0.7,
+     "_name": "toast speckle"
+    },
+    {
+     "at": [
+      -0.00644,
+      0.01353,
+      0.054
+     ],
+     "half": [
+      0.0015,
+      0.0015,
+      0.001
+     ],
+     "color": [
+      0.42,
+      0.2,
+      0.05
+     ],
+     "soft": 0.5,
+     "roughness": 0.7,
+     "_name": "toast speckle"
+    },
+    {
+     "at": [
+      0.01876,
+      0.02803,
+      0.054
+     ],
+     "half": [
+      0.0015,
+      0.0015,
+      0.001
+     ],
+     "color": [
+      0.42,
+      0.2,
+      0.05
+     ],
+     "soft": 0.5,
+     "roughness": 0.7,
+     "_name": "toast speckle"
+    },
+    {
+     "at": [
+      0.0163,
+      -0.02343,
+      0.054
+     ],
+     "half": [
+      0.0015,
+      0.0015,
+      0.001
+     ],
+     "color": [
+      0.42,
+      0.2,
+      0.05
+     ],
+     "soft": 0.5,
+     "roughness": 0.7,
+     "_name": "toast speckle"
+    },
+    {
+     "at": [
+      0.00563,
+      0.02501,
+      0.054
+     ],
+     "half": [
+      0.0015,
+      0.0015,
+      0.001
+     ],
+     "color": [
+      0.42,
+      0.2,
+      0.05
+     ],
+     "soft": 0.5,
+     "roughness": 0.7,
+     "_name": "toast speckle"
+    },
+    {
+     "at": [
+      -0.00779,
+      -0.02707,
+      0.054
+     ],
+     "half": [
+      0.0015,
+      0.0015,
+      0.001
+     ],
+     "color": [
+      0.42,
+      0.2,
+      0.05
+     ],
+     "soft": 0.5,
+     "roughness": 0.7,
+     "_name": "toast speckle"
+    },
+    {
+     "at": [
+      0.00993,
+      0.00662,
+      0.054
+     ],
+     "half": [
+      0.0015,
+      0.0015,
+      0.001
+     ],
+     "color": [
+      0.42,
+      0.2,
+      0.05
+     ],
+     "soft": 0.5,
+     "roughness": 0.7,
+     "_name": "toast speckle"
+    },
+    {
+     "at": [
+      0.01863,
+      -0.01355,
+      0.054
+     ],
+     "half": [
+      0.0015,
+      0.0015,
+      0.001
+     ],
+     "color": [
+      0.42,
+      0.2,
+      0.05
+     ],
+     "soft": 0.5,
+     "roughness": 0.7,
+     "_name": "toast speckle"
+    }
+   ]
+  },
+  "inside": {
+   "layers": [
+    {
+     "color": [
+      0.85,
+      0.62,
+      0.3
+     ]
+    }
+   ],
+   "roughness": 0.75,
+   "z_bands": [
+    {
+     "until_z": 0.0015,
+     "color": [
+      0.6,
+      0.32,
+      0.08
+     ],
+     "roughness": 0.7,
+     "_name": "crust"
+    },
+    {
+     "until_z": 0.009,
+     "color": [
+      0.85,
+      0.62,
+      0.3
+     ],
+     "roughness": 0.8,
+     "_name": "bread"
+    },
+    {
+     "until_z": 0.0155,
+     "color": [
+      0.95,
+      0.45,
+      0.5
+     ],
+     "roughness": 0.5,
+     "_name": "ham"
+    },
+    {
+     "until_z": 0.0205,
+     "color": [
+      0.2,
+      0.68,
+      0.04
+     ],
+     "roughness": 0.45,
+     "_name": "lettuce"
+    },
+    {
+     "until_z": 0.0255,
+     "color": [
+      0.85,
+      0.05,
+      0.02
+     ],
+     "roughness": 0.4,
+     "_name": "tomato"
+    },
+    {
+     "until_z": 0.0325,
+     "color": [
+      0.85,
+      0.62,
+      0.3
+     ],
+     "roughness": 0.8,
+     "_name": "bread"
+    },
+    {
+     "until_z": 0.0375,
+     "color": [
+      1.0,
+      0.62,
+      0.02
+     ],
+     "roughness": 0.4,
+     "_name": "cheese"
+    },
+    {
+     "until_z": 0.0425,
+     "color": [
+      0.97,
+      0.93,
+      0.75
+     ],
+     "roughness": 0.5,
+     "_name": "egg"
+    },
+    {
+     "until_z": 0.0475,
+     "color": [
+      0.2,
+      0.68,
+      0.04
+     ],
+     "roughness": 0.45,
+     "_name": "lettuce"
+    },
+    {
+     "until_z": 0.0525,
+     "color": [
+      0.85,
+      0.62,
+      0.3
+     ],
+     "roughness": 0.8,
+     "_name": "bread"
+    },
+    {
+     "color": [
+      0.6,
+      0.32,
+      0.08
+     ],
+     "roughness": 0.7,
+     "_name": "crust"
+    }
+   ],
+   "grain": {
+    "scale_mm": 0.35,
+    "coarse_mm": 1.2,
+    "color_var": 0.08,
+    "coarse_var": 0.06,
+    "bump": 0.4,
+    "pits": 0.12,
+    "pit_depth": 0.4
+   }
+  },
+  "powder_colors": [
+   [
+    0.85,
+    0.62,
+    0.3
+   ],
+   [
+    0.95,
+    0.45,
+    0.5
+   ],
+   [
+    0.2,
+    0.68,
+    0.04
+   ],
+   [
+    0.85,
+    0.05,
+    0.02
+   ],
+   [
+    1.0,
+    0.62,
+    0.02
+   ],
+   [
+    0.97,
+    0.93,
+    0.75
+   ]
+  ],
+  "powder_look": {
+   "sheen": 0.0,
+   "shares": [
+    0.4,
+    0.14,
+    0.14,
+    0.1,
+    0.1,
+    0.12
+   ],
+   "glint_rough": 0.5,
+   "patch_mix": 5.0,
+   "patch_scale": 60.0,
+   "grain_mix": 0.15,
+   "color_cell_mm": 1.0
+  }
+ },
+ "_about": "#059 club sandwich triangle (5 Dec 2026): toasted bread, then ham, lettuce, tomato, cheese and egg in a tall stack, a cocktail stick with a green olive on top; the same layers in every cut.",
+ "_about_v6": "27 Dec to 2 Jan batch (5 Dec 2026): built by scripts/new_batch2.py from 041_pizza_slice_v6.json (rounds, tracker, finale, loop)",
+ "end_card": true,
+ "_about_end_card": "5 Dec 2026 (chat Claude growth plan, point 4): 1.0 s 'Follow for tomorrow's object' card before the loop point (finish.END_CARD).",
+ "score_open": {
+  "width_x": 2.2,
+  "color": "outer",
+  "_about": "the cut lines keep each layer's colour"
+ },
+ "finale_camera": {
+  "width_cm": 17.6,
+  "in_s": 3.0,
+  "aim_z_cm": 0.8,
+  "_about": "v6.2: pull back gently during the 10K round so the heap clears the CUBES counter and the end-card line; the loop takes it back to frame 0's framing"
+ },
+ "_about_v62": "v6.2 (6 Dec 2026, chat Claude, CHAT_NOTES.md): made from 059_club_sandwich_v6 by scripts/make_v62.py. Camera 11.2 cm wide (object about 8.4 cm across, 9.5 cm tall on screen).",
+ "scans": {
+  "hdri_light": 0.1,
+  "hdri_reflect": 0.5,
+  "_about": "14 Dec 2026 (chat Claude 11:20): new look: scanned wood board, brushed steel knife, studio HDRI (scans.py)"
+ },
+ "_about_v62s": "v6.2 34 s + new look (15 Dec 2026, chat Claude 21:12): scripts/make_v62s.py; look from 059_club_sandwich_v7_26s_hold, rounds/camera from 059_club_sandwich_v62"
+}

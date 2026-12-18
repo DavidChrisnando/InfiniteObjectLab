@@ -119,3 +119,81 @@ Nothing.
 - 2026-12-01 20:28: back on AC power; 033_scotch_egg_v6 full render started.
 - 2026-12-02 05:19: on battery (98%, from about 05:10); 030_geode_v6 full render paused (frames kept), resumes on AC.
 - 2026-12-02 06:06: back on AC power; 030_geode_v6 full render resumed.
+- 2026-12-02 22:23: on battery after the 031 bright render; the bright chain waits for AC before 035_pomegranate.
+- 2026-12-03 02:02: back on AC power; bright chain continues with 031_rainbow_cake.
+- 2026-12-03 22:24: the Mac went onto battery (100%). The fix chain (035 pomegranate first) is waiting for mains power; nothing is rendering.
+- 2026-12-04 05:43: back on AC power; fix chain continues with 035_pomegranate_v6.
+- 2026-12-05 06:16: the Mac went onto battery (100%) during the 044 cheeseburger render (it finished and passed). The chain is waiting for mains power before 044 bright; nothing is rendering.
+- 2026-12-05 06:24: back on AC power; the chain continues with 044_cheeseburger_v6_bright.
+- 2026-12-05 06:24: back on AC power; fix chain continues with 044_cheeseburger_v6_bright.
+- 2026-12-05 12:01: the Mac went onto battery (100%) near the end of the 047 cheesecake render; I let it finish (about 15 min left). The chain waits for mains power before 047 bright.
+- 2026-12-05 13:28: back on AC power; fix chain continues with 047_strawberry_cheesecake_v6_bright.
+- 2026-12-05 13:29: back on AC power; the chain continues with 047_strawberry_cheesecake_v6_bright.
+- Sun 6 Dec 05:29: on battery power (the chain waits for AC before the peppermint swirl full render).
+- 2026-12-06 06:22: back on AC power; fix chain continues with 049_peppermint_swirl_v6.
+- Sun 6 Dec 11:50: on battery power (96%); the chain waits for AC before the chocolate bauble full render. Croissant preview stills run meanwhile (previews are allowed on battery), with the chain paused.
+- 2026-12-06 12:25: back on AC power; fix chain continues with 051_chocolate_bauble_v6.
+- Sun 6 Dec 20:31: on battery power during the gummy bear v6.2 full render (278 of 1014 frames); render paused (process frozen) until back on AC.
+- Sun 6 Dec 21:02: back on AC power; the gummy bear v6.2 render resumed.
+- Sun 6 Dec 21:31: on battery power (79%); full render frozen until AC (power_guard).
+- Mon 7 Dec 05:15: back on AC power; the full render carries on (power_guard).
+- Mon 7 Dec 10:47: on battery power (100%); full render frozen until AC (power_guard).
+- Mon 7 Dec 17:04: back on AC power; the full render carries on (power_guard).
+- Mon 7 Dec 18:16: on battery power (100%); full render frozen until AC (power_guard).
+- Mon 7 Dec 20:25: back on AC power; the full render carries on (power_guard).
+- Tue 8 Dec 00:48: on battery power (100%); full render frozen until AC (power_guard).
+- Tue 8 Dec 06:10: back on AC power; the full render carries on (power_guard).
+- Tue 8 Dec 06:11: Claude Code stopped the render chain and power guard (Mac low on memory); mango bright stopped at frame 801, not restarted yet.
+- Tue 8 Dec 11:16: on battery power (100%); full render frozen until AC (power_guard).
+- Tue 8 Dec 14:33: back on AC power; the full render carries on (power_guard).
+- Tue 8 Dec 16:15: on battery power (100%); full render frozen until AC (power_guard).
+- Tue 8 Dec 16:30: back on AC power; the full render carries on (power_guard).
+- Wed 9 Dec 05:26: on battery power (100%); full render frozen until AC (power_guard).
+- Wed 9 Dec 05:31: back on AC power; the full render carries on (power_guard).
+- Wed 9 Dec 05:38: on battery power (100%); full render frozen until AC (power_guard).
+- Wed 9 Dec 06:21: back on AC power; the full render carries on (power_guard).
+- Wed 9 Dec 14:45: on battery power (100%); full render frozen until AC (power_guard).
+- Wed 9 Dec 18:37: back on AC power; the full render carries on (power_guard).
+- Wed 9 Dec 19:25: on battery power (100%); full render frozen until AC (power_guard).
+- Wed 9 Dec 20:09: back on AC power; the full render carries on (power_guard).
+- Wed 9 Dec 21:12: on battery power (100%); full render frozen until AC (power_guard).
+- Wed 9 Dec 21:33: back on AC power; the full render carries on (power_guard).
+- Thu 10 Dec 05:38: on battery power (100%); full render frozen until AC (power_guard).
+- Thu 10 Dec 06:24: back on AC power; the full render carries on (power_guard).
+- Thu 10 Dec 14:21: on battery power (100%); full render frozen until AC (power_guard).
+- Thu 10 Dec 14:51: back on AC power; the full render carries on (power_guard).
+- Thu 10 Dec 17:04: on battery power (100%); full render frozen until AC (power_guard).
+- Thu 10 Dec 20:41: back on AC power; the full render carries on (power_guard).
+- Fri 11 Dec 14:58: on battery power (100%); full render frozen until AC (power_guard).
+- Fri 11 Dec 15:46: back on AC power; the full render carries on (power_guard).
+- Fri 11 Dec 21:03: on battery power (100%); full render frozen until AC (power_guard).
+- Sat 12 Dec 15:05: back on AC power; the full render carries on (power_guard).
+- Sat 12 Dec 15:54: on battery power (97%); full render frozen until AC (power_guard).
+- Sat 12 Dec 16:50: back on AC power; the full render carries on (power_guard).
+- 2026-12-12 16:50: back on AC power; fix chain continues with 063_croissant_v62_60s.
+- 2026-12-12 22:49: back on AC power; fix chain continues with 063_croissant_v7_26s_hold.
+- Sat 12 Dec 22:50: croissant v7 +hold full render frozen (kill -STOP 27440) to do chat Claude's 22:50 Seedance clip first (David: "do the seedance test clip first"); carried on afterwards.
+- Sat 12 Dec 22:54: on battery power (82%); full render frozen until AC (power_guard).
+- Sat 12 Dec 23:17: Seedance clip frames done; croissant v7 +hold full render carried on (kill -CONT 27440).
+- Sat 12 Dec 23:18: back on AC power; the full render carries on (power_guard).
+- Sun 13 Dec 00:11: croissant v7_26s full render frozen (kill -STOP 41107) for the realism still test (chat Claude 23:20, priority 3 above the 9am renders); carried on afterwards.
+- Sun 13 Dec 00:34: realism stills done; croissant v7_26s full render carried on (kill -CONT 41107).
+- 13 Dec 13:00: on battery (100%). Chain restarted after the disk stop; papaya waits for AC power (power_guard rules).
+- 2026-12-13 14:39: back on AC power; fix chain continues with 060_papaya_v7_26s_hold.
+- Tue 15 Dec 08:14: on battery power (100%); full render frozen until AC (power_guard).
+- Tue 15 Dec 10:10: back on AC power; the full render carries on (power_guard).
+- Wed 16 Dec 00:00: Mac restarted at 23:47 and the chain had died. Restarted on v6.2 34 s (21:12 note) as *_v62s recipes; papaya + present cake stills going to chat Claude for PASS (add 060_papaya / 048_present_cake to output/stills_pass.txt to release them); pinata v62s renders first meanwhile.
+- Wed 16 Dec 00:15: fix chain (pinata v62s) paused (kill -STOP 4810) for the papaya v62s stills retry (scaled to 9.4 cm); resumed after.
+- Wed 16 Dec 01:45: v6.2 34 s stills for chat Claude: output/previews/for_chat_claude/v62s_060_papaya.jpg and v62s_048_present_cake.jpg (frames 1, 24, 180, 330, 520, 780, 975, 1014). Papaya scaled to 9.4 cm (knife handle check). To release them to the chain, add 060_papaya / 048_present_cake to output/stills_pass.txt. Pinata v62s full render started 01:20.
+- Wed 16 Dec 18:40 (Claude Code, David away until Fri 18):
+  - Chat Claude 15:10/15:15 actioned: present cake released to the chain (stills_pass); papaya try 2 recipe (long 2:1 half, glossy seed hollow, brighter flesh; try 1 kept as 060_papaya_v62s_try0.json); passion fruit fix (thin pith, deep glossy pulp, bigger seeds; old as _try0.json); stills queued for papaya, passion fruit, Christmas pudding, cherry, kiwi (scripts/v62s_stills.sh takes the render lock) -> for_chat_claude/v62s_<obj>_try2.jpg.
+  - Passion fruit: 080_passion_fruit_v62s is in render_tried.txt (its first v62s render), so the fixed recipe won't re-render by itself: on a stills PASS remove that line from output/render_tried.txt.
+  - YouTube banner v2 (23:50 note): output/branding/yt_banner_v2.jpg + _notext.jpg (also in for_chat_claude). Rendered in Blender with the videos' own pipeline objects (objects.py + recipe materials for 041 pizza, 040 Dubai, 035 pomegranate, 064 mango), scanned board, cube trails into a low heap; text in Inter bold (counter font), 10,000 in the counter mint. scripts/banner.py + scripts/banner_text.py.
+  - Clean covers (21:00 note), frame 14 (knife upright, whole object sharp): 047 cheesecake, 062 caramel bar, 063 croissant -> <name>_cover_clean.jpg next to each mp4.
+  - POSTING.md: status block for the v62s re-renders at the top.
+  - 20:15: stills ready for chat Claude in output/previews/for_chat_claude/: v62s_080_passion_fruit_try2.jpg (the one fix try), v62s_054_christmas_pudding_up_try2.jpg, v62s_095_cherry_try2.jpg (my note: no stem, reads as a plain red ball; the pit is pale), v62s_094_kiwi_try2.jpg. Papaya try2b rendering (try2 had a bug: domed top showed yellow skin bands, fixed before sending). Each needs its object added to output/stills_pass.txt to render. Present cake full render follows the stills.
+  - 20:35: papaya try2b stills: v62s_060_papaya_try2b.jpg (top now orange; still a little puck-like in my view). Fallback for Sat 19 9am: 058 Neapolitan v62s stills queued -> v62s_058_neapolitan_ice_cream_try1.jpg.
+  - 22:21: 048 present cake v62s PASS (checklist 0 fails) -> output/2026-12-16/048_present_cake_1_vs_10000_cuts_v62s.mp4. Chain idle again until more stills pass. Neapolitan stills running.
+  - 22:55: 058 Neapolitan v62s stills (Sat 19 9am fallback): v62s_058_neapolitan_ice_cream_try1.jpg, clean in my view. Next stills queued: 059 club sandwich (Sun 20 9am), 049 peppermint (Mon 21), then 096 lychee, 097 peach, 098 plum, 099 strawberry, 016 avocado.
+  - 01:20 Thu 17: stills ready in for_chat_claude (v62s_<obj>_try1.jpg): 059 club sandwich, 049 peppermint, 096 lychee, 097 peach, 098 plum, 099 strawberry. My notes: peppermint, lychee, peach strong; strawberry inside is flat red (no white core / seed pattern); club sandwich reads as a layered cake; the 10K finale heap goes beige/brown on peach, plum and club sandwich (brown breakout rule). 016 avocado stopped (knife handle, frame 215): scaled x0.92, stills try2 queued.
+- Sat 19 Dec 02:10 (Claude Code): no chat Claude review since Wed 16 15:15 (CHAT_NOTES.md and stills_pass.txt unchanged), so no full renders since the present cake. Mac now on battery. Sat 19 9am: unless a papaya/Neapolitan stills PASS lands in time (renders take ~2 h on mains), post the existing papaya v7 +hold with its frame-14 clean cover (see NIGHTLY.md).
