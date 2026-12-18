@@ -649,6 +649,16 @@ class PowderRound:
             c = part.get("color") or (part.get("layers") or [{"color": [0.5, 0.5, 0.5]}])[0]["color"]
             return np.tile(np.array(c, float), (len(P), 1))
         C = np.where(is_skin[:, None], colour_of(mat["outer"], False), colour_of(mat["inside"], True))
+        pc = mat["inside"].get("papaya_chamber")
+        if pc:
+            # papaya pilot (19 Dec 2026): grains from the seed chamber are seeds or membrane, the same field the
+            # shader uses (materials.papaya_q_np); deterministic with the round's rng
+            import materials
+            q = materials.papaya_q_np(P, pc)
+            inch = (q < 0.82) & ~is_skin
+            sd = inch & (rng.random(len(P)) < pc.get("seed_share", 0.55))
+            C[sd] = pc.get("seed", [0.012, 0.008, 0.005])
+            C[inch & ~sd] = pc.get("membrane", [0.50, 0.20, 0.05])
         idx = ((C[:, None, :] - pcs[None, :, :]) ** 2).sum(-1).argmin(1)
         g = vals[idx]
         if mat["inside"].get("spot"):

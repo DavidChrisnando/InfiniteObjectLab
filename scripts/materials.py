@@ -221,6 +221,8 @@ def outer_from_recipe(name, spec):
         add_calyx_x(mat, spec["calyx_x"])
     if spec.get("screen"):
         add_screen(mat, spec["screen"])      # television (30 Nov 2026): live static, last
+    if spec.get("papaya_skin"):
+        add_papaya_skin(mat, spec["papaya_skin"])   # papaya photoreal pilot (19 Dec 2026, CHATGPT_REVIEW.md)
     return mat
 
 
@@ -1809,6 +1811,8 @@ def inside_from_recipe(name, spec, half_size, centre):
         add_holes(mat, spec["holes"])
     if spec.get("strands"):
         add_strands(mat, spec["strands"])  # Dubai chocolate bar: golden kataifi (1 Dec 2026)
+    if spec.get("papaya_chamber"):
+        add_papaya_inside(mat, spec["papaya_chamber"])   # papaya photoreal pilot (19 Dec 2026), last
     return mat
 
 
@@ -1901,3 +1905,203 @@ def apply_outer_and_inside(obj, outer_spec, inside_spec):
     obj.data.materials.clear()
     obj.data.materials.append(outer_from_recipe(obj.name + "_Outer", outer_spec))
     obj.data.materials.append(inside_from_recipe(obj.name + "_Inside", inside_spec, half, centre))
+
+
+# ---------------------------------------------------------------- papaya photoreal pilot (19 Dec 2026)
+# ChatGPT's CHATGPT_REVIEW.md (PR #1), implemented by Claude Code. Opt-in only: recipes without "papaya_skin" /
+# "papaya_chamber" never reach this code. Everything is in the pieces' own rest coordinates (the "rest" attribute,
+# origin under the object's centre on the board, z up), so the pattern stays pinned to every falling piece.
+# Shape model shared with the knife and the plan: an ellipsoid X x W x H whose cross-section shrinks along X by
+# rounds_plan.egg_taper (k < 0: +X, the stem end, is the narrow one).
+
+def _pp_rest(nt):
+    a = nt.nodes.new("ShaderNodeAttribute")
+    a.attribute_name = "rest"
+    sp = nt.nodes.new("ShaderNodeSeparateXYZ")
+    nt.links.new(a.outputs["Vector"], sp.inputs[0])
+    return a.outputs["Vector"], sp.outputs["X"], sp.outputs["Y"], sp.outputs["Z"]
+
+
+def _pp_smooth(nt, v, a, b):
+    n = nt.nodes.new("ShaderNodeMapRange")
+    n.interpolation_type = "SMOOTHSTEP"
+    n.inputs["From Min"].default_value, n.inputs["From Max"].default_value = a, b
+    nt.links.new(v, n.inputs["Value"])
+    return n.outputs["Result"]
+
+
+def _pp_noise(nt, vec, size_mm, detail=3.0, rough=0.55):
+    n = nt.nodes.new("ShaderNodeTexNoise")
+    n.inputs["Scale"].default_value = 1000.0 / size_mm
+    n.inputs["Detail"].default_value = detail
+    n.inputs["Roughness"].default_value = rough
+    nt.links.new(vec, n.inputs["Vector"])
+    return n.outputs["Fac"]
+
+
+def _pp_mix(nt, fac, a, b):
+    """RGBA mix: a where fac = 0, b where fac = 1 (a and b: sockets or colour tuples)."""
+    m = nt.nodes.new("ShaderNodeMix")
+    m.data_type = "RGBA"
+    nt.links.new(fac, m.inputs["Factor"])
+    for i, c in ((6, a), (7, b)):
+        if isinstance(c, (tuple, list)):
+            m.inputs[i].default_value = (*c, 1)
+        else:
+            nt.links.new(c, m.inputs[i])
+    return m.outputs[2]
+
+
+def _pp_fmix(nt, fac, a, b):
+    m = nt.nodes.new("ShaderNodeMix")
+    m.data_type = "FLOAT"
+    nt.links.new(fac, m.inputs["Factor"])
+    for i, c in ((2, a), (3, b)):
+        if isinstance(c, (int, float)):
+            m.inputs[i].default_value = c
+        else:
+            nt.links.new(c, m.inputs[i])
+    return m.outputs[0]
+
+
+def _pp_taper(nt, x, X, k):
+    """egg_taper(u, k) = (1 + k u) / m as nodes, u = clamp(x / (X/2), -1, 1)."""
+    import rounds_plan
+    m = rounds_plan.egg_m(k) if k else 1.0
+    u = _M(nt, "MINIMUM", _M(nt, "MAXIMUM", _M(nt, "DIVIDE", x, X / 2), -1.0), 1.0)
+    return u, _M(nt, "DIVIDE", _M(nt, "ADD", _M(nt, "MULTIPLY", u, k or 0.0), 1.0), m)
+
+
+def papaya_q_np(P, g):
+    """NumPy twin of the shader's chamber field (for the 10K heap's grain colours): q < 0.82 seeds."""
+    import numpy as np
+    import rounds_plan
+    X, W, H = g["size"]
+    k = g.get("egg", 0.0)
+    cx, cy, cz = g.get("centre", [-0.004, 0.0, H / 2])
+    hx, hy, hz = g.get("half", [0.028, 0.010, 0.010])
+    u = np.clip(P[:, 0] / (X / 2), -1, 1)
+    f = np.maximum(rounds_plan.egg_taper(u, k) if k else np.ones(len(P)), 1e-3)
+    return np.sqrt(((P[:, 0] - cx) / hx) ** 2 + ((P[:, 1] - cy) / (hy * f)) ** 2 + ((P[:, 2] - cz) / (hz * f)) ** 2)
+
+
+def add_papaya_skin(mat, g):
+    """Ripe papaya skin: warm yellow-orange, olive/lime green toward the +X stem end, the transition broken by
+    6-14 mm mottling (no bands), fine low-contrast lenticel dots, a few tiny brown freckles, a faint stem scar.
+        "papaya_skin": {"size": [X, W, H], "green": [..], "yellow_green": [..], "ripe": [..],
+                        "green_from": 0.1, "green_to": 0.85, "scar_mm": 1.8}"""
+    nt = mat.node_tree
+    b = _bsdf(mat)
+    X, W, H = g["size"]
+    vec, x, y, z = _pp_rest(nt)
+    u = _M(nt, "DIVIDE", x, X / 2)                             # -1 blossom .. +1 stem
+    mot = _M(nt, "MULTIPLY", _M(nt, "SUBTRACT", _pp_noise(nt, vec, g.get("mottle_mm", 10.0), 3.0, 0.6), 0.5),
+             g.get("mottle", 0.7))
+    gu = _M(nt, "ADD", u, mot)                                 # the gradient, broken up by mottling
+    col = _pp_mix(nt, _pp_smooth(nt, gu, g.get("ripe_to", -0.35), g.get("green_from", 0.15)),
+                  tuple(g.get("ripe", [0.84, 0.44, 0.055])), tuple(g.get("yellow_green", [0.48, 0.48, 0.045])))
+    col = _pp_mix(nt, _pp_smooth(nt, gu, g.get("green_from", 0.15), g.get("green_to", 0.85)),
+                  col, tuple(g.get("green", [0.15, 0.30, 0.035])))
+    # lenticels: a pale low-contrast dot in some ~1 mm cells
+    v = nt.nodes.new("ShaderNodeTexVoronoi")
+    v.inputs["Scale"].default_value = 1000.0 / g.get("lenticel_mm", 1.1)
+    nt.links.new(vec, v.inputs["Vector"])
+    keep = _M(nt, "LESS_THAN", v.outputs["Color"], 0.35)      # only a share of the cells
+    dot = _M(nt, "MULTIPLY", _pp_smooth(nt, v.outputs["Distance"], 0.18, 0.08), keep)
+    col = _pp_mix(nt, _M(nt, "MULTIPLY", dot, 0.35), col, (0.9, 0.78, 0.45))
+    # freckles: rare small brown specks
+    v2 = nt.nodes.new("ShaderNodeTexVoronoi")
+    v2.inputs["Scale"].default_value = 1000.0 / g.get("freckle_mm", 4.0)
+    nt.links.new(vec, v2.inputs["Vector"])
+    fr = _M(nt, "MULTIPLY", _pp_smooth(nt, v2.outputs["Distance"], 0.09, 0.04),
+            _M(nt, "LESS_THAN", v2.outputs["Color"], 0.12))
+    col = _pp_mix(nt, _M(nt, "MULTIPLY", fr, 0.6), col, (0.25, 0.12, 0.03))
+    # stem scar: a small dark ring at the +X tip
+    tip = _M(nt, "SQRT", _M(nt, "ADD", _M(nt, "ADD", _M(nt, "POWER", _M(nt, "SUBTRACT", x, X / 2), 2.0),
+                                                   _M(nt, "POWER", y, 2.0)),
+                                        _M(nt, "POWER", _M(nt, "SUBTRACT", z, H / 2), 2.0)))
+    scar = _pp_smooth(nt, tip, g.get("scar_mm", 1.8) / 1000, g.get("scar_mm", 1.8) / 1000 * 0.5)
+    col = _pp_mix(nt, _M(nt, "MULTIPLY", scar, 0.85), col, (0.18, 0.14, 0.05))
+    nt.links.new(col, b.inputs["Base Color"])
+    # roughness 0.36-0.50, drifting; a light coat
+    r = _pp_noise(nt, vec, 3.0, 2.0, 0.5)
+    rr = nt.nodes.new("ShaderNodeMapRange")
+    nt.links.new(r, rr.inputs["Value"])
+    rr.inputs["To Min"].default_value, rr.inputs["To Max"].default_value = g.get("rough", [0.36, 0.50])
+    nt.links.new(rr.outputs["Result"], b.inputs["Roughness"])
+    b.inputs["Coat Weight"].default_value = g.get("coat", 0.15)
+    b.inputs["Coat Roughness"].default_value = g.get("coat_rough", 0.27)
+    bp = nt.nodes.new("ShaderNodeBump")
+    bp.inputs["Strength"].default_value = 0.25
+    bp.inputs["Distance"].default_value = 0.00012
+    nt.links.new(_M(nt, "ADD", dot, _M(nt, "MULTIPLY", _pp_noise(nt, vec, 0.5, 2.0), 0.5)), bp.inputs["Height"])
+    if b.inputs["Normal"].is_linked:
+        nt.links.new(b.inputs["Normal"].links[0].from_socket, bp.inputs["Normal"])
+    nt.links.new(bp.outputs["Normal"], b.inputs["Normal"])
+    return mat
+
+
+def add_papaya_inside(mat, g):
+    """Cut faces: thin rind on the real tapered outline, orange flesh paler toward a seed chamber, a moist
+    fibrous placenta ring, and small irregular glossy brown-black seeds (3D Voronoi) in muted tan membrane.
+    An appearance model of a seed-filled chamber, not real depth.
+        "papaya_chamber": {"size": [X, W, H], "egg": k, "centre": [cx, cy, cz], "half": [hx, hy, hz],
+                           "seed_mm": 2.9, "seed_r": 0.38, "rind_mm": 0.8, "sss": 0.28, "sss_scale_m": 0.0015}"""
+    nt = mat.node_tree
+    b = _bsdf(mat)
+    X, W, H = g["size"]
+    k = g.get("egg", 0.0)
+    cx, cy, cz = g.get("centre", [-0.004, 0.0, H / 2])
+    hx, hy, hz = g.get("half", [0.028, 0.010, 0.010])
+    vec, x, y, z = _pp_rest(nt)
+    u, f = _pp_taper(nt, x, X, k)
+    sq = lambda a: _M(nt, "POWER", a, 2.0)
+    # the fruit's own normalised outline (1 on the skin) and the chamber field q (tapered with the fruit)
+    d = _M(nt, "SQRT", _M(nt, "ADD", sq(u), _M(nt, "ADD", sq(_M(nt, "DIVIDE", y, _M(nt, "MULTIPLY", f, W / 2))),
+                                                    sq(_M(nt, "DIVIDE", _M(nt, "SUBTRACT", z, H / 2), _M(nt, "MULTIPLY", f, H / 2))))))
+    q = _M(nt, "SQRT", _M(nt, "ADD", sq(_M(nt, "DIVIDE", _M(nt, "SUBTRACT", x, cx), hx)),
+                          _M(nt, "ADD", sq(_M(nt, "DIVIDE", _M(nt, "SUBTRACT", y, cy), _M(nt, "MULTIPLY", f, hy))),
+                             sq(_M(nt, "DIVIDE", _M(nt, "SUBTRACT", z, cz), _M(nt, "MULTIPLY", f, hz))))))
+    q = _M(nt, "ADD", q, _M(nt, "MULTIPLY", _M(nt, "SUBTRACT", _pp_noise(nt, vec, 4.0, 2.0), 0.5), 0.1))   # +/-0.05
+    # flesh: pale golden-orange by the chamber, deeper orange toward the rind; fine fibres chamber -> rind
+    fl = _pp_mix(nt, _pp_smooth(nt, q, 1.1, 2.4), tuple(g.get("flesh_in", [0.98, 0.40, 0.07])),
+                 tuple(g.get("flesh_out", [0.90, 0.25, 0.03])))
+    fib = _pp_noise(nt, vec, 0.6, 3.0, 0.6)
+    fl = _pp_mix(nt, _M(nt, "MULTIPLY", _M(nt, "SUBTRACT", fib, 0.5), 0.25), fl, (0.78, 0.18, 0.025))
+    # placenta ring (q 0.82-1.06): moist, lighter, fibrous orange
+    plc = _M(nt, "SUBTRACT", 1.0, _pp_smooth(nt, q, 0.98, 1.08))
+    col = _pp_mix(nt, plc, fl, tuple(g.get("placenta", [0.93, 0.52, 0.15])))
+    # chamber (q < 0.82): muted tan membrane with seeds
+    ch = _M(nt, "SUBTRACT", 1.0, _pp_smooth(nt, q, 0.78, 0.86))
+    col = _pp_mix(nt, ch, col, tuple(g.get("membrane", [0.50, 0.20, 0.05])))
+    v = nt.nodes.new("ShaderNodeTexVoronoi")
+    v.inputs["Scale"].default_value = 1000.0 / g.get("seed_mm", 2.9)
+    v.inputs["Randomness"].default_value = 0.9
+    nt.links.new(vec, v.inputs["Vector"])
+    sr = g.get("seed_r", 0.38)
+    seed_any = _pp_smooth(nt, _M(nt, "ADD", v.outputs["Distance"], _M(nt, "MULTIPLY", v.outputs["Color"], 0.12)),
+                          sr, sr * 0.82)
+    seed = _M(nt, "MULTIPLY", seed_any, ch)
+    recess = _M(nt, "MULTIPLY", _M(nt, "SUBTRACT", _pp_smooth(nt, v.outputs["Distance"], sr * 1.45, sr * 1.05), seed_any), ch)
+    col = _pp_mix(nt, _M(nt, "MULTIPLY", recess, 0.6), col, (0.16, 0.05, 0.015))
+    col = _pp_mix(nt, seed, col, tuple(g.get("seed", [0.012, 0.008, 0.005])))
+    # thin rind on the real outline, ~rind_mm thick
+    t = g.get("rind_mm", 0.8) / 1000 / (min(W, H) / 2)
+    rind = _pp_smooth(nt, d, 1 - t * 1.4, 1 - t * 0.6)
+    col = _pp_mix(nt, rind, col, tuple(g.get("rind", [0.30, 0.40, 0.04])))
+    nt.links.new(col, b.inputs["Base Color"])
+    rough = _pp_fmix(nt, ch, _pp_fmix(nt, _M(nt, "MULTIPLY", fib, 0.2), 0.36, 0.44), 0.30)
+    nt.links.new(_pp_fmix(nt, seed, rough, g.get("seed_rough", 0.24)), b.inputs["Roughness"])
+    # SSS in the flesh only (not seeds or membrane), at a millimetre scale (the realism pass keeps a linked weight)
+    nt.links.new(_M(nt, "MULTIPLY", _M(nt, "SUBTRACT", 1.0, ch), g.get("sss", 0.28)), b.inputs["Subsurface Weight"])
+    b.inputs["Subsurface Radius"].default_value = (1.0, 0.45, 0.2)
+    b.inputs["Subsurface Scale"].default_value = g.get("sss_scale_m", 0.0015)
+    # relief: seeds stand up slightly, a recess around each, fine flesh fibre
+    h = _M(nt, "ADD", _M(nt, "SUBTRACT", _M(nt, "MULTIPLY", seed, 1.0), _M(nt, "MULTIPLY", recess, 0.6)),
+           _M(nt, "MULTIPLY", fib, 0.15))
+    bp = nt.nodes.new("ShaderNodeBump")
+    bp.inputs["Strength"].default_value = g.get("bump", 0.35)
+    bp.inputs["Distance"].default_value = 0.0003
+    nt.links.new(h, bp.inputs["Height"])
+    nt.links.new(bp.outputs["Normal"], b.inputs["Normal"])
+    return mat
