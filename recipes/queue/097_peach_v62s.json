@@ -27,7 +27,8 @@
    "friction": 4.0,
    "angular_damping": 0.9,
    "substeps": 20,
-   "sim_cube_m": 0.25
+   "sim_cube_m": 0.25,
+   "halves_rb_push_mm": 10
   },
   {
    "cuts": 10,
@@ -238,11 +239,55 @@
     }
    ],
    "blend": "linear",
-   "roughness": 0.3,
+   "roughness": 0.18,
    "subsurface": 0.6,
    "along_x": 1.0,
    "ring_power": 2,
    "spot": [
+    {
+     "at": [
+      0.0,
+      0.0,
+      0.034
+     ],
+     "half": [
+      0.02975,
+      0.02363,
+      0.02363
+     ],
+     "color": [
+      0.62,
+      0.07,
+      0.03
+     ],
+     "soft": 0.55,
+     "wobble": 0.2,
+     "roughness": 0.2,
+     "subsurface": 0.4,
+     "_name": "red flesh fading toward the stone"
+    },
+    {
+     "at": [
+      0.0,
+      0.0,
+      0.034
+     ],
+     "half": [
+      0.01921,
+      0.01525,
+      0.01525
+     ],
+     "color": [
+      0.1,
+      0.025,
+      0.015
+     ],
+     "soft": 0.12,
+     "wobble": 0.12,
+     "roughness": 0.5,
+     "subsurface": 0.0,
+     "_name": "pit hollow (shadow gap)"
+    },
     {
      "at": [
       0.0,
@@ -255,19 +300,20 @@
       0.0135
      ],
      "color": [
-      0.42,
+      0.36,
       0.12,
       0.06
      ],
      "soft": 0.06,
-     "wobble": 0.04,
-     "roughness": 0.85,
+     "wobble": 0.12,
+     "roughness": 0.7,
      "subsurface": 0.0,
      "crumb": {
-      "mm": 1.4,
-      "bump": 1.2,
-      "var": 0.22
-     }
+      "mm": 2.0,
+      "bump": 2.6,
+      "var": 0.32
+     },
+     "_name": "ridged stone"
     }
    ]
   },
@@ -355,5 +401,6 @@
   "hdri_light": 0.1,
   "hdri_reflect": 0.5
  },
- "_about_v62s": "v6.2 34 s + new look (15 Dec 2026, chat Claude 21:12): scripts/make_v62s.py; look from 097_peach_v7_26s_hold, rounds/camera from 097_peach_v62"
+ "_about_v62s": "v6.2 34 s + new look (15 Dec 2026, chat Claude 21:12): scripts/make_v62s.py; look from 097_peach_v7_26s_hold, rounds/camera from 097_peach_v62",
+ "_about_fix_19dec": "19 Dec 2026 fix try (chat Claude 02:45): halves parted 10 mm so each lands cut face up on its dome (depth shows); ridged stone in a dark hollow, flesh fading to red near the stone, glossier flesh"
 }

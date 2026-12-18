@@ -1562,7 +1562,7 @@ def fall_cache_key(pieces, rd, size, seed=7, with_shape=True):
             rel_plan["release"].append(rd["clear_core"])
         if rd["release"] == "halves" and RB_HALVES:
             rel_plan["release"].append("rb5")
-        for k in ("halves_lean_deg", "halves_push_mm"):      # television, 30 Nov 2026
+        for k in ("halves_lean_deg", "halves_push_mm", "halves_rb_push_mm"):      # television 30 Nov; rb push 19 Dec 2026
             if k in rd:
                 rel_plan["release"].append([k, rd[k]])
     if with_shape:
@@ -1616,7 +1616,9 @@ def _v5_release_keys(o, p, c, rd, sf, side, rng, S, size):
             u = (j / T) ** 2
             q = Quaternion((0, 0, 1), yaw * u) @ Quaternion((0, 1, 0), side * lean * u)
             R = np.array(q.to_matrix())
-            cc = pivot + R @ (c - pivot) + np.array([side * 0.0015 * u, 0, 0])
+            # 19 Dec 2026 (chat Claude 02:45): "halves_rb_push_mm" parts round halves far enough that each falls
+            # onto its dome, cut face up, instead of the two propping each other at 45 degrees (default 1.5 mm, as before)
+            cc = pivot + R @ (c - pivot) + np.array([side * rd.get("halves_rb_push_mm", 1.5) / 1000 * u, 0, 0])
             zmin = (V @ R.T + cc)[:, 2].min()
             if zmin < 0.0002:
                 cc = cc + np.array([0, 0, 0.0002 - zmin])

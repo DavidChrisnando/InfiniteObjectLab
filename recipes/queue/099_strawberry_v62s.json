@@ -27,7 +27,8 @@
    "friction": 4.0,
    "angular_damping": 0.9,
    "substeps": 20,
-   "sim_cube_m": 0.25
+   "sim_cube_m": 0.25,
+   "halves_rb_push_mm": 10
   },
   {
    "cuts": 10,
@@ -315,7 +316,7 @@
     }
    ],
    "blend": "linear",
-   "roughness": 0.6,
+   "roughness": 0.3,
    "subsurface": 0.6,
    "along_x": 1.0,
    "ring_power": 2,
@@ -323,12 +324,12 @@
    "segments": {
     "count": 11,
     "membrane": [
-     0.9,
-     0.5,
-     0.5
+     0.99,
+     0.82,
+     0.82
     ],
-    "membrane_w": 0.022,
-    "core": 0.11,
+    "membrane_w": 0.05,
+    "core": 0.2,
     "until": 0.85,
     "vesicle_mm": 1.0,
     "vesicle_light": 0.0,
@@ -337,8 +338,8 @@
      "gloss": 0.05
     },
     "soft": true,
-    "streak": 0.45,
-    "core_light": 0.75
+    "streak": 0.85,
+    "core_light": 0.92
    },
    "_about_v5": "v5 review (28 Nov 2026): real strawberry flesh. Deep red at the rim fading to lighter red-pink, a small white-pink core and thin pale streaks out from it. The colours are linear light (the old 0.9/0.25/0.27 'pink' showed as near-white); less gloss and subsurface, so no glowing hotspot under the spot.",
    "specular": 0.2,
@@ -429,5 +430,6 @@
   "hdri_light": 0.1,
   "hdri_reflect": 0.5
  },
- "_about_v62s": "v6.2 34 s + new look (15 Dec 2026, chat Claude 21:12): scripts/make_v62s.py; look from 099_strawberry_v7_26s_hold, rounds/camera from 099_strawberry_v62"
+ "_about_v62s": "v6.2 34 s + new look (15 Dec 2026, chat Claude 21:12): scripts/make_v62s.py; look from 099_strawberry_v7_26s_hold, rounds/camera from 099_strawberry_v62",
+ "_about_fix_19dec": "19 Dec 2026 fix try (chat Claude 02:45): halves parted 10 mm so each lands cut face up on its dome (depth shows); stronger white-pink heart and streak pattern, glossier flesh. NOT done: a lengthwise cut through the tip (the halving engine only cuts across; needs new knife/physics code)"
 }

@@ -1,0 +1,840 @@
+{
+ "template": "v6",
+ "variant": "v6",
+ "tracker": [
+  "1",
+  "10",
+  "50",
+  "250",
+  "10K"
+ ],
+ "rounds": [
+  {
+   "cuts": 1,
+   "seconds": 1.5,
+   "split": [
+    0,
+    0,
+    1
+   ],
+   "cut_in_frame0": true,
+   "release": "halves",
+   "burst_delay": 0,
+   "burst_s": 0.1,
+   "collapse_s": 1.2,
+   "hold_s": 0.2,
+   "look": "cubes",
+   "friction": 4.0,
+   "angular_damping": 0.9,
+   "substeps": 20,
+   "sim_cube_m": 0.25,
+   "halves_flat": false,
+   "halves_lean_deg": 25
+  },
+  {
+   "cuts": 10,
+   "seconds": 5.5,
+   "collapse_s": 0.8,
+   "hold_s": 0.3,
+   "look": "cubes",
+   "friction": 4.0,
+   "sim_cube_m": 0.25,
+   "angular_damping": 0.95,
+   "substeps": 20,
+   "release": "rows",
+   "lengthwise_s": 1.0
+  },
+  {
+   "cuts": 50,
+   "seconds": 8.5,
+   "collapse_s": 0.8,
+   "hold_s": 0.3,
+   "look": "small_cubes",
+   "friction": 3.0,
+   "sim_cube_m": 0.25,
+   "angular_damping": 0.95,
+   "substeps": 40,
+   "release": "rows",
+   "lengthwise_s": 1.0
+  },
+  {
+   "cuts": 250,
+   "seconds": 11.0,
+   "collapse_s": 0.8,
+   "hold_s": 0.3,
+   "look": "small_cubes",
+   "visual_cuts": 80,
+   "restitution": 0.12,
+   "friction": 5.0,
+   "sim_cube_m": 0.25,
+   "angular_damping": 0.96,
+   "substeps": 20,
+   "_about": "250 round: real cube physics on an 80-cut visual grid (cubes ~1.7 mm, readable on a phone); the knife and CUBES use the real 250-cut plan",
+   "release": "rows",
+   "lengthwise_s": 1.0
+  },
+  {
+   "cuts": 10000,
+   "seconds": 6.0,
+   "collapse_s": 0.6,
+   "hold_s": 0.7,
+   "burst_s": 0.5,
+   "burst_delay": 9,
+   "look": "powder",
+   "finale": "drop",
+   "loop_s": 0.9,
+   "_about": "10K finale (v6.2): cross-led knife smear, dust falls behind the knife from the first stroke into a low, wide, grainy heap in the object's footprint; 0.7 s hold; the loop plays the drop backwards",
+   "follow": true,
+   "order": "cross_led",
+   "stroke_frames": 1,
+   "smear": 2,
+   "heap": "footprint"
+  }
+ ],
+ "lighting": {
+  "style": "spot",
+  "tilt_deg": 0,
+  "energy": 30.0,
+  "pool": 2.03,
+  "blend": 0.4,
+  "kelvin": 6000,
+  "world": 0.012,
+  "darken": 0.45,
+  "rim": 0.12,
+  "exposure": 0.3,
+  "knife_dim": 0.65,
+  "_about": "standard lighting from 26 Nov 2026 (your pick: A + B's rim, 35% wider softer pool, +0.3 EV, knife 35% dimmer, no haze); pool sized to the screen (radius = 0.731 x the frame-0 camera width), matched to the approved 012 watermelon frame 0",
+  "darken_backdrop": [
+   0.06,
+   0.06,
+   0.08
+  ],
+  "no_knife_shadow_before_first_cut": true,
+  "pool_screen": 0.7312,
+  "_own": "own element: graphite background tone"
+ },
+ "sound_profile": "soft",
+ "board": {
+  "grain_stretch": 2.5,
+  "fibre_mix": 0.3,
+  "bump": 0.14,
+  "fibre_stretch": 0.8,
+  "grey_fibres": true
+ },
+ "_about_particles": "Set \"particles\" in every new recipe (29 Nov 2026): \"juice\" (juicy, needs flecks.juice), \"crumbs\" (soft or crumbly food) or \"none\" (hard or solid). The v5 checklist fails without it.",
+ "test_number": 91,
+ "title": "1 Cut vs 10,000 Cuts: Crayon Bundle",
+ "object": {
+  "shape": "rounded_box",
+  "size": [
+   0.09,
+   0.044,
+   0.033
+  ],
+  "roundness": 0.3,
+  "_about": "a 9 cm bundle of 12 crayons, 4 wide and 3 high"
+ },
+ "camera": {
+  "yaw_deg": 12,
+  "elevation_deg": 45,
+  "width_cm": 13.0,
+  "aim_z_cm": 1.7,
+  "aim_x_cm": 0.0,
+  "pull_back": {
+   "to_width_cm": 16.9,
+   "frames": [
+    28,
+    100
+   ],
+   "to_aim_x_cm": 0.3
+  },
+  "knife_start": {
+   "tilt_deg": -45,
+   "yaw_deg": 40,
+   "lift_cm": 0.8
+  }
+ },
+ "frame0_rest": {
+  "z": 0.97
+ },
+ "particles": "crumbs",
+ "flecks": {
+  "colors": [
+   [
+    0.75,
+    0.02,
+    0.02
+   ],
+   [
+    0.95,
+    0.3,
+    0.0
+   ],
+   [
+    0.95,
+    0.75,
+    0.02
+   ],
+   [
+    0.2,
+    0.6,
+    0.05
+   ],
+   [
+    0.0,
+    0.35,
+    0.12
+   ],
+   [
+    0.0,
+    0.5,
+    0.75
+   ]
+  ],
+  "juice": null,
+  "_about": "wax crumbs"
+ },
+ "material": {
+  "_about": "crayon bundle: twelve wax crayons in coloured paper; the gaps between them are dark",
+  "outer": {
+   "color": [
+    0.08,
+    0.08,
+    0.08
+   ],
+   "roughness": 0.6,
+   "specular": 0.3,
+   "spot": [
+    {
+     "kind": "box",
+     "at": [
+      0.0,
+      -0.0165,
+      0.0055
+     ],
+     "half": [
+      1.0,
+      0.0062,
+      0.0062
+     ],
+     "color": [
+      0.75,
+      0.02,
+      0.02
+     ],
+     "soft": 0.02,
+     "roughness": 0.5,
+     "_name": "crayon's paper seen from outside"
+    },
+    {
+     "kind": "box",
+     "at": [
+      0.0,
+      -0.0055,
+      0.0055
+     ],
+     "half": [
+      1.0,
+      0.0062,
+      0.0062
+     ],
+     "color": [
+      0.95,
+      0.3,
+      0.0
+     ],
+     "soft": 0.02,
+     "roughness": 0.5,
+     "_name": "crayon's paper seen from outside"
+    },
+    {
+     "kind": "box",
+     "at": [
+      0.0,
+      0.0055,
+      0.0055
+     ],
+     "half": [
+      1.0,
+      0.0062,
+      0.0062
+     ],
+     "color": [
+      0.95,
+      0.75,
+      0.02
+     ],
+     "soft": 0.02,
+     "roughness": 0.5,
+     "_name": "crayon's paper seen from outside"
+    },
+    {
+     "kind": "box",
+     "at": [
+      0.0,
+      0.0165,
+      0.0055
+     ],
+     "half": [
+      1.0,
+      0.0062,
+      0.0062
+     ],
+     "color": [
+      0.2,
+      0.6,
+      0.05
+     ],
+     "soft": 0.02,
+     "roughness": 0.5,
+     "_name": "crayon's paper seen from outside"
+    },
+    {
+     "kind": "box",
+     "at": [
+      0.0,
+      -0.0165,
+      0.0165
+     ],
+     "half": [
+      1.0,
+      0.0062,
+      0.0062
+     ],
+     "color": [
+      0.0,
+      0.35,
+      0.12
+     ],
+     "soft": 0.02,
+     "roughness": 0.5,
+     "_name": "crayon's paper seen from outside"
+    },
+    {
+     "kind": "box",
+     "at": [
+      0.0,
+      -0.0055,
+      0.0165
+     ],
+     "half": [
+      1.0,
+      0.0062,
+      0.0062
+     ],
+     "color": [
+      0.0,
+      0.5,
+      0.75
+     ],
+     "soft": 0.02,
+     "roughness": 0.5,
+     "_name": "crayon's paper seen from outside"
+    },
+    {
+     "kind": "box",
+     "at": [
+      0.0,
+      0.0055,
+      0.0165
+     ],
+     "half": [
+      1.0,
+      0.0062,
+      0.0062
+     ],
+     "color": [
+      0.02,
+      0.12,
+      0.65
+     ],
+     "soft": 0.02,
+     "roughness": 0.5,
+     "_name": "crayon's paper seen from outside"
+    },
+    {
+     "kind": "box",
+     "at": [
+      0.0,
+      0.0165,
+      0.0165
+     ],
+     "half": [
+      1.0,
+      0.0062,
+      0.0062
+     ],
+     "color": [
+      0.3,
+      0.05,
+      0.55
+     ],
+     "soft": 0.02,
+     "roughness": 0.5,
+     "_name": "crayon's paper seen from outside"
+    },
+    {
+     "kind": "box",
+     "at": [
+      0.0,
+      -0.0165,
+      0.027499999999999997
+     ],
+     "half": [
+      1.0,
+      0.0062,
+      0.0062
+     ],
+     "color": [
+      0.85,
+      0.15,
+      0.45
+     ],
+     "soft": 0.02,
+     "roughness": 0.5,
+     "_name": "crayon's paper seen from outside"
+    },
+    {
+     "kind": "box",
+     "at": [
+      0.0,
+      -0.0055,
+      0.027499999999999997
+     ],
+     "half": [
+      1.0,
+      0.0062,
+      0.0062
+     ],
+     "color": [
+      0.35,
+      0.15,
+      0.03
+     ],
+     "soft": 0.02,
+     "roughness": 0.5,
+     "_name": "crayon's paper seen from outside"
+    },
+    {
+     "kind": "box",
+     "at": [
+      0.0,
+      0.0055,
+      0.027499999999999997
+     ],
+     "half": [
+      1.0,
+      0.0062,
+      0.0062
+     ],
+     "color": [
+      0.05,
+      0.05,
+      0.05
+     ],
+     "soft": 0.02,
+     "roughness": 0.5,
+     "_name": "crayon's paper seen from outside"
+    },
+    {
+     "kind": "box",
+     "at": [
+      0.0,
+      0.0165,
+      0.027499999999999997
+     ],
+     "half": [
+      1.0,
+      0.0062,
+      0.0062
+     ],
+     "color": [
+      0.6,
+      0.6,
+      0.6
+     ],
+     "soft": 0.02,
+     "roughness": 0.5,
+     "_name": "crayon's paper seen from outside"
+    }
+   ],
+   "grain": {
+    "scale_mm": 0.3,
+    "coarse_mm": 1.0,
+    "color_var": 0.02,
+    "coarse_var": 0.02,
+    "bump": 0.05,
+    "pits": 0.0,
+    "pit_depth": 0.0,
+    "sparkle": 0.0
+   }
+  },
+  "inside": {
+   "layers": [
+    {
+     "color": [
+      0.06,
+      0.06,
+      0.06
+     ]
+    }
+   ],
+   "roughness": 0.55,
+   "spot": [
+    {
+     "kind": "ellipsoid",
+     "at": [
+      0.0,
+      -0.0165,
+      0.0055
+     ],
+     "half": [
+      1.0,
+      0.0054,
+      0.0054
+     ],
+     "color": [
+      0.75,
+      0.02,
+      0.02
+     ],
+     "soft": 0.05,
+     "roughness": 0.5,
+     "_name": "crayon"
+    },
+    {
+     "kind": "ellipsoid",
+     "at": [
+      0.0,
+      -0.0055,
+      0.0055
+     ],
+     "half": [
+      1.0,
+      0.0054,
+      0.0054
+     ],
+     "color": [
+      0.95,
+      0.3,
+      0.0
+     ],
+     "soft": 0.05,
+     "roughness": 0.5,
+     "_name": "crayon"
+    },
+    {
+     "kind": "ellipsoid",
+     "at": [
+      0.0,
+      0.0055,
+      0.0055
+     ],
+     "half": [
+      1.0,
+      0.0054,
+      0.0054
+     ],
+     "color": [
+      0.95,
+      0.75,
+      0.02
+     ],
+     "soft": 0.05,
+     "roughness": 0.5,
+     "_name": "crayon"
+    },
+    {
+     "kind": "ellipsoid",
+     "at": [
+      0.0,
+      0.0165,
+      0.0055
+     ],
+     "half": [
+      1.0,
+      0.0054,
+      0.0054
+     ],
+     "color": [
+      0.2,
+      0.6,
+      0.05
+     ],
+     "soft": 0.05,
+     "roughness": 0.5,
+     "_name": "crayon"
+    },
+    {
+     "kind": "ellipsoid",
+     "at": [
+      0.0,
+      -0.0165,
+      0.0165
+     ],
+     "half": [
+      1.0,
+      0.0054,
+      0.0054
+     ],
+     "color": [
+      0.0,
+      0.35,
+      0.12
+     ],
+     "soft": 0.05,
+     "roughness": 0.5,
+     "_name": "crayon"
+    },
+    {
+     "kind": "ellipsoid",
+     "at": [
+      0.0,
+      -0.0055,
+      0.0165
+     ],
+     "half": [
+      1.0,
+      0.0054,
+      0.0054
+     ],
+     "color": [
+      0.0,
+      0.5,
+      0.75
+     ],
+     "soft": 0.05,
+     "roughness": 0.5,
+     "_name": "crayon"
+    },
+    {
+     "kind": "ellipsoid",
+     "at": [
+      0.0,
+      0.0055,
+      0.0165
+     ],
+     "half": [
+      1.0,
+      0.0054,
+      0.0054
+     ],
+     "color": [
+      0.02,
+      0.12,
+      0.65
+     ],
+     "soft": 0.05,
+     "roughness": 0.5,
+     "_name": "crayon"
+    },
+    {
+     "kind": "ellipsoid",
+     "at": [
+      0.0,
+      0.0165,
+      0.0165
+     ],
+     "half": [
+      1.0,
+      0.0054,
+      0.0054
+     ],
+     "color": [
+      0.3,
+      0.05,
+      0.55
+     ],
+     "soft": 0.05,
+     "roughness": 0.5,
+     "_name": "crayon"
+    },
+    {
+     "kind": "ellipsoid",
+     "at": [
+      0.0,
+      -0.0165,
+      0.027499999999999997
+     ],
+     "half": [
+      1.0,
+      0.0054,
+      0.0054
+     ],
+     "color": [
+      0.85,
+      0.15,
+      0.45
+     ],
+     "soft": 0.05,
+     "roughness": 0.5,
+     "_name": "crayon"
+    },
+    {
+     "kind": "ellipsoid",
+     "at": [
+      0.0,
+      -0.0055,
+      0.027499999999999997
+     ],
+     "half": [
+      1.0,
+      0.0054,
+      0.0054
+     ],
+     "color": [
+      0.35,
+      0.15,
+      0.03
+     ],
+     "soft": 0.05,
+     "roughness": 0.5,
+     "_name": "crayon"
+    },
+    {
+     "kind": "ellipsoid",
+     "at": [
+      0.0,
+      0.0055,
+      0.027499999999999997
+     ],
+     "half": [
+      1.0,
+      0.0054,
+      0.0054
+     ],
+     "color": [
+      0.05,
+      0.05,
+      0.05
+     ],
+     "soft": 0.05,
+     "roughness": 0.5,
+     "_name": "crayon"
+    },
+    {
+     "kind": "ellipsoid",
+     "at": [
+      0.0,
+      0.0165,
+      0.027499999999999997
+     ],
+     "half": [
+      1.0,
+      0.0054,
+      0.0054
+     ],
+     "color": [
+      0.6,
+      0.6,
+      0.6
+     ],
+     "soft": 0.05,
+     "roughness": 0.5,
+     "_name": "crayon"
+    }
+   ]
+  },
+  "powder_colors": [
+   [
+    0.75,
+    0.02,
+    0.02
+   ],
+   [
+    0.95,
+    0.3,
+    0.0
+   ],
+   [
+    0.95,
+    0.75,
+    0.02
+   ],
+   [
+    0.2,
+    0.6,
+    0.05
+   ],
+   [
+    0.0,
+    0.35,
+    0.12
+   ],
+   [
+    0.0,
+    0.5,
+    0.75
+   ],
+   [
+    0.02,
+    0.12,
+    0.65
+   ],
+   [
+    0.3,
+    0.05,
+    0.55
+   ],
+   [
+    0.85,
+    0.15,
+    0.45
+   ],
+   [
+    0.35,
+    0.15,
+    0.03
+   ],
+   [
+    0.05,
+    0.05,
+    0.05
+   ],
+   [
+    0.6,
+    0.6,
+    0.6
+   ]
+  ],
+  "powder_look": {
+   "sheen": 0.0,
+   "shares": [
+    0.0833,
+    0.0833,
+    0.0833,
+    0.0833,
+    0.0833,
+    0.0833,
+    0.0833,
+    0.0833,
+    0.0833,
+    0.0833,
+    0.0833,
+    0.0837
+   ],
+   "glint_rough": 0.5,
+   "patch_mix": 5.0,
+   "patch_scale": 60.0,
+   "grain_mix": 0.15,
+   "color_cell_mm": 1.0
+  }
+ },
+ "_about": "#091 crayon bundle (10 Dec 2026, chat Claude: Sat 2 Jan 6pm): twelve crayons in every colour; each cut shows twelve coloured circles.",
+ "_about_v6": "chat Claude 10 Dec 2026 (21:00 / 21:05 notes): built by scripts/new_batch4.py from 040_dubai_chocolate_v6.json",
+ "end_card": true,
+ "_about_end_card": "5 Dec 2026 (chat Claude growth plan, point 4): 1.0 s 'Follow for tomorrow's object' card before the loop point (finish.END_CARD).",
+ "finale_camera": {
+  "width_cm": 20.4,
+  "in_s": 3.0,
+  "aim_z_cm": 0.8,
+  "_about": "v6.2: pull back gently during the 10K round so the heap clears the CUBES counter and the end-card line; the loop takes it back to frame 0's framing"
+ },
+ "_about_v62": "v6.2 (6 Dec 2026, chat Claude, CHAT_NOTES.md): made from 091_crayon_bundle_v6 by scripts/make_v62.py. Camera 13.0 cm wide (object about 58% of the frame width at frame 0; about 9.7 cm across, 6.7 cm tall on screen).",
+ "scans": {
+  "hdri_light": 0.1,
+  "hdri_reflect": 0.5,
+  "_about": "14 Dec 2026 (chat Claude 11:20): new look on all new renders: scanned wood board, brushed steel knife, studio HDRI (scans.py)"
+ },
+ "_about_v62s": "v6.2 34 s + new look (15 Dec 2026, chat Claude 21:12): scripts/make_v62s.py; look from 091_crayon_bundle_v7_26s_hold, rounds/camera from 091_crayon_bundle_v62"
+}

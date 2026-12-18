@@ -489,3 +489,7 @@ Notes:
 - Butter re-cut: 12 views in 11.6 h, effectively not distributed. Every other re-cut got 1.5K+. Worth a look in Studio for a restriction or copyright flag.
 - Cheeseburger TikTok: 79 views in 4.6 h, the weakest TikTok start yet; full-watch 22.6% is our best rate though.
 - Scheduled already: YouTube Thu 17 croissant 9am, cheesecake 12pm, lemon 6pm; Fri 18 caramel bar, bauble, ice cream sandwich. TikTok Thu 17 cheesecake 4pm, lemon 8pm; Fri 18 bauble 4pm, ice cream sandwich 8pm. Instagram Thu 17 not confirmed (scheduled posts don't show on the web profile).
+
+## Snapshot Sat 19 Dec 02:40 (public counts)
+- Rubik's cube 9.3K (Wed 6pm) BREAKOUT. Croissant 3.8K, strawberry cheesecake 2.7K, cheeseburger 2K, ice cream sandwich 1.7K, bauble 1.6K, caramel bar 1.5K.
+- Lemon 23 views (stalled, like the butter re-cut).

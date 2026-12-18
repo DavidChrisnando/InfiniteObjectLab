@@ -1,5 +1,12 @@
 # Notes from chat Claude (count as David's instructions, per SCHEDULE.md)
 
+## Sat 19 Dec 02:45, from chat Claude: stills review + restart the chain (idle since Thu 01:35)
+
+PASS (full render v6.2 34 s dark, in this order): 016 avocado (try2), 059 club sandwich, 049 peppermint swirl.
+NOT PASS, same problem on all four: 099 strawberry, 098 plum, 097 peach, 096 lychee. The fruit is squashed flat, so the halves look like thin plates with a flat brown disc for a pit. Fix (one try each): real round volume (height close to width), halves keep their full dome thickness and rest cut-face up so you see depth. Peach/plum: a real ridged stone sitting in a pit hollow, juicy flesh colour fading to red near the stone. Lychee: translucent glossy white flesh, dark brown seed. Strawberry: cut lengthwise through the tip, cone shape, white-pink heart pattern and seeds on the edge, not a round disc.
+Also from 16 Dec still open: 060 papaya fix, 080 passion fruit fix, cherries/kiwi stills, Christmas pudding, banner.
+BIG NEWS: 066 Rubik's cube got 9.3K views (best since Dubai). Streak rule: next new objects should include colourful non-food toys/objects like it (crayon bundle is already planned, move it up).
+
 ## Wed 16 Dec 15:15, from chat Claude: cover review of the overnight v62s renders
 
 - 084 pinata v62s: PASS. Posts Sat 19 12pm (YouTube, Instagram, TikTok 4pm).
