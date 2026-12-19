@@ -174,7 +174,7 @@ def outer_from_recipe(name, spec):
         b.inputs["Subsurface Radius"].default_value = (0.01, 0.006, 0.004)
         b.inputs["Subsurface Scale"].default_value = 0.2
     if spec.get("z_bands"):
-        add_zbands(mat, spec["z_bands"])     # layer cake: bands first, the grain goes on top
+        add_zbands(mat, spec["z_bands"], spec.get("z_wobble"))     # layer cake: bands first, the grain goes on top
     if spec.get("cane_stripes"):
         add_cane_stripes(mat, spec["cane_stripes"])   # candy cane (30 Nov 2026)
     if spec.get("swirl"):
@@ -1082,7 +1082,7 @@ def add_diamonds(mat, g):
     return mat
 
 
-def add_zbands(mat, g):
+def add_zbands(mat, g, wobble=None):
     """Horizontal colour bands by height (layer-stack family, 26 Nov 2026): a layer cake's sponge,
     cream and ganache layers, the same on its sides and on every cut face.
         "z_bands": [{"until_z": 0.012, "color": [r, g, b], "roughness": 0.6}, ..., {"color": ...}]
@@ -1098,8 +1098,34 @@ def add_zbands(mat, g):
     span = nt.nodes.new("ShaderNodeMath")
     span.operation = "DIVIDE"
     span.inputs[1].default_value = top
-    nt.links.new(sep.outputs["Z"], span.inputs[0])
-    for key in ("color", "roughness"):
+    zin = sep.outputs["Z"]
+    if wobble:
+        # 19 Dec 2026 (club sandwich try2): wavy layer edges (lettuce ruffles, uneven slices) instead of ruler-straight
+        # bands: the height used for the lookup is nudged by 3D noise, "z_wobble": {"mm": 1.2, "scale_mm": 7}
+        wn = nt.nodes.new("ShaderNodeTexNoise")
+        wn.inputs["Scale"].default_value = 1000.0 / wobble.get("scale_mm", 7.0)
+        wn.inputs["Detail"].default_value = wobble.get("detail", 3.0)
+        nt.links.new(attr.outputs["Vector"], wn.inputs["Vector"])
+        zin = _M(nt, "ADD", zin, _M(nt, "MULTIPLY", _M(nt, "SUBTRACT", wn.outputs["Fac"], 0.5), 2 * wobble.get("mm", 1.2) / 1000.0))
+    nt.links.new(zin, span.inputs[0])
+    keys = ["color", "roughness"] + (["color2"] if any("color2" in band for band in g) else [])
+    pat = None
+    if "color2" in keys:
+        # 19 Dec 2026: a second colour per band (lettuce veins, bacon fat streaks, tomato seeds), mixed in by noise;
+        # bands without "color2" use their own colour (no change). "pattern_mm" (all bands, from the first that has it)
+        pm = next((band["pattern_mm"] for band in g if "pattern_mm" in band), 1.5)
+        pn = nt.nodes.new("ShaderNodeTexNoise")
+        pn.inputs["Scale"].default_value = 1000.0 / pm
+        pn.inputs["Detail"].default_value = 4.0
+        pn.inputs["Distortion"].default_value = 1.2
+        nt.links.new(attr.outputs["Vector"], pn.inputs["Vector"])
+        mr = nt.nodes.new("ShaderNodeMapRange")
+        mr.inputs["From Min"].default_value = 0.45
+        mr.inputs["From Max"].default_value = 0.62
+        nt.links.new(pn.outputs["Fac"], mr.inputs["Value"])
+        pat = mr.outputs[0]
+    ramps = {}
+    for key in keys:
         if key == "roughness" and not all("roughness" in band for band in g):
             continue
         ramp = nt.nodes.new("ShaderNodeValToRGB")
@@ -1107,7 +1133,8 @@ def add_zbands(mat, g):
         els = ramp.color_ramp.elements
         z0 = 0.0
         for i, band in enumerate(g):
-            val = (*band["color"], 1) if key == "color" else (band["roughness"],) * 3 + (1,)
+            val = ((*band["color"], 1) if key == "color" else (*band.get("color2", band["color"]), 1) if key == "color2"
+                   else (band["roughness"],) * 3 + (1,))
             if i == 0:
                 els[0].position, els[0].color = 0.0, val
             elif i == 1:
@@ -1117,7 +1144,15 @@ def add_zbands(mat, g):
                 e.color = val
             z0 = band.get("until_z", z0)
         nt.links.new(span.outputs[0], ramp.inputs["Fac"])
-        if key == "color":
+        ramps[key] = ramp
+        if key == "color2":
+            mx = nt.nodes.new("ShaderNodeMix")
+            mx.data_type = "RGBA"
+            nt.links.new(pat, mx.inputs["Factor"])
+            nt.links.new(ramps["color"].outputs["Color"], mx.inputs[6])
+            nt.links.new(ramp.outputs["Color"], mx.inputs[7])
+            nt.links.new(mx.outputs[2], b.inputs["Base Color"])
+        elif key == "color":
             nt.links.new(ramp.outputs["Color"], b.inputs["Base Color"])
         else:
             sepc = nt.nodes.new("ShaderNodeSeparateColor")
@@ -1632,6 +1667,108 @@ def add_stripes(mat, g):
 
 
 def inside_from_recipe(name, spec, half_size, centre):
+    """Inside material, plus the opt-in "inclusions" (19 Dec 2026) on top of whatever _inside_base drew."""
+    mat = _inside_base(name, spec, half_size, centre)
+    if spec.get("inclusions") and "_p4" not in spec:
+        add_inclusions(mat, spec["inclusions"])
+    return mat
+
+
+def _src(nt, sock):
+    """What feeds a BSDF input: its linked socket, or a constant node holding its value."""
+    if sock.is_linked:
+        return sock.links[0].from_socket
+    v = sock.default_value
+    if hasattr(v, "__len__"):
+        n = nt.nodes.new("ShaderNodeRGB")
+        n.outputs[0].default_value = tuple(v)
+    else:
+        n = nt.nodes.new("ShaderNodeValue")
+        n.outputs[0].default_value = v
+    return n.outputs[0]
+
+
+def add_inclusions(mat, g):
+    """Dense random fruit bits all through a cake (Christmas pudding, 19 Dec 2026, chat Claude 21:00): one 3D
+    Voronoi field in rest coordinates; the cells nearest their seed become a bit, coloured by the cell's random
+    value from a palette with shares. Cheap (about 20 nodes), unlike hundreds of add_spot ellipsoids.
+        "inclusions": {"mm": 3.2 (cell size), "fill": 0.42 (bit radius as a share of the cell),
+                       "density": 0.7 (share of cells that hold a bit), "soft": 0.08,
+                       "palette": [{"color": [r,g,b], "share": 0.5, "roughness": 0.4}, ...],
+                       "stretch": [1, 1, 0.8] (squash the bits), "bump": 0.3}"""
+    nt = mat.node_tree
+    b = _bsdf(mat)
+    M = lambda *a: _M(nt, *a)
+    attr = nt.nodes.new("ShaderNodeAttribute")
+    attr.attribute_name = "rest"
+    sc = nt.nodes.new("ShaderNodeVectorMath")
+    sc.operation = "MULTIPLY"
+    st = g.get("stretch", [1, 1, 1])
+    sc.inputs[1].default_value = [1000.0 / g.get("mm", 3.2) / s for s in st]
+    nt.links.new(attr.outputs["Vector"], sc.inputs[0])
+    vo = nt.nodes.new("ShaderNodeTexVoronoi")
+    vo.voronoi_dimensions = "3D"
+    vo.inputs["Scale"].default_value = 1.0
+    vo.inputs["Randomness"].default_value = 1.0
+    nt.links.new(sc.outputs[0], vo.inputs["Vector"])
+    # a wobbly edge so the bits are not perfect balls
+    no = nt.nodes.new("ShaderNodeTexNoise")
+    no.inputs["Scale"].default_value = 2.5
+    nt.links.new(sc.outputs[0], no.inputs["Vector"])
+    d = M("ADD", vo.outputs["Distance"], M("MULTIPLY", M("SUBTRACT", no.outputs["Fac"], 0.5), 0.25))
+    fill, soft = g.get("fill", 0.42), g.get("soft", 0.08)
+    mr = nt.nodes.new("ShaderNodeMapRange")
+    mr.interpolation_type = "SMOOTHSTEP"
+    mr.inputs["From Min"].default_value = fill + soft
+    mr.inputs["From Max"].default_value = fill - soft
+    nt.links.new(d, mr.inputs["Value"])
+    # random per cell (0-1): cells above "density" hold no bit; the rest pick a palette colour by share
+    rnd = nt.nodes.new("ShaderNodeSeparateColor")
+    nt.links.new(vo.outputs["Color"], rnd.inputs[0])
+    r_on, r_pick = rnd.outputs[0], rnd.outputs[1]
+    on = M("LESS_THAN", r_on, g.get("density", 0.7))
+    k = M("MULTIPLY", mr.outputs[0], on)
+    pal = g["palette"]
+    tot = sum(p.get("share", 1) for p in pal)
+    col = None
+    rough = None
+    acc = 0.0
+    for p in pal:
+        acc += p.get("share", 1) / tot
+        if col is None:
+            col_node = nt.nodes.new("ShaderNodeRGB")
+            col_node.outputs[0].default_value = (*p["color"], 1)
+            col, rough = col_node.outputs[0], p.get("roughness", 0.4)
+            rough = M("ADD", float(rough), 0.0)
+            continue
+        sel = M("GREATER_THAN", r_pick, acc - p.get("share", 1) / tot)
+        mx = nt.nodes.new("ShaderNodeMix")
+        mx.data_type = "RGBA"
+        nt.links.new(sel, mx.inputs["Factor"])
+        nt.links.new(col, mx.inputs[6])
+        mx.inputs[7].default_value = (*p["color"], 1)
+        col = mx.outputs[2]
+        rough = M("ADD", M("MULTIPLY", rough, M("SUBTRACT", 1.0, sel)), M("MULTIPLY", sel, p.get("roughness", 0.4)))
+    base = nt.nodes.new("ShaderNodeMix")
+    base.data_type = "RGBA"
+    nt.links.new(k, base.inputs["Factor"])
+    nt.links.new(_src(nt, b.inputs["Base Color"]), base.inputs[6])
+    nt.links.new(col, base.inputs[7])
+    nt.links.new(base.outputs[2], b.inputs["Base Color"])
+    r0 = _src(nt, b.inputs["Roughness"])
+    nt.links.new(M("ADD", M("MULTIPLY", r0, M("SUBTRACT", 1.0, k)), M("MULTIPLY", k, rough)), b.inputs["Roughness"])
+    if g.get("bump"):
+        bp = nt.nodes.new("ShaderNodeBump")
+        bp.inputs["Strength"].default_value = g["bump"]
+        bp.inputs["Distance"].default_value = 0.0006
+        nt.links.new(k, bp.inputs["Height"])
+        if b.inputs["Normal"].is_linked:
+            nt.links.new(b.inputs["Normal"].links[0].from_socket, bp.inputs["Normal"])
+        nt.links.new(bp.outputs["Normal"], b.inputs["Normal"])
+    return mat
+
+
+def _inside_base(name, spec, half_size, centre):
     """Inside material. With "layers", draws rounded rings that follow the object's shape."""
     if "_p4" in spec:                        # papaya pilot4 (PR #2): its own flesh/seed graph
         return papaya4(name, skin=False, **spec["_p4"])
@@ -1647,7 +1784,7 @@ def inside_from_recipe(name, spec, half_size, centre):
         bb.inputs["Subsurface Scale"].default_value = 0.4
     if len(layers) == 1 or all(tuple(l["color"]) == tuple(layers[-1]["color"]) for l in layers):
         if spec.get("z_bands"):              # layer cake (26 Nov 2026)
-            add_zbands(mat, spec["z_bands"])
+            add_zbands(mat, spec["z_bands"], spec.get("z_wobble"))
         if spec.get("cane_stripes"):         # candy cane (30 Nov 2026): stripes all through
             add_cane_stripes(mat, spec["cane_stripes"])
         if spec.get("swirl"):                # peppermint swirl (4 Dec 2026): the pinwheel all through
@@ -2120,6 +2257,8 @@ def prepare_papaya4(recipe, size):
     m = recipe["material"]
     cfg = dict(size=tuple(size), egg=recipe["object"].get("egg"),
                fast=bool(recipe.get("p4_fast",False)))
+    if recipe.get("p4_flesh"):
+        cfg["flesh"] = dict(recipe["p4_flesh"])      # pilot5a glare fix (19 Dec 18:45), opt-in
     for key in ("outer","inside"):
         m[key]["_p4"] = cfg
     m["powder_colors"] = [[.088,.235,.014],[.98,.465,.027],
@@ -2127,7 +2266,7 @@ def prepare_papaya4(recipe, size):
     m.setdefault("powder_look",{})["shares"] = [.06,.10,.35,.40,.09]
 
 
-def papaya4(name, size, egg, skin=False, fast=False):
+def papaya4(name, size, egg, skin=False, fast=False, flesh=None):
     import bpy
     from rounds_plan import egg_taper
     X, W, H = map(float, size)
@@ -2235,9 +2374,18 @@ def papaya4(name, size, egg, skin=False, fast=False):
         normal = bump(add(mul(-.48,chamber),mul(dome,gel)),.57,.0011,normal)
         setb("Subsurface Weight",mul(inv(gel),add(.19,mul(.13,rim))))
         setb("Roughness",add(mul(inv(gel),add(.215,mul(.175,wet))),mul(.145,gel)))
-        setb("Coat Weight",add(.17,mul(.81,gel)))
-        setb("Coat Roughness",add(.185,mul(-.106,gel)))
-        setb("Specular IOR Level",.48)
+        if flesh:
+            # pilot5a: flesh gets its own low specular + soft coat (the white face-up half was the softbox
+            # mirrored in the flesh); the seeds' gel keeps its own glossy coat, set separately
+            fl = inv(gel)
+            sc = flesh.get("seed_coat", .98)
+            setb("Coat Weight",add(mul(fl,flesh.get("coat",.08)),mul(gel,sc)))
+            setb("Coat Roughness",add(mul(fl,flesh.get("coat_rough",.38)),mul(gel,.079)))
+            setb("Specular IOR Level",add(mul(fl,flesh.get("spec",.12)),mul(gel,.48)))
+        else:
+            setb("Coat Weight",add(.17,mul(.81,gel)))
+            setb("Coat Roughness",add(.185,mul(-.106,gel)))
+            setb("Specular IOR Level",.48)
     setb("Normal",normal)
     setb("Coat Normal",normal)
     setb("Base Color",col)
