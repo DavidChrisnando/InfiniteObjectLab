@@ -1,0 +1,8 @@
+still_0001.png  eevee 24  9.1 s  peak process memory 1.42 GB
+still_0001_cycles.png  cycles metal  19.8 s  peak process memory 1.62 GB
+still_0040.png  eevee 24  4.5 s  peak process memory 1.62 GB
+still_0040_cycles.png  cycles metal  17.4 s  peak process memory 1.72 GB
+still_0180.png  eevee 24  4.5 s  peak process memory 1.72 GB
+still_0180_cycles.png  cycles metal  21.1 s  peak process memory 1.72 GB
+still_0975.png  eevee 24  4.9 s  peak process memory 1.72 GB
+still_0975_cycles.png  cycles metal  21.8 s  peak process memory 2.18 GB

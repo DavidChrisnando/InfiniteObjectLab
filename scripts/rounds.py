@@ -870,10 +870,14 @@ def lines_material(name, outer_spec, rd, size):
     nt.links.new(final_col, b.inputs["Base Color"])
     # scored soap is matte: the grooves break up the gloss, so the cut area reads even
     # where the light reflects off the top
-    base_rough = b.inputs["Roughness"].default_value
     if sand is not None:
         mask = M("MAXIMUM", mask, sand)                      # sand is matte, with no coat
-    nt.links.new(M("ADD", M("MULTIPLY", mask, 0.9 - base_rough), base_rough), b.inputs["Roughness"])
+    if mat.get("papaya4"):                                   # pilot4 (PR #2): keep its textured roughness
+        r_ = _src(b.inputs["Roughness"])
+        nt.links.new(M("ADD", r_, M("MULTIPLY", mask, M("SUBTRACT", .90, r_))), b.inputs["Roughness"])
+    else:
+        base_rough = b.inputs["Roughness"].default_value
+        nt.links.new(M("ADD", M("MULTIPLY", mask, 0.9 - base_rough), base_rough), b.inputs["Roughness"])
     base_coat = b.inputs["Coat Weight"].default_value
     nt.links.new(M("MULTIPLY", M("SUBTRACT", 1.0, mask), base_coat), b.inputs["Coat Weight"])
     flash = M("MAXIMUM", M("MAXIMUM", flashes[0], flashes[1]), flashes[2])
@@ -2127,6 +2131,7 @@ def main():
     scene.render.fps = FPS
     size = tuple(recipe["object"]["size"])
     roundness = recipe["object"].get("roundness", 0.3)
+    materials.prepare_papaya4(recipe, size)        # papaya pilot4 (PR #2): opt-in, "papaya4": true only
     SHAPE["nx"] = 2.0 / recipe["object"]["roundness_x"] if recipe["object"].get("roundness_x") else None
     SHAPE["egg"] = recipe["object"].get("egg")
     SHAPE["taper"] = recipe["object"].get("taper_z")
@@ -2564,6 +2569,8 @@ def main():
             set_cut_lines(b["obj"].data.materials[0].node_tree.nodes, rd, ff)
             b["obj"].data.vertices.foreach_set("co", co.ravel())
             b["obj"].data.update()
+        if recipe.get("papaya4") is True and recipe.get("p4_dof"):    # pilot4 (PR #2): halving focus only
+            materials.papaya4_focus(cam, built.get(cur["round"]), f, cur)
 
     # ---- checks before rendering
     planned = [c["frame"] for rd in rounds for c in rd["cut_list"]]

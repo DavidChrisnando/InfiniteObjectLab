@@ -161,6 +161,8 @@ def add_grain(mat, g):
 
 
 def outer_from_recipe(name, spec):
+    if "_p4" in spec:                        # papaya pilot4 (PR #2): its own skin graph
+        return papaya4(name, skin=True, **spec["_p4"])
     mat = simple(name, spec["color"], spec.get("roughness", 0.3),
                  spec.get("metallic", 0.0), spec.get("coat", 0.0))
     b = _bsdf(mat)
@@ -1631,6 +1633,8 @@ def add_stripes(mat, g):
 
 def inside_from_recipe(name, spec, half_size, centre):
     """Inside material. With "layers", draws rounded rings that follow the object's shape."""
+    if "_p4" in spec:                        # papaya pilot4 (PR #2): its own flesh/seed graph
+        return papaya4(name, skin=False, **spec["_p4"])
     layers = spec.get("layers") or [{"color": spec["color"]}]
     mat = simple(name, layers[-1]["color"], spec.get("roughness", 0.45))
     if "specular" in spec:                   # v5 strawberry (28 Nov 2026): no glinting hotspot under the spot
@@ -2105,3 +2109,170 @@ def add_papaya_inside(mat, g):
     nt.links.new(h, bp.inputs["Height"])
     nt.links.new(bp.outputs["Normal"], b.inputs["Normal"])
     return mat
+
+# ---------------------------------------------------------------- papaya pilot4 (19 Dec 2026)
+# From ChatGPT's PR #2 (CHATGPT_REALISM_V2.md, sections 1 and 4), copied as given; opt-in with the
+# recipe's top-level "papaya4": true (no other recipe reaches this code).
+
+def prepare_papaya4(recipe, size):
+    if recipe.get("papaya4") is not True:
+        return
+    m = recipe["material"]
+    cfg = dict(size=tuple(size), egg=recipe["object"].get("egg"),
+               fast=bool(recipe.get("p4_fast",False)))
+    for key in ("outer","inside"):
+        m[key]["_p4"] = cfg
+    m["powder_colors"] = [[.088,.235,.014],[.98,.465,.027],
+                          [.79,.092,.035],[1.,.285,.084],[.006,.004,.003]]
+    m.setdefault("powder_look",{})["shares"] = [.06,.10,.35,.40,.09]
+
+
+def papaya4(name, size, egg, skin=False, fast=False):
+    import bpy
+    from rounds_plan import egg_taper
+    X, W, H = map(float, size)
+    k = float(egg or 0)
+    f0 = egg_taper(0., k)
+    mat = bpy.data.materials.new(name)
+    mat.use_nodes = True
+    mat["papaya4"] = True
+    nt = mat.node_tree
+    b = nt.nodes["Principled BSDF"]
+    def put(sock, v):
+        if isinstance(v, bpy.types.NodeSocket):
+            nt.links.new(v, sock)
+        else:
+            sock.default_value = v
+    def node(kind, ins=(), **props):
+        a = nt.nodes.new("ShaderNode" + kind)
+        for key, v in props.items():
+            setattr(a, key, v)
+        for key, v in ins:
+            put(a.inputs[key], v)
+        return a.outputs
+    def setb(key, v):
+        put(b.inputs[key], v)
+    def op(kind, a, c):
+        return node("Math", [(0,a),(1,c)], operation=kind)[0]
+    def mul(a,c): return op("MULTIPLY",a,c)
+    def add(a,c): return op("ADD",a,c)
+    def inv(a): return op("SUBTRACT",1.,a)
+    def sq(a): return mul(a,a)
+    def fade(a,lo,hi):
+        return node("MapRange", [(0,a),(1,lo),(2,hi),(3,0.),(4,1.)],
+                    interpolation_type="SMOOTHSTEP", clamp=True)[0]
+    def vec(kind,a,c):
+        return node("VectorMath", [(0,a),(1,c)], operation=kind)[0]
+    def mix(t,a,c):
+        return node("MixRGB", [(0,t),(1,a),(2,c)])[0]
+    def noise(p,s,d=2):
+        return node("TexNoise", [("Vector",p),("Scale",s),("Detail",d),
+                    ("Roughness",.57),("Distortion",0.)],noise_dimensions="3D")
+    def vor(p,s,feature="F1"):
+        return node("TexVoronoi", [("Vector",p),("Scale",s),("Randomness",.86)],
+                    voronoi_dimensions="3D",feature=feature,distance="EUCLIDEAN")["Distance"]
+    def bump(h,strength,dist,prev=None):
+        args = [("Height",h),("Strength",strength),("Distance",dist)]
+        if prev is not None:
+            args.append(("Normal",prev))
+        return node("Bump",args)["Normal"]
+
+    p = node("Attribute",attribute_name="rest")["Vector"]
+    xyz = node("SeparateXYZ",[(0,p)])
+    u = mul(xyz[0],2/X)
+    setb("Metallic",0.)
+    setb("Transmission Weight",0.)
+    setb("IOR",1.43 if skin else 1.36)
+    setb("Coat IOR",1.36 if skin else 1.335)
+    setb("Subsurface Radius",(1.,.52,.24))
+    setb("Subsurface Scale",.00038 if skin else .00165)
+    setb("Sheen Weight",0.)
+    if skin:
+        cloud = noise(p,78,3)["Fac"]
+        fine = noise(p,620,2)["Fac"]
+        t = fade(add(u,mul(add(cloud,-.5),1.36)),-.58,.88)
+        col = mix(t,(.98,.465,.027,1),(.088,.235,.014,1))
+        col = mix(mul(.39,fade(cloud,.48,.74)),col,(.77,.59,.048,1))
+        bruise = fade(noise(p,172,2)["Fac"],.66,.775)
+        col = mix(mul(.68,bruise),col,(.235,.077,.012,1))
+        spot = mul(inv(fade(vor(p,510),.085,.19)),fade(fine,.36,.56))
+        col = mix(spot,col,(.064,.022,.006,1))
+        pore = noise(p,2850,1)["Fac"] if not fast else fine
+        normal = bump(add(fine,mul(-.45,spot)),.36,.00016)
+        if not fast:
+            normal = bump(pore,.28,.000052,normal)
+        setb("Subsurface Weight",.085)
+        setb("Roughness",add(.405,add(mul(.22,fine),mul(.09,bruise))))
+        setb("Coat Weight",.065)
+        setb("Coat Roughness",.36)
+        setb("Specular IOR Level",.40)
+    else:
+        y = mul(xyz[1],2/W)
+        z = mul(add(xyz[2],-H/2),2/H)
+        f = mul(f0,add(1.,mul(u,k)))
+        radial2 = op("DIVIDE",add(sq(y),sq(z)),sq(f))
+        rim = fade(add(sq(u),radial2),.76,.995)
+        q2 = add(sq(mul(u,1/.62)),mul(radial2,1/.45))
+        broad = noise(p,135,2)
+        warp = vec("MULTIPLY",vec("SUBTRACT",broad["Color"],(.5,.5,.5)),
+                   (.0015,.0015,.0015))
+        w = vec("ADD",p,warp)
+        chamber = inv(fade(add(q2,mul(add(broad["Fac"],-.5),.14)),.968,1.032))
+        fibre = noise(vec("MULTIPLY",w,(.19,1.,2.35)),1020,1)["Fac"]
+        wet = fade(fibre,.33,.68)
+        meat = mix(fade(broad["Fac"],.29,.71),(.79,.092,.035,1),(1.,.285,.084,1))
+        meat = mix(mul(.26,wet),meat,(1.,.396,.135,1))
+        meat = mix(mul(.74,rim),meat,(1.,.55,.148,1))
+        d = vor(w,355)
+        dome = inv(fade(d,.05,.635))
+        gap = fade(vor(w,355,"DISTANCE_TO_EDGE"),.006,.06) if not fast else 1.
+        gel = mul(chamber,mul(gap,inv(fade(d,.545,.705))))
+        core = mul(gel,inv(fade(d,.405,.575)))
+        col = mix(chamber,meat,(.245,.045,.009,1))
+        col = mix(gel,col,(.055,.032,.015,1))
+        col = mix(core,col,(.0028,.0021,.0017,1))
+        normal = bump(mul(fibre,inv(gel)),.32,.000093)
+        normal = bump(add(mul(-.48,chamber),mul(dome,gel)),.57,.0011,normal)
+        setb("Subsurface Weight",mul(inv(gel),add(.19,mul(.13,rim))))
+        setb("Roughness",add(mul(inv(gel),add(.215,mul(.175,wet))),mul(.145,gel)))
+        setb("Coat Weight",add(.17,mul(.81,gel)))
+        setb("Coat Roughness",add(.185,mul(-.106,gel)))
+        setb("Specular IOR Level",.48)
+    setb("Normal",normal)
+    setb("Coat Normal",normal)
+    setb("Base Color",col)
+    return mat
+
+
+def papaya4_focus(cam, b, f, rd):
+    import bpy
+    import numpy as np
+    from mathutils import Vector
+    dof = cam.data.dof
+    dof.use_dof = False
+    if rd.get("release") != "halves" or b is None:
+        return
+    cut = rd["cut_list"][-1]["frame"]
+    t = max(0., min(1., (f-cut)/6., (rd["end"]-f)/5.))
+    if t <= 0:
+        return
+    obj = b["obj"]
+    cap = np.abs(b["rest"][:,0]) < .00015
+    if not cap.any():
+        raise ValueError("Check the pilot cut plane before enabling DOF")
+    bpy.context.view_layer.update()
+    p = np.empty((len(obj.data.vertices),3),dtype=np.float32)
+    obj.data.vertices.foreach_get("co",p.ravel())
+    # Centre each cap separately to avoid favouring a denser half.
+    centres = []
+    for i in np.unique(b["pid"][cap]):
+        v = p[cap & (b["pid"] == i)]
+        centres.append((v.min(0)+v.max(0))*.5)
+    target = obj.matrix_world @ Vector(np.mean(centres,axis=0).tolist())
+    view = cam.evaluated_get(bpy.context.evaluated_depsgraph_get()).matrix_world
+    dof.focus_object = None
+    dof.focus_distance = max(.001,-(view.inverted() @ target).z)
+    dof.aperture_blades = 7
+    dof.aperture_ratio = 1.
+    dof.aperture_fstop = 1./((1.-t)/64. + t/8.)
+    dof.use_dof = True

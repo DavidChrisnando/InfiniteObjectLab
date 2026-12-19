@@ -674,6 +674,18 @@ class PowderRound:
             w = np.array(hm.get("weights", [1.0] * len(ci)), float)
             pick = rng.random(len(P)) < hm.get("share", 0.6)
             g[pick] = vals[rng.choice(ci, pick.sum(), p=w / w.sum())]
+        # papaya pilot4 (PR #2, section 3): five finish bands from where each grain sat
+        if recipe.get("papaya4") is True:
+            from rounds_plan import egg_taper
+            k = recipe["object"].get("egg") or 0.
+            u = P[:,0]*2/X
+            f = egg_taper(0.,k)*(1+k*u)
+            q2 = (u/.62)**2 + ((2*P[:,1]/W)**2+(2*P[:,2]/H-1)**2)/(.45*f*f)
+            # Stable per-source variation without consuming any physics RNG.
+            a = np.mod(np.sin(P @ np.array([1871.,3253.,4219.]))*43758.5453,1.)
+            peel = np.where(u + .27*(a-.5) > .15,0,1)
+            pulp = np.where(a < .47,2,3)
+            return vals[np.where(is_skin,peel,np.where((q2 < 1)&(a < .71),4,pulp))]
         return g
 
     def pour_sweep(self):

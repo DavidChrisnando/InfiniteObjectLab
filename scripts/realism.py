@@ -517,6 +517,8 @@ def apply(scene, recipe):
     for m in list(bpy.data.materials):
         if not m.use_nodes or not m.users:
             continue
+        if m.get("papaya4"):                # papaya pilot4 (PR #2) keeps its own graphs
+            continue
         if m.name.startswith("R") and m.name.split("_", 1)[-1].startswith("Skin"):
             skin(m, c)
             n_skin += 1
@@ -526,6 +528,8 @@ def apply(scene, recipe):
     det = recipe["realism"].get("detail")
     for m in list(bpy.data.materials):
         if not det or not m.use_nodes or not m.users or not m.name.startswith("R"):
+            continue
+        if m.get("papaya4"):
             continue
         part = m.name.split("_", 1)[-1]
         if det == "pizza" and part.startswith("Skin"):

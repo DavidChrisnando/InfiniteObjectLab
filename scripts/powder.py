@@ -319,6 +319,30 @@ def powder_material(name, recipe, grain, look, use_instancer=False, world=False)
         bump.inputs["Distance"].default_value = grain * 0.6
         nt.links.new(bump_src, bump.inputs["Height"])
         nt.links.new(bump.outputs["Normal"], b.inputs["Normal"])
+    # papaya pilot4 (PR #2, section 3): finish (roughness, coat, SSS) by grain band
+    if recipe.get("papaya4") is True:
+        mat["papaya4"] = True
+        for key, values in [
+            ("Roughness",(.54,.48,.33,.285,.17)),
+            ("Coat Weight",(.055,.065,.13,.17,.78)),
+            ("Coat Roughness",(.36,.36,.20,.19,.105)),
+            ("Subsurface Weight",(0.,0.,.045,.045,0.))]:
+            r = nt.nodes.new("ShaderNodeValToRGB")
+            r.color_ramp.interpolation = "CONSTANT"
+            for i,(stop,v) in enumerate(zip(sorted(e,key=lambda a:a.position),values)):
+                t = r.color_ramp.elements[i] if i < 2 else r.color_ramp.elements.new(stop.position)
+                t.position = stop.position
+                t.color = (v,v,v,1)
+            nt.links.new(pick,r.inputs["Fac"])
+            nt.links.new(r.outputs["Color"],b.inputs[key])
+        b.inputs["Subsurface Scale"].default_value = .00012
+        b.inputs["Subsurface Radius"].default_value = (1.,.52,.24)
+        b.inputs["Sheen Weight"].default_value = 0.
+        b.inputs["Coat IOR"].default_value = 1.335
+        if bump_src is not None:
+            bump.inputs["Strength"].default_value = .28
+            bump.inputs["Distance"].default_value = grain*.24
+            nt.links.new(bump.outputs["Normal"],b.inputs["Coat Normal"])
     return mat
 
 

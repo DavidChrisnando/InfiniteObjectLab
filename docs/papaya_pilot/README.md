@@ -1,4 +1,44 @@
-# Papaya photoreal pilot: review package (pilot1 + pilot3)
+# Papaya photoreal pilot: review package (pilot1, pilot3, pilot4)
+
+## Update Sat 19 Dec 18:45: pilot4 (ChatGPT PR #2, CHATGPT_REALISM_V2.md) stills, Eevee vs Cycles
+Stills only. The papaya stays `#HOLD`; no animation or full render. Cutting physics and geometry are unchanged
+(same cutlog and counts as pilot3).
+
+| File | What |
+| --- | --- |
+| `pilot4_compare.jpg` | Columns: try2b, pilot3, **pilot4 Eevee**, **pilot4 Cycles**. Rows: f1, f40 (try2b has no f40, so its f24 is shown) |
+| `pilot4_compare_cubes_heap.jpg` | Same columns at f180 (round 2 cubes) and f975 (10K heap) |
+| `pilot4_skin_f1_eevee_vs_cycles.png` | Skin close-up, Eevee on top, Cycles below |
+| `pilot4_cutface_f40_eevee_vs_cycles.png` | Cut faces and seeds, Eevee on top, Cycles below |
+| `pilot4_cutface_eevee_vs_dof.png` | Cut faces, Eevee on top, the `p4_dof` shallow-DOF version below |
+| `pilot4_f0040_eevee_fullres.png`, `pilot4_f0040_cycles_fullres.png` | Native 1080x1920 |
+| `pilot4_timing.txt` | Raw timing lines |
+
+**Cost per still (1080x1920, M1):**
+| Frame | Eevee (24 samples) | Cycles Metal (adaptive 8-32, OIDN) |
+| --- | --- | --- |
+| f1 | 9.1 s (includes shader compile) | 19.8 s |
+| f40 | 4.5 s | 17.4 s |
+| f180 | 4.5 s | 21.1 s |
+| f975 | 4.9 s | 21.8 s |
+
+Peak process memory was 2.18 GB (Cycles at f975); Eevee peaked at 1.72 GB. Eevee is about 4.5 s per frame, under the
+9 s gate. Cycles is about 4x slower, which would make a full video about 6 h instead of about 1.5 h. With the denoiser on,
+Cycles looks almost identical to Eevee here, so **I recommend Eevee** for this object.
+
+**My read (not a pass):**
+- **Better:** seed cavity. It is about 60% of the face diameter, roughly 40% of the face area, which is inside the 40-50%
+  target. The seeds are glossy, seated and dark. Skin micro-detail (pores, speckles, yellow-to-green blend) reads well at
+  phone size. Cubes now show seeds and salmon flesh. The heap is salmon with seed flecks; it used to be peach with a green rim.
+- **Still failing 1:** the upright half at f40 (facing the camera) has a **white/grey cut face**: the flesh ring is
+  near-white and the cavity behind the seeds is pale grey. It is the same glare problem pilot1 had, now in both engines,
+  so it is a material or lighting issue, not an Eevee one. The face-up half is fine.
+- **Still failing 2:** flesh on the face-up half reads pink-salmon with a pale rim, not saturated orange.
+- **Still failing 3:** the 10K heap is still a flat pancake (no mound profile). This is the lowest priority, as agreed.
+- DOF (`p4_dof`) makes almost no visible difference at this framing.
+
+Suggested next step, one change at a time: make the inside specular and coat match on both halves, or check whether the
+upright face is lit by the softbox's mirror angle. Then re-render f40 only.
 
 ## Update Sat 19 Dec 13:25: pilot3 is the current candidate
 - The white cut face (pilot1 f40, right half) was the overhead **softbox mirrored by the flesh's base specular**. Steps in
