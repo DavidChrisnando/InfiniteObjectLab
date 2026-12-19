@@ -2704,6 +2704,12 @@ def main():
                 cam.location = (ax + d * math.cos(ce) * math.sin(cy), -d * math.cos(ce) * math.cos(cy), az + d * math.sin(ce))
             bpy.context.view_layer.update()
             set_frame(f)
+            if os.environ.get("STILL_HOOK"):
+                # opt-in hero-still hook (19 Dec 2026, papaya photoreal gate): the hook renders its own
+                # A/B/Cycles stills of this exact settled frame; nothing else in the pipeline changes
+                import importlib
+                importlib.import_module(os.environ["STILL_HOOK"]).run(scene, f, out_dir, recipe)
+                continue
             r.filepath = os.path.join(out_dir, f"still_{f:04d}{'c' if close else 't' if top else 'e' if end else ''}.png")
             bpy.ops.render.render(write_still=True)
         cam.location, aim.location, cam.data.lens = home
