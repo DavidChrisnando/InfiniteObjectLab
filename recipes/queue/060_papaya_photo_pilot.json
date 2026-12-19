@@ -265,7 +265,8 @@
     "sss": 0.28,
     "sss_scale_m": 0.0015,
     "seed_share": 0.55
-   }
+   },
+   "specular": 0.15
   },
   "powder_colors": [
    [
@@ -378,8 +379,8 @@
   "relief_bump": 0.04,
   "skin_sss": 0.08,
   "flesh_sss": 0.28,
-  "wet": 0.22,
-  "wet_rough": 0.34,
+  "wet": 0.15,
+  "wet_rough": 0.4,
   "flesh_bump": 0.12,
   "flesh_sat": 1.0,
   "flesh_val": 1.0,
@@ -390,7 +391,8 @@
   "hdri": "",
   "knife_marks": 0.0,
   "_about": "pilot: realism try 2 for wet coat/pores/SSS; its extra HDRI and board knife marks off so the scanned board/steel baseline stays as it is",
-  "_about_pilot2": "pilot2 (19 Dec 05:50): only change vs pilot1 = wet coat 0.35/0.22 -> 0.22/0.34; pilot1 mirrored the spot as a white glare on the up-facing half (f40)"
+  "_about_pilot2": "pilot2 (19 Dec 05:50): only change vs pilot1 = wet coat 0.35/0.22 -> 0.22/0.34; pilot1 mirrored the spot as a white glare on the up-facing half (f40)",
+  "_about_pilot3": "pilot3 (19 Dec 12:45): the white cut face (f40) was the overhead softbox mirrored by the flesh's base specular (spec0 test: specular 0 + no wet coat = orange face with dark seeds; hiding the knife card changed nothing). Inside specular 0.5 -> 0.15, wet coat 0.15 at roughness 0.40, so a soft sheen without the white-out."
  },
  "_about_pilot": "19 Dec 2026: ISOLATED PILOT, not in render_order.txt. ChatGPT design (PR #1 CHATGPT_REVIEW.md), Claude Code implementation (materials.add_papaya_skin/add_papaya_inside, powder_round papaya seeds, realism detail papaya). Full render only after visual + technical PASS and David says so."
 }

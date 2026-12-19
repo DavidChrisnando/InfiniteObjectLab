@@ -543,4 +543,9 @@ def apply(scene, recipe):
     knife_steel(cfg)
     board_wood(cfg)
     world(scene, cfg)
+    # 19 Dec 2026 (papaya pilot): opt-in, hide the knife's softbox card from reflections; a cut face that
+    # tips toward it mirrors it as a white disc. Default (missing key) leaves every other recipe unchanged.
+    card = bpy.data.objects.get("ReflectionCard")
+    if card is not None and cfg.get("card_glossy", True) is False:
+        card.visible_glossy = False
     print(f"[scans] {kind}: {n} skins on real scans, steel, wood, HDRI {os.path.basename(HDRI)}", flush=True)
