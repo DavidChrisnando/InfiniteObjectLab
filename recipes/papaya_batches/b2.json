@@ -1,0 +1,106 @@
+{
+ "batch": "papaya_b2",
+ "recipe": "060_papaya_photo_pilot5b",
+ "res_pct": 50,
+ "samples": 24,
+ "variants": [
+  {
+   "name": "5b",
+   "about": "5b ChatGPT colours (reference)",
+   "knobs": {}
+  },
+  {
+   "name": "w0",
+   "about": "5b + rim .20 + drier + denser seeds (material only)",
+   "knobs": {
+    "rim_mix": 0.2,
+    "flesh_coat": 0.04,
+    "flesh_rough": 0.3,
+    "seed_scale": 430,
+    "gel_lo": 0.52,
+    "gel_hi": 0.69,
+    "heap_sat": 1.3
+   }
+  },
+  {
+   "name": "w1",
+   "about": "w0 + warmer spot, fill x.5 (winner)",
+   "knobs": {
+    "rim_mix": 0.2,
+    "flesh_coat": 0.04,
+    "flesh_rough": 0.3,
+    "seed_scale": 430,
+    "gel_lo": 0.52,
+    "gel_hi": 0.69,
+    "light_color": {
+     "Spot": [
+      1.0,
+      0.9,
+      0.8
+     ]
+    },
+    "light_scale": {
+     "FillLight": 0.5
+    },
+    "heap_sat": 1.3
+   }
+  },
+  {
+   "name": "w2",
+   "about": "w1 with the heap at sat x1.3 value x1.15",
+   "knobs": {
+    "rim_mix": 0.2,
+    "flesh_coat": 0.04,
+    "flesh_rough": 0.3,
+    "seed_scale": 430,
+    "gel_lo": 0.52,
+    "gel_hi": 0.69,
+    "light_color": {
+     "Spot": [
+      1.0,
+      0.9,
+      0.8
+     ]
+    },
+    "light_scale": {
+     "FillLight": 0.5
+    },
+    "heap_sat": 1.3,
+    "heap_val": 1.15
+   },
+   "frames": [
+    975
+   ]
+  },
+  {
+   "name": "5b_full",
+   "about": "5b full res",
+   "knobs": {},
+   "res_pct": 100
+  },
+  {
+   "name": "w1_full",
+   "about": "winner w1 full res",
+   "knobs": {
+    "rim_mix": 0.2,
+    "flesh_coat": 0.04,
+    "flesh_rough": 0.3,
+    "seed_scale": 430,
+    "gel_lo": 0.52,
+    "gel_hi": 0.69,
+    "light_color": {
+     "Spot": [
+      1.0,
+      0.9,
+      0.8
+     ]
+    },
+    "light_scale": {
+     "FillLight": 0.5
+    },
+    "heap_sat": 1.3
+   },
+   "res_pct": 100
+  }
+ ]
+}

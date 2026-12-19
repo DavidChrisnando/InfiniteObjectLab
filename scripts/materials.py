@@ -2259,6 +2259,8 @@ def prepare_papaya4(recipe, size):
                fast=bool(recipe.get("p4_fast",False)))
     if recipe.get("p4_flesh"):
         cfg["flesh"] = dict(recipe["p4_flesh"])      # pilot5a glare fix (19 Dec 18:45), opt-in
+    if recipe.get("p4_color"):
+        cfg["color"] = dict(recipe["p4_color"])      # pilot5b flesh colour (20 Dec, ChatGPT), opt-in
     for key in ("outer","inside"):
         m[key]["_p4"] = cfg
     m["powder_colors"] = [[.088,.235,.014],[.98,.465,.027],
@@ -2266,7 +2268,7 @@ def prepare_papaya4(recipe, size):
     m.setdefault("powder_look",{})["shares"] = [.06,.10,.35,.40,.09]
 
 
-def papaya4(name, size, egg, skin=False, fast=False, flesh=None):
+def papaya4(name, size, egg, skin=False, fast=False, flesh=None, color=None):
     import bpy
     from rounds_plan import egg_taper
     X, W, H = map(float, size)
@@ -2351,7 +2353,9 @@ def papaya4(name, size, egg, skin=False, fast=False, flesh=None):
         f = mul(f0,add(1.,mul(u,k)))
         radial2 = op("DIVIDE",add(sq(y),sq(z)),sq(f))
         rim = fade(add(sq(u),radial2),.76,.995)
-        q2 = add(sq(mul(u,1/.62)),mul(radial2,1/.45))
+        qa, qb = mul(u,1/.62), mul(radial2,1/.45)
+        qa.node.label, qb.node.label = "p4_cav_x", "p4_cav_r"     # cavity length / radius (1/share)
+        q2 = add(sq(qa),qb)
         broad = noise(p,135,2)
         warp = vec("MULTIPLY",vec("SUBTRACT",broad["Color"],(.5,.5,.5)),
                    (.0015,.0015,.0015))
@@ -2359,13 +2363,30 @@ def papaya4(name, size, egg, skin=False, fast=False, flesh=None):
         chamber = inv(fade(add(q2,mul(add(broad["Fac"],-.5),.14)),.968,1.032))
         fibre = noise(vec("MULTIPLY",w,(.19,1.,2.35)),1020,1)["Fac"]
         wet = fade(fibre,.33,.68)
-        meat = mix(fade(broad["Fac"],.29,.71),(.79,.092,.035,1),(1.,.285,.084,1))
-        meat = mix(mul(.26,wet),meat,(1.,.396,.135,1))
-        meat = mix(mul(.74,rim),meat,(1.,.55,.148,1))
+        # pilot5b (20 Dec): flesh colours from "p4_color" (defaults = PR #2 / pilot4); nodes carry labels so the
+        # batch preview runner (papaya_variants.py) can set them in place without rebuilding the scene
+        cc = color or {}
+        rgba = lambda key, dflt: (*cc.get(key, dflt), 1)
+        meat = mix(fade(broad["Fac"],.29,.71),rgba("dark",(.79,.092,.035)),rgba("bright",(1.,.285,.084)))
+        meat.node.label = "p4_meat"
+        meat = mix(mul(.26,wet),meat,rgba("fibre",(1.,.396,.135)))
+        meat.node.label = "p4_fibre"
+        rk = mul(cc.get("rim_mix",.74),rim)
+        rk.node.label = "p4_rimk"
+        meat = mix(rk,meat,rgba("rim",(1.,.55,.148)))
+        meat.node.label = "p4_rim"
         d = vor(w,355)
+        d.node.label = "p4_seedvor"
         dome = inv(fade(d,.05,.635))
-        gap = fade(vor(w,355,"DISTANCE_TO_EDGE"),.006,.06) if not fast else 1.
-        gel = mul(chamber,mul(gap,inv(fade(d,.545,.705))))
+        if not fast:
+            ge = vor(w,355,"DISTANCE_TO_EDGE")
+            ge.node.label = "p4_seedvor"
+            gap = fade(ge,.006,.06)
+        else:
+            gap = 1.
+        gsz = fade(d,.545,.705)
+        gsz.node.label = "p4_gelsize"
+        gel = mul(chamber,mul(gap,inv(gsz)))
         core = mul(gel,inv(fade(d,.405,.575)))
         col = mix(chamber,meat,(.245,.045,.009,1))
         col = mix(gel,col,(.055,.032,.015,1))
@@ -2373,15 +2394,19 @@ def papaya4(name, size, egg, skin=False, fast=False, flesh=None):
         normal = bump(mul(fibre,inv(gel)),.32,.000093)
         normal = bump(add(mul(-.48,chamber),mul(dome,gel)),.57,.0011,normal)
         setb("Subsurface Weight",mul(inv(gel),add(.19,mul(.13,rim))))
-        setb("Roughness",add(mul(inv(gel),add(.215,mul(.175,wet))),mul(.145,gel)))
+        fro = add(.215,mul(.175,wet))
+        fro.node.label = "p4_frough"
+        setb("Roughness",add(mul(inv(gel),fro),mul(.145,gel)))
         if flesh:
             # pilot5a: flesh gets its own low specular + soft coat (the white face-up half was the softbox
             # mirrored in the flesh); the seeds' gel keeps its own glossy coat, set separately
             fl = inv(gel)
             sc = flesh.get("seed_coat", .98)
-            setb("Coat Weight",add(mul(fl,flesh.get("coat",.08)),mul(gel,sc)))
-            setb("Coat Roughness",add(mul(fl,flesh.get("coat_rough",.38)),mul(gel,.079)))
-            setb("Specular IOR Level",add(mul(fl,flesh.get("spec",.12)),mul(gel,.48)))
+            fc, fr, fs = mul(fl,flesh.get("coat",.08)), mul(fl,flesh.get("coat_rough",.38)), mul(fl,flesh.get("spec",.12))
+            fc.node.label, fr.node.label, fs.node.label = "p4_fcoat", "p4_fcoatr", "p4_fspec"
+            setb("Coat Weight",add(fc,mul(gel,sc)))
+            setb("Coat Roughness",add(fr,mul(gel,.079)))
+            setb("Specular IOR Level",add(fs,mul(gel,.48)))
         else:
             setb("Coat Weight",add(.17,mul(.81,gel)))
             setb("Coat Roughness",add(.185,mul(-.106,gel)))
