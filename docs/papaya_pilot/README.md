@@ -1,4 +1,28 @@
-# Papaya photoreal pilot: review package (pilot1, pilot3, pilot4)
+# Papaya photoreal pilot: review package
+
+## Update Sun 20 Dec 08:30: pilot5b + batch preview runner (labelled sheet: `papaya_batch_compare_5a_5b_w1.png`)
+Stills only. Papaya stays `#HOLD`; physics, geometry and camera unchanged; every experiment is opt-in.
+
+- **pilot5b** = ChatGPT's flesh colours (dark 0.82/0.065/0.012, bright 1.0/0.205/0.035, fibre 1.0/0.27/0.045,
+  rim 1.0/0.34/0.065, pale rim mix 0.38), recipe `060_papaya_photo_pilot5b.json` (`p4_color`). Full res f40 + f180:
+  `pilot5a_vs_5b_f0040.png`, `pilot5a_vs_5b_f0180.png` and crops.
+- **Batch runner:** `scripts/preview_batch.sh` + `scripts/papaya_variants.py` render many variants in one Blender session,
+  setting values in place on the built scene (cached physics, no rebuild). Batch b1: 14 variants (flesh colour,
+  moisture, seeds, lighting, heap) at 50% in 16 min (about 1.5 s a still). 50% previews measure the same as full res.
+- **Winner w1** (batch b2, validated at full res) = 5b + rim mix 0.20 + drier flesh (coat 0.04, roughness 0.30) +
+  smaller denser seeds (Voronoi 430, gel 0.52-0.69) + warmer spot (1, 0.9, 0.8) and fill light x0.5 + heap saturation x1.3.
+- **Measured** (face-up half's cut face, f40 full res, `scripts/pv_metrics.py`):
+
+| | near-white px | warm flesh px | mean hue |
+| --- | --- | --- | --- |
+| pilot5a | 0.33% | 53% | 27.1 |
+| pilot5b | 0.33% | 61% | 25.6 |
+| **w1** | **0.09%** | **85%** | **23.9** |
+
+- Still open: the heap is a flat disc (the saturation boost barely shows); seeds still print on most cubes.
+- w1's lighting, seed and heap changes exist only as batch knobs so far; they become recipe keys once approved.
+- In the sheet the pilot5a heap tile is the 50% preview; every other tile is full res.
+
 
 ## Update Sat 19 Dec 18:45: pilot4 (ChatGPT PR #2, CHATGPT_REALISM_V2.md) stills, Eevee vs Cycles
 Stills only. The papaya stays `#HOLD`; no animation or full render. Cutting physics and geometry are unchanged
