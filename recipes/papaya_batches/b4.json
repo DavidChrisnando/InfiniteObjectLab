@@ -1,0 +1,49 @@
+{
+ "batch": "papaya_b4",
+ "recipe": "060_papaya_photo_pilot6",
+ "res_pct": 50,
+ "samples": 24,
+ "variants": [
+  {
+   "name": "p6",
+   "about": "pilot6 (reference)",
+   "knobs": {}
+  },
+  {
+   "name": "q1",
+   "about": "flesh specular 0, coat 0",
+   "knobs": {
+    "flesh_spec": 0.0,
+    "flesh_coat": 0.0
+   }
+  },
+  {
+   "name": "q2",
+   "about": "q1 + seed gel coat .3",
+   "knobs": {
+    "flesh_spec": 0.0,
+    "flesh_coat": 0.0,
+    "seed_coat": 0.3
+   }
+  },
+  {
+   "name": "q3",
+   "about": "q1 + flesh roughness .55",
+   "knobs": {
+    "flesh_spec": 0.0,
+    "flesh_coat": 0.0,
+    "flesh_rough": 0.55
+   }
+  },
+  {
+   "name": "q4",
+   "about": "q2 + studio HDRI x0",
+   "knobs": {
+    "flesh_spec": 0.0,
+    "flesh_coat": 0.0,
+    "seed_coat": 0.3,
+    "world_scale": 0.0
+   }
+  }
+ ]
+}

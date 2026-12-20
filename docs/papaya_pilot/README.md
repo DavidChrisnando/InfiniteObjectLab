@@ -1,5 +1,17 @@
 # Papaya photoreal pilot: review package
 
+## Update Sun 20 Dec 15:35: pilot6 (w1 as recipe keys + chat Claude's two fixes) and the 3 s clip
+- `060_papaya_photo_pilot6.json`: w1 as recipe keys (`p4_color` rim 0.20, `p4_flesh`, `p4_seeds`, `p4_light`, `p4_heap_sat`).
+- **Seeds only on cavity cubes:** rounds 2+ use a smaller seed cavity (`p4_cube_cavity` x 0.55 / r 0.16); outer cubes are
+  plain orange (`papaya_batch_b3_sheet.png`, f180).
+- **Face-up half:** batch b3 showed the studio HDRI, SSS and top softbox change nothing; batch b4 found the cause: the
+  flesh's own specular + coat and the seed gel's 0.98 coat, seen at a grazing angle. Flesh specular 0, coat 0, gel coat 0.3:
+  the face-up cavity is orange-brown like the upright half, no grey bumps (`papaya_batch_b4_sheet.png`). Trade-off: drier
+  than pilot5a's wet sheen.
+- **3 s clip** `pilot6_clip_3s.mp4` (frames 1-90): qc PASS on every check, true peak -1.4 dBTP on the mp4, -12.5 LUFS.
+  The old follow line in its last second is a clip artefact (the card sits on a clip's last 30 frames); recipe now "next".
+- Still open: the flat heap. Papaya stays on HOLD: no full render until approved.
+
 ## Update Sun 20 Dec 08:30: pilot5b + batch preview runner (labelled sheet: `papaya_batch_compare_5a_5b_w1.png`)
 Stills only. Papaya stays `#HOLD`; physics, geometry and camera unchanged; every experiment is opt-in.
 

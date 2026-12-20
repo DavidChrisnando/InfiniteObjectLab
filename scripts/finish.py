@@ -331,27 +331,50 @@ END_CARD_REQ = {"dy": 50, "size": 32, "alpha": 0.8}
 FREEZE_CARD = {"y": 1690, "size": 36, "req_dy": 44, "req_size": 28, "fade_in": 8, "fade_out": 4}
 
 
-def _end_card(strips, length, k, light_bg=False, requested_by=None, freeze_frames=None):
+# "NEXT" follow card (20 Dec 2026, chat Claude 01:20 growth strategy, point 1): recipe "end_card": "next" shows
+# "NEXT: 1 <next_object> vs 10,000 cuts" (white, like the counter numbers) over "Follow so you don't miss it" (mint,
+# like the counter labels), same place and timing as the v6 card (last 1.0 s, fades, gone on the loop frame).
+# Recipe "next_object" is filled in at scheduling; empty -> one line "Follow for tomorrow's cut".
+NEXT_CARD = {"size": 50, "sub_size": 40, "sub_dy": 60, "max_chars": 34}
+
+
+def _next_lines(next_object, y0):
+    obj = (next_object or "").strip()
+    if not obj:
+        return [("Follow for tomorrow's cut", y0, NEXT_CARD["size"], 1.0, 70, WHITE)]
+    top = f"NEXT: 1 {obj} vs 10,000 cuts"
+    size = NEXT_CARD["size"] * min(1.0, NEXT_CARD["max_chars"] / len(top))     # long names shrink to fit
+    return [(top, y0, size, 1.0, 70, WHITE),
+            ("Follow so you don't miss it", y0 + NEXT_CARD["sub_dy"], NEXT_CARD["sub_size"], 1.0, 72, MINT)]
+
+
+def _end_card(strips, length, k, light_bg=False, requested_by=None, freeze_frames=None, style=None,
+              next_object=None, end_at=None):
     inter, _ = _fonts()
     n = min(END_CARD["frames"], length)
     y0, size0, rdy, rsize = END_CARD["y"], END_CARD["size"], END_CARD_REQ["dy"], END_CARD_REQ["size"]
     if freeze_frames:
         n = min(freeze_frames, length)
         y0, size0, rdy, rsize = FREEZE_CARD["y"], FREEZE_CARD["size"], FREEZE_CARD["req_dy"], FREEZE_CARD["req_size"]
-    s0 = length - n + 1
+    s0 = (end_at or length) - n + 1          # end_at: test stills only (card over an earlier second)
     base = TEAL_ON_LIGHT if light_bg else WHITE
     who = (requested_by or "").strip().lstrip("@")
-    lines = [(END_CARD["text"], y0, size0, 1.0, 70)]
+    if style == "next":
+        lines = _next_lines(next_object, y0)
+        if light_bg:
+            lines = [(t, y, sz, al, ch, TEAL_ON_LIGHT) for t, y, sz, al, ch, _ in lines]
+    else:
+        lines = [(END_CARD["text"], y0, size0, 1.0, 70, base)]
     if who:
-        lines.append((f"requested by @{who}", y0 + rdy, rsize, END_CARD_REQ["alpha"], 72))
+        lines.append((f"requested by @{who}", lines[-1][1] + rdy, rsize, END_CARD_REQ["alpha"], 74, base))
     for i in range(n):
         a = (max(0.0, min(1.0, (i + 1) / FREEZE_CARD["fade_in"], (n - 1 - i) / FREEZE_CARD["fade_out"]))
              if freeze_frames else _end_card_alpha(i, n))
         if a <= 0:
             continue
-        for j, (txt, y, size, al, ch) in enumerate(lines):
+        for j, (txt, y, size, al, ch, col) in enumerate(lines):
             t = _text(strips, f"end_card_{j}_{i}", txt, ch + (i % 2), s0 + i, s0 + i + 1, 0.5,
-                      y, size * k, (base[0], base[1], base[2], base[3] * a * al), inter, bold=True)
+                      y, size * k, (col[0], col[1], col[2], col[3] * a * al), inter, bold=True)
             if not light_bg:
                 _shadow(t, k)
                 try:
@@ -422,7 +445,9 @@ def make_video_counter(frames_dir, first, last, fps, width, height, rows, mp4_pa
         if overlay.get("end_card"):
             _end_card(strips, length, k, light_bg=bool(overlay.get("light_bg")),
                       requested_by=overlay.get("end_card_requested_by"),
-                      freeze_frames=overlay.get("freeze_card_frames"))
+                      freeze_frames=overlay.get("freeze_card_frames"),
+                      style="next" if overlay.get("end_card") == "next" else None,
+                      next_object=overlay.get("next_object"))
     else:
         _tag(strips, length, k)
     # sounds from the cut log (audio_mix.py); audio = (rounds, sound profile)

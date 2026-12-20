@@ -1,0 +1,72 @@
+{
+ "batch": "papaya_b3",
+ "recipe": "060_papaya_photo_pilot6",
+ "res_pct": 50,
+ "samples": 24,
+ "variants": [
+  {
+   "name": "p6",
+   "about": "pilot6 recipe (w1 as keys + cube cavity)",
+   "knobs": {}
+  },
+  {
+   "name": "a1",
+   "about": "p6 + seed gel coat .45",
+   "knobs": {
+    "seed_coat": 0.45
+   }
+  },
+  {
+   "name": "a2",
+   "about": "p6 + studio HDRI x.3",
+   "knobs": {
+    "world_scale": 0.3
+   }
+  },
+  {
+   "name": "a3",
+   "about": "p6 + flesh SSS .08",
+   "knobs": {
+    "sss": 0.08
+   }
+  },
+  {
+   "name": "a4",
+   "about": "p6 + top softbox x.5",
+   "knobs": {
+    "light_scale": {
+     "TopSoftbox": 0.5
+    }
+   }
+  },
+  {
+   "name": "a5",
+   "about": "a1 + a2",
+   "knobs": {
+    "seed_coat": 0.45,
+    "world_scale": 0.3
+   }
+  },
+  {
+   "name": "a6",
+   "about": "a1 + a2 + a3",
+   "knobs": {
+    "seed_coat": 0.45,
+    "world_scale": 0.3,
+    "sss": 0.08
+   }
+  },
+  {
+   "name": "a7",
+   "about": "a1 + a2 + a3 + a4",
+   "knobs": {
+    "seed_coat": 0.45,
+    "world_scale": 0.3,
+    "sss": 0.08,
+    "light_scale": {
+     "TopSoftbox": 0.5
+    }
+   }
+  }
+ ]
+}

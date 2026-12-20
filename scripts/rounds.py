@@ -2363,6 +2363,8 @@ def main():
     realism.apply(scene, recipe)
     import scans                           # real photo-scanned textures (14 Dec 2026, chat Claude 23:30)
     scans.apply(scene, recipe)
+    if recipe.get("papaya4") is True and recipe.get("p4_light"):
+        materials.papaya4_lights(recipe["p4_light"])   # papaya w1 (20 Dec): opt-in light colour / strength
     fc_cam = recipe.get("finale_camera")
     # the LAST powder round (9 Dec 2026: the 60 s test has a 1,000 powder round before the 10K finale)
     fin = next((r for r in reversed(rounds) if r.get("look") == "powder" and "burst" in r), None)
@@ -2761,7 +2763,8 @@ def main():
                                                     "end_card": recipe.get("end_card", False),
                                                     "freeze_card_frames": (round(recipe["freeze_s"] * FPS)
                                                                            if recipe.get("freeze_s") else None),
-                                                    "end_card_requested_by": recipe.get("end_card_requested_by")}
+                                                    "end_card_requested_by": recipe.get("end_card_requested_by"),
+                                                    "next_object": recipe.get("next_object")}
                                                    if str(recipe.get("template", "v4")).startswith(("v5", "v6")) else None))
     if recipe.get("overlay_layer"):           # seedance test (12 Dec 2026): the overlay alone, transparent
         ov = {"tracker": recipe.get("tracker"), "light_bg": recipe.get("overlay_light_bg", False),

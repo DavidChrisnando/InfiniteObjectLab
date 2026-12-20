@@ -2261,14 +2261,26 @@ def prepare_papaya4(recipe, size):
         cfg["flesh"] = dict(recipe["p4_flesh"])      # pilot5a glare fix (19 Dec 18:45), opt-in
     if recipe.get("p4_color"):
         cfg["color"] = dict(recipe["p4_color"])      # pilot5b flesh colour (20 Dec, ChatGPT), opt-in
+    if recipe.get("p4_seeds"):
+        cfg["seeds"] = dict(recipe["p4_seeds"])      # w1 (20 Dec): seed cell scale / gel size, opt-in
+    if recipe.get("p4_cube_cavity"):
+        cfg["cube_cav"] = dict(recipe["p4_cube_cavity"])   # 20 Dec chat Claude: seeds only on cavity cubes (rounds 2+)
     for key in ("outer","inside"):
         m[key]["_p4"] = cfg
     m["powder_colors"] = [[.088,.235,.014],[.98,.465,.027],
                           [.79,.092,.035],[1.,.285,.084],[.006,.004,.003]]
     m.setdefault("powder_look",{})["shares"] = [.06,.10,.35,.40,.09]
+    if recipe.get("p4_heap_sat"):                    # w1 (20 Dec): heap colours more saturated, opt-in
+        import colorsys
+        k = float(recipe["p4_heap_sat"])
+        out = []
+        for c in m["powder_colors"]:
+            h, s_, v = colorsys.rgb_to_hsv(*c)
+            out.append(list(colorsys.hsv_to_rgb(h, min(1., s_ * k), v)))
+        m["powder_colors"] = out
 
 
-def papaya4(name, size, egg, skin=False, fast=False, flesh=None, color=None):
+def papaya4(name, size, egg, skin=False, fast=False, flesh=None, color=None, seeds=None, cube_cav=None):
     import bpy
     from rounds_plan import egg_taper
     X, W, H = map(float, size)
@@ -2353,7 +2365,10 @@ def papaya4(name, size, egg, skin=False, fast=False, flesh=None, color=None):
         f = mul(f0,add(1.,mul(u,k)))
         radial2 = op("DIVIDE",add(sq(y),sq(z)),sq(f))
         rim = fade(add(sq(u),radial2),.76,.995)
-        qa, qb = mul(u,1/.62), mul(radial2,1/.45)
+        cav = {"cav_x": .62, "cav_r": .45}
+        if cube_cav and not name.startswith("R1_"):
+            cav.update(cube_cav)          # rounds 2+: a smaller seed cavity, so outer cubes are plain flesh
+        qa, qb = mul(u,1/cav["cav_x"]), mul(radial2,1/cav["cav_r"])
         qa.node.label, qb.node.label = "p4_cav_x", "p4_cav_r"     # cavity length / radius (1/share)
         q2 = add(sq(qa),qb)
         broad = noise(p,135,2)
@@ -2375,16 +2390,17 @@ def papaya4(name, size, egg, skin=False, fast=False, flesh=None, color=None):
         rk.node.label = "p4_rimk"
         meat = mix(rk,meat,rgba("rim",(1.,.55,.148)))
         meat.node.label = "p4_rim"
-        d = vor(w,355)
+        sd = seeds or {}
+        d = vor(w,sd.get("scale",355))
         d.node.label = "p4_seedvor"
         dome = inv(fade(d,.05,.635))
         if not fast:
-            ge = vor(w,355,"DISTANCE_TO_EDGE")
+            ge = vor(w,sd.get("scale",355),"DISTANCE_TO_EDGE")
             ge.node.label = "p4_seedvor"
             gap = fade(ge,.006,.06)
         else:
             gap = 1.
-        gsz = fade(d,.545,.705)
+        gsz = fade(d,sd.get("gel_lo",.545),sd.get("gel_hi",.705))
         gsz.node.label = "p4_gelsize"
         gel = mul(chamber,mul(gap,inv(gsz)))
         core = mul(gel,inv(fade(d,.405,.575)))
@@ -2393,8 +2409,10 @@ def papaya4(name, size, egg, skin=False, fast=False, flesh=None, color=None):
         col = mix(core,col,(.0028,.0021,.0017,1))
         normal = bump(mul(fibre,inv(gel)),.32,.000093)
         normal = bump(add(mul(-.48,chamber),mul(dome,gel)),.57,.0011,normal)
-        setb("Subsurface Weight",mul(inv(gel),add(.19,mul(.13,rim))))
-        fro = add(.215,mul(.175,wet))
+        sss = add(.19,mul(.13,rim))
+        sss.node.label = "p4_sss"
+        setb("Subsurface Weight",mul(inv(gel),sss))
+        fro = add((flesh or {}).get("rough",.215),mul(.175,wet))
         fro.node.label = "p4_frough"
         setb("Roughness",add(mul(inv(gel),fro),mul(.145,gel)))
         if flesh:
@@ -2404,7 +2422,9 @@ def papaya4(name, size, egg, skin=False, fast=False, flesh=None, color=None):
             sc = flesh.get("seed_coat", .98)
             fc, fr, fs = mul(fl,flesh.get("coat",.08)), mul(fl,flesh.get("coat_rough",.38)), mul(fl,flesh.get("spec",.12))
             fc.node.label, fr.node.label, fs.node.label = "p4_fcoat", "p4_fcoatr", "p4_fspec"
-            setb("Coat Weight",add(fc,mul(gel,sc)))
+            gc = mul(gel,sc)
+            gc.node.label = "p4_scoat"
+            setb("Coat Weight",add(fc,gc))
             setb("Coat Roughness",add(fr,mul(gel,.079)))
             setb("Specular IOR Level",add(fs,mul(gel,.48)))
         else:
@@ -2415,6 +2435,21 @@ def papaya4(name, size, egg, skin=False, fast=False, flesh=None, color=None):
     setb("Coat Normal",normal)
     setb("Base Color",col)
     return mat
+
+
+def papaya4_lights(cfg):
+    """Papaya w1 (20 Dec 2026): light colour / strength from the recipe, after every light is built:
+    "p4_light": {"Spot": {"color": [1, 0.9, 0.8]}, "FillLight": {"scale": 0.5}}"""
+    import bpy
+    for name, c in cfg.items():
+        o = bpy.data.objects.get(name)
+        if o is None or o.type != "LIGHT":
+            print(f"[papaya4_lights] no light {name}", flush=True)
+            continue
+        if "color" in c:
+            o.data.color = c["color"]
+        if "scale" in c:
+            o.data.energy *= c["scale"]
 
 
 def papaya4_focus(cam, b, f, rd):

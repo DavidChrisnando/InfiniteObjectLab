@@ -19,6 +19,7 @@ Knobs (absolute values; missing = baseline):
                 heap grains keep the PR #2 cavity)
   lighting      light_scale {"KeyLight": 0.8, ...} (x baseline energy), light_color {"Spot": [1, 0.95, 0.9]}
   heap          heap_sat (x saturation of the powder colours), heap_val (x brightness)
+  more          seed_coat (gel coat, 0.98), sss (flesh subsurface base, 0.19), world_scale (x studio HDRI strength)
 Writes pv_<name>_f<frame>.png and pv_timing.txt in the --out folder.
 """
 import colorsys
@@ -53,7 +54,8 @@ _SOCK = {"dark": ("p4_meat", 1, "rgb"), "bright": ("p4_meat", 2, "rgb"), "fibre"
          "flesh_coat_rough": ("p4_fcoatr", 1, "val"), "flesh_spec": ("p4_fspec", 1, "val"),
          "flesh_rough": ("p4_frough", 0, "val"), "seed_scale": ("p4_seedvor", "Scale", "val"),
          "gel_lo": ("p4_gelsize", "From Min", "val"), "gel_hi": ("p4_gelsize", "From Max", "val"),
-         "cav_x": ("p4_cav_x", 1, "inv"), "cav_r": ("p4_cav_r", 1, "inv")}
+         "cav_x": ("p4_cav_x", 1, "inv"), "cav_r": ("p4_cav_r", 1, "inv"),
+         "seed_coat": ("p4_scoat", 1, "val"), "sss": ("p4_sss", 0, "val")}
 
 
 def _capture():
@@ -68,6 +70,9 @@ def _capture():
     for r in _powder_ramps():
         base["ramps"].append((r, [tuple(e.color) for e in r.color_ramp.elements]))
     sc = bpy.context.scene
+    w = sc.world
+    base["world"] = [(n, n.inputs["Strength"].default_value) for n in (w.node_tree.nodes if w and w.node_tree else [])
+                     if n.type == "BACKGROUND"]
     base["render"] = (sc.render.resolution_percentage, sc.render.engine, sc.eevee.taa_render_samples)
     return base
 
@@ -81,6 +86,8 @@ def _restore(b):
     for r, cols in b["ramps"]:
         for e, c in zip(r.color_ramp.elements, cols):
             e.color = c
+    for n, v in b.get("world", []):
+        n.inputs["Strength"].default_value = v
 
 
 def _apply(knobs, b):
@@ -104,6 +111,10 @@ def _apply(knobs, b):
         elif k == "light_color":
             for name, c in v.items():
                 bpy.data.objects[name].data.color = c
+                found.add(k)
+        elif k == "world_scale":           # the studio HDRI (reflections only in the dark look) x strength
+            for n, v0 in b.get("world", []):
+                n.inputs["Strength"].default_value = v0 * v
                 found.add(k)
         elif k in ("heap_sat", "heap_val"):
             for r, cols in b["ramps"]:
