@@ -1,0 +1,13 @@
+{
+ "batch": "papaya_b6_pilot7",
+ "recipe": "060_papaya_photo_pilot7",
+ "res_pct": 100,
+ "samples": 24,
+ "variants": [
+  {
+   "name": "D_full",
+   "about": "pilot7 D full res",
+   "knobs": {}
+  }
+ ]
+}

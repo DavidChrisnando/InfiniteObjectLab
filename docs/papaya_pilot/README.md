@@ -1,5 +1,22 @@
 # Papaya photoreal pilot: review package
 
+## Update Mon 21 Dec 00:45: pilot7 (ChatGPT batch), labelled sheet `papaya_pilot7_compare.png`
+Pilot6 is the baseline. All changes opt-in, papaya only; stills + one QC clip, no full render.
+
+| | What | Result |
+| --- | --- | --- |
+| A1 / A2 | `heap_dome` (powder_round._footprint_heap): rounded, off-centre profile, volume-normalised | still capped at 20 mm by the low-and-wide rule (FP_MAX_H 0.22): the domes only spread wider |
+| A3 / **A4** | same + `max_h` lifts the cap for this heap only (0.32 / 0.38 x length) | **A4 chosen**: rounded off-centre mound up to 33.7 mm (pilot6: flat 20 mm), same volume |
+| B | flesh specular 0.05, coat 0.025 at roughness 0.45 | **rejected**: grey glints return in the face-up cavity (saturation 0.48 -> 0.45) |
+| C1 / **C2** | render-only seed depth (`p4_seed_relief`): contact shadow at each seed, darker cavity floor, stronger relief; no geometry or physics change | **C2 chosen** (0.9 / 0.7 / x2): seeds sit deeper, white 0% |
+| **D = pilot7** | pilot6 + C2 + A4 (`060_papaya_photo_pilot7.json`), full res f1 / 40 / 180 / 975 / 1015 | see below |
+
+- **Technical QC**, clip f930-1015 (end of the 10K round, heap hold, loop): PASS on every check, including "powder stays where it
+  falls" (settled particles never move), counter and knife on all 86 frames, -12.1 LUFS and -2.2 dBTP on the mp4.
+- **Loop continuity:** f1015 vs f1 differ by exactly as much as pilot6's (4.5% of pixels, mean 0.0145: the knife's return), so the
+  heap change does not touch the loop seam.
+- Papaya stays on HOLD: no full render until approved.
+
 ## Update Sun 20 Dec 15:35: pilot6 (w1 as recipe keys + chat Claude's two fixes) and the 3 s clip
 - `060_papaya_photo_pilot6.json`: w1 as recipe keys (`p4_color` rim 0.20, `p4_flesh`, `p4_seeds`, `p4_light`, `p4_heap_sat`).
 - **Seeds only on cavity cubes:** rounds 2+ use a smaller seed cavity (`p4_cube_cavity` x 0.55 / r 0.16); outer cubes are

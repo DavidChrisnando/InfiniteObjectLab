@@ -1,0 +1,13 @@
+{
+ "batch": "papaya_b5_7a",
+ "recipe": "060_papaya_photo_pilot7a",
+ "res_pct": 50,
+ "samples": 24,
+ "variants": [
+  {
+   "name": "A1",
+   "about": "heap: gentle dome base .45",
+   "knobs": {}
+  }
+ ]
+}

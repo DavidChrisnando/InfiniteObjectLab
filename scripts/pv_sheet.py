@@ -62,12 +62,12 @@ def load(path, w, crop=None):
     if crop:
         a = a[int(crop[1] * ih):int(crop[3] * ih), int(crop[0] * iw):int(crop[2] * iw)]
         ih, iw = a.shape[:2]
-    if iw < w:                                   # small crop of a reduced preview: nearest-neighbour up
-        k = -(-w // iw)
-        a = a.repeat(k, 0).repeat(k, 1)
-        ih, iw = a.shape[:2]
-    step = max(1, round(iw / w))
-    a = a[: ih // step * step, : iw // step * step].reshape(ih // step, step, iw // step, step, 3).mean((1, 3))
+    # 21 Dec 2026: resample to exactly the tile width (nearest), keeping the aspect: half-res and full-res images,
+    # cropped or not, come out the same size, and a crop wider than its tile is scaled, not cut off
+    h = max(1, round(ih * w / iw))
+    ys = np.minimum((np.arange(h) * ih / h).astype(int), ih - 1)
+    xs = np.minimum((np.arange(w) * iw / w).astype(int), iw - 1)
+    a = a[ys][:, xs]
     return a
 
 

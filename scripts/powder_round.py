@@ -131,6 +131,7 @@ class PowderRound:
         self.shape = recipe["object"].get("shape")
         self.egg = recipe["object"].get("egg")                 # egg family taper (rounds_plan.egg_taper)
         self.taper = recipe["object"].get("taper_z")           # cone family (rounds_plan.taper_w, 11 Dec 2026)
+        self.heap_dome = recipe.get("heap_dome")               # pilot7 organic heap (20 Dec 2026), opt-in
         rz = recipe["object"].get("roundness_z")
         self.ez = 2.0 / rz if rz else None                     # height-axis exponent (layer-stack family)
         self.skin_normals = skin_normals
@@ -390,8 +391,29 @@ class PowderRound:
             prof = prof * prof * (3 - 2 * prof)
             rough = 1 + 0.18 * powder.fbm(GX, GY, 0.006, self.seed + 31) + 0.08 * powder.fbm(GX, GY, 0.0018, self.seed + 32, 2)
             prof = np.clip(prof * rough, 0, None)
+            hd = self.heap_dome
+            if hd:
+                # pilot7 (20 Dec 2026, ChatGPT): an organic heap instead of the flat plateau: the footprint profile times a
+                # rounded, slightly off-centre dome. Volume is still normalised below (hh), so the heap holds the same
+                # powder, the FP_MAX_H cap still applies, and grains land on this surface as before.
+                #   "heap_dome": {"base": 0.35 (height share kept at the rim), "power": 0.7 (dome fullness),
+                #                 "offset": [0.12, -0.08] (peak shift, share of the half extent), "skew": 0.15}
+                w = prof > 0.02
+                if w.any():
+                    cx, cy = GX[w].mean(), GY[w].mean()
+                    ax = max(np.abs(GX[w] - cx).max(), 1e-6)
+                    ay = max(np.abs(GY[w] - cy).max(), 1e-6)
+                    ox, oy = hd.get("offset", [0.12, -0.08])
+                    u = (GX - cx - ox * ax) / ax
+                    v = (GY - cy - oy * ay) / ay
+                    u = u * (1 + hd.get("skew", 0.15) * np.sign(u))      # one side slopes longer than the other
+                    dome = np.clip(1 - u * u - v * v, 0, 1) ** hd.get("power", 0.7)
+                    lumps = 1 + hd.get("lumps", 0.06) * powder.fbm(GX, GY, 0.012, self.seed + 33)
+                    base = hd.get("base", 0.35)
+                    prof = prof * (base + (1 - base) * dome) * lumps
             hh = vol / max(prof.sum() * cell, 1e-12)
-            if hh * prof.max() <= FP_MAX_H * max(X, W):
+            cap = (self.heap_dome or {}).get("max_h", FP_MAX_H)   # pilot7: a domed heap may stand taller (opt-in)
+            if hh * prof.max() <= cap * max(X, W):
                 break
         self.fp_spread = float(s)
         print(f"[powder] round {self.r}: footprint heap, spread {s:.2f}, up to {hh * prof.max() * 1000:.1f} mm high", flush=True)

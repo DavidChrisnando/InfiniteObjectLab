@@ -1,0 +1,13 @@
+{
+ "batch": "papaya_b5_7d",
+ "recipe": "060_papaya_photo_pilot7d",
+ "res_pct": 50,
+ "samples": 24,
+ "variants": [
+  {
+   "name": "A4",
+   "about": "heap dome, peak up to 0.38 x length",
+   "knobs": {}
+  }
+ ]
+}

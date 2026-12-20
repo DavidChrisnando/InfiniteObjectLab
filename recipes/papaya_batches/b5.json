@@ -1,0 +1,64 @@
+{
+ "batch": "papaya_b5",
+ "recipe": "060_papaya_photo_pilot6",
+ "res_pct": 50,
+ "samples": 24,
+ "variants": [
+  {
+   "name": "p6",
+   "about": "pilot6 baseline",
+   "knobs": {}
+  },
+  {
+   "name": "B",
+   "about": "moisture: flesh spec .05, coat .025 at .45",
+   "knobs": {
+    "flesh_spec": 0.05,
+    "flesh_coat": 0.025,
+    "flesh_coat_rough": 0.45
+   }
+  },
+  {
+   "name": "C1",
+   "about": "seed depth: contact shadow .6, cavity dark .4, relief x1.5",
+   "knobs": {
+    "seed_ao": 0.6,
+    "cav_dark": 0.4,
+    "seed_bump": 0.855
+   }
+  },
+  {
+   "name": "C2",
+   "about": "seed depth: shadow .9, cavity dark .7, relief x2",
+   "knobs": {
+    "seed_ao": 0.9,
+    "cav_dark": 0.7,
+    "seed_bump": 1.14
+   }
+  },
+  {
+   "name": "BC1",
+   "about": "B + C1",
+   "knobs": {
+    "flesh_spec": 0.05,
+    "flesh_coat": 0.025,
+    "flesh_coat_rough": 0.45,
+    "seed_ao": 0.6,
+    "cav_dark": 0.4,
+    "seed_bump": 0.855
+   }
+  },
+  {
+   "name": "BC2",
+   "about": "B + C2",
+   "knobs": {
+    "flesh_spec": 0.05,
+    "flesh_coat": 0.025,
+    "flesh_coat_rough": 0.45,
+    "seed_ao": 0.9,
+    "cav_dark": 0.7,
+    "seed_bump": 1.14
+   }
+  }
+ ]
+}

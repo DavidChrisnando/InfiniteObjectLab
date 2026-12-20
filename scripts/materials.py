@@ -2263,6 +2263,8 @@ def prepare_papaya4(recipe, size):
         cfg["color"] = dict(recipe["p4_color"])      # pilot5b flesh colour (20 Dec, ChatGPT), opt-in
     if recipe.get("p4_seeds"):
         cfg["seeds"] = dict(recipe["p4_seeds"])      # w1 (20 Dec): seed cell scale / gel size, opt-in
+    if recipe.get("p4_seed_relief"):
+        cfg["relief"] = dict(recipe["p4_seed_relief"])   # pilot7 C (20 Dec): render-only seed depth, opt-in
     if recipe.get("p4_cube_cavity"):
         cfg["cube_cav"] = dict(recipe["p4_cube_cavity"])   # 20 Dec chat Claude: seeds only on cavity cubes (rounds 2+)
     for key in ("outer","inside"):
@@ -2280,7 +2282,7 @@ def prepare_papaya4(recipe, size):
         m["powder_colors"] = out
 
 
-def papaya4(name, size, egg, skin=False, fast=False, flesh=None, color=None, seeds=None, cube_cav=None):
+def papaya4(name, size, egg, skin=False, fast=False, flesh=None, color=None, seeds=None, cube_cav=None, relief=None):
     import bpy
     from rounds_plan import egg_taper
     X, W, H = map(float, size)
@@ -2404,11 +2406,24 @@ def papaya4(name, size, egg, skin=False, fast=False, flesh=None, color=None, see
         gsz.node.label = "p4_gelsize"
         gel = mul(chamber,mul(gap,inv(gsz)))
         core = mul(gel,inv(fade(d,.405,.575)))
+        rel = relief or {}
         col = mix(chamber,meat,(.245,.045,.009,1))
+        # pilot7 C (20 Dec 2026): render-only seed depth, opt-in "p4_seed_relief": {"ao": 0.6, "cav_dark": 0.5,
+        # "bump": 1.0}. ao darkens the gel next to each seed's edge (a contact shadow); cav_dark darkens the cavity
+        # floor between seeds. Both 0 by default (pilot6 unchanged); labels let the batch runner vary them.
+        cav_k = mul(chamber,rel.get("cav_dark",0.))
+        cav_k.node.label = "p4_cavdark"
+        col = mix(cav_k,col,(.07,.012,.003,1))
         col = mix(gel,col,(.055,.032,.015,1))
+        ao_src = inv(fade(d,.45,.70))          # strongest right at the seed, fading out through the gel
+        ao_k = mul(mul(gel,ao_src),rel.get("ao",0.))
+        ao_k.node.label = "p4_seedao"
+        col = mix(ao_k,col,(.008,.005,.003,1))
         col = mix(core,col,(.0028,.0021,.0017,1))
         normal = bump(mul(fibre,inv(gel)),.32,.000093)
-        normal = bump(add(mul(-.48,chamber),mul(dome,gel)),.57,.0011,normal)
+        normal = bump(add(mul(-.48,chamber),mul(dome,gel)),.57 * (relief or {}).get("bump",1.),.0011,normal)
+        bnode = [n for n in nt.nodes if n.bl_idname == "ShaderNodeBump"][-1]
+        bnode.label = "p4_seedbump"
         sss = add(.19,mul(.13,rim))
         sss.node.label = "p4_sss"
         setb("Subsurface Weight",mul(inv(gel),sss))

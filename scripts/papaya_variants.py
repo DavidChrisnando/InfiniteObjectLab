@@ -55,7 +55,9 @@ _SOCK = {"dark": ("p4_meat", 1, "rgb"), "bright": ("p4_meat", 2, "rgb"), "fibre"
          "flesh_rough": ("p4_frough", 0, "val"), "seed_scale": ("p4_seedvor", "Scale", "val"),
          "gel_lo": ("p4_gelsize", "From Min", "val"), "gel_hi": ("p4_gelsize", "From Max", "val"),
          "cav_x": ("p4_cav_x", 1, "inv"), "cav_r": ("p4_cav_r", 1, "inv"),
-         "seed_coat": ("p4_scoat", 1, "val"), "sss": ("p4_sss", 0, "val")}
+         "seed_coat": ("p4_scoat", 1, "val"), "sss": ("p4_sss", 0, "val"),
+         "seed_ao": ("p4_seedao", 1, "val"), "cav_dark": ("p4_cavdark", 1, "val"),
+         "seed_bump": ("p4_seedbump", "Strength", "val")}
 
 
 def _capture():

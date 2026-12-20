@@ -1,0 +1,13 @@
+{
+ "batch": "papaya_b5_7b",
+ "recipe": "060_papaya_photo_pilot7b",
+ "res_pct": 50,
+ "samples": 24,
+ "variants": [
+  {
+   "name": "A2",
+   "about": "heap: fuller off-centre dome base .25",
+   "knobs": {}
+  }
+ ]
+}
