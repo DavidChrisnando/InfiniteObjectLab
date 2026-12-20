@@ -18,11 +18,19 @@ cd $P
 log() { echo "$(date '+%Y-%m-%d %H:%M') $*" >> $LOG; }
 rec=$1; name=$2
 [ -f recipes/queue/$rec.json ] || { log "JOB DONE $rec FAIL: no recipe recipes/queue/$rec.json"; exit 1; }
+# recipe pre-check (21 Dec 2026): powder shares, heap_mix, shape, profiles, teaser rule; before taking the lock
+if ! /Applications/Blender.app/Contents/Resources/5.3/python/bin/python3.13 scripts/precheck.py recipes/queue/$rec.json > /tmp/precheck_$$.txt 2>&1; then
+  log "JOB DONE $rec FAIL: precheck: $(grep FAIL /tmp/precheck_$$.txt | tail -n +2 | head -2 | tr -s ' ' | tr '\n' ';')"
+  scripts/alert.sh "$rec not rendered: recipe pre-check failed (see queue.log)"
+  exit 1
+fi
 
 # one render at a time (7 Dec 2026, chat Claude: a lock, so two chains can never both start a
 # render in the same few seconds). mkdir is atomic: only one script can make the lock folder.
 # A lock left by a script that has died (its PID is gone) is cleared.
 L=$P/output/.render_lock
+# LOCK_HELD=1 (20 Dec 2026): a sequence runner (night_sequence.sh) already holds the lock for its whole list
+if [[ $LOCK_HELD != 1 ]]; then
 until mkdir $L 2>/dev/null; do
   lp=$(cat $L/pid 2>/dev/null)
   if [[ -n $lp ]] && ! kill -0 $lp 2>/dev/null; then rm -rf $L; continue; fi
@@ -30,6 +38,7 @@ until mkdir $L 2>/dev/null; do
 done
 echo $$ > $L/pid
 trap 'rm -rf $L' EXIT
+fi
 while pgrep -f "Blender.*(produce|rounds)\.py" >/dev/null; do sleep 30; done
 
 # a re-render keeps the date folder of the video it replaces; a new video goes in today's

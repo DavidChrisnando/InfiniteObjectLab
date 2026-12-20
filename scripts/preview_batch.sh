@@ -1,5 +1,5 @@
 #!/bin/zsh
-# Papaya batch preview runner (20 Dec 2026). One Blender session renders every variant in a batch file at the
+# Batch preview runner (20 Dec 2026, papaya first; any object from 21 Dec). One Blender session renders every variant in a batch file at the
 # chosen frames: the scene, physics (cached in output/cache) and frame are built once, and the variants are set in
 # place by scripts/papaya_variants.py. Stills only; experiments are opt-in and production recipes are untouched.
 #   scripts/preview_batch.sh <batch.json> [rounds] [frames]      (default rounds 1,2,3,4,5, frames 40,180,975)
@@ -10,7 +10,11 @@ P=$HOME/InfiniteObjectLab; cd $P; L=$P/output/.render_lock
 BATCH=$1; ROUNDS=${2:-1,2,3,4,5}; FRAMES=${3:-40,180,975}
 name=$(python3 -c "import json,sys;print(json.load(open(sys.argv[1]))['batch'])" $BATCH)
 rec=$(python3 -c "import json,sys;print(json.load(open(sys.argv[1]))['recipe'])" $BATCH)
-D=output/previews/060_papaya_photo_pilot/$name; mkdir -p $D
+# 21 Dec 2026 (chat Claude 05:20: the batch runner for every new object's first stills): papaya batches keep their
+# folder; any other recipe's go to output/previews/<recipe>/<batch>. Knobs that work on any object: light_scale,
+# light_color, world_scale, heap_sat, heap_val (the papaya4 shader knobs only act on papaya4 materials).
+if [[ $rec == 060_papaya* ]]; then D=output/previews/060_papaya_photo_pilot/$name; else D=output/previews/$rec/$name; fi
+mkdir -p $D
 log() { echo "$(date '+%Y-%m-%d %H:%M') $*" >> output/queue.log; }
 log "PREVIEW $name: waiting for the render lock"
 if [[ $LOCK_HELD != 1 ]]; then      # LOCK_HELD=1: night_sequence.sh holds the lock

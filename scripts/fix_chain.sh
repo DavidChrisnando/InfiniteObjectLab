@@ -14,6 +14,7 @@ for rec in "$@"; do
   if (( free < 8 )); then log "FIX STOP: only $free GB free"; exit 0; fi
   if ! pmset -g batt | grep -q "AC Power"; then
     log "FIX: $rec waiting for AC power"
+    scripts/alert.sh "Renders paused: the Mac is on battery. Plug in the charger and $rec starts by itself."
     until pmset -g batt | grep -q "AC Power"; do sleep 60; done
     echo "- $(date '+%Y-%m-%d %H:%M'): back on AC power; fix chain continues with $rec." >> MORNING.md
   fi
