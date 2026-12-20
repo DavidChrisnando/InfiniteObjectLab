@@ -1,0 +1,8 @@
+{
+ "_about": "Juicy fruit cut faces that keep a soft sheen without mirroring the softbox as a white sheet (papaya pilot3, 19 Dec 2026).",
+ "set": {
+  "material.inside.specular": 0.15,
+  "realism.wet": 0.15,
+  "realism.wet_rough": 0.4
+ }
+}

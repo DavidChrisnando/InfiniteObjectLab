@@ -1,0 +1,17 @@
+{
+ "_about": "Warmer spotlight and half the fill light: richer warm colours, deeper shadows, dark look kept (papaya w1, 20 Dec 2026). Lights by name in the lab template.",
+ "set": {
+  "light_tweaks": {
+   "Spot": {
+    "color": [
+     1.0,
+     0.9,
+     0.8
+    ]
+   },
+   "FillLight": {
+    "scale": 0.5
+   }
+  }
+ }
+}

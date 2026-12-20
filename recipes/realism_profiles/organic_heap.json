@@ -1,0 +1,16 @@
+{
+ "_about": "10K heap as a rounded, slightly off-centre mound instead of a flat footprint plateau; same volume; peak up to 0.38 x the object's length (papaya pilot7 A4, 21 Dec 2026). Footprint-heap objects only.",
+ "set": {
+  "heap_dome": {
+   "base": 0.2,
+   "power": 0.9,
+   "offset": [
+    0.14,
+    -0.1
+   ],
+   "skew": 0.2,
+   "lumps": 0.08,
+   "max_h": 0.38
+  }
+ }
+}

@@ -1,0 +1,8 @@
+{
+ "_about": "Dry, matte cut faces for baked / dense insides (cake, pudding, bread): no wet coat, low base specular, so the overhead softbox can't whiten a dark crumb (Christmas pudding fix3, 20 Dec 2026).",
+ "set": {
+  "realism.wet": 0.0,
+  "realism.flesh_sss": 0.05,
+  "material.inside.specular": 0.15
+ }
+}

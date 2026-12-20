@@ -2124,6 +2124,8 @@ def main():
     args = ap.parse_args(argv)
 
     recipe = json.load(open(args.recipe))
+    import realism_profiles                # reusable realism presets (21 Dec 2026): opt-in "realism_profile"
+    realism_profiles.apply(recipe)
     name = os.path.splitext(os.path.basename(args.recipe))[0]
     out_dir = os.path.abspath(args.out or os.path.join(PROJECT, "output", "previews", name))
     os.makedirs(out_dir, exist_ok=True)
@@ -2365,6 +2367,8 @@ def main():
     scans.apply(scene, recipe)
     if recipe.get("papaya4") is True and recipe.get("p4_light"):
         materials.papaya4_lights(recipe["p4_light"])   # papaya w1 (20 Dec): opt-in light colour / strength
+    if recipe.get("light_tweaks"):                     # the same for any object (21 Dec, realism profiles)
+        materials.papaya4_lights(recipe["light_tweaks"])
     fc_cam = recipe.get("finale_camera")
     # the LAST powder round (9 Dec 2026: the 60 s test has a 1,000 powder round before the 10K finale)
     fin = next((r for r in reversed(rounds) if r.get("look") == "powder" and "burst" in r), None)
